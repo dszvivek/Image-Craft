@@ -1,149 +1,71 @@
 # ImagePlumber
 
-ImagePlumber is a 100% privacy-first, on-device image processing and document utility suite. Every tool runs client-side inside the user's web browser sandbox, meaning zero files or sensitive documents are uploaded to external servers or cloud storage.
+> ImagePlumber is a free, privacy-first suite of 30 browser-based image and PDF tools that run 100% locally in your browser using WebAssembly, ONNX Runtime, Tesseract.js, and HTML5 Canvas with zero cloud uploads, zero accounts, and zero watermarks.
 
-- **Official Website:** https://imageplumber.com
-- **Architecture:** Static-prerendered React 19 + Vite 8 + TypeScript + Tailwind CSS v4 web application deployed on Cloudflare Pages.
-- **Privacy Model:** Complete in-memory execution via Web Workers, WebAssembly (WASM), ONNX Runtime (Transformers.js), Tesseract.js, and HTML5 Canvas. No image or document ever leaves the user's device.
-- **Supported Languages:** English (`/`), Spanish (`/es`), Portuguese (`/pt`), Hindi (`/hi`), French (`/fr`), and German (`/de`).
+## Core Tools
 
----
+- [Image Compressor](https://imageplumber.com/image-compressor): Compress JPEG, PNG, and WebP photos locally in your browser with quality controls and exact target-KB mode.
+- [Compress Image to 20KB](https://imageplumber.com/compress-image-to-20kb): Automatically compress signatures and ID photos strictly under 20KB offline for official portals.
+- [Compress Image to 50KB](https://imageplumber.com/compress-image-to-50kb): Automatically compress passport and exam form photos strictly under 50KB locally in browser RAM.
+- [Compress Image to 100KB](https://imageplumber.com/compress-image-to-100kb): Reduce JPG, PNG, or WebP file sizes strictly under 100KB with binary-search quality optimization.
+- [AI Background Remover](https://imageplumber.com/background-remover): Remove photo backgrounds locally using quantized on-device neural networks (MODNet Fast & RMBG-1.4 Studio HD) with full-resolution transparent PNG export.
+- [Electronic PDF Signer](https://imageplumber.com/sign-pdf): Draw, type, or upload signatures and place them onto multi-page PDF contracts completely offline.
+- [Bank Statement Analyzer](https://imageplumber.com/bank-statement-analyzer): Parse bank and credit card statement PDFs into structured CSV/Excel transaction tables locally in browser memory.
+- [OCR Text Extractor](https://imageplumber.com/ocr-text-extractor): Extract multi-language text from scans, receipts, and screenshots using local Tesseract.js WebAssembly.
+- [Batch Image & PDF Converter](https://imageplumber.com/batch-converter): Convert PNG, JPG, and WebP images in bulk or merge multiple photos into a single reordered PDF.
+- [EXIF Metadata Stripper](https://imageplumber.com/metadata-stripper): Inspect and permanently strip hidden GPS coordinates, timestamps, and camera EXIF metadata before sharing photos.
+- [Image Redactor & Face Blur](https://imageplumber.com/redact-image): Permanently censor faces, IDs, credit cards, and license plates with blur, pixelation, or solid blackout bars.
+- [Interactive Image Cropper](https://imageplumber.com/crop-image): Crop photos to 1:1, 4:5, 16:9, 9:16, or custom dimensions locally.
+- [Passport Photo Cropper](https://imageplumber.com/passport-photo-cropper): Crop photos to official 2x2 inch (51x51 mm) passport and visa framing standards offline.
+- [SVG Vectorizer](https://imageplumber.com/svg-vectorizer): Trace raster PNG and JPG graphics into scalable SVG vector paths locally.
+- [Watermark Overlay](https://imageplumber.com/watermark-overlay): Stamp custom text or transparent logo watermarks across single or batch images.
+- [Image Steganography](https://imageplumber.com/image-steganography): Hide and decode password-encrypted text inside PNG least-significant bits locally.
 
-## Core Browser Tools Directory
+## Format Converters & Creative Tools
 
-### 1. Image Compressor (with Exact Target-KB Mode)
-- **Route:** `/image-compressor` (dedicated target-size presets: `/compress-image-to-100kb`, `/compress-image-to-50kb`, `/compress-image-to-20kb`)
-- **Capabilities:** Lossy and lossless compression for JPEG, PNG, and WebP images plus automatic binary-search compression to hit strict file-size ceilings (e.g., under 20KB, 50KB, or 100KB for official portals).
+- [PNG to JPG Converter](https://imageplumber.com/png-to-jpg): Bulk convert PNG images to JPG locally in your browser.
+- [JPG to PNG Converter](https://imageplumber.com/jpg-to-png): Bulk convert JPG photos to lossless PNG locally.
+- [WebP to JPG Converter](https://imageplumber.com/webp-to-jpg): Bulk convert WebP images to universally compatible JPG locally.
+- [WebP to PNG Converter](https://imageplumber.com/webp-to-png): Convert WebP images to lossless transparent PNG offline.
+- [Image Rotator & Flipper](https://imageplumber.com/rotate-image): Rotate 90/180 degrees, straighten crooked horizons, and mirror flip images.
+- [Border Expander](https://imageplumber.com/add-border-to-image): Add solid borders, rounded corners, and blurred photo padding for social feeds.
+- [Photo Filters & Duotone](https://imageplumber.com/photo-filters): Apply film presets and two-tone duotone color maps in browser memory.
+- [Color Inverter & B&W Converter](https://imageplumber.com/invert-colors): Create negative film inversions and high-contrast monochrome scans.
+- [Image Adjuster](https://imageplumber.com/adjust-image): Fine-tune brightness, contrast, exposure, saturation, and sharpness with live split preview.
+- [Aspect Ratio Resizer](https://imageplumber.com/aspect-resizer): Resize images for Instagram, YouTube, X, and LinkedIn with smart blur padding.
+- [Photo Collage Maker](https://imageplumber.com/collage-maker): Arrange multiple photos into customizable grid collages.
+- [Instagram Grid Splitter](https://imageplumber.com/instagram-grid-splitter): Split square images into 3x3, 4x4, or 5x5 feed tile grids.
+- [Instagram Panorama Splitter](https://imageplumber.com/instagram-panorama-splitter): Slice wide panoramas into seamless 4:5 or 1:1 swipe carousel slides.
+- [Side-by-Side Photo Compare](https://imageplumber.com/side-by-side-image): Combine before-and-after photos with custom divider labels.
+- [Color Palette Extractor](https://imageplumber.com/color-palette-extractor): Extract dominant HEX and RGB color palettes locally.
+- [Meme Generator](https://imageplumber.com/meme-generator): Add custom draggable meme captions with zero watermarks.
+- [Pixel Art Generator](https://imageplumber.com/pixel-art-generator): Convert photos into 8-bit retro pixel art with Floyd-Steinberg dithering.
+- [ASCII Art Generator](https://imageplumber.com/ascii-art-generator): Generate standard, Matrix green, and colored ANSI character art from images.
+- [Glitch Art Studio](https://imageplumber.com/glitch-image-generator): Apply CRT scanlines, VHS static, and RGB chromatic aberration effects.
+- [Photo Mosaic Generator](https://imageplumber.com/photo-mosaic-generator): Reconstruct photos from thousands of tile images locally.
+- [AI Shape Art Generator](https://imageplumber.com/shape-art-generator): Transform photographs into geometric particle portraits.
 
-### 2. AI Background Remover
-- **Route:** `/background-remover`
-- **Capabilities:** Automatic foreground cutout and transparent PNG generation using local neural network models (MODNet Fast & RMBG-1.4 Studio HD) running in WebAssembly.
+## Privacy & Workflow Guides
 
-### 3. OCR Text Extractor
-- **Route:** `/ocr-text-extractor`
-- **Capabilities:** Multi-language Optical Character Recognition (Tesseract.js WASM) to extract text from screenshots, receipts, and scanned documents locally.
+- [Guides Hub](https://imageplumber.com/guides): Complete collection of privacy-first browser image and PDF guides.
+- [Compress Photos & Signatures to 20KB–50KB for Exam Forms](https://imageplumber.com/guides/compress-photo-20kb-50kb-exam-forms): Official SSC, UPSC, JEE, NEET, IBPS, Passport Seva, and US Visa DS-160 photo/signature specs and offline compression walkthrough.
+- [Sign Sensitive PDFs Offline Without Cloud Uploads](https://imageplumber.com/guides/sign-pdf-offline-without-uploading): How to sign NDAs, tax forms, and contracts completely locally in browser memory.
+- [Remove Hidden GPS & EXIF Metadata from Photos](https://imageplumber.com/guides/remove-exif-gps-data-from-photos): Where EXIF GPS metadata leaks across email, messaging, and marketplaces, and how to strip it locally.
+- [Convert Bank Statement PDFs to Excel Offline](https://imageplumber.com/guides/convert-bank-statement-pdf-to-excel-offline): How to extract bank statement tables to CSV/Excel locally without exposing financial records.
+- [Local Browser AI vs. Cloud Background Removers](https://imageplumber.com/guides/local-ai-background-remover-vs-cloud): Technical comparison of on-device MODNet and RMBG-1.4 neural cutouts against paid cloud services.
 
-### 4. Electronic PDF Signer
-- **Route:** `/sign-pdf`
-- **Capabilities:** Draw, type, or upload transparent signatures and place them across multi-page PDF documents completely offline.
+## Localized Editions
 
-### 5. Batch Image & PDF Converter
-- **Route:** `/batch-converter` (dedicated pairs: `/png-to-jpg`, `/jpg-to-png`, `/webp-to-jpg`, `/webp-to-png`)
-- **Capabilities:** Bulk format conversion between PNG, JPEG, and WebP, or combine multiple images into a single reordered PDF or ZIP package.
+- [Spanish (Español)](https://imageplumber.com/es): Full localized suite of private browser image and PDF tools in Spanish.
+- [Portuguese (Português)](https://imageplumber.com/pt): Full localized suite of private browser image and PDF tools in Portuguese.
+- [Hindi (हिन्दी)](https://imageplumber.com/hi): Full localized suite of private browser image and PDF tools in Hindi.
+- [French (Français)](https://imageplumber.com/fr): Full localized suite of private browser image and PDF tools in French.
+- [German (Deutsch)](https://imageplumber.com/de): Full localized suite of private browser image and PDF tools in German.
 
-### 6. SVG Vectorizer
-- **Route:** `/svg-vectorizer`
-- **Capabilities:** Trace raster PNG and JPEG graphics into scalable vector SVG paths with color quantization and edge smoothing.
+## Optional
 
-### 7. PDF Bank Statement Analyzer
-- **Route:** `/bank-statement-analyzer`
-- **Capabilities:** On-device financial statement parsing and CSV/Excel transaction export with zero third-party data exposure.
-
-### 8. Image Cropper & Passport Photo Cropper
-- **Route:** `/crop-image` (passport preset: `/passport-photo-cropper`)
-- **Capabilities:** Freeform and fixed-aspect cropping (1:1, 4:5, 16:9, 9:16, and official 2x2 inch / 51x51mm passport/visa framing).
-
-### 9. Image Rotator & Flipper
-- **Route:** `/rotate-image`
-- **Capabilities:** 90°/180° rotation, fine horizon leveling (-45° to +45°), and horizontal/vertical mirror flipping.
-
-### 10. Border Expander & Blur Padding
-- **Route:** `/add-border-to-image`
-- **Capabilities:** Add solid color margins, blurred photo letterboxing, and rounded corners for social feeds.
-
-### 11. Photo Filter & Duotone Studio
-- **Route:** `/photo-filters`
-- **Capabilities:** Film presets (Vintage 1977, Cyberpunk, Sepia, Noir) and customizable two-tone duotone color maps.
-
-### 12. Color Inverter & B&W Converter
-- **Route:** `/invert-colors`
-- **Capabilities:** Photographic negative inversion, grayscale conversion, and Otsu 1-bit document thresholding.
-
-### 13. Image Adjuster
-- **Route:** `/adjust-image`
-- **Capabilities:** Brightness, contrast, exposure, saturation, temperature, tint, and sharpness grading with live before/after split view.
-
-### 14. Pixel Art Generator
-- **Route:** `/pixel-art-generator`
-- **Capabilities:** 8-bit retro sprite conversion with Floyd-Steinberg dithering and classic Game Boy, NES, and PICO-8 palettes.
-
-### 15. ASCII Art Generator
-- **Route:** `/ascii-art-generator`
-- **Capabilities:** Convert photos into standard, dense, Matrix green, or full-color ANSI character art with TXT and PNG export.
-
-### 16. Glitch Art Studio
-- **Route:** `/glitch-image-generator`
-- **Capabilities:** Analog CRT scanlines, VHS distortion, RGB chromatic aberration, and slice datamoshing effects.
-
-### 17. Side-by-Side Photo Compare
-- **Route:** `/side-by-side-image`
-- **Capabilities:** Combine before-and-after images horizontally or vertically with custom labels and divider borders.
-
-### 18. Instagram Panorama Splitter
-- **Route:** `/instagram-panorama-splitter`
-- **Capabilities:** Slice wide panoramic photos into seamless 4:5 or 1:1 swipe carousel slides with batch ZIP download.
-
-### 19. Photo Collage Maker
-- **Route:** `/collage-maker`
-- **Capabilities:** Multi-photo grid collage templates with adjustable spacing, borders, and rounded corners.
-
-### 20. Instagram Grid Splitter
-- **Route:** `/instagram-grid-splitter`
-- **Capabilities:** Cut square images into sequential 3x1, 3x2, 3x3, 4x4, or 5x5 profile feed tiles.
-
-### 21. Watermark Overlay
-- **Route:** `/watermark-overlay`
-- **Capabilities:** Apply customizable text or transparent logo watermarks across single or batch images.
-
-### 22. EXIF Metadata Stripper & Viewer
-- **Route:** `/metadata-stripper`
-- **Capabilities:** Inspect camera/lens/GPS metadata and permanently wipe EXIF tags before sharing photos online.
-
-### 23. Meme Generator
-- **Route:** `/meme-generator`
-- **Capabilities:** Add draggable captions, outlined meme text, and stickers with zero watermarks.
-
-### 24. Aspect Ratio Resizer
-- **Route:** `/aspect-resizer`
-- **Capabilities:** Fit photos to Instagram, YouTube, X, and LinkedIn aspect ratios with smart crop or blurred padding.
-
-### 25. Photo Mosaic Generator
-- **Route:** `/photo-mosaic-generator`
-- **Capabilities:** Reconstruct photographs from thousands of miniature tile images or color blocks.
-
-### 26. AI Shape Art Generator
-- **Route:** `/shape-art-generator`
-- **Capabilities:** Edge-aware geometric particle portraits built in browser memory.
-
-### 27. Image Steganography
-- **Route:** `/image-steganography`
-- **Capabilities:** Hide and extract password-encrypted messages inside PNG least-significant bits (LSB).
-
-### 28. Image Redactor & Face Blur
-- **Route:** `/redact-image`
-- **Capabilities:** Permanently redact sensitive documents, IDs, and faces using blackout bars, Gaussian blur, or pixelation.
-
-### 29. Color Palette Extractor
-- **Route:** `/color-palette-extractor`
-- **Capabilities:** Extract dominant HEX, RGB, and CSS color palettes from any photograph locally.
-
-### 30. Ambient Visuals
-- **Route:** `/ambient`
-- **Capabilities:** Relaxing browser-rendered ambient generative visual backdrops.
-
----
-
-## High-Intent Privacy & Workflow Guides
-
-- `/guides` — Privacy-First Image & PDF Guides Hub
-- `/guides/compress-photo-20kb-50kb-exam-forms` — Official SSC, UPSC, JEE, NEET, IBPS, Passport & US Visa photo/signature KB & dimension specs + offline compression walkthrough
-- `/guides/sign-pdf-offline-without-uploading` — How to electronically sign NDAs, tax forms & contracts locally in browser RAM
-- `/guides/remove-exif-gps-data-from-photos` — Where hidden GPS EXIF leaks across email/messaging/forums and how to strip it offline
-- `/guides/convert-bank-statement-pdf-to-excel-offline` — How to parse bank statement PDFs into CSV/Excel locally without cloud exposure
-- `/guides/local-ai-background-remover-vs-cloud` — Comparison of local ONNX/WASM AI (MODNet & RMBG-1.4) vs. paid cloud background removers
-
----
-
-## Security & Privacy Guarantees
-- **Zero Cloud Uploads:** Files remain inside client browser memory at all times.
-- **No Account Wall:** 100% free with no sign-up, watermark, or upload limits.
+- [About ImagePlumber](https://imageplumber.com/about): Architecture overview and client-side privacy mission.
+- [Privacy Policy](https://imageplumber.com/privacy): Zero-upload data handling policy.
+- [Frequently Asked Questions](https://imageplumber.com/faq): Common technical and privacy answers.
+- [Contact](https://imageplumber.com/contact): Support and feedback channels.
+- [XML Sitemap](https://imageplumber.com/sitemap.xml): Complete list of canonical indexable URLs.

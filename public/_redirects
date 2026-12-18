@@ -8,6 +8,7 @@
 /de/shape-art-generator /de/formen-kunst 301
 
 # Consolidated Canonical Tool Redirects (eliminates synonym cannibalization & doorway pages)
+/compressor /image-compressor 301
 /compress-png /image-compressor 301
 /compress-jpeg /image-compressor 301
 /compress-webp /image-compressor 301

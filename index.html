@@ -78,21 +78,48 @@
     }
     </script>
 
-    <!-- Fonts (single preconnect pair + font-display: swap) -->
+    <!-- Fonts (async non-render-blocking + display=optional to eliminate font-swap CLS) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=optional" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=optional" /></noscript>
 
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7616117566033055" crossorigin="anonymous"></script>
-
-    <!-- Google Analytics (GA4) — SPA page_view is fired once per route after title updates in SEO.tsx -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6922TMENZW"></script>
+    <!-- Deferred GA4 & AdSense (queues events immediately, loads third-party scripts after paint so LCP/TBT stay fast) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-6922TMENZW', { send_page_view: false });
+      (function() {
+        var loaded = false;
+        function loadThirdParty() {
+          if (loaded) return;
+          loaded = true;
+          var ga = document.createElement('script');
+          ga.async = true;
+          ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-6922TMENZW';
+          document.head.appendChild(ga);
+          var loadAds = function() {
+            var ad = document.createElement('script');
+            ad.async = true;
+            ad.crossOrigin = 'anonymous';
+            ad.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7616117566033055';
+            document.head.appendChild(ad);
+          };
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(loadAds, { timeout: 4500 });
+          } else {
+            setTimeout(loadAds, 3500);
+          }
+        }
+        window.addEventListener('load', function() {
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(loadThirdParty, { timeout: 2500 });
+          } else {
+            setTimeout(loadThirdParty, 1500);
+          }
+        }, { once: true });
+      })();
     </script>
   </head>
   <body class="antialiased">

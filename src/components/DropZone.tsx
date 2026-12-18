@@ -252,7 +252,7 @@ export const DropZone: React.FC<DropZoneProps> = ({
         </div>
 
         {/* Subtitle Pill */}
-        <span className="text-[10px] md:text-[11px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-100/80 dark:bg-slate-800/80 px-3 py-1 rounded-full border border-slate-200/60 dark:border-slate-700">
+        <span className="text-[10px] md:text-[11px] font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/90 px-3 py-1 rounded-full border border-slate-200 dark:border-slate-700">
           {locale === 'en' ? `${subtitle} • ${dzCopy.localRamTag}` : dzCopy.localRamTag}
         </span>
       </div>

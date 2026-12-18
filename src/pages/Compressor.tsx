@@ -304,7 +304,7 @@ schema={compressorSchema}
           
           {/* Quick Target Size Presets Bar */}
           <div className="flex flex-wrap items-center justify-center gap-1.5 max-w-2xl mx-auto">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mr-1">Exact Target Size:</span>
+            <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mr-1">Exact Target Size:</span>
             {[
               { label: 'Auto Compressor', path: '/image-compressor' },
               { label: 'Under 100 KB', path: '/compress-image-to-100kb' },

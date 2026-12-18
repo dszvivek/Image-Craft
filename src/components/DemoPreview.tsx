@@ -561,8 +561,8 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
         return (
           <div className="w-full h-full flex items-center justify-center gap-3 bg-zinc-950 px-4">
             <div className="px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-xl text-center flex flex-col">
-              <span className="text-[8px] text-zinc-500 font-bold uppercase">Original</span>
-              <span className="text-xs text-zinc-300 font-extrabold">4.8 MB</span>
+              <span className="text-[8px] text-zinc-300 font-bold uppercase">Original</span>
+              <span className="text-xs text-zinc-100 font-extrabold">4.8 MB</span>
             </div>
             <div className="text-indigo-400">
               <ArrowRight className="w-5 h-5" />

@@ -85,7 +85,7 @@ export const ToolGuide: React.FC<ToolGuideProps> = ({
               {competitorComparison.benefit}
             </p>
           </div>
-          <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 dark:text-emerald-400 dark:bg-emerald-950/30 dark:border-emerald-900/30 border border-emerald-100 rounded-full px-2.5 py-1 shrink-0 self-start sm:self-auto">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 dark:text-emerald-300 dark:bg-emerald-950/40 dark:border-emerald-800/60 border border-emerald-200 rounded-full px-2.5 py-1 shrink-0 self-start sm:self-auto">
             {ui.privacyPill}
           </div>
         </div>
