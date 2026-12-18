@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "ImagePlumber - 100% Private Local Image Tools",
+  "name": "ImagePlumber - Private Offline Image & PDF Tools",
   "short_name": "ImagePlumber",
-  "version": "1.0.0",
-  "description": "Fast, 100% client-side privacy-first image tools. Compress, convert, remove backgrounds with AI, sign PDFs with zero cloud uploads.",
+  "version": "1.1.0",
+  "description": "30 free privacy-first browser tools: exact 20KB/50KB photo compression, local AI background remover, offline PDF signer & EXIF stripper. Zero uploads.",
   "action": {
     "default_popup": "popup.html",
     "default_title": "Open ImagePlumber Tools"

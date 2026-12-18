@@ -133,6 +133,17 @@ ImagePlumber is a 100% privacy-first, on-device image processing and document ut
 
 ---
 
+## High-Intent Privacy & Workflow Guides
+
+- `/guides` — Privacy-First Image & PDF Guides Hub
+- `/guides/compress-photo-20kb-50kb-exam-forms` — Official SSC, UPSC, JEE, NEET, IBPS, Passport & US Visa photo/signature KB & dimension specs + offline compression walkthrough
+- `/guides/sign-pdf-offline-without-uploading` — How to electronically sign NDAs, tax forms & contracts locally in browser RAM
+- `/guides/remove-exif-gps-data-from-photos` — Where hidden GPS EXIF leaks across email/messaging/forums and how to strip it offline
+- `/guides/convert-bank-statement-pdf-to-excel-offline` — How to parse bank statement PDFs into CSV/Excel locally without cloud exposure
+- `/guides/local-ai-background-remover-vs-cloud` — Comparison of local ONNX/WASM AI (MODNet & RMBG-1.4) vs. paid cloud background removers
+
+---
+
 ## Security & Privacy Guarantees
 - **Zero Cloud Uploads:** Files remain inside client browser memory at all times.
 - **No Account Wall:** 100% free with no sign-up, watermark, or upload limits.

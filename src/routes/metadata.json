@@ -1493,5 +1493,134 @@
   "contact": {
     "title": "Contact Support & Feedback | ImagePlumber",
     "description": "Reach out to the ImagePlumber development team for queries, bug reports, feature requests, or collaboration opportunities."
+  },
+  "guides": {
+    "title": "Privacy-First Image & PDF Guides | ImagePlumber",
+    "description": "Step-by-step guides for compressing photos to 20KB–50KB for exam forms, signing PDFs offline, stripping GPS EXIF metadata, and running local browser AI."
+  },
+  "guides/compress-photo-20kb-50kb-exam-forms": {
+    "title": "Compress Photo to 20KB–50KB for Exam Forms | ImagePlumber",
+    "description": "Hit exact 20KB, 50KB, or 100KB photo and signature limits for SSC, UPSC, JEE, NEET, Passport, and US Visa portals offline in your browser with zero uploads.",
+    "howTo": [
+      {
+        "name": "Crop to the official aspect ratio first",
+        "text": "Crop away excess margin so your face fills 70–80% of the frame or tightly frame your signature on white paper."
+      },
+      {
+        "name": "Open the exact target-size compressor (20KB, 50KB, or 100KB)",
+        "text": "Launch ImagePlumber Compress to 20KB for signatures or Compress to 50KB for passport photos and drop your image."
+      },
+      {
+        "name": "Let binary-search compression maximize sharpness under the limit",
+        "text": "The browser automatically searches JPEG qualities and adjusts dimensions only if needed to fit strictly below your KB ceiling."
+      },
+      {
+        "name": "Verify dimensions and download cleanly",
+        "text": "Confirm the Target met badge showing final KB size and download your ready-to-upload JPG."
+      }
+    ],
+    "features": [
+      "Exact official portal table for SSC, UPSC, JEE, NEET, IBPS, Passport Seva & US Visa DS-160",
+      "100% browser-local compression — passport photos & signatures never touch a server",
+      "Automatic binary-search quality optimization under 20KB, 50KB, or 100KB"
+    ],
+    "article": true
+  },
+  "guides/sign-pdf-offline-without-uploading": {
+    "title": "Sign PDFs Offline Without Cloud Uploads | ImagePlumber",
+    "description": "Sign NDAs, tax returns, leases, and employment contracts electronically in your browser without uploading private PDF documents to third-party servers.",
+    "howTo": [
+      {
+        "name": "Load your PDF locally",
+        "text": "Open Electronic PDF Signer and drop your PDF file into the browser workspace without uploading a single byte."
+      },
+      {
+        "name": "Create a crisp signature",
+        "text": "Draw a smooth vector signature, type a calligraphy signature, or upload a transparent PNG signature."
+      },
+      {
+        "name": "Position and resize on any page",
+        "text": "Drag your signature onto the signing line across any page of a multi-page PDF contract."
+      },
+      {
+        "name": "Export the signed PDF directly to disk",
+        "text": "Embed the signature locally and download a clean, watermark-free PDF."
+      }
+    ],
+    "features": [
+      "Zero server uploads — ideal for NDAs, offer letters, leases, and tax returns",
+      "No account wall, daily document cap, or branding watermarks",
+      "Works offline after initial page load"
+    ],
+    "article": true
+  },
+  "guides/remove-exif-gps-data-from-photos": {
+    "title": "Remove Hidden GPS & EXIF Metadata from Photos | ImagePlumber",
+    "description": "Inspect and permanently strip hidden GPS coordinates, phone models, timestamps, and camera EXIF metadata from photos locally before sharing online.",
+    "howTo": [
+      {
+        "name": "Inspect what your photo reveals",
+        "text": "Drop any JPG, PNG, or WebP into EXIF Metadata Stripper to view hidden GPS coordinates, camera model, and capture time."
+      },
+      {
+        "name": "Strip every metadata header in RAM",
+        "text": "Run 1-click EXIF sanitization to re-encode a clean image without EXIF, IPTC, XMP, or GPS tags."
+      },
+      {
+        "name": "Redact visible identifiers if needed",
+        "text": "Use Image Redactor to permanently blur or black out faces, license plates, or IDs before sharing."
+      }
+    ],
+    "features": [
+      "Channel-by-channel breakdown of where EXIF & GPS data leaks (email, Telegram/WhatsApp docs, Drive, classifieds)",
+      "Inspects and strips GPS coordinates locally without sending raw location data to external servers"
+    ],
+    "article": true
+  },
+  "guides/convert-bank-statement-pdf-to-excel-offline": {
+    "title": "Convert Bank Statement PDF to Excel Offline | ImagePlumber",
+    "description": "Parse bank and credit card statement PDFs into clean Excel/CSV transaction tables 100% locally in your browser without uploading sensitive financial data.",
+    "howTo": [
+      {
+        "name": "Load your text-based bank statement PDF",
+        "text": "Open Bank Statement Analyzer and drag in your monthly bank or credit card statement locally."
+      },
+      {
+        "name": "Audit extracted transactions and cash-flow totals",
+        "text": "Review parsed dates, narrations, debits, credits, and summary totals directly in browser RAM."
+      },
+      {
+        "name": "Export cleanly to CSV / Excel",
+        "text": "Download a structured CSV ready for Microsoft Excel, Google Sheets, or tax reconciliation."
+      }
+    ],
+    "features": [
+      "Zero financial data transmitted to cloud servers",
+      "Automatic credit/debit totals and structured CSV export with no page-count paywall"
+    ],
+    "article": true
+  },
+  "guides/local-ai-background-remover-vs-cloud": {
+    "title": "Local AI Background Remover vs Cloud Tools | ImagePlumber",
+    "description": "Compare on-device WebAssembly AI background removal (MODNet & RMBG-1.4) against cloud tools — full-resolution transparent PNG cutouts with zero uploads.",
+    "howTo": [
+      {
+        "name": "Choose Turbo Fast or Studio HD engine",
+        "text": "Pick Turbo Fast (MODNet ~6.6MB) for rapid mobile cutouts or Studio HD (RMBG-1.4 ~42MB) for fine hair and product edges."
+      },
+      {
+        "name": "Drop your portrait or product photo",
+        "text": "The quantized neural network runs in a dedicated Web Worker thread completely on-device."
+      },
+      {
+        "name": "Refine backdrop and export full-resolution PNG",
+        "text": "Save a full-resolution transparent PNG or apply clean studio backdrops with zero credits or watermarks."
+      }
+    ],
+    "features": [
+      "Side-by-side comparison of MODNet/RMBG-1.4 local AI vs. freemium cloud background removers",
+      "Full-resolution PNG exports with zero per-image credit paywalls and zero cloud uploads"
+    ],
+    "article": true
   }
 }

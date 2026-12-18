@@ -190,7 +190,7 @@ export const Layout = () => {
   const normalizedPath = location.pathname.length > 1 && location.pathname.endsWith('/')
     ? location.pathname.slice(0, -1)
     : location.pathname;
-  const showSidebar = !SIDEBAR_HIDDEN_PATHS.has(normalizedPath);
+  const showSidebar = !SIDEBAR_HIDDEN_PATHS.has(normalizedPath) && !normalizedPath.startsWith('/guides');
 
   const categoriesConfig: Record<string, { name: string; description: string; colorClass: string; icon: any }> = {
     'photo-editing': {
@@ -1262,6 +1262,12 @@ export const Layout = () => {
                 </h3>
               </div>
               <ul className="text-xs text-slate-600 dark:text-slate-400 flex flex-col gap-2.5 font-medium">
+                <li>
+                  <Link to="/guides" className="hover:text-indigo-600 dark:hover:text-indigo-400 hover:translate-x-1 transition-all inline-flex items-center gap-1.5 group">
+                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-400/60 group-hover:bg-indigo-500 transition-colors" />
+                    <span>Guides &amp; Tutorials</span>
+                  </Link>
+                </li>
                 <li>
                   <Link to="/about" className="hover:text-indigo-600 dark:hover:text-indigo-400 hover:translate-x-1 transition-all inline-flex items-center gap-1.5 group">
                     <span className="w-1.5 h-1.5 rounded-full bg-slate-400/40 group-hover:bg-slate-500 transition-colors" />

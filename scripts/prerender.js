@@ -637,6 +637,7 @@ function generateStaticBodyContent(route, meta, faqs, langCode = 'en', allToolsI
       <span class="static-seo-badge">${escapeHtml(h.badge)}</span>
       <nav class="static-seo-nav" aria-label="Primary">
         <a href="${homeLink}">${escapeHtml(h.home)}</a>
+        <a href="/guides">Guides</a>
         <a href="/about">${escapeHtml(h.about)}</a>
         <a href="/faq">${escapeHtml(h.faq)}</a>
         <a href="/privacy">${escapeHtml(h.privacy)}</a>
@@ -729,10 +730,11 @@ function generateStaticBodyContent(route, meta, faqs, langCode = 'en', allToolsI
     </div>`;
 }
 
-function buildPageGraph({ canonical, fullTitle, meta, langCode, isHome, isToolPage, faqs }) {
+function buildPageGraph({ canonical, fullTitle, meta, langCode, isHome, isToolPage, isArticlePage = false, faqs }) {
   const graph = [];
   const homeUrl = langCode === 'en' ? `${siteUrl}/` : `${siteUrl}/${langCode}`;
   const homeLabel = i18nHeadings[langCode]?.home || 'Home';
+  const cleanName = meta.title.replace(/\s*[|—-]\s*ImagePlumber\s*$/i, '').trim();
 
   graph.push({
     '@type': 'WebPage',
@@ -744,13 +746,37 @@ function buildPageGraph({ canonical, fullTitle, meta, langCode, isHome, isToolPa
     'isPartOf': { '@id': `${siteUrl}/#website` }
   });
 
-  if (!isHome) {
+  if (isArticlePage) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': `${canonical}#breadcrumb`,
+      'itemListElement': [
+        { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${siteUrl}/` },
+        { '@type': 'ListItem', 'position': 2, 'name': 'Guides', 'item': `${siteUrl}/guides` },
+        { '@type': 'ListItem', 'position': 3, 'name': cleanName }
+      ]
+    });
+    graph.push({
+      '@type': 'TechArticle',
+      '@id': `${canonical}#article`,
+      'headline': cleanName,
+      'description': meta.description,
+      'url': canonical,
+      'inLanguage': langCode,
+      'datePublished': '2026-12-18',
+      'dateModified': '2026-12-18',
+      'image': `${siteUrl}/og-image.png`,
+      'author': { '@id': `${siteUrl}/#organization` },
+      'publisher': { '@id': `${siteUrl}/#organization` },
+      'mainEntityOfPage': { '@id': `${canonical}#webpage` }
+    });
+  } else if (!isHome) {
     graph.push({
       '@type': 'BreadcrumbList',
       '@id': `${canonical}#breadcrumb`,
       'itemListElement': [
         { '@type': 'ListItem', 'position': 1, 'name': homeLabel, 'item': homeUrl },
-        { '@type': 'ListItem', 'position': 2, 'name': meta.title.replace(/\s*[|—-]\s*ImagePlumber\s*$/i, '').trim() }
+        { '@type': 'ListItem', 'position': 2, 'name': cleanName }
       ]
     });
   } else if (langCode !== 'en') {
@@ -859,7 +885,7 @@ const allOgLocales = ['en_US', 'es_ES', 'pt_BR', 'hi_IN', 'fr_FR', 'de_DE'];
 console.log('Generating flat .html static prerendered pages (zero Cloudflare 308 trailing-slash loops)...');
 
 const englishToolsList = Object.entries(routesConfig)
-  .filter(([r]) => r !== '' && !['about', 'privacy', 'contact', 'faq'].includes(r))
+  .filter(([r]) => r !== '' && !['about', 'privacy', 'contact', 'faq', 'guides'].includes(r) && !r.startsWith('guides/'))
   .map(([r, m]) => ({
     name: m.title.replace(/\s*[|—-]\s*ImagePlumber\s*$/i, '').trim(),
     path: `/${r}`,
@@ -869,7 +895,8 @@ const englishToolsList = Object.entries(routesConfig)
 let countEn = 0;
 for (const [route, meta] of Object.entries(routesConfig)) {
   const isHome = route === '';
-  const isInfoPage = ['about', 'privacy', 'contact', 'faq'].includes(route);
+  const isInfoPage = ['about', 'privacy', 'contact', 'faq', 'guides'].includes(route);
+  const isArticlePage = route.startsWith('guides/');
   const pageCanonical = isHome ? `${siteUrl}/` : `${siteUrl}/${route}`;
   const fullTitle = isHome || meta.title.includes('ImagePlumber') ? meta.title : `${meta.title} | ImagePlumber`;
 
@@ -914,7 +941,8 @@ for (const [route, meta] of Object.entries(routesConfig)) {
     meta,
     langCode: 'en',
     isHome,
-    isToolPage: !isHome && !isInfoPage,
+    isToolPage: !isHome && !isInfoPage && !isArticlePage,
+    isArticlePage,
     faqs
   });
 

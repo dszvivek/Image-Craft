@@ -1049,6 +1049,68 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
+      {/* PRIVACY GUIDES & WORKFLOW PLAYBOOKS */}
+      <section className="py-10 border-t border-slate-200/60 dark:border-slate-800 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+          <div>
+            <span className="text-[10px] font-bold text-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 px-3 py-1 rounded-full border border-indigo-100 dark:border-indigo-900 uppercase tracking-widest">
+              Guides &amp; Specs
+            </span>
+            <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight mt-2">
+              Privacy-First How-To Guides
+            </h2>
+          </div>
+          <Link
+            to="/guides"
+            className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1"
+          >
+            View All Guides <ChevronRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {[
+            {
+              tag: 'Exam & Visa Forms',
+              title: 'Compress Photos & Signatures to 20KB–50KB (SSC, UPSC, JEE, Visa)',
+              path: '/guides/compress-photo-20kb-50kb-exam-forms',
+            },
+            {
+              tag: 'Document Privacy',
+              title: 'How to Electronically Sign Sensitive PDFs 100% Offline',
+              path: '/guides/sign-pdf-offline-without-uploading',
+            },
+            {
+              tag: 'Photo Privacy',
+              title: 'How to Strip Hidden GPS & Camera EXIF Metadata from Photos',
+              path: '/guides/remove-exif-gps-data-from-photos',
+            },
+            {
+              tag: 'Financial Privacy',
+              title: 'Convert Bank Statement PDFs to Excel/CSV Without Uploading',
+              path: '/guides/convert-bank-statement-pdf-to-excel-offline',
+            },
+            {
+              tag: 'On-Device AI',
+              title: 'Local Browser AI vs. Cloud Background Removers Compared',
+              path: '/guides/local-ai-background-remover-vs-cloud',
+            },
+          ].map((g) => (
+            <Link
+              key={g.path}
+              to={g.path}
+              className="p-4 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 transition-all group"
+            >
+              <div className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1.5">
+                {g.tag}
+              </div>
+              <div className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 leading-snug">
+                {g.title}
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* FAQ ACCORDION SECTION */}
       <section className="py-12 border-t border-slate-200/60 dark:border-slate-800 max-w-4xl mx-auto px-4 text-left">
         <div className="text-center mb-8">

@@ -61,6 +61,8 @@ const About = safeLazy(() => import('../pages/About').then(m => ({ default: m.Ab
 const Privacy = safeLazy(() => import('../pages/Privacy').then(m => ({ default: m.Privacy })));
 const Contact = safeLazy(() => import('../pages/Contact').then(m => ({ default: m.Contact })));
 const Faq = safeLazy(() => import('../pages/Faq').then(m => ({ default: m.Faq })));
+const GuidesIndex = safeLazy(() => import('../pages/GuidesIndex').then(m => ({ default: m.GuidesIndex })));
+const GuideDetail = safeLazy(() => import('../pages/GuideDetail').then(m => ({ default: m.GuideDetail })));
 const NotFound = safeLazy(() => import('../pages/NotFound').then(m => ({ default: m.NotFound })));
 
 export const router = createBrowserRouter([
@@ -119,6 +121,14 @@ export const router = createBrowserRouter([
       { path: 'privacy', element: <Suspense fallback={<PageLoader />}><Privacy /></Suspense> },
       { path: 'contact', element: <Suspense fallback={<PageLoader />}><Contact /></Suspense> },
       { path: 'faq', element: <Suspense fallback={<PageLoader />}><Faq /></Suspense> },
+
+      // Privacy & Workflow Guides (High-Intent Editorial Hub)
+      { path: 'guides', element: <Suspense fallback={<PageLoader />}><GuidesIndex /></Suspense> },
+      { path: 'guides/compress-photo-20kb-50kb-exam-forms', element: <Suspense fallback={<PageLoader />}><GuideDetail slug="compress-photo-20kb-50kb-exam-forms" /></Suspense> },
+      { path: 'guides/sign-pdf-offline-without-uploading', element: <Suspense fallback={<PageLoader />}><GuideDetail slug="sign-pdf-offline-without-uploading" /></Suspense> },
+      { path: 'guides/remove-exif-gps-data-from-photos', element: <Suspense fallback={<PageLoader />}><GuideDetail slug="remove-exif-gps-data-from-photos" /></Suspense> },
+      { path: 'guides/convert-bank-statement-pdf-to-excel-offline', element: <Suspense fallback={<PageLoader />}><GuideDetail slug="convert-bank-statement-pdf-to-excel-offline" /></Suspense> },
+      { path: 'guides/local-ai-background-remover-vs-cloud', element: <Suspense fallback={<PageLoader />}><GuideDetail slug="local-ai-background-remover-vs-cloud" /></Suspense> },
 
       // ES Localized Routes
       { path: 'es', element: <Suspense fallback={<PageLoader />}><Home /></Suspense> },
