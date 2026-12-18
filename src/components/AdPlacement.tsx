@@ -136,7 +136,13 @@ export const AdPlacement: React.FC<AdPlacementProps> = ({ type, className = '' }
     );
   }
 
-  // Production — real AdSense tags
+  // Production — render real AdSense tags ONLY when a valid slot ID is configured
+  // Returning null avoids empty placeholder <ins data-ad-slot="XXXXXXXXXX"> elements and CLS layout gaps
+  const activeSlotId = ADSENSE_CONFIG.slots[type];
+  if (!activeSlotId || activeSlotId === 'XXXXXXXXXX') {
+    return null;
+  }
+
   return (
     <div ref={containerRef} className={`my-6 flex flex-col items-center justify-center ${className}`}>
       <div className="w-full flex flex-col items-center">
@@ -144,7 +150,7 @@ export const AdPlacement: React.FC<AdPlacementProps> = ({ type, className = '' }
           className="adsbygoogle"
           style={{ display: 'block' }}
           data-ad-client={ADSENSE_CONFIG.publisherId}
-          data-ad-slot={ADSENSE_CONFIG.slots[type]}
+          data-ad-slot={activeSlotId}
           data-ad-format="auto"
           data-full-width-responsive="true"
         />

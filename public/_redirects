@@ -1,18 +1,51 @@
-# Force apex domain and HTTPS (Canonical Consolidation)
-https://www.imageplumber.com/* https://imageplumber.com/:splat 301!
-http://www.imageplumber.com/* https://imageplumber.com/:splat 301!
-http://imageplumber.com/* https://imageplumber.com/:splat 301!
+# Note: www.imageplumber.com -> imageplumber.com, HTTP -> HTTPS, and image-craft.pages.dev -> imageplumber.com
+# are enforced at the Cloudflare Edge via Single Redirects, Always Use HTTPS, and Account Bulk Redirects.
 
-# Legacy Domains
-https://image-craft.pages.dev/* https://imageplumber.com/:splat 301
-https://imagegiri.com/* https://imageplumber.com/:splat 301
-https://www.imagegiri.com/* https://imageplumber.com/:splat 301
-
-# Legacy Localized Aliases / Soft 404 Remediation
+# Legacy Localized Aliases
 /fr/shape-art-generator /fr/art-formes 301
 /es/shape-art-generator /es/arte-formas 301
 /pt/shape-art-generator /pt/arte-formas 301
 /de/shape-art-generator /de/formen-kunst 301
 
-# SPA HTML5 History API Fallback
-/*    /index.html   200
+# Consolidated Canonical Tool Redirects (eliminates synonym cannibalization & doorway pages)
+/compress-png /image-compressor 301
+/compress-jpeg /image-compressor 301
+/compress-webp /image-compressor 301
+/remove-white-background /background-remover 301
+/transparent-background-maker /background-remover 301
+/heic-to-jpg /batch-converter 301
+/svg-to-png /batch-converter 301
+/png-to-svg /svg-vectorizer 301
+/exif-viewer /metadata-stripper 301
+/remove-exif-data /metadata-stripper 301
+/batch-watermark /watermark-overlay 301
+/add-logo-to-photo /watermark-overlay 301
+/add-text-to-image /meme-generator 301
+/caption-generator /meme-generator 301
+/bank-statement-to-excel /bank-statement-analyzer 301
+/sign-pdf-online /sign-pdf 301
+/vintage-photo-filter /photo-filters 301
+/duotone-generator /photo-filters 301
+/black-and-white-converter /invert-colors 301
+/brightness-contrast /adjust-image 301
+/8-bit-photo-converter /pixel-art-generator 301
+/pixelate-image /pixel-art-generator 301
+/image-to-text-art /ascii-art-generator 301
+/ansi-art /ascii-art-generator 301
+/crt-tv-filter /glitch-image-generator 301
+/vhs-effect /glitch-image-generator 301
+/before-after-image /side-by-side-image 301
+/compare-images /side-by-side-image 301
+/swipe-carousel-maker /instagram-panorama-splitter 301
+/seamless-carousel /instagram-panorama-splitter 301
+/photo-grid-maker /collage-maker 301
+/photo-joiner /collage-maker 301
+/blur-faces /redact-image 301
+/pixelate-face /redact-image 301
+/censor-photo /redact-image 301
+/hide-text-in-image /image-steganography 301
+/decode-hidden-message /image-steganography 301
+
+# Intentionally NO "/* /index.html 200" catch-all:
+# All valid routes are pre-rendered as flat .html files (200 OK, no trailing-slash 308),
+# so unknown URLs serve dist/404.html with a genuine HTTP 404 Not Found status (zero Soft 404s).

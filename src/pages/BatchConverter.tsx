@@ -487,9 +487,8 @@ schema={batchSchema}
               { label: 'JPG to PNG', path: '/jpg-to-png', fmt: 'image/png' },
               { label: 'WebP to JPG', path: '/webp-to-jpg', fmt: 'image/jpeg' },
               { label: 'WebP to PNG', path: '/webp-to-png', fmt: 'image/png' },
-              { label: 'HEIC to JPG', path: '/heic-to-jpg', fmt: 'image/jpeg' },
-              { label: 'SVG to PNG', path: '/svg-to-png', fmt: 'image/png' },
-              { label: 'PNG to SVG', path: '/png-to-svg', fmt: 'image/svg+xml' },
+              { label: 'Batch & PDF', path: '/batch-converter', fmt: 'image/webp' },
+              { label: 'PNG to SVG', path: '/svg-vectorizer', fmt: 'image/svg+xml' },
             ].map((p) => (
               <Link
                 key={p.path}

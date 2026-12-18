@@ -15,7 +15,12 @@ const COLOR_PRESETS = [
   { name: 'Transparent', value: 'transparent' },
 ];
 
-export const BorderExpander: React.FC = () => {
+interface BorderExpanderProps {
+  pageTitle?: string;
+  pageSubtitle?: string;
+}
+
+export const BorderExpander: React.FC<BorderExpanderProps> = ({ pageTitle, pageSubtitle }) => {
   const [file, setFile] = useState<File | null>(null);
   const [imageSrc, setImageSrc] = useState<string>('');
   const [imageSize, setImageSize] = useState<{ width: number; height: number }>({ width: 0, height: 0 });
@@ -222,10 +227,10 @@ schema={borderSchema}
             Geometry Engine
           </span>
           <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-slate-100 mt-3 mb-2">
-            Canvas Border & Padding Expander
+            {pageTitle || 'Canvas Border & Padding Expander'}
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
-            Add borders, rounded corners, drop shadows, and aesthetic blurred padding for social media mockups in RAM.
+            {pageSubtitle || 'Add borders, rounded corners, drop shadows, and aesthetic blurred padding for social media mockups in RAM.'}
           </p>
         </div>
 
@@ -235,7 +240,7 @@ schema={borderSchema}
               <DropZone
                 onFilesSelected={handleFilesSelected}
                 title="Drop image to add border & frame"
-                subtitle="Supports JPG, PNG, WebP, HEIC up to 50MB"
+                subtitle="Supports JPG, PNG, WebP up to 50MB"
               />
             </div>
             <div className="md:col-span-5 flex">

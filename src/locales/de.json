@@ -1,13 +1,11 @@
 {
   "": {
     "title": "ImagePlumber - Kostenlose & 100% Private Bildbearbeitungstools",
-    "description": "Umfassende Suite für Bild- und Dokumentbearbeitung im Browser. Fotos komprimieren, Hintergründe mit KI entfernen und PDFs unterschreiben ohne Cloud-Uploads.",
-    "keywords": "kostenlose bildtools, bild komprimieren, hintergrund entfernen KI, PDF unterschreiben online, PNG in JPG umwandeln, offline foto editor"
+    "description": "Umfassende Suite für Bild- und Dokumentbearbeitung im Browser. Fotos komprimieren, Hintergründe mit KI entfernen und PDFs unterschreiben ohne Cloud-Uploads."
   },
   "bild-komprimieren": {
     "title": "Bilder Online Kostenlos Komprimieren (100% Privat) | ImagePlumber",
     "description": "Reduzieren Sie die Dateigröße von JPEG, PNG und WebP um bis zu 90% ohne sichtbaren Qualitätsverlust. Vollständig lokale Ausführung im Browser.",
-    "keywords": "bild komprimieren, foto verkleinern, JPG komprimieren kostenlos, PNG optimizer online, tinypng alternative kostenlos",
     "howTo": [
       {
         "name": "Bild Auswählen",
@@ -32,7 +30,6 @@
   "hintergrund-entfernen": {
     "title": "Hintergrund Kostenlos Entfernen mit KI | ImagePlumber",
     "description": "Entfernen Sie Fotohintergründe in Sekundenschnelle mit lokaler künstlicher Intelligenz. Transparentes PNG ohne Server-Uploads erhalten.",
-    "keywords": "hintergrund entfernen, transparenten hintergrund erstellen, fotohintergrund freistellen, KI freistellen kostenlos, remove bg alternative",
     "howTo": [
       {
         "name": "Foto Hochladen",
@@ -57,7 +54,6 @@
   "stapel-konverter": {
     "title": "Stapel-Bildkonverter & PDF-Maker Kostenlos | ImagePlumber",
     "description": "Konvertieren Sie mehrere Bilder im Stapel in WebP, PNG, JPEG oder PDF. Führen Sie Fotos zu einem einzigen PDF-Dokument zusammen.",
-    "keywords": "stapel bildkonverter, bilder in pdf umwandeln, JPG in PDF, PNG in PDF, fotos zusammenfugen pdf",
     "howTo": [
       {
         "name": "Bilder Hinzufügen",
@@ -82,7 +78,6 @@
   "pdf-unterschreiben": {
     "title": "PDF Online Kostenlos Unterschreiben (100% Privat) | ImagePlumber",
     "description": "Unterschreiben Sie PDF-Dokumente und Verträge digital ohne Server-Upload. Zeichnen oder tippen Sie Ihre Unterschrift sicher im Browser.",
-    "keywords": "pdf unterschreiben online, digitale unterschrift kostenlos, pdf ausfullen und unterschreiben, vertrag digital signieren",
     "howTo": [
       {
         "name": "PDF-Dokument Öffnen",
@@ -105,9 +100,8 @@
     ]
   },
   "png-in-jpg": {
-    "title": "PNG in JPG Online Kostenlos Umwandeln (100% Privat) | ImagePlumber",
+    "title": "PNG in JPG Online Kostenlos Umwandeln | ImagePlumber",
     "description": "Konvertieren Sie PNG-Bilder in hoher Qualität in JPG im Stapelbetrieb ohne Cloud-Uploads. Schnell und sicher.",
-    "keywords": "png in jpg umwandeln, png zu jpg konvertieren, png in jpeg kostenlos, png to jpg converter deutsch",
     "howTo": [
       {
         "name": "PNG-Dateien Wählen",
@@ -130,9 +124,8 @@
     ]
   },
   "jpg-in-png": {
-    "title": "JPG in PNG Online Kostenlos Umwandeln (Verlustfrei) | ImagePlumber",
+    "title": "JPG in PNG Online Kostenlos Umwandeln | ImagePlumber",
     "description": "Konvertieren Sie JPG- und JPEG-Fotos verlustfrei in das PNG-Format direkt in Ihrem Browser. Volle Bildqualität und Transparenz ohne Server-Uploads.",
-    "keywords": "jpg in png umwandeln, jpg zu png konverter, jpeg in png kostenlos umwandeln",
     "howTo": [
       {
         "name": "JPG-Fotos Hochladen",
@@ -157,7 +150,6 @@
   "bild-zuschneiden": {
     "title": "Bilder Online Kostenlos Zuschneiden (16:9) | ImagePlumber",
     "description": "Schneiden Sie Fotos kostenlos online zu mit Seitenverhältnis-Vorlagen (1:1, 4:5, 16:9, Passfoto 2x2 in). Drittel-Regel-Raster und null Uploads.",
-    "keywords": "bild zuschneiden online, foto zuschneiden kostenlos, bild quadratisch schneiden, passfoto zuschneiden, instagram bildformat zuschneiden",
     "howTo": [
       {
         "name": "Bild Öffnen",
@@ -180,9 +172,8 @@
     ]
   },
   "bild-drehen": {
-    "title": "Bilder Online Drehen und Spiegeln (90°, Spiegelung) | ImagePlumber",
+    "title": "Bilder Online Drehen und Spiegeln | ImagePlumber",
     "description": "Drehen Sie Bilder um 90 oder 180 Grad online kostenlos. Begradigen Sie schiefe Horizonte und spiegeln Sie Fotos horizontal oder vertikal.",
-    "keywords": "bild drehen online, foto spiegeln horizontal, horizont begradigen foto, bild um 90 grad drehen, foto spiegeln kostenlos",
     "howTo": [
       {
         "name": "Bild Laden",
@@ -207,7 +198,6 @@
   "rahmen-hinzufuegen": {
     "title": "Rahmen zu Bild Hinzufügen Online Kostenlos | ImagePlumber",
     "description": "Fügen Sie farbige Rahmen, weichgezeichnete Hintergründe und abgerundete Ecken zu Fotos 100% lokal im Browser hinzu.",
-    "keywords": "rahmen zu bild hinzufuegen, fotorahmen online, weisser rahmen foto, unscharfer hintergrund instagram, bild einrahmen kostenlos",
     "howTo": [
       {
         "name": "Foto Öffnen",
@@ -232,7 +222,6 @@
   "fotofilter": {
     "title": "Fotofilter & Duotone-Effekte Online Kostenlos | ImagePlumber",
     "description": "Wenden Sie Vintage-1977-, Cyberpunk- und Duotone-Filter auf Ihre Fotos 100% lokal im Browser ohne Cloud-Uploads an.",
-    "keywords": "fotofilter online kostenlos, vintage filter foto, duotone effekt online, cyberpunk filter, retro fotobearbeitung",
     "howTo": [
       {
         "name": "Bild Importieren",
@@ -257,7 +246,6 @@
   "farben-invertieren": {
     "title": "Farben Invertieren & Schwarz-Weiß Konverter | ImagePlumber",
     "description": "Konvertieren Sie Fotos in Fotonegative oder kontrastreiches Schwarz-Weiß mit Otsu-Schwellenwert lokal im Browser.",
-    "keywords": "farben invertieren online, foto negativ kostenlos, bild in schwarz weiss umwandeln, otsu binarisierung, solarisation bild",
     "howTo": [
       {
         "name": "Bild Auswählen",
@@ -282,7 +270,6 @@
   "bild-anpassen": {
     "title": "Helligkeit, Kontrast & Farben Online Anpassen | ImagePlumber",
     "description": "Optimieren Sie Belichtung, Sättigung, Wärme und Schärfe mit Vorher-Nachher-Vergleich und 1-Klick-Auto-Verbesserung.",
-    "keywords": "bild helligkeit anpassen, foto kontrast erhoehen, farbsaettigung bild online, foto auto verbessern, bild schaerfen kostenlos",
     "howTo": [
       {
         "name": "Foto Hochladen",
@@ -307,7 +294,6 @@
   "meme-generator": {
     "title": "Meme Generator & Text auf Bild Online Kostenlos | ImagePlumber",
     "description": "Erstellen Sie individuelle Memes und fügen Sie Texte mit Konturen und Schriftarten ohne Wasserzeichen hinzu.",
-    "keywords": "meme generator kostenlos, text auf bild schreiben, meme erstellen online, meme maker deutsch",
     "howTo": [
       {
         "name": "Meme-Vorlage Laden",
@@ -332,7 +318,6 @@
   "wasserzeichen-hinzufuegen": {
     "title": "Wasserzeichen zu Bildern Hinzufügen (Stapel & ZIP) | ImagePlumber",
     "description": "Fügen Sie Text- oder Logo-Wasserzeichen zu mehreren Fotos im Stapel mit 1-Klick-ZIP-Download hinzu. Urheberschutz 100% privat im lokalen Browser.",
-    "keywords": "wasserzeichen bild kostenlos, foto mit logo schuetzen, stapel wasserzeichen, bild wasserzeichen online",
     "howTo": [
       {
         "name": "Bilder Hochladen",
@@ -357,7 +342,6 @@
   "metadaten-entfernen": {
     "title": "EXIF-Daten Anzeigen & Löschen Online Kostenlos | ImagePlumber",
     "description": "Lesen Sie GPS-Standortdaten und Kameraeinstellungen aus und entfernen Sie alle privaten Metadaten lokal.",
-    "keywords": "exif daten loeschen, gps daten aus foto entfernen, exif viewer online kostenlos, bild metadaten bereinigen",
     "howTo": [
       {
         "name": "Fotos Auswählen",
@@ -382,7 +366,6 @@
   "pixel-art-generator": {
     "title": "Pixel Art Generator & 8-Bit Bildkonverter Online | ImagePlumber",
     "description": "Verwandeln Sie Fotos in 8-Bit Retro Pixel-Art mit Game Boy Farbpaletten und Floyd-Steinberg-Dithering.",
-    "keywords": "pixel art generator, 8 bit foto konverter, gameboy filter online, bild verpixeln kostenlos, retro 8 bit kunst",
     "howTo": [
       {
         "name": "Bild Hochladen",
@@ -407,7 +390,6 @@
   "ascii-art-generator": {
     "title": "ASCII Art Generator & Textkunst aus Bildern | ImagePlumber",
     "description": "Konvertieren Sie Fotos in ASCII-Textkunst mit Matrix-Grün-Themes, ANSI-Farben und PNG-Export. Generieren Sie typografische Kunst ohne Cloud-Upload.",
-    "keywords": "ascii art generator kostenlos, bild in text umwandeln, foto zu ascii buchstaben, ascii kunst kopieren",
     "howTo": [
       {
         "name": "Foto Öffnen",
@@ -432,7 +414,6 @@
   "glitch-effekt": {
     "title": "Glitch Art & CRT Scanline Generator Online | ImagePlumber",
     "description": "Erzeugen Sie RGB Farbverschiebung, Datamoshing und VHS Retro-Verzerrung direkt in Ihrem Browser. Vintage-Effekte ohne Installation und 100% kostenlos.",
-    "keywords": "glitch generator online, glitch art kostenlos, vhs retro filter, crt scanlines fernseher, bild verzerrung",
     "howTo": [
       {
         "name": "Bild Importieren",
@@ -457,7 +438,6 @@
   "bilder-vergleichen": {
     "title": "Bilder Nebeneinander Vergleichen & Vorher/Nachher | ImagePlumber",
     "description": "Fügen Sie zwei Bilder nebeneinander oder übereinander mit Vorher/Nachher-Badges und Trennrahmen zusammen.",
-    "keywords": "bilder nebeneinander vergleichen, vorher nachher bild erstellen, zwei bilder zusammenfuegen kostenlos, bilder nebeneinander setzen",
     "howTo": [
       {
         "name": "Zwei Bilder Auswählen",
@@ -482,7 +462,6 @@
   "instagram-panorama-teiler": {
     "title": "Panorama für Instagram Karussell & TikTok Teilen | ImagePlumber",
     "description": "Teilen Sie Panoramabilder in nahtlose Wisch-Karussells im 4:5 Porträt- und Quadratformat mit ZIP-Download.",
-    "keywords": "instagram panorama teilen, nahtloses karussell instagram, panorama wischen instagram, swipe karussell erstellen",
     "howTo": [
       {
         "name": "Panoramabild Laden",
@@ -507,7 +486,6 @@
   "fotogitter-erstellen": {
     "title": "Fotogitter & Collage Erstellen Online Kostenlos | ImagePlumber",
     "description": "Kombinieren Sie mehrere Fotos in individuelle Raster und Collagen direkt im Browser ohne Wasserzeichen.",
-    "keywords": "fotogitter erstellen kostenlos, fotocollage online erstellen, bilder raster zusammenfuegen, mehrere fotos zusammenfuegen",
     "howTo": [
       {
         "name": "Fotos Hinzufügen",
@@ -530,9 +508,8 @@
     ]
   },
   "bild-zensieren": {
-    "title": "Bilder Zensieren & Gesichter Verpixeln Online Kostenlos | ImagePlumber",
+    "title": "Bilder Zensieren & Gesichter Verpixeln | ImagePlumber",
     "description": "Schwärzen Sie vertrauliche Daten, verpixeln Sie Gesichter und zensieren Sie sensible Dokumente direkt im Browser.",
-    "keywords": "bild zensieren online, gesichter verpixeln kostenlos, sensible daten schwaerzen bild, schwarzer balken zensur",
     "howTo": [
       {
         "name": "Dokument oder Foto Hochladen",
@@ -555,9 +532,8 @@
     ]
   },
   "bild-steganographie": {
-    "title": "Geheime Texte in Bildern Verstecken (Steganographie) | ImagePlumber",
+    "title": "Geheime Texte in Bildern Verstecken | ImagePlumber",
     "description": "Verstecken Sie geheime Nachrichten und Passwörter unsichtbar in Bilddateien mit lokaler Entschlüsselung.",
-    "keywords": "steganographie online, text in bild verstecken, geheime nachricht in foto, steganographie decoder kostenlos",
     "howTo": [
       {
         "name": "Trägerbild Laden",
@@ -582,7 +558,6 @@
   "kontoauszug-analysieren": {
     "title": "Kontoauszug Analyzer PDF in Excel/CSV Kostenlos | ImagePlumber",
     "description": "Analysieren Sie PDF-Kontoauszüge und exportieren Sie Buchungen sicher in Excel und CSV. 100% lokal und geschützt.",
-    "keywords": "kontoauszug analysieren, kontoauszug pdf in excel umwandeln, bankauszug csv kostenlos, finanzdaten lokal analysieren",
     "howTo": [
       {
         "name": "PDF-Kontoauszug Hochladen",
@@ -607,7 +582,6 @@
   "ocr-texterkennung": {
     "title": "OCR Texterkennung Online Kostenlos (Bild in Text) | ImagePlumber",
     "description": "Scannen und extrahieren Sie gedruckten Text aus Fotos, Screenshots und Dokumenten ohne Cloud-Uploads.",
-    "keywords": "ocr texterkennung kostenlos, bild in text umwandeln, text aus foto kopieren, ocr scanner online",
     "howTo": [
       {
         "name": "Bild Auswählen",
@@ -630,9 +604,8 @@
     ]
   },
   "svg-vektorisierer": {
-    "title": "SVG Vektorisierer Online Kostenlos (PNG/JPG in SVG) | ImagePlumber",
+    "title": "SVG Vektorisierer Online Kostenlos | ImagePlumber",
     "description": "Wandeln Sie Rastergrafiken wie PNG und JPG in saubere, skalierbare SVG-Vektoren in Ihrem Browser um.",
-    "keywords": "svg vektorisierer, png in svg umwandeln kostenlos, logo vektorisieren online, bild zu svg vektor trace",
     "howTo": [
       {
         "name": "Bild Hochladen",
@@ -657,7 +630,6 @@
   "formen-kunst": {
     "title": "Formen-Kunst & Partikel-Generator Online | ImagePlumber",
     "description": "Verwandeln Sie Fotos in Kunstwerke mit Sternenstaub, Partikelwolken und geometrischen Skizzen. Kreative Porträtkunst direkt im Browser-Speicher.",
-    "keywords": "formen kunst generator, foto in partikel kunst verwandeln, sternen foto effekt, generative kunst online",
     "howTo": [
       {
         "name": "Foto Auswählen",
@@ -682,7 +654,6 @@
   "ambient-visuals": {
     "title": "Ambient Visuals & Generative Fokus-Leinwand | ImagePlumber",
     "description": "Generative Kunst-Leinwände und fließende Animationen für Konzentration, Entspannung und visuelle Ästhetik.",
-    "keywords": "ambient visuals deutsch, generative kunst entspannung, meditations hintergrund animiert, fluid partikel canvas",
     "howTo": [
       {
         "name": "Visuellen Modus Wählen",

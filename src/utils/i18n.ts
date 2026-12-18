@@ -1,10 +1,3 @@
-import metadataEs from '../locales/es.json';
-import metadataPt from '../locales/pt.json';
-import metadataHi from '../locales/hi.json';
-import metadataFr from '../locales/fr.json';
-import metadataDe from '../locales/de.json';
-import metadataEn from '../routes/metadata.json';
-
 export type SupportedLocale = 'en' | 'es' | 'pt' | 'hi' | 'fr' | 'de';
 
 export interface UiTranslations {
@@ -635,35 +628,4 @@ export function getShortToolMeta(enPath: string, locale: SupportedLocale): { nam
     name: toolKey.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '),
     desc: 'Client-side privacy tool'
   };
-}
-
-/**
- * Returns localized tool title and description from locale JSON (for SEO tags)
- */
-export function getLocalizedToolMeta(enPath: string, locale: SupportedLocale) {
-  const toolKey = enPath.replace(/^\//, '');
-  if (locale === 'en') {
-    const meta = (metadataEn as any)[toolKey];
-    return meta ? { title: meta.title.split(' - ')[0].split(' | ')[0], description: meta.description } : null;
-  }
-
-  const localeMap: Record<SupportedLocale, any> = {
-    en: metadataEn,
-    es: metadataEs,
-    pt: metadataPt,
-    hi: metadataHi,
-    fr: metadataFr,
-    de: metadataDe,
-  };
-
-  const currentDict = localeMap[locale];
-  const localizedPath = getLocalizedToolPath(enPath, locale).replace(new RegExp(`^/${locale}/`), '');
-  const meta = currentDict?.[localizedPath];
-  if (meta) {
-    return {
-      title: meta.title.split(' - ')[0].split(' | ')[0],
-      description: meta.description,
-    };
-  }
-  return null;
 }

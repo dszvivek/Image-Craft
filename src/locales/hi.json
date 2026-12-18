@@ -1,13 +1,11 @@
 {
   "": {
     "title": "ImagePlumber - 100% फ्री और प्राइवेट इमेज टूल्स सुइट",
-    "description": "अपने ब्राउज़र में बिना किसी क्लाउड अपलोड के फोटो कंप्रेस करें, AI से बैकग्राउंड हटाएं, OCR से टेक्स्ट निकालें और PDF साइन करें। 100% सुरक्षित और ऑफलाइन सक्षम।",
-    "keywords": "फ्री इमेज टूल्स, photo size kam kare, photo ka background hataye, photo compress kare, png ko jpg me convert kare, offline photo editor, privacy image tools"
+    "description": "अपने ब्राउज़र में बिना किसी क्लाउड अपलोड के फोटो कंप्रेस करें, AI से बैकग्राउंड हटाएं, OCR से टेक्स्ट निकालें और PDF साइन करें। 100% सुरक्षित और ऑफलाइन सक्षम।"
   },
   "photo-compress-kare": {
     "title": "Photo Size Kam Kare Online Free (100% Private) | ImagePlumber",
     "description": "JPEG, PNG और WebP फोटो का साइज 90% तक कम करें बिना क्वालिटी खोए। सरकारी फॉर्म, जॉब पोर्टल और पासपोर्ट फोटो के लिए 20KB, 50KB, 100KB में फोटो कंप्रेस करें।",
-    "keywords": "photo size kam kare, image size kam kare, photo compress kare, 50kb photo compressor, 20kb signature compressor, photo kb kam karne wala tool",
     "howTo": [
       {
         "name": "फोटो चुनें",
@@ -32,7 +30,6 @@
   "background-hataye": {
     "title": "Photo Ka Background Hataye Online Free (AI Cutout) | ImagePlumber",
     "description": "लोकल AI से फोटो का बैकग्राउंड 5 सेकंड में हटाएं। बिना इंटरनेट या सर्वर पर फोटो भेजे पारदर्शी (Transparent) PNG डाउनलोड करें।",
-    "keywords": "photo ka background hataye, background eraser online, photo background change kare, transparent png banaye, remove bg free",
     "howTo": [
       {
         "name": "फोटो अपलोड करें",
@@ -57,7 +54,6 @@
   "batch-converter": {
     "title": "Batch Image Converter & PDF Maker Online | ImagePlumber",
     "description": "एक साथ कई फोटो को JPG, PNG, WebP या सिंगल PDF डॉक्यूमेंट में बदलें। 100% प्राइवेट लोकल इन-ब्राउज़र कन्वर्जन।",
-    "keywords": "photo to pdf convert kare, multiple photo ko ek pdf banaye, bulk image converter, jpg to pdf hindi",
     "howTo": [
       {
         "name": "मल्टीपल फोटो सेलेक्ट करें",
@@ -82,7 +78,6 @@
   "pdf-sign-kare": {
     "title": "PDF Par Sign Kare Online Free (100% सुरक्षित) | ImagePlumber",
     "description": "किसी भी PDF डॉक्यूमेंट पर डिजिटल सिग्नेचर बनाएं और लगाएं। बिना क्लाउड अपलोड के 100% सुरक्षित और कानूनी रूप से मान्य।",
-    "keywords": "pdf par sign kare, digital signature online, pdf me sign kaise kare, sign pdf free hindi",
     "howTo": [
       {
         "name": "PDF फाइल खोलें",
@@ -107,7 +102,6 @@
   "png-se-jpg": {
     "title": "PNG Ko JPG Me Convert Kare Online Free | ImagePlumber",
     "description": "PNG फोटो को हाई क्वालिटी JPG फॉर्मेट में बल्क में बदलें। बिना सर्वर पर अपलोड किए तेज, सुरक्षित और पूरी तरह मुफ्त इन-ब्राउज़र कन्वर्जन।",
-    "keywords": "png ko jpg me convert kare, png se jpg converter, png to jpg hindi free",
     "howTo": [
       {
         "name": "PNG फाइल चुनें",
@@ -132,7 +126,6 @@
   "jpg-se-png": {
     "title": "JPG Ko PNG Me Convert Kare Online Free | ImagePlumber",
     "description": "JPG और JPEG फोटो को बिना क्वालिटी खोए लॉसलेस PNG फॉर्मेट में बदलें। 100% लोकल, सुरक्षित और असीमित उपयोग के लिए पूरी तरह फ्री टूल।",
-    "keywords": "jpg ko png me convert kare, jpg se png converter, photo ko png banaye",
     "howTo": [
       {
         "name": "JPG फोटो अपलोड करें",
@@ -155,9 +148,8 @@
     ]
   },
   "photo-crop-kare": {
-    "title": "Photo Crop Kare Online Free (Passport, 16:9, Square) | ImagePlumber",
+    "title": "Photo Crop Kare Online Free | ImagePlumber",
     "description": "फोटो को पासपोर्ट साइज (2x2 in), इंस्टाग्राम 1:1, या 16:9 में फ्री में क्रॉप करें बिना सर्वर पर अपलोड किए।",
-    "keywords": "photo crop kare, online photo cropper free, passport size photo crop, image crop tool hindi",
     "howTo": [
       {
         "name": "फोटो अपलोड करें",
@@ -182,7 +174,6 @@
   "photo-rotate-kare": {
     "title": "Photo Rotate & Mirror Kare Online Free (90°, Flip) | ImagePlumber",
     "description": "फोटो को 90 डिग्री घुमाएं, हॉरिजॉन्टल मिरर फ्लिप करें और टेढ़ी फोटो को सीधा करें बिना डेटा अपलोड किए।",
-    "keywords": "photo rotate kare, photo ko mirror kare, image rotator online free hindi, photo sidha kare",
     "howTo": [
       {
         "name": "फोटो चुनें",
@@ -207,7 +198,6 @@
   "border-lagaye": {
     "title": "Photo Me Border & Frame Lagaye Online Free | ImagePlumber",
     "description": "फोटो में सुंदर वाइट बॉर्डर, ब्लर बैकग्राउंड और राउंडेड कॉर्नर्स लगाएं 100% प्राइवेट तरीके से। सोशल मीडिया और इंस्टाग्राम के लिए बेस्ट फ्रेमिंग।",
-    "keywords": "photo me border lagaye, photo frame banaye, white border photo, instagram border tool",
     "howTo": [
       {
         "name": "फोटो चुनें",
@@ -232,7 +222,6 @@
   "photo-filters": {
     "title": "Photo Filters & Duotone Effects Online Free | ImagePlumber",
     "description": "फोटो में विंटेज, रेट्रो 1977, साइबरपंक और डुओटोन फिल्टर्स लगाएं 100% फ्री और सुरक्षित। बिना किसी सॉफ्टवेयर या ऐप डाउनलोड के फोटो निखारें।",
-    "keywords": "photo filters online free, vintage photo filter hindi, duotone effect online, retro photo effects",
     "howTo": [
       {
         "name": "फोटो अपलोड करें",
@@ -257,7 +246,6 @@
   "color-invert-kare": {
     "title": "Photo Color Invert & B&W Converter Online | ImagePlumber",
     "description": "फोटो को नेगेटिव में बदलें या Otsu ऑटो थ्रेशोल्ड के साथ हाई-कॉन्ट्रास्ट ब्लैक एंड व्हाइट बनाएं। डॉक्यूमेंट स्कैन और आर्टिस्टिक इफेक्ट्स के लिए बेस्ट।",
-    "keywords": "photo color invert kare, image negative converter, photo ko black and white banaye, otsu thresholding hindi",
     "howTo": [
       {
         "name": "फोटो सेलेक्ट करें",
@@ -282,7 +270,6 @@
   "photo-brightness-contrast": {
     "title": "Photo Brightness & Contrast Adjust Kare Online | ImagePlumber",
     "description": "फोटो की ब्राइटनेस, कॉन्ट्रास्ट, एक्सपोजर और शार्पनेस को 1-क्लिक ऑटो एन्हांस के साथ ठीक करें। डल फोटो को चमकदार बनाएं अपने वेब ब्राउज़र में।",
-    "keywords": "photo brightness adjust kare, photo contrast badhaye, image color adjustment online, auto enhance photo hindi",
     "howTo": [
       {
         "name": "फोटो सेलेक्ट करें",
@@ -307,7 +294,6 @@
   "meme-generator": {
     "title": "Meme Generator & Photo Par Text Likhe Online | ImagePlumber",
     "description": "फोटो पर कस्टम टेक्स्ट, मीम्स और आउटलाइन स्ट्रोक लगाएं बिना किसी वॉटरमार्क के। 100% फ्री, तेज और ट्रेंडिंग मीम्स बनाने का आसान टूल।",
-    "keywords": "meme generator hindi, photo par text likhe, photo me caption dale, meme maker online free",
     "howTo": [
       {
         "name": "फोटो चुनें",
@@ -332,7 +318,6 @@
   "watermark-lagaye": {
     "title": "Photo Me Watermark Lagaye Online (Batch & ZIP) | ImagePlumber",
     "description": "कई फोटो में एक साथ टेक्स्ट या लोगो वाटरमार्क लगाएं और ZIP फाइल डाउनलोड करें। अपनी फोटोग्राफी और कॉपीराइट सुरक्षित रखें बिना सर्वर अपलोड के।",
-    "keywords": "photo me watermark lagaye, bulk watermark photo hindi, logo stamp on photo, watermark remover hindi",
     "howTo": [
       {
         "name": "फोटो चुनें",
@@ -357,7 +342,6 @@
   "exif-metadata-hataye": {
     "title": "Photo Se EXIF Metadata & GPS Location Hataye | ImagePlumber",
     "description": "फोटो की कैमरा सेटिंग्स और जीपीएस लोकेशन देखें और प्राइवेसी के लिए पूरी तरह रिमूव करें। सोशल मीडिया पर शेयर करने से पहले पर्सनल डेटा हटाएं।",
-    "keywords": "photo se location hataye, remove exif metadata hindi, photo privacy tool, exif viewer hindi",
     "howTo": [
       {
         "name": "फोटो चुनें",
@@ -382,7 +366,6 @@
   "pixel-art-generator": {
     "title": "Pixel Art & 8-Bit Photo Converter Online Free | ImagePlumber",
     "description": "फोटो को 8-बिट पिक्सेल आर्ट और रेट्रो गेम बॉय स्टाइल में बदलें Floyd-Steinberg dithering के साथ। क्लासिक विंटेज गेम ग्राफिक्स बनाएं सेकंडों में।",
-    "keywords": "pixel art generator hindi, photo ko 8 bit banaye, gameboy filter photo, pixelate image free, retro 8 bit art",
     "howTo": [
       {
         "name": "फोटो चुनें",
@@ -407,7 +390,6 @@
   "ascii-art-generator": {
     "title": "ASCII Art & Image to Text Art Generator Online | ImagePlumber",
     "description": "फोटो को ASCII कैरेक्टर आर्ट में बदलें और मैट्रिक्स ग्रीन व फुल-कलर ANSI में PNG सेव करें। अनोखा टेक्स्ट आर्ट बनाएं बिना किसी सर्वर अपलोड के।",
-    "keywords": "ascii art generator hindi, photo ko text me convert kare, image to ascii online, ascii text copy portapapeles",
     "howTo": [
       {
         "name": "फोटो चुनें",
@@ -432,7 +414,6 @@
   "glitch-art-studio": {
     "title": "Glitch Art & CRT TV Effect Generator Online | ImagePlumber",
     "description": "फोटो में RGB क्रोमैटिक एबरेशन, स्कैनलाइन्स और रेट्रो VHS ग्लिच इफेक्ट लगाएं। साइबरपंक और वेपरवेव आर्ट बनाएं 100% प्राइवेट और फ्री में।",
-    "keywords": "glitch art generator hindi, photo glitch effect online, retro vhs filter, crt scanlines effect, photo distortion tool",
     "howTo": [
       {
         "name": "फोटो अपलोड करें",
@@ -457,7 +438,6 @@
   "photo-compare-kare": {
     "title": "Photo Compare Kare & Before After Combiner Free | ImagePlumber",
     "description": "दो फोटो को साइड-बाय-साइड जोड़ें बिफोर और आफ्टर बैज और कस्टम डिवाइडर बॉर्डर के साथ। ट्रांसफॉर्मेशन और एडिटिंग रिजल्ट दिखाने के लिए बेस्ट टूल।",
-    "keywords": "photo compare kare, before after photo jode, do photo ko ek sath jode, photo comparison tool hindi",
     "howTo": [
       {
         "name": "दो फोटो सेलेक्ट करें",
@@ -482,7 +462,6 @@
   "instagram-panorama-splitter": {
     "title": "Instagram Panorama Splitter & Swipe Carousel Hindi | ImagePlumber",
     "description": "पैनोरमा फोटो को इंस्टाग्राम स्वाइप कैरोसेल (4:5 पोर्ट्रेट और स्क्वायर) में काटें और ZIP डाउनलोड करें।",
-    "keywords": "instagram panorama splitter hindi, swipe carousel maker, panorama photo ko kate, seamless carousel creator",
     "howTo": [
       {
         "name": "पैनोरमा फोटो चुनें",
@@ -507,7 +486,6 @@
   "photo-grid-maker": {
     "title": "Photo Grid & Collage Maker Online Free Hindi | ImagePlumber",
     "description": "कई फोटो को एक साथ सुंदर ग्रिड और कोलाज में जोड़ें बिना वॉटरमार्क के अपने ब्राउज़र में। शादी, वेकेशन और पार्टी फोटो के लिए कस्टम लेआउट।",
-    "keywords": "photo grid maker hindi, photo collage banaye, kayi photo ek sath jode, photo joiner online",
     "howTo": [
       {
         "name": "मल्टीपल फोटो जोड़ें",
@@ -532,7 +510,6 @@
   "photo-censor-kare": {
     "title": "Photo Censor & Face Blur Kare Online Free | ImagePlumber",
     "description": "फोटो में प्राइवेट डेटा, आधार नंबर और चेहरों को ब्लैकआउट या ब्लर करें बिना किसी सर्वर अपलोड के। संवेदनशील जानकारी छुपाएं 100% सुरक्षित रूप से।",
-    "keywords": "photo censor kare, face blur photo online hindi, photo me chehra chupaye, black bar censor image",
     "howTo": [
       {
         "name": "फोटो या डॉक्यूमेंट चुनें",
@@ -557,7 +534,6 @@
   "image-steganography": {
     "title": "Photo Me Secret Text Chupaye (Steganography) | ImagePlumber",
     "description": "फोटो के अंदर सीक्रेट मैसेज, पासवर्ड और प्राइवेट नोट्स छुपाएं और पासवर्ड से डिकोड करें। प्राइवेसी और सीक्रेट डेटा ट्रांसफर के लिए फ्री टूल।",
-    "keywords": "photo me text chupaye, image steganography hindi, secret message in photo, steganography decode online",
     "howTo": [
       {
         "name": "फोटो सेलेक्ट करें",
@@ -582,7 +558,6 @@
   "bank-statement-analyzer": {
     "title": "Bank Statement Analyzer PDF to Excel/CSV Hindi | ImagePlumber",
     "description": "बैंक स्टेटमेंट PDF को तुरंत Excel और CSV में बदलें बिना सर्वर अपलोड किए। 100% प्राइवेट, सुरक्षित और ऑफलाइन वित्तीय विश्लेषण अपने ब्राउज़र में।",
-    "keywords": "bank statement analyzer hindi, bank statement pdf to excel, passbook pdf to csv, bank ledger audit local",
     "howTo": [
       {
         "name": "PDF स्टेटमेंट अपलोड करें",
@@ -607,7 +582,6 @@
   "ocr-text-extractor": {
     "title": "OCR Text Extractor Photo Se Text Nikale Online | ImagePlumber",
     "description": "फोटो, स्क्रीनशॉट और स्कैन डॉक्यूमेंट से हिंदी और अंग्रेजी टेक्स्ट आसानी से निकालें और कॉपी करें। तेज OCR स्कैनिंग बिना किसी फाइल अपलोड के।",
-    "keywords": "ocr text extractor hindi, photo se text copy kare, image to text converter online, receipt text copy",
     "howTo": [
       {
         "name": "फोटो चुनें",
@@ -632,7 +606,6 @@
   "svg-vectorizer": {
     "title": "SVG Vectorizer PNG/JPG Ko SVG Me Convert Kare | ImagePlumber",
     "description": "PNG और JPG लोगो को स्केलेबल वेक्टर SVG फाइल में बदलें अपने ब्राउज़र में बिना क्वालिटी खोए। साफ सुथरी वेक्टर पाथ्स पाएं पूरी तरह फ्री।",
-    "keywords": "svg vectorizer hindi, png se svg banaye, photo vector trace online, logo to svg converter",
     "howTo": [
       {
         "name": "फोटो अपलोड करें",
@@ -657,7 +630,6 @@
   "shape-art-generator": {
     "title": "Shape Art Generator & Cosmic Particles Photo FX | ImagePlumber",
     "description": "फोटो को तारों, चमकते पार्टिकल्स और ज्योमेट्रिक आर्ट में बदलें 100% फ्री अपने ब्राउज़र में। अपनी फोटो से अनोखा कम्प्यूटेशनल आर्ट बनाएं।",
-    "keywords": "shape art generator hindi, photo particle art online, starry photo effect, generative canvas art",
     "howTo": [
       {
         "name": "फोटो चुनें",
@@ -682,7 +654,6 @@
   "ambient-visuals": {
     "title": "Ambient Visuals & Focus Canvas Online | ImagePlumber",
     "description": "फोकस, ध्यान और रिलैक्सेशन के लिए सुंदर जनरेटिव विजुअल्स और एनिमेशन चलाएं। ऑरोरा, गैलेक्सी और फ्लो फील्ड आर्ट 100% फ्री इन-ब्राउज़र।",
-    "keywords": "ambient visuals hindi, relaxing generative art, meditation background canvas, fluid flow animation",
     "howTo": [
       {
         "name": "विजुअल मोड चुनें",

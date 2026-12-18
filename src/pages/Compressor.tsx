@@ -9,6 +9,7 @@ import { DemoPreview } from '../components/DemoPreview';
 export interface CompressorProps {
   defaultFormat?: string;
   defaultQuality?: number;
+  targetSizeKb?: number;
   pageTitle?: string;
   pageSubtitle?: string;
 }
@@ -16,6 +17,7 @@ export interface CompressorProps {
 export const Compressor: React.FC<CompressorProps> = ({
   defaultFormat = 'image/jpeg',
   defaultQuality = 80,
+  targetSizeKb,
   pageTitle,
   pageSubtitle,
 }) => {
@@ -25,6 +27,9 @@ export const Compressor: React.FC<CompressorProps> = ({
   const [compressedSize, setCompressedSize] = useState<number | null>(null);
   const [quality, setQuality] = useState<number>(defaultQuality);
   const [format, setFormat] = useState<string>(defaultFormat);
+  const [activeTargetKb, setActiveTargetKb] = useState<number | null>(targetSizeKb ?? null);
+  const [effectiveQualityUsed, setEffectiveQualityUsed] = useState<number | null>(null);
+  const [outputDimensions, setOutputDimensions] = useState<{ width: number; height: number }>({ width: 0, height: 0 });
 
   useEffect(() => {
     if (defaultFormat) setFormat(defaultFormat);
@@ -33,6 +38,10 @@ export const Compressor: React.FC<CompressorProps> = ({
   useEffect(() => {
     if (defaultQuality) setQuality(defaultQuality);
   }, [defaultQuality]);
+
+  useEffect(() => {
+    setActiveTargetKb(targetSizeKb ?? null);
+  }, [targetSizeKb]);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const [sliderPosition, setSliderPosition] = useState<number>(50);
   const [dimensions, setDimensions] = useState<{ width: number; height: number }>({ width: 0, height: 0 });
@@ -57,58 +66,133 @@ export const Compressor: React.FC<CompressorProps> = ({
     }
   };
 
-  // Run compression when quality, format, or originalUrl change
+  // Run compression when quality, format, activeTargetKb, or originalUrl change
   useEffect(() => {
     if (!originalUrl || !originalFile) return;
+
+    let cancelled = false;
+
+    const canvasToBlobAsync = (canvas: HTMLCanvasElement, mime: string, q: number): Promise<Blob | null> =>
+      new Promise((resolve) => canvas.toBlob((b) => resolve(b), mime, q));
 
     const compressImage = async () => {
       setIsProcessing(true);
       const img = new Image();
       img.src = originalUrl;
-      img.onload = () => {
+      img.onload = async () => {
+        if (cancelled) return;
         setDimensions({ width: img.naturalWidth, height: img.naturalHeight });
+
+        // Exact Target File Size (KB) Mode: binary search over quality, then gentle scale step-down if needed
+        if (activeTargetKb && activeTargetKb > 0) {
+          const maxBytes = activeTargetKb * 1024;
+          const lossyFormat = format === 'image/webp' ? 'image/webp' : 'image/jpeg';
+          const scales = [1, 0.85, 0.7, 0.55, 0.42, 0.3, 0.22, 0.15];
+          let bestBlob: Blob | null = null;
+          let bestQ = 80;
+          let bestW = img.naturalWidth;
+          let bestH = img.naturalHeight;
+
+          for (const scale of scales) {
+            if (cancelled) return;
+            const w = Math.max(64, Math.round(img.naturalWidth * scale));
+            const h = Math.max(64, Math.round(img.naturalHeight * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) break;
+            if (lossyFormat === 'image/jpeg') {
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, w, h);
+            }
+            ctx.drawImage(img, 0, 0, w, h);
+
+            // Check lowest quality at this scale first; if still too large, move to next smaller scale
+            const minBlob = await canvasToBlobAsync(canvas, lossyFormat, 0.08);
+            if (!minBlob) continue;
+            if (minBlob.size > maxBytes && scale !== scales[scales.length - 1]) {
+              bestBlob = minBlob;
+              bestQ = 8;
+              bestW = w;
+              bestH = h;
+              continue;
+            }
+
+            // Binary search for the HIGHEST quality whose blob fits <= maxBytes
+            let lo = 0.08;
+            let hi = 0.95;
+            let foundAtScale: Blob | null = minBlob;
+            let foundQ = 8;
+
+            for (let iter = 0; iter < 7; iter++) {
+              const mid = (lo + hi) / 2;
+              const candidate = await canvasToBlobAsync(canvas, lossyFormat, mid);
+              if (!candidate) break;
+              if (candidate.size <= maxBytes) {
+                foundAtScale = candidate;
+                foundQ = Math.round(mid * 100);
+                lo = mid;
+              } else {
+                hi = mid;
+              }
+            }
+
+            bestBlob = foundAtScale;
+            bestQ = foundQ;
+            bestW = w;
+            bestH = h;
+            if (bestBlob && bestBlob.size <= maxBytes) break;
+          }
+
+          if (!cancelled && bestBlob) {
+            if (compressedUrlRef.current) URL.revokeObjectURL(compressedUrlRef.current);
+            setCompressedUrl(URL.createObjectURL(bestBlob));
+            setCompressedSize(bestBlob.size);
+            setEffectiveQualityUsed(bestQ);
+            setOutputDimensions({ width: bestW, height: bestH });
+          }
+          if (!cancelled) setIsProcessing(false);
+          return;
+        }
+
+        // Standard Manual Quality Mode
         const canvas = document.createElement('canvas');
         canvas.width = img.naturalWidth;
         canvas.height = img.naturalHeight;
-        
         const ctx = canvas.getContext('2d');
         if (!ctx) {
           setIsProcessing(false);
           return;
         }
-
-        // Draw image onto canvas
+        if (format === 'image/jpeg') {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
         ctx.drawImage(img, 0, 0);
 
-        // Perform compression
-        // PNG doesn't support quality compression via toBlob normally, so we convert it to JPEG/WebP or use quality reduction if outputting WebP
-        const targetFormat = format;
-        const targetQuality = quality / 100;
-
-        canvas.toBlob(
-          (blob) => {
-            if (blob) {
-              if (compressedUrl) {
-                URL.revokeObjectURL(compressedUrl);
-              }
-              setCompressedUrl(URL.createObjectURL(blob));
-              setCompressedSize(blob.size);
-            }
-            setIsProcessing(false);
-          },
-          targetFormat,
-          targetQuality
-        );
+        const blob = await canvasToBlobAsync(canvas, format, quality / 100);
+        if (!cancelled && blob) {
+          if (compressedUrlRef.current) URL.revokeObjectURL(compressedUrlRef.current);
+          setCompressedUrl(URL.createObjectURL(blob));
+          setCompressedSize(blob.size);
+          setEffectiveQualityUsed(quality);
+          setOutputDimensions({ width: img.naturalWidth, height: img.naturalHeight });
+        }
+        if (!cancelled) setIsProcessing(false);
       };
-      
+
       img.onerror = () => {
-        setIsProcessing(false);
+        if (!cancelled) setIsProcessing(false);
       };
     };
 
-    const timer = setTimeout(compressImage, 300); // Debounce compression to prevent lag while sliding quality
-    return () => clearTimeout(timer);
-  }, [originalUrl, quality, format]);
+    const timer = setTimeout(compressImage, 220);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [originalUrl, originalFile, quality, format, activeTargetKb]);
 
   const originalUrlRef = useRef(originalUrl);
   const compressedUrlRef = useRef(compressedUrl);
@@ -218,16 +302,14 @@ schema={compressorSchema}
             {pageSubtitle || 'Reduce file size up to 90% in local memory using multi-threaded WebAssembly. Your photos never leave your device.'}
           </p>
           
-          {/* Quick Target Size & Format Presets Bar */}
+          {/* Quick Target Size Presets Bar */}
           <div className="flex flex-wrap items-center justify-center gap-1.5 max-w-2xl mx-auto">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mr-1">Target Presets:</span>
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mr-1">Exact Target Size:</span>
             {[
-              { label: 'Target 100 KB', path: '/compress-image-to-100kb' },
-              { label: 'Target 50 KB', path: '/compress-image-to-50kb' },
-              { label: 'Target 20 KB', path: '/compress-image-to-20kb' },
-              { label: 'Compress PNG', path: '/compress-png' },
-              { label: 'Compress JPEG', path: '/compress-jpeg' },
-              { label: 'Compress WebP', path: '/compress-webp' },
+              { label: 'Auto Compressor', path: '/image-compressor' },
+              { label: 'Under 100 KB', path: '/compress-image-to-100kb' },
+              { label: 'Under 50 KB', path: '/compress-image-to-50kb' },
+              { label: 'Under 20 KB', path: '/compress-image-to-20kb' },
             ].map((p) => (
               <Link
                 key={p.path}
@@ -276,8 +358,58 @@ schema={compressorSchema}
                   Compression Options
                 </h2>
 
-                {/* 1-Tap Compression Quality Presets */}
-                {format !== 'image/png' && (
+                {/* Exact Target File Size (KB) Selector */}
+                <div className="space-y-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+                  <div className="flex items-center justify-between">
+                    <label className="text-[10px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest">
+                      Target File Size (KB)
+                    </label>
+                    {activeTargetKb && (
+                      <button
+                        type="button"
+                        onClick={() => setActiveTargetKb(null)}
+                        className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                      >
+                        Switch to Manual
+                      </button>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-4 gap-1.5">
+                    {[
+                      { label: 'Manual', kb: null },
+                      { label: '20 KB', kb: 20 },
+                      { label: '50 KB', kb: 50 },
+                      { label: '100 KB', kb: 100 },
+                    ].map((opt) => (
+                      <button
+                        key={opt.label}
+                        type="button"
+                        onClick={() => setActiveTargetKb(opt.kb)}
+                        className={`py-2 px-1.5 rounded-xl text-[10px] font-bold border transition cursor-pointer active:scale-95 text-center ${
+                          activeTargetKb === opt.kb
+                            ? 'bg-emerald-600 border-emerald-500 text-white shadow-xs'
+                            : 'bg-white/80 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                  {activeTargetKb && compressedSize && (
+                    <div className={`text-[11px] font-semibold px-3 py-2 rounded-xl border ${
+                      compressedSize <= activeTargetKb * 1024
+                        ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300'
+                        : 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300'
+                    }`}>
+                      {compressedSize <= activeTargetKb * 1024
+                        ? `Target met: ${formatSize(compressedSize)} ≤ ${activeTargetKb} KB (Quality ${effectiveQualityUsed ?? quality}%)`
+                        : `Smallest achievable size: ${formatSize(compressedSize)}`}
+                    </div>
+                  )}
+                </div>
+
+                {/* 1-Tap Compression Quality Presets (Manual Mode) */}
+                {!activeTargetKb && format !== 'image/png' && (
                   <div className="space-y-2 pb-2">
                     <label className="text-[10px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest block">
                       Target Quality Preset
@@ -357,7 +489,10 @@ schema={compressorSchema}
                       max="100"
                       step="5"
                       value={quality}
-                      onChange={(e) => setQuality(Number(e.target.value))}
+                      onChange={(e) => {
+                        setActiveTargetKb(null);
+                        setQuality(Number(e.target.value));
+                      }}
                       className="range-styled w-full accent-indigo-600"
                       style={{ '--slider-pct': `${((quality - 5) / 95) * 100}%` } as React.CSSProperties}
                     />
@@ -393,7 +528,7 @@ schema={compressorSchema}
                     <div className="flex justify-between items-center text-xs font-semibold">
                       <span className="text-slate-450 dark:text-slate-400">Dimensions:</span>
                       <span className="font-mono text-slate-600 dark:text-slate-300">
-                        {dimensions.width} × {dimensions.height}
+                        {(outputDimensions.width || dimensions.width)} × {(outputDimensions.height || dimensions.height)}
                       </span>
                     </div>
                   )}

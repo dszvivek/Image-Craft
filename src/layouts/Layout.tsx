@@ -160,19 +160,11 @@ export const Layout = () => {
     setOpenMobileCategory(openMobileCategory === catId ? null : catId);
   };
 
-  // Scroll to top on navigation (when not targeting an anchor) & record GA4 pageview
+  // Scroll to top on navigation (when not targeting an anchor)
+  // Note: GA4 page_view is fired once per route inside SEO.tsx after document.title updates
   useEffect(() => {
     if (!location.hash) {
       window.scrollTo(0, 0);
-    }
-
-    // Google Analytics (GA4) SPA Virtual Pageview
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      (window as any).gtag('event', 'page_view', {
-        page_title: document.title,
-        page_location: window.location.href,
-        page_path: location.pathname,
-      });
     }
   }, [location.pathname, location.hash]);
 

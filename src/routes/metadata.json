@@ -1,13 +1,11 @@
 {
   "": {
-    "title": "ImagePlumber - Free Privacy-First Local Image Tools Suite",
-    "description": "100% free privacy-first image and document tools suite in your browser. Compress photos, remove BG with AI, extract OCR text, sign PDFs with zero cloud uploads.",
-    "keywords": "free online image tools, image compressor, AI background remover, OCR text extractor, pdf signer online, bank statement analyzer, instagram grid splitter, photo collage maker, color palette extractor, SVG vectorizer, photo mosaic generator, metadata stripper, watermark overlay, offline image editor, browser image tools, privacy image suite"
+    "title": "ImagePlumber — Free Private Browser Image & PDF Tools",
+    "description": "Free privacy-first image and PDF tools that run 100% locally in your browser. Compress photos, remove backgrounds with AI, OCR text, and sign PDFs offline."
   },
   "background-remover": {
     "title": "Free AI Background Remover Online | ImagePlumber",
     "description": "Remove image backgrounds in seconds with local AI. Get a transparent PNG backdrop offline in your browser. 100% private, zero cloud file uploads.",
-    "keywords": "remove.bg alternative, canva background remover free alternative, adobe express remove background, transparent background maker, background remover, remove bg, transparent background, background eraser, remove photo background free, AI cutout, local bg remover, erase image background, photoroom alternative",
     "howTo": [
       {
         "name": "Upload or Drag Image",
@@ -23,41 +21,31 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Free AI Background Remover - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
       "browserRequirements": "Requires WebAssembly & Web Workers support",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "ratingCount": "2450",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "100% Client-Side Local AI Processing",
         "Zero Cloud Server Uploads (Total Privacy)",
         "Instant Transparent PNG Generation",
         "High-Resolution Subject Isolation (RMBG-1.4)"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "aspect-resizer": {
     "title": "Free Image Aspect Resizer & Smart Crop | ImagePlumber",
     "description": "Crop and resize images to standard aspect ratios for Instagram, YouTube, X, and Facebook. Add smart blur padding offline. Free with zero uploads.",
-    "keywords": "aspect resizer, crop image online, resize photo aspect ratio, social media crop templates, image grid resizer, smart crop blur",
     "howTo": [
       {
         "name": "Choose Image",
@@ -73,41 +61,31 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Aspect Resizer & Smart Crop - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
       "browserRequirements": "Requires HTML5 Canvas support",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "ratingCount": "1420",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Social Media Presets (Instagram, YouTube, Twitter/X, LinkedIn)",
         "Smart Dynamic Background Blur Padding",
         "Custom Aspect Ratio Locking & Exact Pixel Scaling",
         "Instant High-DPI Output Download"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "batch-converter": {
     "title": "Batch Image Converter (PNG, JPG, WebP, PDF) | ImagePlumber",
     "description": "Convert multiple images between PNG, JPEG, WebP, and PDF simultaneously. Bulk process photos locally in your browser with 100% privacy and zero uploads.",
-    "keywords": "batch image converter, convert png to jpg, convert webp to jpg, bulk image format converter, pack image to pdf, bulk photo converter",
     "howTo": [
       {
         "name": "Upload Multiple Files",
@@ -123,41 +101,31 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Batch Image Converter - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
       "browserRequirements": "Requires HTML5 Canvas & WebAssembly support",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "ratingCount": "1670",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Bulk Convert Images to PNG, JPG, WebP, or Multi-Page PDF",
         "Client-Side ZIP Archive Packaging",
         "Drag & Drop Page Reordering for PDF Generation",
         "Zero Cloud Uploads with Local Threading"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "collage-maker": {
     "title": "Free Photo Collage Maker & Grid Layouts | ImagePlumber",
     "description": "Combine multiple photos into custom grid collage layouts. Adjust spacing, border colors, and corner radius offline. Free, no signup required.",
-    "keywords": "photo collage maker, photo grid maker, create collage online, custom layout collage, picture grid layout free, online collage generator",
     "howTo": [
       {
         "name": "Add Photos",
@@ -173,41 +141,31 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Photo Collage Maker - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
       "browserRequirements": "Requires HTML5 Canvas support",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.8",
-        "ratingCount": "1290",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Custom Grid Templates & Geometric Canvas Layouts",
         "Configurable Spacing, Border Radius & Color Palettes",
         "Drag-to-Reposition & Zoom inside Grid Cells",
         "Lossless High-Resolution PNG/JPG Export"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "image-compressor": {
     "title": "Compress Image Files Online (JPG, PNG, WebP) | ImagePlumber",
     "description": "Reduce image file sizes by up to 90% without quality loss. Compress JPEG, PNG, and WebP photos locally in your browser. 100% private and fast.",
-    "keywords": "tinypng alternative, compressor.io alternative, iloveimg alternative, squoosh alternative, image compressor, compress jpeg online, reduce image size, shrink webp, compress png free, photo size reducer, offline image compressor, compress image to 100kb, compress image to 50kb",
     "howTo": [
       {
         "name": "Drop Image File",
@@ -223,41 +181,31 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Image Compressor - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
       "browserRequirements": "Requires HTML5 Canvas support",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "ratingCount": "3120",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Lossy & Lossless Multi-Format Compression (JPEG, PNG, WebP)",
         "Interactive Before/After Comparison Split Slider",
         "Custom Quality Percentage & File Size Controls",
         "Batch Multi-Image Compression with ZIP Download"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "instagram-grid-splitter": {
     "title": "Instagram Grid Splitter & Tile Cutter | ImagePlumber",
     "description": "Split photos into 3x3, 4x4, or 5x5 grid panels for Instagram profiles. Crop and export high-quality split tile grids in a single ZIP file offline.",
-    "keywords": "instagram grid splitter, split image online, 3x3 grid maker, crop photo to panels, split image for instagram, 9 square grid maker",
     "howTo": [
       {
         "name": "Select Image",
@@ -273,41 +221,31 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Instagram Grid Splitter - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
       "browserRequirements": "Requires HTML5 Canvas support",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "ratingCount": "1530",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "3x1, 3x2, 3x3, 4x4 Grid Split Layouts for Social Profiles",
         "Numbered Tiles for Sequential Social Uploads",
         "Instant ZIP Package Export",
         "Pixel-Perfect Equal Aspect Ratio Slicing"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "meme-generator": {
     "title": "Free Meme Generator - Create Custom Memes | ImagePlumber",
     "description": "Create custom memes using popular blank templates or your own pictures. Add draggable text captions offline. Free, private, and watermark-free.",
-    "keywords": "meme generator, meme maker online, caption photo template, custom memes, blank meme generator free, impact font meme maker",
     "howTo": [
       {
         "name": "Select Template or Image",
@@ -323,41 +261,31 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Meme Generator - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
       "browserRequirements": "Requires HTML5 Canvas support",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.8",
-        "ratingCount": "1180",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Classic Impact Typography & Modern Caption Styles",
         "Multiple Draggable Text Layers with Custom Outlines",
         "Custom Template Uploads with No Watermark",
         "Instant PNG/JPG File Export"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "metadata-stripper": {
     "title": "EXIF Metadata Stripper - Wipe Photo GPS Data | ImagePlumber",
     "description": "Remove camera settings, GPS location coordinates, and EXIF tags from photos before sharing online. Clean metadata locally inside your browser for total privacy.",
-    "keywords": "EXIF metadata stripper, remove gps from photo, clean camera metadata, exif tag cleaner, remove photo location, photo privacy cleaner",
     "howTo": [
       {
         "name": "Upload Photo",
@@ -373,41 +301,31 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "EXIF Metadata Stripper - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
       "browserRequirements": "Requires HTML5 File API support",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "ratingCount": "2100",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Wipe GPS Location Coordinates & Camera Metadata",
         "Inspect Camera Lens, ISO, Aperture & Timestamps",
         "Total On-Device Privacy Before Sharing Online",
         "1-Click Cleaned Photo Download"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "photo-mosaic-generator": {
     "title": "Photo Mosaic Generator - Make Picture Mosaics | ImagePlumber",
     "description": "Reconstruct target images from thousands of small photo tiles locally. A 100% private, free alternative to online mosaic generators with zero uploads.",
-    "keywords": "photo mosaic generator, mosaic maker online, picture mosaic maker, grid tile art creator, easymoza alternative free",
     "howTo": [
       {
         "name": "Upload Target Image",
@@ -423,41 +341,31 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Photo Mosaic Generator - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
       "browserRequirements": "Requires HTML5 Canvas & Web Workers",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.8",
-        "ratingCount": "940",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Generate High-Density Photo Mosaics in Browser Memory",
         "Custom Tile Density & Color Matching Algorithms",
         "Overlay Transparency Tuning",
         "High-DPI Master Canvas Export"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "shape-art-generator": {
     "title": "AI Shape Art Generator - Turn Photos to Art | ImagePlumber",
     "description": "Turn photographs into computational particle art portraits. Reconstruct contours using stars, clouds, or pencil strokes offline. 100% private.",
-    "keywords": "AI shape art generator, photo to sketch converter, star portrait maker, flower photo collage, contour stippling offline, generative art generator",
     "howTo": [
       {
         "name": "Upload Portrait or Photo",
@@ -473,41 +381,31 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "AI Shape Art Generator - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
       "browserRequirements": "Requires HTML5 Canvas support",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "ratingCount": "1050",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Transform Photos to Computational Particle & Shape Art",
         "Presets: Stars, Clouds, Pencil Sketch, Sakura Flowers",
         "Interactive Particle Density & Luminance Sliders",
         "Vector-Quality Canvas Rendering & Export"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "ocr-text-extractor": {
     "title": "Free OCR Text Extractor - Scan Image to Text | ImagePlumber",
     "description": "Extract text from images, scanned documents, and photos locally using Tesseract OCR. Runs 100% offline inside your browser. Safe, fast, and free.",
-    "keywords": "onlineocr alternative, tesseract online extractor, copy text from screenshot, image to text converter online free, ocr text extractor, scan image to text, picture word scanner, read text from photo, tesseract ocr web, extract text from receipt",
     "howTo": [
       {
         "name": "Upload Image Scan",
@@ -523,41 +421,31 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "OCR Text Extractor - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
       "browserRequirements": "Requires WebAssembly support",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.8",
-        "ratingCount": "1890",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "On-Device Multi-Lingual OCR Text Recognition",
         "Extract Text from Screenshots, Scans, Books & Receipts",
         "Copy to Clipboard & 1-Click TXT File Export",
         "100% Client-Side Tesseract WASM Engine"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "color-palette-extractor": {
     "title": "Color Palette Extractor - Extract Image Hex | ImagePlumber",
     "description": "Extract dominant color palettes and harmonious swatches from any photo instantly. Get HEX, RGB, and Tailwind CSS code layouts. Free and offline.",
-    "keywords": "coolors alternative, adobe color extract alternative, color palette extractor, palette generator from image, hex code picker, image color finder, extract swatches photo, tailwind color picker",
     "howTo": [
       {
         "name": "Upload Image Asset",
@@ -573,41 +461,31 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Color Palette Extractor - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
       "browserRequirements": "Requires HTML5 Canvas support",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "ratingCount": "1780",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "K-Means Quantization for Dominant HEX Color Extraction",
         "Export Palettes as CSS Variables, Tailwind, or JSON",
         "Interactive Eyedropper Color Sampler Tool",
         "100% Offline Client-Side Analysis"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "svg-vectorizer": {
     "title": "SVG Vectorizer - Convert PNG & JPG to SVG | ImagePlumber",
     "description": "Trace raster PNG or JPEG graphics into clean vector SVG drawing outlines locally. Adjust edge thresholds and path tolerances in real-time. 100% private.",
-    "keywords": "vector magic alternative, autotrace online, vectorize image to svg, convert png to svg vector, raster to vector converter, SVG vectorizer, trace image outline, png to svg vector free",
     "howTo": [
       {
         "name": "Select Raster Image",
@@ -623,41 +501,31 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "SVG Vectorizer - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
       "browserRequirements": "Requires WebAssembly & Canvas support",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "ratingCount": "1620",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Trace Raster Photos (PNG, JPG) into Scalable SVG Vectors",
         "Adjust Path Smoothing, Threshold, and Color Quantization",
         "View Raw XML SVG Code & 1-Click Vector File Export",
         "No Server Latency - Instant Local Computation"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "watermark-overlay": {
     "title": "Watermark Overlay - Add Watermark to Photos | ImagePlumber",
     "description": "Protect your photos by overlaying custom text or logo image watermarks. Adjust transparency, spacing, rotation, and tile grids offline. Zero uploads.",
-    "keywords": "visual watermark alternative, watermarkly alternative, watermark overlay, add watermark to photo, protect images online, logo overlay, copyright image tool free, batch photo watermark, tile watermark across photo",
     "howTo": [
       {
         "name": "Upload Target Photos",
@@ -673,41 +541,31 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Watermark Overlay - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
       "browserRequirements": "Requires HTML5 Canvas support",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.8",
-        "ratingCount": "1340",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Add Custom Text & Logo Watermarks to Multiple Images",
         "Adjust Opacity, Rotation, Font Size & Tile Patterns",
         "Batch Watermark Export with Clean ZIP Packaging",
         "100% Private Offline Processing"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "bank-statement-analyzer": {
     "title": "Bank Statement Analyzer - PDF to CSV & Excel | ImagePlumber",
     "description": "Parse credit card & bank statements locally in your browser. Calculate cash flow, categorize transactions, and export tables to Excel/CSV. 100% private.",
-    "keywords": "bank statement to excel converter, parse bank pdf to csv, extract transactions from pdf statement, offline statement parser, bank statement analyzer, pdf bank statement parser, convert bank statement to csv, transaction ledger analyzer, bank statement pdf to excel free",
     "howTo": [
       {
         "name": "Select Bank Statement File",
@@ -723,41 +581,31 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "PDF Bank Statement Analyzer - ImagePlumber",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
       "browserRequirements": "Requires PDF.js & Web Workers support",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "ratingCount": "1920",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Parse Credit Card & Bank Statements (PDF, CSV, Excel)",
         "Summarize Credits, Debits, Net Cash Flows & Balances",
         "Export Clean Formatted Excel & CSV Spreadsheets",
         "Strict Zero-Upload Guarantee for Financial Data Privacy"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "sign-pdf": {
     "title": "Free PDF Signer - Sign PDF Documents Online | ImagePlumber",
     "description": "Sign PDF documents locally inside your browser. Draw, type, or upload your signature. 100% private and offline client-side PDF signing with zero uploads.",
-    "keywords": "docusign free alternative, adobe sign alternative, hellosign free alternative, smallpdf sign alternative, sign pdf online free no login, pdf signer, sign pdf online, digital signature pdf, electronic signature free, draw signature on pdf, type signature on pdf, offline pdf sign, no upload pdf signer",
     "howTo": [
       {
         "name": "Upload PDF Document",
@@ -773,41 +621,31 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Electronic PDF Signer - ImagePlumber",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
       "browserRequirements": "Requires PDF.js & HTML5 Canvas support",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "ratingCount": "2280",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Draw, Type, or Upload Signatures to PDF Pages",
         "Multi-Page Navigation & Precision Drag-and-Drop Placement",
         "Download Signed PDF Locally in Seconds",
         "100% Private Document Signing with Zero Cloud Storage"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "ambient": {
     "title": "Ambient Visuals & Calming Focus Backgrounds | ImagePlumber",
     "description": "Continuously evolving ambient generative visuals for focus, relaxation, meditation, and sleep. 100% private and rendered locally on browser canvas.",
-    "keywords": "ambient visuals, calming artwork, generative art generator, visual break timer, focus background, sleep visuals, digital living art, quiet internet place",
     "howTo": [
       {
         "name": "Choose Generative Preset",
@@ -823,41 +661,31 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Ambient Generative Visuals - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
       "browserRequirements": "Requires WebGL & Canvas support",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "ratingCount": "980",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Continuous Evolving Generative Visuals (6 Unique Algorithms)",
         "Calming Ambient Motion for Focus, Break Timers & Sleep",
         "Shareable URL Seed Parameter Support",
         "Zero Network Footprint with 60FPS Canvas Animation"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "png-to-jpg": {
-    "title": "Convert PNG to JPG Online Free (100% Private, Bulk) | ImagePlumber",
+    "title": "Convert PNG to JPG Online Free (Private) | ImagePlumber",
     "description": "Convert PNG images to JPG format in bulk with zero cloud uploads. Fast, high-quality local in-browser converter with custom compression quality.",
-    "keywords": "png to jpg, convert png to jpg, png to jpg converter, bulk png to jpg, png to jpeg free, offline png to jpg, private png to jpg converter",
     "howTo": [
       {
         "name": "Select PNG Files",
@@ -873,7 +701,7 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "PNG to JPG Converter - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
@@ -881,26 +709,23 @@
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Bulk PNG to JPG file conversion",
         "100% Client-side local processing in browser RAM",
         "Zero server uploads for complete data privacy",
         "Export as individual JPGs or packaged ZIP archive"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "jpg-to-png": {
     "title": "Convert JPG to PNG Online Free (High Quality) | ImagePlumber",
     "description": "Convert JPG and JPEG photos to lossless PNG format in bulk offline. Fast in-browser conversion with zero cloud uploads.",
-    "keywords": "jpg to png, convert jpg to png, jpeg to png converter, photo to png, bulk jpg to png, offline jpg to png",
     "howTo": [
       {
         "name": "Upload JPG Images",
@@ -916,7 +741,7 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "JPG to PNG Converter - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
@@ -924,26 +749,23 @@
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Lossless JPG to PNG conversion",
         "Bulk multi-image processing",
         "100% Private local execution",
         "Instant ZIP packaging download"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "webp-to-jpg": {
-    "title": "Convert WebP to JPG Online Free (Fast & Private) | ImagePlumber",
+    "title": "Convert WebP to JPG Online Free | ImagePlumber",
     "description": "Convert Google WebP images to universally compatible JPG format in bulk. 100% client-side in your browser with zero file uploads.",
-    "keywords": "webp to jpg, convert webp to jpg, webp to jpeg, bulk webp to jpg converter, free webp to jpg, offline webp converter",
     "howTo": [
       {
         "name": "Select WebP Images",
@@ -959,7 +781,7 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "WebP to JPG Converter - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
@@ -967,26 +789,23 @@
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Fast WebP to standard JPG conversion",
         "Local memory processing with zero server uploads",
         "Batch conversion support",
         "High fidelity output"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "webp-to-png": {
-    "title": "Convert WebP to PNG Online Free (Lossless Alpha) | ImagePlumber",
+    "title": "Convert WebP to PNG Online Free | ImagePlumber",
     "description": "Convert WebP images to lossless PNG format preserving transparency offline in your browser. 100% free with zero cloud uploads.",
-    "keywords": "webp to png, convert webp to png, webp to transparent png, webp to png converter, bulk webp to png",
     "howTo": [
       {
         "name": "Add WebP Files",
@@ -1002,7 +821,7 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "WebP to PNG Converter - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
@@ -1010,284 +829,23 @@
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Preserves alpha channel transparency",
         "Lossless WebP to PNG conversion",
         "Private offline processing",
         "Bulk conversion support"
-      ]
-    }
-  },
-  "heic-to-jpg": {
-    "title": "Convert HEIC to JPG Online Free (iPhone Photos) | ImagePlumber",
-    "description": "Convert Apple iPhone HEIC and HEIF photos to universally compatible JPG format locally in your browser. No file size limits and zero cloud uploads.",
-    "keywords": "heic to jpg, convert heic to jpg, iphone photo to jpg, heif to jpg, heic converter free, offline heic to jpg, private heic converter",
-    "howTo": [
-      {
-        "name": "Upload HEIC Photos",
-        "text": "Select Apple iPhone HEIC or HEIF images from your device."
-      },
-      {
-        "name": "Convert to JPG",
-        "text": "Process photos locally using high-speed client-side decoding."
-      },
-      {
-        "name": "Download JPGs",
-        "text": "Download standard JPG files compatible with all platforms."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "HEIC to JPG Converter - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
-      "browserRequirements": "Requires HTML5 Canvas support",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      },
-      "featureList": [
-        "Apple iPhone HEIC/HEIF photo support",
-        "Fast local batch conversion",
-        "Total privacy with zero server uploads",
-        "Universal JPG export"
-      ]
-    }
-  },
-  "svg-to-png": {
-    "title": "Convert SVG to PNG Online Free (High Resolution) | ImagePlumber",
-    "description": "Convert scalable vector SVG graphics to high-resolution raster PNG images in seconds. 100% private, free, and processed in your browser.",
-    "keywords": "svg to png, convert svg to png, vector to png, svg to high res png, svg to transparent png, free svg to png converter",
-    "howTo": [
-      {
-        "name": "Upload SVG Vector",
-        "text": "Select or drag your SVG file into the workspace."
-      },
-      {
-        "name": "Convert in Browser",
-        "text": "Rasterize vector paths locally to crisp PNG format."
-      },
-      {
-        "name": "Download PNG",
-        "text": "Export high-resolution PNG file with preserved transparent backgrounds."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "SVG to PNG Converter - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
-      "browserRequirements": "Requires HTML5 Canvas support",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      },
-      "featureList": [
-        "Crisp vector rasterization",
-        "Preserves transparent backgrounds",
-        "100% Offline client-side conversion",
-        "Bulk conversion support"
-      ]
-    }
-  },
-  "png-to-svg": {
-    "title": "Convert PNG to SVG Online Free (Vectorize Image) | ImagePlumber",
-    "description": "Vectorize raster PNG and JPG images into scalable SVG vector graphics offline in your browser. Clean contours, color tracing, and zero cloud uploads.",
-    "keywords": "png to svg, convert png to svg, vectorize image, image to vector, raster to vector, png to svg converter, free vectorizer online",
-    "howTo": [
-      {
-        "name": "Upload PNG Image",
-        "text": "Select a logo, icon, or drawing to vectorize."
-      },
-      {
-        "name": "Adjust Vector Thresholds",
-        "text": "Fine-tune color palette size, curve smoothing, and contour detail."
-      },
-      {
-        "name": "Download SVG",
-        "text": "Download clean, infinitely scalable vector SVG file."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "PNG to SVG Vectorizer - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
-      "browserRequirements": "Requires HTML5 Canvas & WebAssembly support",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      },
-      "featureList": [
-        "Moore-Neighbor contour tracing algorithm",
-        "Douglas-Peucker vector curve simplification",
-        "Color palette clustering and monochrome modes",
-        "100% Client-side vectorization"
-      ]
-    }
-  },
-  "compress-png": {
-    "title": "Compress PNG Online Free (Preserve Transparency) | ImagePlumber",
-    "description": "Compress PNG images offline in your browser with zero quality loss and intact transparency. 100% private alternative to TinyPNG with zero cloud uploads.",
-    "keywords": "compress png, reduce png size, compress png transparent, tinypng alternative, compress png without losing quality, offline png compressor",
-    "howTo": [
-      {
-        "name": "Upload PNG Image",
-        "text": "Select or drag your PNG image into the browser compressor."
-      },
-      {
-        "name": "Fine-tune Optimization",
-        "text": "Adjust compression level or convert to lossless WebP for maximum byte savings."
-      },
-      {
-        "name": "Download Compressed PNG",
-        "text": "Save the optimized PNG file instantly without server delays."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "PNG Compressor - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
-      "browserRequirements": "Requires HTML5 Canvas support",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      },
-      "featureList": [
-        "Lossless PNG optimization",
-        "Preserves alpha channel transparency",
-        "Side-by-side comparison slider",
-        "100% Client-side sandbox execution"
-      ]
-    }
-  },
-  "compress-jpeg": {
-    "title": "Compress JPEG Online Free (Lossy & Lossless) | ImagePlumber",
-    "description": "Compress JPG and JPEG photos online with custom quality sliders and instant visual preview. Reduce file size by up to 90% without cloud uploads.",
-    "keywords": "compress jpeg, compress jpg online, reduce jpeg size, compress photo online free, compress jpeg without losing quality, best jpg compressor",
-    "howTo": [
-      {
-        "name": "Add JPEG Photo",
-        "text": "Drag and drop your JPG/JPEG image into the upload box."
-      },
-      {
-        "name": "Set Quality Level",
-        "text": "Slide the quality bar (10% to 100%) to balance file size and visual fidelity."
-      },
-      {
-        "name": "Download Small JPEG",
-        "text": "Download the compressed JPEG directly to your device."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "JPEG Compressor - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
-      "browserRequirements": "Requires HTML5 Canvas support",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      },
-      "featureList": [
-        "Dynamic lossy JPEG compression slider",
-        "Real-time visual comparison split slider",
-        "Up to 90% file size reduction",
-        "Zero server uploads"
-      ]
-    }
-  },
-  "compress-webp": {
-    "title": "Compress WebP Online Free (Next-Gen Optimizer) | ImagePlumber",
-    "description": "Optimize Google WebP images with maximum compression efficiency locally in browser RAM. Free, instant, and 100% private.",
-    "keywords": "compress webp, reduce webp size, webp optimizer, compress webp online, free webp compressor, offline webp optimizer",
-    "howTo": [
-      {
-        "name": "Select WebP File",
-        "text": "Drop your .webp image into the compressor."
-      },
-      {
-        "name": "Adjust Quality",
-        "text": "Choose your desired compression quality level."
-      },
-      {
-        "name": "Save WebP",
-        "text": "Download the lightweight WebP image for fast web performance."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "WebP Compressor - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
-      "browserRequirements": "Requires HTML5 Canvas support",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      },
-      "featureList": [
-        "High efficiency WebP byte compression",
-        "Local browser encoding",
-        "Zero data transmission",
-        "Instant download"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "compress-image-to-100kb": {
-    "title": "Compress Image to 100KB Online Free | ImagePlumber",
-    "description": "Easily reduce image file size under 100KB online for job applications, portals, and fast web upload. 100% private with instant slider adjustment.",
-    "keywords": "compress image to 100kb, reduce photo size to 100kb, compress jpeg to 100kb, compress image below 100kb online, 100kb image compressor",
+    "title": "Compress Image to 100KB Exact Online | ImagePlumber",
+    "description": "Automatically compress JPG, PNG, or WebP photos under 100KB in your browser with exact target-size tuning. 100% private with zero server uploads.",
     "howTo": [
       {
         "name": "Drop Photo",
@@ -1303,7 +861,7 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Compress Image to 100KB - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
@@ -1311,26 +869,23 @@
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Precise target file size estimation",
         "Instant 100KB reduction slider",
         "Side-by-side quality check",
         "100% Client-side privacy"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "compress-image-to-50kb": {
-    "title": "Compress Image to 50KB Online Free | ImagePlumber",
-    "description": "Compress JPG and PNG photos below 50KB for government portals, exams, and visa applications. Fast, free, and completely offline.",
-    "keywords": "compress image to 50kb, reduce image to 50kb, compress photo to 50kb online, 50kb photo converter, compress passport photo 50kb",
+    "title": "Compress Image to 50KB Exact Online | ImagePlumber",
+    "description": "Compress passport photos, forms, and JPG/PNG images to strictly under 50KB locally in your browser. Instant target-size compression with zero uploads.",
     "howTo": [
       {
         "name": "Upload Image",
@@ -1346,7 +901,7 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Compress Image to 50KB - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
@@ -1354,26 +909,23 @@
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Sub-50KB size compression",
         "Real-time byte size counter",
         "Zero cloud uploads",
         "Compatible with all exam/government portals"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "compress-image-to-20kb": {
-    "title": "Compress Image to 20KB Online Free | ImagePlumber",
-    "description": "Compress signature scans and passport photos below 20KB for official application requirements. 100% private in-browser compression.",
-    "keywords": "compress image to 20kb, compress signature to 20kb, reduce photo size to 20kb, 20kb image compressor online, signature resize 20kb",
+    "title": "Compress Image to 20KB Exact Online | ImagePlumber",
+    "description": "Reduce signatures and passport photos to strictly under 20KB for official application portals. Exact target-KB browser compression with zero uploads.",
     "howTo": [
       {
         "name": "Select Signature or Photo",
@@ -1389,7 +941,7 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Compress Image to 20KB - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
@@ -1397,198 +949,23 @@
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Optimized for signature and ID photo compression",
         "Precise sub-20KB compression",
         "100% Offline client-side sandbox",
         "Instant portal compliance"
-      ]
-    }
-  },
-  "remove-white-background": {
-    "title": "Remove White Background Online Free | ImagePlumber",
-    "description": "Isolate logos, graphics, and product photos with local AI. Remove white or solid backgrounds instantly in your browser with zero cloud uploads.",
-    "keywords": "remove white background, remove background from logo, transparent logo maker, erase white background, product photo cutout",
-    "howTo": [
-      {
-        "name": "Upload Logo or Image",
-        "text": "Drop your product photo, signature, or logo with a white background."
-      },
-      {
-        "name": "AI Subject Cutout",
-        "text": "The local neural network extracts the subject with crisp edges."
-      },
-      {
-        "name": "Export Transparent PNG",
-        "text": "Download your high-resolution PNG with a transparent backdrop."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "White Background Remover - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
-      "browserRequirements": "Requires WebAssembly & Web Workers support",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      },
-      "featureList": [
-        "Specialized logo and product cutout",
-        "Local RMBG-1.4 AI neural network",
-        "100% Client-side sandbox execution",
-        "Transparent PNG export"
-      ]
-    }
-  },
-  "transparent-background-maker": {
-    "title": "Transparent Background Maker Free | ImagePlumber",
-    "description": "Create transparent background PNGs from any photo in seconds using local AI. Free, private, and runs entirely in your browser memory.",
-    "keywords": "transparent background maker, make background transparent, png cutout online, background eraser free, create transparent png",
-    "howTo": [
-      {
-        "name": "Select Photo",
-        "text": "Select the photo you want to convert into a transparent PNG."
-      },
-      {
-        "name": "Instant Masking",
-        "text": "The local neural model separates the background from foreground."
-      },
-      {
-        "name": "Download Cutout",
-        "text": "Save the transparent PNG with full resolution."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Transparent Background Maker - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
-      "browserRequirements": "Requires WebAssembly & Web Workers support",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      },
-      "featureList": [
-        "One-click alpha transparency cutout",
-        "Runs on device hardware with WebAssembly",
-        "Zero server uploads",
-        "No watermark on exports"
-      ]
-    }
-  },
-  "bank-statement-to-excel": {
-    "title": "Convert Bank Statement to Excel Free | ImagePlumber",
-    "description": "Extract tabular transactions from PDF bank statements and export to Excel/CSV offline. 100% private financial document parsing with zero cloud uploads.",
-    "keywords": "bank statement to excel, convert bank statement pdf to csv, bank statement converter free, extract transactions from pdf, offline bank statement parser",
-    "howTo": [
-      {
-        "name": "Upload Bank Statement PDF",
-        "text": "Drop your PDF, CSV, or Excel credit card or bank statement."
-      },
-      {
-        "name": "Offline Transaction Audit",
-        "text": "Transactions, debits, credits, and balances are automatically categorized locally."
-      },
-      {
-        "name": "Export Clean Excel / CSV",
-        "text": "Download structured tabular data ready for accounting software or budgeting spreadsheets."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Bank Statement to Excel Converter - ImagePlumber",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
-      "browserRequirements": "Requires WebAssembly & PDF parsing support",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      },
-      "featureList": [
-        "100% Client-side financial document parsing",
-        "Export to CSV and Microsoft Excel (.xlsx)",
-        "Audit trail with debit/credit breakdown",
-        "Zero cloud storage for sensitive financial data"
-      ]
-    }
-  },
-  "sign-pdf-online": {
-    "title": "Sign PDF Online Free (100% Private) | ImagePlumber",
-    "description": "Sign PDF documents online for free with zero cloud uploads. Draw signatures, type names, add dates, and download signed PDFs offline in your browser.",
-    "keywords": "sign pdf online, sign pdf free, electronic signature online, sign document without upload, offline pdf signer, fill and sign pdf free",
-    "howTo": [
-      {
-        "name": "Open PDF Document",
-        "text": "Select any PDF contract, agreement, or form."
-      },
-      {
-        "name": "Create Electronic Signature",
-        "text": "Draw your signature on the digital canvas or type your legal name."
-      },
-      {
-        "name": "Place & Save PDF",
-        "text": "Drag signature to any page, resize as needed, and download the signed PDF locally."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Free Electronic PDF Signer - ImagePlumber",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
-      "browserRequirements": "Requires HTML5 Canvas & WebAssembly support",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      },
-      "featureList": [
-        "Draw, type, or upload custom signatures",
-        "Multi-page PDF document navigation",
-        "100% Offline execution with zero server storage",
-        "Legally compliant electronic signature stamps"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "crop-image": {
-    "title": "Crop Image Online Free (Square, 16:9, Passport) | ImagePlumber",
+    "title": "Crop Image Online Free (1:1, 16:9, Passport) | ImagePlumber",
     "description": "Crop photos online for free with social aspect ratio presets (1:1, 4:5, 16:9, 9:16, 2x2 in). Interactive Rule of Thirds grid and zero cloud uploads.",
-    "keywords": "canva photo cropper alternative, croppola alternative, crop image online, photo cropper free, square image crop, instagram crop 4:5, youtube thumbnail crop, passport photo cropper, crop picture without upload, free image crop tool",
     "howTo": [
       {
         "name": "Upload Image",
@@ -1604,7 +981,7 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Interactive Image Cropper - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
@@ -1612,26 +989,23 @@
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Interactive 8-handle crop box with live dimension indicators",
         "Social presets: Instagram 1:1, 4:5, Stories 9:16, YouTube 16:9",
         "Rule of Thirds and Golden Ratio composition overlay grids",
         "Lossless PNG, JPEG, and WebP export with zero cloud uploads"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "passport-photo-cropper": {
-    "title": "Passport Photo Cropper Online (2x2 in, 51x51 mm) | ImagePlumber",
+    "title": "Passport Photo Cropper (2x2 in, 51x51mm) | ImagePlumber",
     "description": "Crop photos to official 2x2 inch (51x51 mm) US Passport, Visa, and ID dimensions for free in your browser. 100% private with zero server uploads.",
-    "keywords": "passport photo cropper, visa photo crop 2x2, id photo cropper free, 51x51 mm photo crop, official passport photo creator, crop photo for visa online",
     "howTo": [
       {
         "name": "Upload Portrait Photo",
@@ -1647,7 +1021,7 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Passport Photo Cropper - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
@@ -1655,26 +1029,23 @@
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Official 2x2 in / 51x51 mm Passport & Visa ID standard crop",
         "Rule of Thirds grid for head/chin alignment",
         "100% Client-side sandbox execution",
         "High-DPI print-ready photo export"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "rotate-image": {
-    "title": "Rotate & Flip Image Online Free (90°, 180°, Mirror) | ImagePlumber",
+    "title": "Rotate & Flip Image Online Free | ImagePlumber",
     "description": "Rotate images 90, 180, or 270 degrees online for free. Straighten crooked photos and mirror flip horizontally or vertically with zero cloud uploads.",
-    "keywords": "pinetools rotate image alternative, straighten photo horizon online, rotate image online, flip image horizontal, mirror image free, straighten photo online, rotate picture 90 degrees, photo orientation changer, image rotator without upload",
     "howTo": [
       {
         "name": "Select Photo",
@@ -1690,7 +1061,7 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Image Rotator & Straightener - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
@@ -1698,26 +1069,23 @@
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "1-Click 90° and 180° rotation",
         "Horizontal and vertical mirror flipping",
         "Fine-tuned angle straightener slider (-45° to +45°)",
         "Horizon alignment grid overlay"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "add-border-to-image": {
-    "title": "Add Border to Image Online Free (Color, Blur, Padding) | ImagePlumber",
+    "title": "Add Border & Blur Padding to Image Free | ImagePlumber",
     "description": "Add colored borders, frame padding, blurred background letterboxing, and rounded corners to photos online. 100% private in-browser canvas processing.",
-    "keywords": "pinetools add border alternative, photoroom border alternative, add border to image, photo frame online, add white border to photo, instagram photo padding, blur background padding, add shadow to image, rounded corners image",
     "howTo": [
       {
         "name": "Upload Image",
@@ -1733,7 +1101,7 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Canvas Border Expander - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
@@ -1741,26 +1109,23 @@
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Uniform & asymmetrical border padding sliders",
         "Solid color, gradient, and frosted glass blurred backdrops",
         "Corner radius rounding and soft drop shadow engine",
         "100% Client-side processing with zero server uploads"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "photo-filters": {
-    "title": "Photo Filters Online Free (Vintage, Cyberpunk, HDR) | ImagePlumber",
+    "title": "Photo Filters & Duotone Studio Free | ImagePlumber",
     "description": "Apply aesthetic photo filters online for free. Vintage 1977, Cyberpunk Neon, Film Noir B&W, and Golden Hour presets with zero cloud uploads.",
-    "keywords": "vsco online alternative, lightroom presets online free, photo filters online, aesthetic photo filters, vintage image filter, cyberpunk photo effect, film noir black and white, image filter without upload, free photo effects",
     "howTo": [
       {
         "name": "Upload Photo",
@@ -1776,7 +1141,7 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Photo Filter Studio - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
@@ -1784,110 +1149,23 @@
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "12 Curated aesthetic photo filters",
         "Custom 2-color duotone generator",
         "Intensity blend slider (0% to 100%)",
         "100% Client-side GPU-accelerated canvas processing"
-      ]
-    }
-  },
-  "vintage-photo-filter": {
-    "title": "Vintage Photo Filter Online Free (Retro 1970s Film) | ImagePlumber",
-    "description": "Give photos a nostalgic 1970s film and retro Polaroid aesthetic for free in your browser. 100% private with zero server uploads.",
-    "keywords": "vintage photo filter, retro image filter, 1970s film effect, polaroid filter online, nostalgic photo editor, vintage aesthetic photo",
-    "howTo": [
-      {
-        "name": "Select Photo",
-        "text": "Drop your image into the vintage filter editor."
-      },
-      {
-        "name": "Apply Vintage 1977 Tone",
-        "text": "Warm nostalgic tones and faded matte shadows are applied instantly."
-      },
-      {
-        "name": "Export High-Res Image",
-        "text": "Download the vintage photo in lossless PNG, JPEG, or WebP."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Vintage Photo Filter - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
-      "browserRequirements": "Requires HTML5 Canvas support",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      },
-      "featureList": [
-        "Authentic 1970s film emulation",
-        "Warm color temperature & faded blacks",
-        "Zero cloud uploads"
-      ]
-    }
-  },
-  "duotone-generator": {
-    "title": "Duotone Effect Generator Online Free (Two-Tone Filter) | ImagePlumber",
-    "description": "Create Spotify-style two-tone duotone graphics online for free. Custom Shadow and Highlight HEX color pickers with zero cloud uploads.",
-    "keywords": "duotone generator, two tone photo filter, spotify duotone effect, create duotone image, duotone photo maker, two color photo filter",
-    "howTo": [
-      {
-        "name": "Upload Photo",
-        "text": "Select any portrait or landscape image."
-      },
-      {
-        "name": "Pick Shadow & Highlight Colors",
-        "text": "Choose custom colors or select Cyberpunk, Sunset Gold, or Neon Ocean presets."
-      },
-      {
-        "name": "Save Duotone Graphic",
-        "text": "Export the duotone artwork in high resolution."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Duotone Effect Generator - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
-      "browserRequirements": "Requires HTML5 Canvas support",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      },
-      "featureList": [
-        "Linear luminance gradient interpolation",
-        "Custom Shadow and Highlight HEX pickers",
-        "100% In-browser canvas processing"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "invert-colors": {
-    "title": "Invert Image Colors Online Free (Negative Effect) | ImagePlumber",
+    "title": "Invert Image Colors & B&W Converter | ImagePlumber",
     "description": "Invert photo colors to photographic negatives online for free. Toggle individual RGB color channels with zero cloud uploads.",
-    "keywords": "pinetools invert colors alternative, negative photo converter online, invert colors online, invert image colors, photo negative effect, image color inverter free, invert picture colors",
     "howTo": [
       {
         "name": "Upload Photo",
@@ -1903,7 +1181,7 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Color Inverter - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
@@ -1911,69 +1189,23 @@
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "1-Click RGB negative color inversion",
         "Individual channel isolation (Red, Green, Blue)",
         "Sabatier solarization tone-line generator",
         "100% Client-side sandbox execution"
-      ]
-    }
-  },
-  "black-and-white-converter": {
-    "title": "Black and White Image Converter Online Free | ImagePlumber",
-    "description": "Convert photos to high-contrast black & white or smooth grayscale online for free. Otsu auto-thresholding for document binarization.",
-    "keywords": "black and white converter, convert image to black and white, photo to grayscale online, otsu thresholding image, high contrast bw photo, 1 bit monochrome image",
-    "howTo": [
-      {
-        "name": "Upload Image",
-        "text": "Drop any color image or document scan."
-      },
-      {
-        "name": "Select Mode & Threshold",
-        "text": "Choose 1-Bit Binary B&W or Smooth Grayscale and click Auto-Otsu."
-      },
-      {
-        "name": "Download B&W Image",
-        "text": "Save the high-contrast monochrome image instantly."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Black & White Image Converter - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
-      "browserRequirements": "Requires HTML5 Canvas support",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      },
-      "featureList": [
-        "1-Bit Black & White binarization",
-        "Otsu optimal threshold calculation algorithm",
-        "Smooth ITU-R BT.601 grayscale conversion",
-        "Zero server uploads"
-      ]
+      ],
+      "isAccessibleForFree": true
     }
   },
   "adjust-image": {
-    "title": "Adjust Image Brightness, Contrast & Colors Online | ImagePlumber",
+    "title": "Adjust Image Brightness & Contrast Free | ImagePlumber",
     "description": "Fine-tune brightness, contrast, saturation, temperature warmth, and sharpness online for free. 1-Click Auto-Enhance and split before/after comparison.",
-    "keywords": "photopea photo adjust alternative, canva photo adjust alternative, adjust image online, photo brightness contrast tuner, adjust image saturation, photo color grading online, auto enhance photo, sharpen photo online free",
     "howTo": [
       {
         "name": "Upload Image",
@@ -1989,7 +1221,7 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Image Adjuster & Color Tuner - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
@@ -1997,275 +1229,23 @@
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
+        "@id": "https://imageplumber.com/#organization"
       },
       "featureList": [
         "Brightness, Contrast, Saturation, Exposure & Warmth sliders",
         "1-Click Auto-Enhance histogram equalizer",
         "Interactive Before vs After Split View comparison",
         "3x3 Convolution matrix unsharp mask sharpness filter"
-      ]
-    }
-  },
-  "brightness-contrast": {
-    "title": "Adjust Image Brightness & Contrast Online Free | ImagePlumber",
-    "description": "Increase or decrease photo brightness and contrast online for free with real-time preview and 1-click auto-enhancement in your browser.",
-    "keywords": "adjust brightness contrast, change image brightness online, increase photo contrast, image lighting editor, auto contrast photo free",
-    "howTo": [
-      {
-        "name": "Upload Photo",
-        "text": "Drop your photo into the brightness & contrast tuner."
-      },
-      {
-        "name": "Balance Lighting",
-        "text": "Adjust exposure, brightness, and contrast sliders for optimal clarity."
-      },
-      {
-        "name": "Save Enhanced Photo",
-        "text": "Download the balanced image in lossless PNG or JPEG."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Brightness & Contrast Tuner - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
-      "browserRequirements": "Requires HTML5 Canvas support",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      },
-      "featureList": [
-        "Real-time brightness & contrast adjustment sliders",
-        "1-Click Auto-Enhance histogram stretch",
-        "Split Before/After comparison view",
-        "100% Client-side sandbox processing"
-      ]
-    }
-  },
-  "add-text-to-image": {
-    "title": "Add Text to Photo Online Free (Fonts & Outlines) | ImagePlumber",
-    "description": "Overlay custom typography and text on photos online for free. Draggable text, Google Fonts, outline strokes, and zero cloud uploads.",
-    "keywords": "add text to photo online, write text on image free, photo typography editor, text on picture without upload, caption photo online",
-    "howTo": [
-      {
-        "name": "Upload Photo",
-        "text": "Drop your image into the typography editor."
-      },
-      {
-        "name": "Type & Style Text",
-        "text": "Choose font family, size, stroke color, and outline thickness."
-      },
-      {
-        "name": "Export High-Res Image",
-        "text": "Download the image with rendered text in lossless PNG or JPEG."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Add Text to Photo - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
-    }
-  },
-  "caption-generator": {
-    "title": "Photo Caption & Subtitle Generator Online Free | ImagePlumber",
-    "description": "Add high-contrast captions, subtitles, and text boxes to photos online for free with customizable background highlights.",
-    "keywords": "photo caption generator, add subtitles to image, photo text box maker, subtitle overlay image, caption photo online free",
-    "howTo": [
-      {
-        "name": "Upload Image",
-        "text": "Select any photo to add subtitles or captions."
-      },
-      {
-        "name": "Customize Caption Box",
-        "text": "Add highlight box background and adjust padding and opacity."
-      },
-      {
-        "name": "Save Captioned Photo",
-        "text": "Download the captioned photo in high resolution."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Photo Caption Generator - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
-    }
-  },
-  "batch-watermark": {
-    "title": "Batch Watermark Photos Online Free (1-Click ZIP) | ImagePlumber",
-    "description": "Add text or logo watermarks to multiple photos at once online for free. 9-point grid, tiled repeating pattern, and ZIP export with zero cloud uploads.",
-    "keywords": "batch watermark online, watermark multiple photos free, bulk watermark photos, batch logo stamp, watermark images zip download",
-    "howTo": [
-      {
-        "name": "Upload Multiple Photos",
-        "text": "Drag and drop dozens of photos into the batch watermarker."
-      },
-      {
-        "name": "Configure Watermark",
-        "text": "Choose text stamp or transparent logo and pick anchor or tiled pattern."
-      },
-      {
-        "name": "Download All as ZIP",
-        "text": "Process in local RAM and download all watermarked images in a single ZIP."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Batch Watermark Studio - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
-    }
-  },
-  "add-logo-to-photo": {
-    "title": "Add Logo to Photo Online Free (Transparent PNG) | ImagePlumber",
-    "description": "Stamp your business logo or brand icon onto photos online for free with adjustable scale, opacity, and anchor positioning.",
-    "keywords": "add logo to photo online, stamp logo on image free, brand logo watermark, transparent png on photo, watermark with logo online",
-    "howTo": [
-      {
-        "name": "Upload Base Photo & Logo",
-        "text": "Select your background photo and transparent PNG logo."
-      },
-      {
-        "name": "Adjust Scale & Position",
-        "text": "Use the 9-point grid to position the logo and set opacity."
-      },
-      {
-        "name": "Download Branded Photo",
-        "text": "Save the branded image in lossless PNG or JPEG."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Add Logo to Photo - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
-    }
-  },
-  "exif-viewer": {
-    "title": "EXIF Metadata Viewer Online Free (Camera & GPS) | ImagePlumber",
-    "description": "Inspect camera settings, aperture, shutter speed, ISO, focal length, and GPS coordinates online for free with interactive map links.",
-    "keywords": "exif viewer online, inspect photo metadata, view camera settings, read photo gps coordinates, exif tag reader free",
-    "howTo": [
-      {
-        "name": "Upload Photo",
-        "text": "Drop any RAW, JPG, or PNG photo to read its EXIF payload."
-      },
-      {
-        "name": "View Telemetry & Map",
-        "text": "Review camera model, lens, exposure, and click GPS map links."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "EXIF Viewer - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
-    }
-  },
-  "remove-exif-data": {
-    "title": "Remove EXIF Data & GPS from Photos Online Free | ImagePlumber",
-    "description": "Strip geolocation, camera serial numbers, and personal timestamps from single or batch photos online for free in your browser.",
-    "keywords": "remove exif data online, strip photo metadata, erase gps from photo, remove camera data, sanitize image privacy free",
-    "howTo": [
-      {
-        "name": "Upload Photos",
-        "text": "Drop single or batch photos to sanitize."
-      },
-      {
-        "name": "1-Click Clean",
-        "text": "Click Clean & Strip Photo to erase all metadata tags in local RAM."
-      },
-      {
-        "name": "Download Clean Files",
-        "text": "Download sanitized images individually or in a combined ZIP."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Remove EXIF Data - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
+      ],
+      "isAccessibleForFree": true
     }
   },
   "pixel-art-generator": {
-    "title": "Pixel Art Generator & 8-Bit Photo Converter Online Free | ImagePlumber",
+    "title": "Pixel Art Generator & 8-Bit Converter | ImagePlumber",
     "description": "Convert photos into retro 8-bit pixel art with Game Boy, NES, and PICO-8 palettes and Floyd-Steinberg dithering for free online.",
-    "keywords": "pixel art generator, 8 bit photo converter, turn picture into pixel art, gameboy color palette filter, pixelate photo online free",
     "howTo": [
       {
         "name": "Upload Photo",
@@ -2281,7 +1261,7 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Pixel Art Generator - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser)",
@@ -2291,86 +1271,14 @@
         "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
-    }
-  },
-  "8-bit-photo-converter": {
-    "title": "8-Bit Photo Converter Online Free | ImagePlumber",
-    "description": "Transform portraits and landscapes into authentic 8-bit video game graphics with vintage console color quantization.",
-    "keywords": "8 bit photo converter online, retro game sprite maker, nes 8 bit photo filter, 8 bit pixel converter free, retro gaming art tool",
-    "howTo": [
-      {
-        "name": "Upload Image",
-        "text": "Select any image to transform into an 8-bit sprite."
+        "@id": "https://imageplumber.com/#organization"
       },
-      {
-        "name": "Tune Block Size",
-        "text": "Adjust pixel block size for finer or chunkier retro game aesthetics."
-      },
-      {
-        "name": "Download 8-Bit Image",
-        "text": "Save the 8-bit image without cloud upload or watermarks."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "8-Bit Photo Converter - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
-    }
-  },
-  "pixelate-image": {
-    "title": "Pixelate Image Online Free (Blur & Block Effect) | ImagePlumber",
-    "description": "Pixelate photos online for free with custom block size, contrast boost, and optional CRT grid line overlays.",
-    "keywords": "pixelate image online, censor pixelate photo, pixel block effect free, pixelate picture without upload, image pixelator tool",
-    "howTo": [
-      {
-        "name": "Upload Photo",
-        "text": "Drop the photo you wish to pixelate."
-      },
-      {
-        "name": "Set Block Size",
-        "text": "Use the slider to increase pixel block size."
-      },
-      {
-        "name": "Save Pixelated Image",
-        "text": "Download the pixelated image in lossless PNG or WebP."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Pixelate Image - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
+      "isAccessibleForFree": true
     }
   },
   "ascii-art-generator": {
     "title": "ASCII Art Generator & Image to Text Art Free | ImagePlumber",
     "description": "Convert photos into ASCII text art online for free. Matrix phosphor green, full-color ANSI, Unicode blocks, and TXT/PNG export.",
-    "keywords": "ascii art generator online, image to ascii text, picture to text art free, matrix ascii generator, copy ascii art to clipboard",
     "howTo": [
       {
         "name": "Upload Photo",
@@ -2386,7 +1294,7 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "ASCII Art Generator - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser)",
@@ -2396,86 +1304,14 @@
         "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
-    }
-  },
-  "image-to-text-art": {
-    "title": "Image to Text Art Converter Online Free | ImagePlumber",
-    "description": "Convert photos into monospace character art with adjustable resolution and instant Discord/Slack code block formatting.",
-    "keywords": "image to text art converter, photo to character text, text portrait maker online, convert picture to letters free",
-    "howTo": [
-      {
-        "name": "Upload Image",
-        "text": "Drop any photo into the text art generator."
+        "@id": "https://imageplumber.com/#organization"
       },
-      {
-        "name": "Adjust Columns",
-        "text": "Tune column count for compact or high-definition text output."
-      },
-      {
-        "name": "Download Text Art",
-        "text": "Export as .txt file or copy to clipboard."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Image to Text Art - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
-    }
-  },
-  "ansi-art": {
-    "title": "ANSI Art & Full-Color ASCII Generator Online | ImagePlumber",
-    "description": "Generate vibrant full-color ANSI text art and HTML colored character streams with 100% in-browser rendering.",
-    "keywords": "ansi art generator, colored ascii art maker, html ascii art generator, color text art from image, ansi text generator free",
-    "howTo": [
-      {
-        "name": "Upload Image",
-        "text": "Select your graphic to map onto colored ANSI characters."
-      },
-      {
-        "name": "Choose ANSI Mode",
-        "text": "Select Full-Color ANSI to preserve RGB pixel colors across characters."
-      },
-      {
-        "name": "Export Colored Webpage",
-        "text": "Save as standalone HTML web file or rendered PNG image."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "ANSI Art Generator - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
+      "isAccessibleForFree": true
     }
   },
   "glitch-image-generator": {
-    "title": "Glitch Image Generator & CRT VHS Distortion Free | ImagePlumber",
+    "title": "Glitch Art Generator & CRT VHS Effect | ImagePlumber",
     "description": "Create surreal cyberpunk glitch art with RGB channel displacement, datamoshing slice corruption, and CRT scanlines online for free.",
-    "keywords": "glitch image generator, glitch art online free, rgb chromatic aberration tool, datamosh photo effect, vhs glitch photo editor",
     "howTo": [
       {
         "name": "Upload Photo",
@@ -2491,7 +1327,7 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Glitch Image Generator - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser)",
@@ -2501,86 +1337,14 @@
         "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
-    }
-  },
-  "crt-tv-filter": {
-    "title": "CRT TV Filter & Scanlines Online Free | ImagePlumber",
-    "description": "Simulate authentic retro cathode-ray tube television scanlines, phosphor glow, and analog noise on photos for free.",
-    "keywords": "crt tv filter online, retro scanlines generator, cathode ray tube photo effect, retro tv screen filter free, phosphor glow image editor",
-    "howTo": [
-      {
-        "name": "Upload Photo",
-        "text": "Drop your image to apply retro television effects."
+        "@id": "https://imageplumber.com/#organization"
       },
-      {
-        "name": "Set Scanline Density",
-        "text": "Adjust scanline darkness and analog noise level."
-      },
-      {
-        "name": "Export Retro Image",
-        "text": "Download with full CRT scanline overlay."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "CRT TV Filter - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
-    }
-  },
-  "vhs-effect": {
-    "title": "VHS Effect & Retro Tape Glitch Online Free | ImagePlumber",
-    "description": "Apply nostalgic 1980s VHS tape static, chromatic RGB channel split, and magnetic analog tracking distortion to photos.",
-    "keywords": "vhs effect online free, 80s vhs photo filter, retro video tape distortion, analog vhs glitch generator, vintage camcorder filter",
-    "howTo": [
-      {
-        "name": "Upload Photo",
-        "text": "Select your photo for retro VHS grading."
-      },
-      {
-        "name": "Adjust Noise & Tape Shift",
-        "text": "Tune chromatic aberration and static noise."
-      },
-      {
-        "name": "Save VHS Photo",
-        "text": "Download the 80s aesthetic photo in high resolution."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "VHS Effect Generator - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
+      "isAccessibleForFree": true
     }
   },
   "side-by-side-image": {
-    "title": "Side by Side Image & Before/After Photo Combiner Free | ImagePlumber",
+    "title": "Side-by-Side Before/After Photo Maker | ImagePlumber",
     "description": "Combine two photos side by side or vertically with customizable Before/After badges and divider borders online for free.",
-    "keywords": "side by side image combiner, before and after photo maker, combine two photos online free, side by side picture joiner, compare photos side by side",
     "howTo": [
       {
         "name": "Upload Both Images",
@@ -2596,7 +1360,7 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Side by Side Image Combiner - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser)",
@@ -2606,86 +1370,14 @@
         "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
-    }
-  },
-  "before-after-image": {
-    "title": "Before and After Image Combiner Online Free | ImagePlumber",
-    "description": "Create stunning transformation Before & After comparison graphics with custom pill badges and divider gaps.",
-    "keywords": "before and after image combiner, before after photo editor, transformation photo comparison, fitness progress photo combiner free",
-    "howTo": [
-      {
-        "name": "Upload Photos",
-        "text": "Upload Before and After transformation pictures."
+        "@id": "https://imageplumber.com/#organization"
       },
-      {
-        "name": "Add Badges",
-        "text": "Customize text pills, divider borders, and corner rounding."
-      },
-      {
-        "name": "Save Image",
-        "text": "Download the combined before/after photo."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Before and After Image Combiner - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
-    }
-  },
-  "compare-images": {
-    "title": "Compare Two Images Side by Side Online | ImagePlumber",
-    "description": "Put two images side by side to compare differences in quality, grading, and layout in local browser memory.",
-    "keywords": "compare two images online, photo comparison tool free, image difference viewer, side by side picture comparator",
-    "howTo": [
-      {
-        "name": "Upload Two Images",
-        "text": "Select both images to place on the comparison canvas."
-      },
-      {
-        "name": "Align Heights",
-        "text": "Choose dimension matching mode to scale images evenly."
-      },
-      {
-        "name": "Download Comparison",
-        "text": "Save your comparison canvas locally."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Compare Two Images - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
+      "isAccessibleForFree": true
     }
   },
   "instagram-panorama-splitter": {
     "title": "Instagram Panorama Splitter & Swipe Carousel | ImagePlumber",
     "description": "Split panoramic photos into seamless swipeable carousels for Instagram (4:5 Portrait & 1:1 Square) with live simulator and ZIP download.",
-    "keywords": "instagram panorama splitter, seamless swipe carousel maker, split panorama for instagram, instagram carousel photo splitter, panorasplit online free",
     "howTo": [
       {
         "name": "Upload Panorama",
@@ -2701,7 +1393,7 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Instagram Panorama Splitter - ImagePlumber",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All (Web Browser)",
@@ -2711,156 +1403,14 @@
         "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
-    }
-  },
-  "swipe-carousel-maker": {
-    "title": "Swipe Carousel Maker for Instagram & TikTok | ImagePlumber",
-    "description": "Create seamless continuous swipeable carousel posts for Instagram and TikTok feeds with zero gap lines.",
-    "keywords": "swipe carousel maker, instagram swipe post maker, continuous photo carousel, multi slide panorama instagram free",
-    "howTo": [
-      {
-        "name": "Upload Image",
-        "text": "Drop your wide photo into the swipe maker."
+        "@id": "https://imageplumber.com/#organization"
       },
-      {
-        "name": "Preview in Swipe Simulator",
-        "text": "Test the real-time swipe interaction in the simulator."
-      },
-      {
-        "name": "Export Carousel ZIP",
-        "text": "Download all slides ready to upload to Instagram."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Swipe Carousel Maker - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
-    }
-  },
-  "seamless-carousel": {
-    "title": "Seamless Panorama Carousel Splitter Online Free | ImagePlumber",
-    "description": "Slice long panoramic photos into seamless swipe slides for Instagram and LinkedIn with automatic resolution scaling.",
-    "keywords": "seamless carousel splitter, seamless panorama instagram, swipe panorama tool, panoramic image slicer free",
-    "howTo": [
-      {
-        "name": "Upload Panorama",
-        "text": "Drop any wide landscape image."
-      },
-      {
-        "name": "Choose Number of Slices",
-        "text": "Select slice count and tune horizon position."
-      },
-      {
-        "name": "Download All Slices",
-        "text": "Save the ZIP archive with sequential slide names."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Seamless Carousel Splitter - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
-    }
-  },
-  "photo-grid-maker": {
-    "title": "Photo Grid Maker Online Free (Custom Layouts) | ImagePlumber",
-    "description": "Combine multiple photos into customizable grid structures with adjustable spacing, corner radius, and canvas backgrounds.",
-    "keywords": "photo grid maker online, picture grid generator, photo layout creator free, image grid joiner online",
-    "howTo": [
-      {
-        "name": "Add Photos",
-        "text": "Upload 2 to 4 photos to arrange in a grid."
-      },
-      {
-        "name": "Choose Grid Layout",
-        "text": "Select from columns, rows, or 2x2 grid templates."
-      },
-      {
-        "name": "Download Photo Grid",
-        "text": "Save the assembled high-resolution grid PNG."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Photo Grid Maker - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
-    }
-  },
-  "photo-joiner": {
-    "title": "Photo Joiner & Image Combiner Online Free | ImagePlumber",
-    "description": "Join multiple pictures together vertically or horizontally into a single image file with custom border styling.",
-    "keywords": "photo joiner online, combine images into one, join pictures vertically, stitch photos together free",
-    "howTo": [
-      {
-        "name": "Select Images",
-        "text": "Choose photos to stitch together."
-      },
-      {
-        "name": "Configure Spacing",
-        "text": "Adjust border width and corner rounding."
-      },
-      {
-        "name": "Save Joined Image",
-        "text": "Download the joined image in lossless PNG."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Photo Joiner - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
+      "isAccessibleForFree": true
     }
   },
   "redact-image": {
-    "title": "Redact Image Online Free - Blur Faces & Censor Photos | ImagePlumber",
+    "title": "Redact Image — Blur Faces & Censor Free | ImagePlumber",
     "description": "Censor sensitive information, blur faces, and black-out ID numbers on photos online for free with permanent client-side pixel destruction.",
-    "keywords": "redact.photo alternative, canva blur photo alternative, censor photo online, blur faces in photo, blackout sensitive text on document, hide confidential info on screenshot, image censor tool free, redact image online, censor photo free, blur faces online, black out text on image",
     "howTo": [
       {
         "name": "Upload Document or Photo",
@@ -2880,7 +1430,7 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Photo Redactor - ImagePlumber",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "All (Web Browser)",
@@ -2890,121 +1440,14 @@
         "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
-    }
-  },
-  "blur-faces": {
-    "title": "Blur Faces in Photos Online Free | ImagePlumber",
-    "description": "Quickly blur faces, people, and sensitive background details in photos with smooth frosted Gaussian blur.",
-    "keywords": "blur faces online free, face blur tool, blur people in photos, photo privacy blur, anonymize photo free",
-    "howTo": [
-      {
-        "name": "Upload Photo",
-        "text": "Select the photo with faces to blur."
+        "@id": "https://imageplumber.com/#organization"
       },
-      {
-        "name": "Draw Blur Box",
-        "text": "Click and drag over faces to apply frosted blur."
-      },
-      {
-        "name": "Download Photo",
-        "text": "Export your anonymized photo locally."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Face Blur Tool - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
-    }
-  },
-  "pixelate-face": {
-    "title": "Pixelate Faces & Censor Photos Online Free | ImagePlumber",
-    "description": "Apply retro blocky 8-bit mosaic pixelation to conceal faces, license plates, and credit card numbers.",
-    "keywords": "pixelate face online, pixelate image free, censor face with pixels, pixel mosaic censor, hide face pixelate",
-    "howTo": [
-      {
-        "name": "Select Image",
-        "text": "Upload any photo or screenshot."
-      },
-      {
-        "name": "Adjust Block Size",
-        "text": "Choose pixel size and drag over target areas."
-      },
-      {
-        "name": "Save Image",
-        "text": "Download the pixelated photo."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Face Pixelator - ImagePlumber",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
-    }
-  },
-  "censor-photo": {
-    "title": "Censor Photos & Black Out Information Online | ImagePlumber",
-    "description": "Draw solid black censor bars over addresses, passport numbers, and private data with permanent client-side security.",
-    "keywords": "censor photo online, black out text on picture, censor document free, blackout private info image, redact sensitive document",
-    "howTo": [
-      {
-        "name": "Drop Photo",
-        "text": "Upload the picture to censor."
-      },
-      {
-        "name": "Draw Black Bars",
-        "text": "Drag boxes over confidential text."
-      },
-      {
-        "name": "Download File",
-        "text": "Save the sanitized image."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Censor Photo - ImagePlumber",
-      "applicationCategory": "SecurityApplication",
-      "operatingSystem": "All (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
+      "isAccessibleForFree": true
     }
   },
   "image-steganography": {
-    "title": "Image Steganography - Hide Text in Image Online Free | ImagePlumber",
+    "title": "Image Steganography — Hide Text in PNG | ImagePlumber",
     "description": "Hide secret text messages inside images using LSB steganography with optional password encryption. 100% private in-browser encoder and decoder.",
-    "keywords": "stego online tool alternative, openstego alternative, image steganography online, hide text in image, steganography encoder decoder, secret message in photo, lsb steganography tool, hide password in picture",
     "howTo": [
       {
         "name": "Upload Carrier Image",
@@ -3020,7 +1463,7 @@
       }
     ],
     "schema": {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       "name": "Image Steganography - ImagePlumber",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "All (Web Browser)",
@@ -3030,100 +1473,25 @@
         "priceCurrency": "USD"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
-    }
-  },
-  "hide-text-in-image": {
-    "title": "Hide Text in Image Online Free (Steganography) | ImagePlumber",
-    "description": "Invisibly embed secret text notes, recovery seed phrases, and passwords into PNG images with zero visual change.",
-    "keywords": "hide text in image, embed secret message in picture, encode text into image online, hide password in photo free",
-    "howTo": [
-      {
-        "name": "Select Image",
-        "text": "Upload the image to act as a secret carrier."
+        "@id": "https://imageplumber.com/#organization"
       },
-      {
-        "name": "Embed Message",
-        "text": "Type the text and click Hide Message in Photo."
-      },
-      {
-        "name": "Save PNG",
-        "text": "Download the stego image."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Hide Text in Image - ImagePlumber",
-      "applicationCategory": "SecurityApplication",
-      "operatingSystem": "All (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
-    }
-  },
-  "decode-hidden-message": {
-    "title": "Extract & Decode Hidden Message from Image Online | ImagePlumber",
-    "description": "Extract secret text messages hidden in steganographic images with password decryption and 1-click clipboard copy.",
-    "keywords": "decode hidden message from image, extract secret text from photo, steganography decoder online free, read hidden message in image",
-    "howTo": [
-      {
-        "name": "Upload Stego PNG",
-        "text": "Drop the image containing hidden data."
-      },
-      {
-        "name": "Enter Password",
-        "text": "Provide the decryption key if one was set."
-      },
-      {
-        "name": "Read Secret Message",
-        "text": "Instantly reveal and copy the hidden text."
-      }
-    ],
-    "schema": {
-      "@type": "SoftwareApplication",
-      "name": "Steganography Decoder - ImagePlumber",
-      "applicationCategory": "SecurityApplication",
-      "operatingSystem": "All (Web Browser)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "ImagePlumber",
-        "url": "https://imageplumber.com"
-      }
+      "isAccessibleForFree": true
     }
   },
   "about": {
     "title": "About Our Offline Privacy Tools | ImagePlumber",
-    "description": "Learn about ImagePlumber and our absolute privacy commitment. We run 100% client-side web sandbox processing without cloud databases or server uploads.",
-    "keywords": "about imageplumber, offline image tools, client-side web tools, private image processing suite"
+    "description": "Learn about ImagePlumber and our absolute privacy commitment. We run 100% client-side web sandbox processing without cloud databases or server uploads."
   },
   "privacy": {
     "title": "Privacy Policy & Zero-Upload Guarantee | ImagePlumber",
-    "description": "Review the privacy policy for ImagePlumber. Our strict client-side sandbox ensures your files stay on your device and are never transmitted to external servers.",
-    "keywords": "privacy policy, cookie policy, client-side promise, data safety guarantee, local processing privacy"
+    "description": "Review the privacy policy for ImagePlumber. Our strict client-side sandbox ensures your files stay on your device and are never transmitted to external servers."
   },
   "faq": {
     "title": "Frequently Asked Questions (FAQ) | ImagePlumber",
-    "description": "Common questions answered about offline image processing, WebAssembly browser performance, security sandboxing, and format compatibility.",
-    "keywords": "faq, help page, user guides, browser compatibility, local security questions, offline tools faq"
+    "description": "Common questions answered about offline image processing, WebAssembly browser performance, security sandboxing, and format compatibility."
   },
   "contact": {
     "title": "Contact Support & Feedback | ImagePlumber",
-    "description": "Reach out to the ImagePlumber development team for queries, bug reports, feature requests, or collaboration opportunities.",
-    "keywords": "contact support, bug report, feedback form, request feature, contact imageplumber"
+    "description": "Reach out to the ImagePlumber development team for queries, bug reports, feature requests, or collaboration opportunities."
   }
 }

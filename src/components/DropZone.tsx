@@ -1,7 +1,9 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Upload, Image as ImageIcon } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { popPendingTransferFile } from '../utils/sharedImageTransfer';
+import { GUIDE_UI_COPY, parseRouteLocale } from '../utils/localeLoader';
 
 interface DropZoneProps {
   onFilesSelected: (files: File[]) => void;
@@ -28,6 +30,9 @@ export const DropZone: React.FC<DropZoneProps> = ({
 }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const instanceIdRef = useRef(`dz-${Math.random().toString(36).slice(2, 9)}`);
+  const location = useLocation();
+  const { locale } = parseRouteLocale(location.pathname);
+  const dzCopy = GUIDE_UI_COPY[locale] || GUIDE_UI_COPY.en;
   const [isDragActive, setIsDragActive] = useState(false);
   const [justDropped, setJustDropped] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -224,10 +229,10 @@ export const DropZone: React.FC<DropZoneProps> = ({
         {/* Text */}
         <div className="flex flex-col gap-1 max-w-sm">
           <span className={`font-extrabold text-base md:text-lg tracking-tight transition-colors ${isDragActive ? 'text-indigo-700 dark:text-indigo-400' : 'text-slate-900 dark:text-slate-100'}`}>
-            {isDragActive ? 'Release to open in studio' : title}
+            {isDragActive ? dzCopy.dropRelease : (locale === 'en' ? title : dzCopy.dropCta)}
           </span>
           <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-            Drag & drop files here, paste (<kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-slate-600 dark:text-slate-300">Ctrl+V</kbd>), or click to browse
+            {dzCopy.dropHint}
           </span>
         </div>
 
@@ -242,13 +247,13 @@ export const DropZone: React.FC<DropZoneProps> = ({
             className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-md shadow-indigo-600/20 active:scale-95 transition-all flex items-center gap-2 cursor-pointer uppercase tracking-wider"
           >
             <Upload className="w-3.5 h-3.5" />
-            <span>Select Local Image</span>
+            <span>{locale === 'en' ? 'Select Local Image' : dzCopy.dropCta}</span>
           </button>
         </div>
 
         {/* Subtitle Pill */}
         <span className="text-[10px] md:text-[11px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-100/80 dark:bg-slate-800/80 px-3 py-1 rounded-full border border-slate-200/60 dark:border-slate-700">
-          {subtitle} • 100% In-RAM Local
+          {locale === 'en' ? `${subtitle} • ${dzCopy.localRamTag}` : dzCopy.localRamTag}
         </span>
       </div>
 

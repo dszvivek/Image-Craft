@@ -94,7 +94,12 @@ interface SignaturePlacement {
   imageSrc: string; // base64 PNG data
 }
 
-export const PdfSigner: React.FC = () => {
+interface PdfSignerProps {
+  pageTitle?: string;
+  pageSubtitle?: string;
+}
+
+export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle }) => {
   // PDF state
   const [pdfFile, setPdfFile] = useState<File | null>(null);
   const [pdfBytes, setPdfBytes] = useState<ArrayBuffer | null>(null);
@@ -674,8 +679,8 @@ export const PdfSigner: React.FC = () => {
           <span className="text-xs font-bold text-indigo-650 uppercase tracking-widest px-2.5 py-1 bg-indigo-50 border border-indigo-100 rounded-full shadow-sm">
             PDF Tool
           </span>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mt-3 mb-2">Electronic PDF Signer</h1>
-          <p className="text-sm text-slate-500">Electronically sign PDFs offline in your browser. Draw, type, or upload custom signatures.</p>
+          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mt-3 mb-2">{pageTitle || 'Electronic PDF Signer'}</h1>
+          <p className="text-sm text-slate-500">{pageSubtitle || 'Electronically sign PDFs offline in your browser. Draw, type, or upload custom signatures.'}</p>
         </div>
 
         {/* Error Alert */}

@@ -2,216 +2,97 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- Favicons & App Manifest -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="ImagePlumber" />
-    
-    <!-- Preconnect & DNS-Prefetch for Speed (Core Web Vitals) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
-
-    <title>ImagePlumber - Free Privacy-First Local Image Tools Suite</title>
-    <meta name="title" content="ImagePlumber - Free Privacy-First Local Image Tools Suite" />
-
-    <!-- Core SEO -->
-    <meta name="description" content="100% free privacy-first image and document tools suite in your browser. Compress photos, remove BG with AI, extract OCR text, sign PDFs with zero cloud uploads." />
-    <meta name="keywords" content="image compressor, background remover, AI background removal, OCR text extractor, image to text, Instagram grid splitter, photo collage maker, color palette extractor, batch image converter, EXIF metadata stripper, watermark overlay, aspect ratio resizer, meme generator, SVG vectorizer, photo mosaic generator, pdf signer, bank statement analyzer, free image tools, offline image editor, privacy image tools, browser image editor, no upload image tool" />
-    <meta name="author" content="ImagePlumber" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#6366f1" />
+
+    <!-- Core SEO Metadata -->
+    <title>ImagePlumber — Free Private Browser Image &amp; PDF Tools</title>
+    <meta name="description" content="Free privacy-first image and PDF tools that run 100% locally in your browser. Compress photos, remove backgrounds with AI, OCR text, and sign PDFs offline." />
+    <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://imageplumber.com/" />
     <link rel="alternate" hreflang="x-default" href="https://imageplumber.com/" />
     <link rel="alternate" hreflang="en" href="https://imageplumber.com/" />
 
-    <!-- Open Graph (Facebook, LinkedIn, WhatsApp) - Static Fallback -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ImagePlumber" />
-    <meta property="og:title" content="ImagePlumber - Free Privacy-First Local Image Tools Suite" />
-    <meta property="og:description" content="100% free privacy-first image and document tools suite in your browser. Compress photos, remove BG with AI, extract OCR text, sign PDFs with zero cloud uploads." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="ImagePlumber — Free Private Browser Image &amp; PDF Tools" />
+    <meta property="og:description" content="Free privacy-first image and PDF tools that run 100% locally in your browser. Compress photos, remove backgrounds with AI, OCR text, and sign PDFs offline." />
     <meta property="og:url" content="https://imageplumber.com/" />
     <meta property="og:image" content="https://imageplumber.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="ImagePlumber - Free Privacy-First Local Image Tools" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:image:alt" content="ImagePlumber — Free Privacy-First Browser Image &amp; PDF Tools" />
 
-    <!-- Twitter / X Card - Static Fallback -->
+    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="ImagePlumber - Free Privacy-First Local Image Tools Suite" />
-    <meta name="twitter:description" content="100% free privacy-first image and document tools suite in your browser. Compress photos, remove BG with AI, extract OCR text, sign PDFs with zero cloud uploads." />
+    <meta name="twitter:title" content="ImagePlumber — Free Private Browser Image &amp; PDF Tools" />
+    <meta name="twitter:description" content="Free privacy-first image and PDF tools that run 100% locally in your browser. Compress photos, remove backgrounds with AI, OCR text, and sign PDFs offline." />
     <meta name="twitter:image" content="https://imageplumber.com/og-image.png" />
-    <meta name="twitter:image:alt" content="ImagePlumber - Free Privacy-First Local Image Tools" />
-    <meta property="twitter:url" content="https://imageplumber.com/" />
+    <meta name="twitter:image:alt" content="ImagePlumber — Free Privacy-First Browser Image &amp; PDF Tools" />
 
-    <!-- JSON-LD Structured Data: Organization schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "ImagePlumber",
-      "alternateName": ["Image Plumber", "ImagePlumber Tools"],
-      "url": "https://imageplumber.com",
-      "logo": "https://imageplumber.com/og-image.png",
-      "description": "Privacy-first suite of free client-side image and document processing tools."
-    }
-    </script>
-
-    <!-- JSON-LD Structured Data: WebSite schema (enables Google Sitelinks searchbox) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "ImagePlumber",
-      "alternateName": ["Image Plumber", "ImagePlumber Tools", "ImagePlumber Online"],
-      "url": "https://imageplumber.com",
-      "description": "A free, privacy-first suite of 17 browser-based tools and utilities. Compress, convert, edit, sign, and process files 100% offline without any cloud uploads.",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-          "@type": "EntryPoint",
-          "urlTemplate": "https://imageplumber.com/?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
-      }
-    }
-    </script>
-
-    <!-- JSON-LD Structured Data: SiteNavigationElement (enables Google Multi-Row Sitelinks) -->
-    <script type="application/ld+json">
+    <!-- Global Organization & WebSite Structured Data (@graph) -->
+    <script type="application/ld+json" id="site-jsonld">
     {
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "SiteNavigationElement",
-          "name": "Image Compressor",
-          "description": "Compress JPEG, PNG, and WebP images locally without quality loss.",
-          "url": "https://imageplumber.com/image-compressor"
+          "@type": "Organization",
+          "@id": "https://imageplumber.com/#organization",
+          "name": "ImagePlumber",
+          "url": "https://imageplumber.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://imageplumber.com/android-chrome-512x512.png",
+            "width": 512,
+            "height": 512
+          },
+          "description": "Privacy-first suite of free client-side image and document processing tools running 100% in the browser."
         },
         {
-          "@type": "SiteNavigationElement",
-          "name": "AI Background Remover",
-          "description": "Remove image backgrounds in seconds with local AI neural network.",
-          "url": "https://imageplumber.com/background-remover"
-        },
-        {
-          "@type": "SiteNavigationElement",
-          "name": "Batch Image Converter",
-          "description": "Convert format sets and compile multiple photos into PDF documents.",
-          "url": "https://imageplumber.com/batch-converter"
-        },
-        {
-          "@type": "SiteNavigationElement",
-          "name": "Electronic PDF Signer",
-          "description": "Draw, type, or upload signatures and place them on PDF pages offline.",
-          "url": "https://imageplumber.com/sign-pdf"
-        },
-        {
-          "@type": "SiteNavigationElement",
-          "name": "OCR Text Extractor",
-          "description": "Scan and extract printed text from images locally in your browser.",
-          "url": "https://imageplumber.com/ocr-text-extractor"
-        },
-        {
-          "@type": "SiteNavigationElement",
-          "name": "SVG Vectorizer",
-          "description": "Trace raster PNG/JPEG logos into clean vector SVGs.",
-          "url": "https://imageplumber.com/svg-vectorizer"
-        },
-        {
-          "@type": "SiteNavigationElement",
-          "name": "Bank Statement Analyzer",
-          "description": "Parse PDF bank statements and export transactions to Excel/CSV offline.",
-          "url": "https://imageplumber.com/bank-statement-analyzer"
+          "@type": "WebSite",
+          "@id": "https://imageplumber.com/#website",
+          "name": "ImagePlumber",
+          "url": "https://imageplumber.com/",
+          "publisher": {
+            "@id": "https://imageplumber.com/#organization"
+          },
+          "inLanguage": ["en", "es", "pt", "hi", "fr", "de"],
+          "description": "Free privacy-first suite of 30 browser-based image and PDF tools. Compress, convert, edit, redact, OCR, and sign files 100% locally with zero cloud uploads."
         }
       ]
     }
     </script>
- 
-    <!-- JSON-LD Structured Data: SoftwareApplication schema (enables app-style rich results) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "ImagePlumber",
-      "url": "https://imageplumber.com",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
-      "browserRequirements": "Requires WebAssembly & HTML5 Canvas support",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
-      },
-      "description": "ImagePlumber is a free, privacy-first image and document processing suite with 28 browser-based tools: image compressor, AI background remover, OCR text extractor, electronic PDF signer, batch converter, SVG vectorizer, PDF bank statement analyzer, image cropper, image rotator, border expander, photo filters, color inverter, image adjuster, pixel art generator, ASCII art generator, glitch art studio, side-by-side compare, Instagram panorama splitter, collage maker, Instagram grid splitter, watermark overlay, metadata stripper, meme generator, aspect ratio resizer, photo mosaic generator, shape art generator, image steganography, and image redactor.",
-      "featureList": [
-        "Image Compressor - JPEG, PNG, WebP size reduction",
-        "AI Background Remover - Local neural network cutout",
-        "OCR Text Extractor - Multi-language scan to text",
-        "Electronic PDF Signer - Offline document signing",
-        "Batch Image to PDF & Format Converter - WebP, PNG, JPEG, PDF",
-        "SVG Vectorizer - Raster to vector conversion",
-        "PDF Bank Statement Analyzer - Audit & export to CSV/Excel",
-        "Image Cropper - Freeform, square, and passport photo cropping",
-        "Image Rotator - Free 90-degree rotate and flip tool",
-        "Border Expander - Add solid or blurred background borders",
-        "Photo Filters - Vintage, cinematic, and duotone photo filters",
-        "Color Inverter - Negative invert and high-contrast B&W",
-        "Image Adjuster - Fine-tune brightness, contrast, and saturation",
-        "Pixel Art Generator - Retro 8-bit dithering converter",
-        "ASCII Art Generator - Color ANSI and Matrix text art",
-        "Glitch Art Studio - RGB aberration and VHS effects",
-        "Side-by-Side Compare - Before and after split comparison",
-        "Instagram Panorama Splitter - Seamless swipe carousel maker",
-        "Photo Collage Maker - Custom photo grid layout templates",
-        "Instagram Grid Splitter - 3x3, 4x4, 5x5 feed tile grids",
-        "Watermark Overlay - Text and logo copyright stamps",
-        "EXIF Metadata Stripper - GPS and camera data removal",
-        "Meme Generator - Draggable captions and memes",
-        "Aspect Ratio Resizer - Social media presets with smart blur",
-        "Photo Mosaic Generator - Tile-based image reconstruction",
-        "AI Shape Art Generator - Computational particle portraits",
-        "Image Steganography - Hide secret messages inside images",
-        "Image Redactor - Blur and censor faces or sensitive data"
-      ],
-      "screenshot": "https://imageplumber.com/og-image.png",
-      "softwareVersion": "1.0",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "ratingCount": "2840",
-        "bestRating": "5",
-        "worstRating": "1"
-      }
-    }
-    </script>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Fonts (single preconnect pair + font-display: swap) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
 
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7616117566033055" crossorigin="anonymous"></script>
 
-    <!-- Google Analytics (GA4) -->
+    <!-- Google Analytics (GA4) — SPA page_view is fired once per route after title updates in SEO.tsx -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-6922TMENZW"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-6922TMENZW');
+      gtag('config', 'G-6922TMENZW', { send_page_view: false });
     </script>
   </head>
   <body class="antialiased">

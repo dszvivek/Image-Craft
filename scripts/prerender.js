@@ -1,43 +1,65 @@
 import fs from 'fs';
 import path from 'path';
 
-// Define the root of our dist folder
 const distDir = path.resolve('dist');
 const sourceTemplatePath = path.resolve('index.html');
 const distIndexPath = path.join(distDir, 'index.html');
 
 if (!fs.existsSync(distIndexPath)) {
-  console.error(`Error: Could not find build template at ${distIndexPath}. Ensure 'npm run build' completes first.`);
+  console.error(`Error: Could not find build template at ${distIndexPath}. Ensure Vite build completes first.`);
   process.exit(1);
 }
 
-// Extract Vite production assets from the initial build output
+// Extract Vite fingerprinted production assets from built dist/index.html
 const distIndexRaw = fs.readFileSync(distIndexPath, 'utf8');
 const viteAssetTags = (distIndexRaw.match(/<(script|link)[^>]*(assets|modulepreload)[^>]*>(<\/script>)?/g) || []).join('\n    ');
 
-// Construct pristine base template from the source index.html
+// Compact stylesheet for pre-rendered static content (replaces ~80KB of repeated inline styles)
+const prerenderCss = `<style id="prerender-style">
+      .static-seo-content{padding:2rem 1.25rem;max-width:1040px;margin:0 auto;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#334155;line-height:1.6}
+      .static-seo-content h1,.static-seo-content h2,.static-seo-content h3{font-family:'Outfit',sans-serif;color:#0f172a;letter-spacing:-.02em}
+      .static-seo-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding-bottom:1rem;margin-bottom:2rem;border-bottom:1px solid #e2e8f0}
+      .static-seo-brand{font-size:1.25rem;font-weight:800;color:#0f172a;text-decoration:none}
+      .static-seo-brand span{color:#6366f1}
+      .static-seo-badge{font-size:.75rem;font-weight:700;color:#059669;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:9999px;padding:.25rem .75rem}
+      .static-seo-nav{display:flex;flex-wrap:wrap;gap:1.25rem;font-size:.875rem;font-weight:600;width:100%}
+      .static-seo-nav a{color:#475569;text-decoration:none}
+      .static-seo-hero{margin:0 auto 2.5rem;max-width:820px}
+      .static-seo-hero h1{font-size:2.25rem;font-weight:900;line-height:1.2;margin:0 0 .85rem}
+      .static-seo-hero p{font-size:1.05rem;color:#475569;margin:0}
+      .static-seo-lead{margin-top:1.1rem;padding:.9rem 1.15rem;background:#f8fafc;border-left:4px solid #6366f1;border-radius:0 .5rem .5rem 0;font-size:.92rem}
+      .static-seo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.1rem;list-style:none;padding:0;margin:0}
+      .static-seo-card{border:1px solid #e2e8f0;border-radius:.85rem;padding:1.15rem;background:#fff}
+      .static-seo-card h3{margin:0 0 .4rem;font-size:1.02rem;font-weight:700}
+      .static-seo-card h3 a{color:#4f46e5;text-decoration:none}
+      .static-seo-card p{margin:0;font-size:.85rem;color:#475569}
+      .static-seo-sec{margin-top:2.25rem}
+      .static-seo-sec h2{font-size:1.35rem;font-weight:800;margin:0 0 1rem}
+      .static-seo-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:.85rem;padding:1.25rem}
+      .static-seo-faq{border-bottom:1px solid #f1f5f9;padding-bottom:1rem;margin-bottom:1rem}
+      .static-seo-faq h3{font-size:1rem;font-weight:700;margin:0 0 .35rem}
+      .static-seo-faq p{margin:0;font-size:.9rem;color:#475569}
+      .static-seo-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.75rem;list-style:none;padding:0;margin:0}
+      .static-seo-links a{color:#4f46e5;text-decoration:none;font-weight:600;font-size:.875rem}
+      .static-seo-footer{margin-top:3.5rem;padding-top:1.75rem;border-top:1px solid #e2e8f0;text-align:center;font-size:.825rem;color:#64748b}
+    </style>`;
+
+// Construct pristine base template from source index.html
 let sourceTemplate = fs.readFileSync(sourceTemplatePath, 'utf8');
-// Remove development script tag and inject fingerprinted production assets before </head>
 sourceTemplate = sourceTemplate.replace(/<script type="module" src="\/src\/main\.tsx"><\/script>/, '');
-sourceTemplate = sourceTemplate.replace('</head>', `  ${viteAssetTags}\n  </head>`);
+sourceTemplate = sourceTemplate.replace('</head>', `    ${prerenderCss}\n    ${viteAssetTags}\n  </head>`);
 const cleanBaseTemplate = sourceTemplate;
 
 // Load central metadata database
 const metadataPath = path.resolve('src/routes/metadata.json');
-if (!fs.existsSync(metadataPath)) {
-  console.error(`Error: Could not find metadata.json at ${metadataPath}.`);
-  process.exit(1);
-}
 const routesConfig = JSON.parse(fs.readFileSync(metadataPath, 'utf8'));
 
-console.log('Generating pre-rendered static meta index pages with semantic HTML bodies...');
-
-// Base URL of the site
 const siteUrl = 'https://imageplumber.com';
 
-const languages = [
+export const LANGUAGES = [
   {
     code: 'es',
+    ogLocale: 'es_ES',
     name: 'Spanish',
     file: 'src/locales/es.json',
     toEn: {
@@ -105,6 +127,7 @@ const languages = [
   },
   {
     code: 'pt',
+    ogLocale: 'pt_BR',
     name: 'Portuguese',
     file: 'src/locales/pt.json',
     toEn: {
@@ -172,6 +195,7 @@ const languages = [
   },
   {
     code: 'hi',
+    ogLocale: 'hi_IN',
     name: 'Hindi',
     file: 'src/locales/hi.json',
     toEn: {
@@ -239,6 +263,7 @@ const languages = [
   },
   {
     code: 'fr',
+    ogLocale: 'fr_FR',
     name: 'French',
     file: 'src/locales/fr.json',
     toEn: {
@@ -306,6 +331,7 @@ const languages = [
   },
   {
     code: 'de',
+    ogLocale: 'de_DE',
     name: 'German',
     file: 'src/locales/de.json',
     toEn: {
@@ -379,6 +405,9 @@ const filesMap = {
   'batch-converter': 'src/pages/BatchConverter.tsx',
   'collage-maker': 'src/pages/CollageMaker.tsx',
   'image-compressor': 'src/pages/Compressor.tsx',
+  'compress-image-to-100kb': 'src/pages/Compressor.tsx',
+  'compress-image-to-50kb': 'src/pages/Compressor.tsx',
+  'compress-image-to-20kb': 'src/pages/Compressor.tsx',
   'instagram-grid-splitter': 'src/pages/GridSplitter.tsx',
   'meme-generator': 'src/pages/MemeGenerator.tsx',
   'metadata-stripper': 'src/pages/MetadataStripper.tsx',
@@ -395,162 +424,116 @@ const filesMap = {
   'jpg-to-png': 'src/pages/BatchConverter.tsx',
   'webp-to-jpg': 'src/pages/BatchConverter.tsx',
   'webp-to-png': 'src/pages/BatchConverter.tsx',
-  'heic-to-jpg': 'src/pages/BatchConverter.tsx',
-  'svg-to-png': 'src/pages/BatchConverter.tsx',
-  'png-to-svg': 'src/pages/SvgVectorizer.tsx',
-  'compress-png': 'src/pages/Compressor.tsx',
-  'compress-jpeg': 'src/pages/Compressor.tsx',
-  'compress-webp': 'src/pages/Compressor.tsx',
-  'compress-image-to-100kb': 'src/pages/Compressor.tsx',
-  'compress-image-to-50kb': 'src/pages/Compressor.tsx',
-  'compress-image-to-20kb': 'src/pages/Compressor.tsx',
-  'remove-white-background': 'src/pages/BackgroundRemover.tsx',
-  'transparent-background-maker': 'src/pages/BackgroundRemover.tsx',
-  'bank-statement-to-excel': 'src/pages/StatementAnalyzer.tsx',
-  'sign-pdf-online': 'src/pages/PdfSigner.tsx',
   'crop-image': 'src/pages/ImageCropper.tsx',
   'passport-photo-cropper': 'src/pages/ImageCropper.tsx',
   'rotate-image': 'src/pages/ImageRotator.tsx',
   'add-border-to-image': 'src/pages/BorderExpander.tsx',
   'photo-filters': 'src/pages/PhotoFilterStudio.tsx',
-  'vintage-photo-filter': 'src/pages/PhotoFilterStudio.tsx',
-  'duotone-generator': 'src/pages/PhotoFilterStudio.tsx',
   'invert-colors': 'src/pages/ColorInverter.tsx',
-  'black-and-white-converter': 'src/pages/ColorInverter.tsx',
   'adjust-image': 'src/pages/ImageAdjuster.tsx',
-  'brightness-contrast': 'src/pages/ImageAdjuster.tsx',
-  'add-text-to-image': 'src/pages/MemeGenerator.tsx',
-  'caption-generator': 'src/pages/MemeGenerator.tsx',
-  'batch-watermark': 'src/pages/WatermarkOverlay.tsx',
-  'add-logo-to-photo': 'src/pages/WatermarkOverlay.tsx',
-  'exif-viewer': 'src/pages/MetadataStripper.tsx',
-  'remove-exif-data': 'src/pages/MetadataStripper.tsx',
   'pixel-art-generator': 'src/pages/PixelArtGenerator.tsx',
-  '8-bit-photo-converter': 'src/pages/PixelArtGenerator.tsx',
-  'pixelate-image': 'src/pages/PixelArtGenerator.tsx',
   'ascii-art-generator': 'src/pages/AsciiArtGenerator.tsx',
-  'image-to-text-art': 'src/pages/AsciiArtGenerator.tsx',
-  'ansi-art': 'src/pages/AsciiArtGenerator.tsx',
   'glitch-image-generator': 'src/pages/GlitchArtStudio.tsx',
-  'crt-tv-filter': 'src/pages/GlitchArtStudio.tsx',
-  'vhs-effect': 'src/pages/GlitchArtStudio.tsx',
   'side-by-side-image': 'src/pages/SideBySideCompare.tsx',
-  'before-after-image': 'src/pages/SideBySideCompare.tsx',
-  'compare-images': 'src/pages/SideBySideCompare.tsx',
   'instagram-panorama-splitter': 'src/pages/InstagramPanoramaSplitter.tsx',
-  'swipe-carousel-maker': 'src/pages/InstagramPanoramaSplitter.tsx',
-  'seamless-carousel': 'src/pages/InstagramPanoramaSplitter.tsx',
-  'photo-grid-maker': 'src/pages/CollageMaker.tsx',
-  'photo-joiner': 'src/pages/CollageMaker.tsx',
   'redact-image': 'src/pages/ImageRedactor.tsx',
-  'blur-faces': 'src/pages/ImageRedactor.tsx',
-  'pixelate-face': 'src/pages/ImageRedactor.tsx',
-  'censor-photo': 'src/pages/ImageRedactor.tsx',
-  'image-steganography': 'src/pages/ImageSteganography.tsx',
-  'hide-text-in-image': 'src/pages/ImageSteganography.tsx',
-  'decode-hidden-message': 'src/pages/ImageSteganography.tsx'
+  'image-steganography': 'src/pages/ImageSteganography.tsx'
 };
 
 const i18nHeadings = {
   en: {
-    badge: '🔒 100% Client-Side Privacy',
+    badge: '100% Client-Side Privacy',
     home: 'Home',
     about: 'About Us',
     faq: 'Help FAQ',
     privacy: 'Privacy Policy',
     contact: 'Contact Us',
-    launchTool: 'Launch Tool',
-    howItWorks: 'How It Works: Easy Step-by-Step Guide',
-    keyFeatures: 'Key Features & Processing Details',
-    faqTitle: 'Frequently Asked Questions (FAQ)',
-    otherTools: 'Try Our Other Free Local Tools',
-    footerRights: 'All rights reserved. Your privacy is our top priority.',
-    footerDesc: 'All files are processed locally inside your web browser sandbox via WebAssembly, canvas elements, and client-side models. We do not transfer, store, or view any of your images or sensitive documents.'
+    howItWorks: 'How It Works: Step-by-Step Guide',
+    keyFeatures: 'Key Features & Privacy',
+    faqTitle: 'Frequently Asked Questions',
+    otherTools: 'Related Free Browser Tools',
+    footerRights: 'All rights reserved. Your files stay on your device.',
+    footerDesc: 'All files are processed locally inside your browser using WebAssembly and HTML5 Canvas with zero cloud uploads.'
   },
   es: {
-    badge: '🔒 100% en el Navegador • Sin Subidas',
+    badge: '100% en el Navegador • Sin Subidas',
     home: 'Inicio',
     about: 'Sobre Nosotros',
     faq: 'Preguntas Frecuentes',
     privacy: 'Privacidad',
     contact: 'Contacto',
-    launchTool: 'Lanzar Herramienta',
     howItWorks: 'Cómo Funciona: Guía Paso a Paso',
     keyFeatures: 'Características Principales y Seguridad',
-    faqTitle: 'Preguntas Frecuentes (FAQ)',
-    otherTools: 'Explora Nuestras Otras Herramientas Privadas',
-    footerRights: 'Todos los derechos reservados. Tu privacidad es nuestra máxima prioridad.',
-    footerDesc: 'Todos los archivos se procesan 100% localmente en la memoria de tu navegador mediante WebAssembly y JavaScript. Tus datos nunca se suben ni se almacenan en servidores.'
+    faqTitle: 'Preguntas Frecuentes',
+    otherTools: 'Otras Herramientas Gratuitas',
+    footerRights: 'Todos los derechos reservados.',
+    footerDesc: 'Todos los archivos se procesan 100% localmente en tu navegador mediante WebAssembly y Canvas sin subir datos a servidores.'
   },
   pt: {
-    badge: '🔒 100% Local • Sem Uploads',
+    badge: '100% Local • Sem Uploads',
     home: 'Início',
     about: 'Sobre Nós',
     faq: 'Ajuda e FAQ',
     privacy: 'Privacidade',
     contact: 'Contato',
-    launchTool: 'Iniciar Ferramenta',
     howItWorks: 'Como Funciona: Guia Passo a Passo',
     keyFeatures: 'Recursos Principais e Segurança',
-    faqTitle: 'Perguntas Frequentes (FAQ)',
-    otherTools: 'Conheça Nossas Outras Ferramentas Gratuitas',
-    footerRights: 'Todos os direitos reservados. Sua privacidade é nossa prioridade.',
-    footerDesc: 'Todos os arquivos são processados diretamente na memória do seu navegador através de WebAssembly. Nenhum dado é transferido ou armazenado em servidores externos.'
+    faqTitle: 'Perguntas Frequentes',
+    otherTools: 'Outras Ferramentas Gratuitas',
+    footerRights: 'Todos os direitos reservados.',
+    footerDesc: 'Todos os arquivos são processados diretamente na memória do seu navegador via WebAssembly sem uploads externos.'
   },
   hi: {
-    badge: '🔒 100% सुरक्षित • ज़ीरो सर्वर अपलोड',
+    badge: '100% सुरक्षित • ज़ीरो सर्वर अपलोड',
     home: 'होम',
     about: 'हमारे बारे में',
     faq: 'मदद व सवाल',
     privacy: 'प्राइवेसी पॉलिसी',
     contact: 'संपर्क करें',
-    launchTool: 'टूल शुरू करें',
     howItWorks: 'कैसे इस्तेमाल करें: आसान गाइड',
     keyFeatures: 'प्रमुख विशेषताएं और सुरक्षा',
     faqTitle: 'अक्सर पूछे जाने वाले सवाल (FAQ)',
     otherTools: 'अन्य फ्री व प्राइवेट टूल्स देखें',
-    footerRights: 'सर्वाधिकार सुरक्षित। आपकी प्राइवेसी हमारी पहली प्राथमिकता है।',
-    footerDesc: 'सभी फाइलें आपके डिवाइस के वेब ब्राउज़र में WebAssembly और लोकल मेमोरी द्वारा प्रोसेस होती हैं। हम आपका कोई भी डेटा या फोटो सर्वर पर कभी अपलोड नहीं करते।'
+    footerRights: 'सर्वाधिकार सुरक्षित।',
+    footerDesc: 'सभी फाइलें आपके ब्राउज़र में WebAssembly और लोकल मेमोरी द्वारा प्रोसेस होती हैं — कोई सर्वर अपलोड नहीं।'
   },
   fr: {
-    badge: '🔒 100% dans le Navigateur • Zéro Upload',
+    badge: '100% dans le Navigateur • Zéro Upload',
     home: 'Accueil',
     about: 'À Propos',
     faq: 'Aide & FAQ',
     privacy: 'Confidentialité',
     contact: 'Contact',
-    launchTool: 'Lancer l\'Outil',
-    howItWorks: 'Mode d\'Emploi : Guide Étape par Étape',
-    keyFeatures: 'Fonctionnalités Clés et Traitement',
-    faqTitle: 'Foire Aux Questions (FAQ)',
-    otherTools: 'Découvrez Nos Autres Outils Gratuits',
-    footerRights: 'Tous droits réservés. Votre confidentialité est notre priorité absolue.',
-    footerDesc: 'Tous vos fichiers sont traités localement dans le bac à sable de votre navigateur via WebAssembly. Nous ne stockons ni ne transférons aucun document.'
+    howItWorks: 'Mode d’Emploi : Guide Étape par Étape',
+    keyFeatures: 'Fonctionnalités Clés et Confidentialité',
+    faqTitle: 'Foire Aux Questions',
+    otherTools: 'Autres Outils Gratuits',
+    footerRights: 'Tous droits réservés.',
+    footerDesc: 'Tous vos fichiers sont traités localement dans votre navigateur via WebAssembly sans aucun transfert vers un serveur.'
   },
   de: {
-    badge: '🔒 100% im Browser • Keine Server-Uploads',
+    badge: '100% im Browser • Keine Server-Uploads',
     home: 'Startseite',
     about: 'Über Uns',
     faq: 'Hilfe & FAQ',
     privacy: 'Datenschutz',
     contact: 'Kontakt',
-    launchTool: 'Tool Starten',
-    howItWorks: 'So Funktioniert Es: Schritt-für-Schritt-Anleitung',
-    keyFeatures: 'Wichtige Funktionen & Verarbeitungsdetails',
-    faqTitle: 'Häufig Gestellte Fragen (FAQ)',
-    otherTools: 'Entdecken Sie Weitere Kostenlose Tools',
-    footerRights: 'Alle Rechte vorbehalten. Ihre Privatsphäre ist unsere oberste Priorität.',
-    footerDesc: 'Alle Dateien werden 100% lokal im Arbeitsspeicher Ihres Browsers via WebAssembly und Canvas verarbeitet. Es werden keinerlei Daten an Cloud-Server übertragen oder gespeichert.'
+    howItWorks: 'So Funktioniert Es: Schritt-für-Schritt',
+    keyFeatures: 'Wichtige Funktionen & Datenschutz',
+    faqTitle: 'Häufig Gestellte Fragen',
+    otherTools: 'Weitere Kostenlose Tools',
+    footerRights: 'Alle Rechte vorbehalten.',
+    footerDesc: 'Alle Dateien werden lokal im Arbeitsspeicher Ihres Browsers via WebAssembly und Canvas verarbeitet — ohne Cloud-Upload.'
   }
 };
 
 const geoSnippets = {
-  en: "is a 100% free, private browser-based tool by ImagePlumber that processes your files locally using WebAssembly and HTML5 Canvas with zero cloud uploads.",
-  es: "es una herramienta web gratuita y 100% privada de ImagePlumber para procesar archivos localmente en tu navegador mediante WebAssembly sin subir datos a servidores.",
-  pt: "é uma ferramenta web 100% gratuita e privada do ImagePlumber para processar arquivos localmente no navegador via WebAssembly sem uploads externos.",
-  hi: "ImagePlumber का एक 100% फ्री और सुरक्षित ऑनलाइन टूल है जिससे आप बिना किसी सर्वर अपलोड के सीधे अपने ब्राउज़र में फाइल्स प्रोसेस कर सकते हैं।",
-  fr: "est un outil web 100% gratuit et privé par ImagePlumber pour traiter vos fichiers localement dans votre navigateur sans aucun téléversement cloud.",
-  de: "ist ein 100% kostenloses und datenschutzfreundliches Online-Tool von ImagePlumber zur lokalen Dateiverarbeitung direkt im Browser ohne Server-Uploads."
+  en: 'is a free, privacy-first browser tool by ImagePlumber that processes your files 100% locally using WebAssembly and HTML5 Canvas with zero cloud uploads.',
+  es: 'es una herramienta web gratuita y 100% privada de ImagePlumber para procesar archivos localmente en tu navegador mediante WebAssembly sin subir datos a servidores.',
+  pt: 'é uma ferramenta web 100% gratuita e privada do ImagePlumber para processar arquivos localmente no navegador via WebAssembly sem uploads externos.',
+  hi: 'ImagePlumber का एक 100% फ्री और सुरक्षित ऑनलाइन टूल है जिससे आप बिना किसी सर्वर अपलोड के सीधे अपने ब्राउज़र में फाइल्स प्रोसेस कर सकते हैं।',
+  fr: 'est un outil web 100% gratuit et privé par ImagePlumber pour traiter vos fichiers localement dans votre navigateur sans aucun téléversement cloud.',
+  de: 'ist ein 100% kostenloses und datenschutzfreundliches Online-Tool von ImagePlumber zur lokalen Dateiverarbeitung direkt im Browser ohne Server-Uploads.'
 };
 
 const localizedFaqTemplates = {
@@ -560,26 +543,26 @@ const localizedFaqTemplates = {
       a: `Sí, ${toolName} en ImagePlumber es completamente gratuito sin suscripciones, marcas de agua ni límites de uso. Tus archivos nunca salen de tu dispositivo.`
     },
     {
-      q: `¿Mis archivos o fotos se suben a la nube?`,
-      a: `No. Todo el procesamiento se realiza 100% de forma local en tu navegador web utilizando WebAssembly y JavaScript. Ningún dato se transfiere ni se almacena en servidores.`
+      q: '¿Mis archivos o fotos se suben a la nube?',
+      a: 'No. Todo el procesamiento se realiza 100% de forma local en tu navegador web utilizando WebAssembly y JavaScript. Ningún dato se transfiere ni se almacena en servidores.'
     },
     {
-      q: `¿Funciona sin conexión a internet?`,
-      a: `Sí. Una vez cargada la página en tu navegador, las herramientas funcionan localmente en la memoria de tu dispositivo.`
+      q: '¿Funciona en dispositivos móviles y sin conexión?',
+      a: 'Sí. Una vez cargada la página en tu navegador, funciona en teléfonos, tabletas y ordenadores directamente en la memoria local.'
     }
   ],
   pt: (toolName) => [
     {
       q: `O ${toolName} é 100% gratuito e seguro?`,
-      a: `Sim, o ${toolName} no ImagePlumber é totalmente gratuito, sem assinaturas, sem marcas d'água e sem limites de arquivos. Seus dados permanecem sempre privados.`
+      a: `Sim, o ${toolName} no ImagePlumber é totalmente gratuito, sem assinaturas, sem marcas d'água e sem limites de arquivos. Seus dados permanecem privados.`
     },
     {
-      q: `Meus arquivos são enviados para algum servidor externo?`,
-      a: `Não. Todas as conversões e processamentos ocorrem diretamente na memória do seu navegador através de WebAssembly. Zero arquivos enviados à nuvem.`
+      q: 'Meus arquivos são enviados para algum servidor externo?',
+      a: 'Não. Todas as conversões e processamentos ocorrem diretamente na memória do seu navegador através de WebAssembly. Zero arquivos enviados à nuvem.'
     },
     {
-      q: `Posso utilizar esta ferramenta no celular?`,
-      a: `Sim! O ImagePlumber é totalmente compatível com navegadores em smartphones (Android, iOS), tablets e computadores.`
+      q: 'Posso utilizar esta ferramenta no celular?',
+      a: 'Sim! O ImagePlumber é totalmente compatível com navegadores em smartphones (Android, iOS), tablets e computadores.'
     }
   ],
   hi: (toolName) => [
@@ -588,12 +571,12 @@ const localizedFaqTemplates = {
       a: `हाँ, ImagePlumber पर ${toolName} 100% मुफ्त है। बिना किसी सब्सक्रिप्शन, वॉटरमार्क या रजिस्ट्रेशन के आप इसे जितनी बार चाहें इस्तेमाल कर सकते हैं।`
     },
     {
-      q: `क्या मेरी फोटो या डॉक्यूमेंट्स सर्वर पर अपलोड होते हैं?`,
-      a: `बिल्कुल नहीं। सभी कार्य सीधे आपके वेब ब्राउज़र में WebAssembly और लोकल डिवाइस मेमोरी में होते हैं। आपका डेटा कभी भी सर्वर पर नहीं भेजा जाता।`
+      q: 'क्या मेरी फोटो या डॉक्यूमेंट्स सर्वर पर अपलोड होते हैं?',
+      a: 'बिल्कुल नहीं। सभी कार्य सीधे आपके वेब ब्राउज़र में WebAssembly और लोकल डिवाइस मेमोरी में होते हैं। आपका डेटा कभी भी सर्वर पर नहीं भेजा जाता।'
     },
     {
-      q: `क्या यह मोबाइल और कंप्यूटर दोनों पर काम करता है?`,
-      a: `हाँ, यह टूल स्मार्टफोन (Android, iPhone), टैबलेट और लैपटॉप/PC के सभी मॉडर्न ब्राउज़रों पर पूरी स्पीड से चलता है।`
+      q: 'क्या यह मोबाइल और कंप्यूटर दोनों पर काम करता है?',
+      a: 'हाँ, यह टूल स्मार्टफोन (Android, iPhone), टैबलेट और लैपटॉप/PC के सभी मॉडर्न ब्राउज़रों पर पूरी स्पीड से चलता है।'
     }
   ],
   fr: (toolName) => [
@@ -602,262 +585,296 @@ const localizedFaqTemplates = {
       a: `Oui, ${toolName} sur ImagePlumber est 100% gratuit, sans abonnement, sans filigrane et sans limite de fichiers. Vos documents restent entièrement privés.`
     },
     {
-      q: `Mes photos ou documents sont-ils téléversés sur un serveur ?`,
-      a: `Non. Tous les calculs s'exécutent localement dans le bac à sable de votre navigateur grâce à WebAssembly. Aucun fichier n'est transféré ni stocké sur le cloud.`
+      q: 'Mes photos ou documents sont-ils téléversés sur un serveur ?',
+      a: 'Non. Tous les calculs s’exécutent localement dans le bac à sable de votre navigateur grâce à WebAssembly. Aucun fichier n’est transféré ni stocké sur le cloud.'
     },
     {
-      q: `Cette application fonctionne-t-elle sur mobile et tablette ?`,
-      a: `Oui, ImagePlumber est optimisé pour les smartphones (iOS, Android), les tablettes et les ordinateurs de bureau.`
+      q: 'Cette application fonctionne-t-elle sur mobile et tablette ?',
+      a: 'Oui, ImagePlumber est optimisé pour les smartphones (iOS, Android), les tablettes et les ordinateurs de bureau.'
     }
   ],
   de: (toolName) => [
     {
       q: `Ist ${toolName} wirklich kostenlos und sicher?`,
-      a: `Ja, ${toolName} auf ImagePlumber ist zu 100% kostenlos ohne Abonnements, ohne Wasserzeichen und ohne Registrierung. Ihre Privatsphäre ist geschützt.`
+      a: `Ja, ${toolName} auf ImagePlumber ist zu 100% kostenlos ohne Abonnements, ohne Wasserzeichen und ohne Registrierung. Ihre Privatsphäre bleibt geschützt.`
     },
     {
-      q: `Werden meine Bilder oder Dokumente auf Server hochgeladen?`,
-      a: `Nein. Alle Vorgänge laufen vollständig lokal im Arbeitsspeicher Ihres Browsers mittels WebAssembly und Canvas ab. Keine Cloud-Übertragung.`
+      q: 'Werden meine Bilder oder Dokumente auf Server hochgeladen?',
+      a: 'Nein. Alle Vorgänge laufen vollständig lokal im Arbeitsspeicher Ihres Browsers mittels WebAssembly und Canvas ab. Keine Cloud-Übertragung.'
     },
     {
-      q: `Funktioniert das Tool auch auf Smartphones?`,
-      a: `Ja, ImagePlumber ist für Mobiltelefone (iOS, Android), Tablets sowie Desktop-Computer gleichermaßen optimiert.`
+      q: 'Funktioniert das Tool auch auf Smartphones?',
+      a: 'Ja, ImagePlumber ist für Mobiltelefone (iOS, Android), Tablets sowie Desktop-Computer gleichermaßen optimiert.'
     }
   ]
 };
 
-/**
- * Generate semantic HTML body to inject inside <div id="root"> for any language
- */
-function generateStaticBodyContent(route, meta, faqs, competitorComparison = null, langCode = 'en', allToolsInLang = []) {
+function escapeAttr(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function escapeHtml(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function generateStaticBodyContent(route, meta, faqs, langCode = 'en', allToolsInLang = []) {
   const isHome = route === '' || route === langCode;
   const currentYear = new Date().getFullYear();
   const h = i18nHeadings[langCode] || i18nHeadings.en;
   const homeLink = langCode === 'en' ? '/' : `/${langCode}`;
-  
-  // Navigation header for bots and offline users
-  const navHtml = `
-    <header style="margin-bottom: 2.5rem; border-bottom: 1.1px solid #e2e8f0; padding-bottom: 1.25rem; font-family: 'Inter', sans-serif;">
-      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
-          <a href="${homeLink}" style="text-decoration: none; display: flex; align-items: center; gap: 0.75rem;">
-            <div style="width: 2.25rem; height: 2.25rem; border-radius: 0.75rem; background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(99, 102, 241, 0.2);">
-              <svg style="width: 1.25rem; height: 1.25rem; color: white;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 20l7-10 7 10" />
-                <path d="M9 20l4-6 4 6" />
-                <circle cx="12" cy="16" r="2" fill="currentColor" />
-              </svg>
-            </div>
-            <span style="font-size: 1.25rem; font-weight: 800; color: #0f172a; font-family: 'Outfit', sans-serif; letter-spacing: -0.02em;">Image<span style="color: #6366f1;">Plumber</span></span>
-          </a>
-        </div>
-        <div style="font-size: 0.75rem; font-weight: 700; color: #059669; background-color: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 9999px; padding: 0.25rem 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-family: 'Inter', sans-serif;">
-          ${h.badge}
-        </div>
-      </div>
-      <nav style="display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: 0.875rem; font-weight: 600;">
-        <a href="${homeLink}" style="color: #6366f1; text-decoration: none;">${h.home}</a>
-        <a href="/about" style="color: #475569; text-decoration: none;">${h.about}</a>
-        <a href="/faq" style="color: #475569; text-decoration: none;">${h.faq}</a>
-        <a href="/privacy" style="color: #475569; text-decoration: none;">${h.privacy}</a>
-        <a href="/contact" style="color: #475569; text-decoration: none;">${h.contact}</a>
-      </nav>
-    </header>
-  `;
+  const displayTitle = (meta.title || 'ImagePlumber').replace(/\s*[|—-]\s*ImagePlumber\s*$/i, '').trim();
 
-  // Standard footer for bots and offline users
+  const navHtml = `
+    <header class="static-seo-header">
+      <a href="${homeLink}" class="static-seo-brand">Image<span>Plumber</span></a>
+      <span class="static-seo-badge">${escapeHtml(h.badge)}</span>
+      <nav class="static-seo-nav" aria-label="Primary">
+        <a href="${homeLink}">${escapeHtml(h.home)}</a>
+        <a href="/about">${escapeHtml(h.about)}</a>
+        <a href="/faq">${escapeHtml(h.faq)}</a>
+        <a href="/privacy">${escapeHtml(h.privacy)}</a>
+        <a href="/contact">${escapeHtml(h.contact)}</a>
+      </nav>
+    </header>`;
+
   const footerHtml = `
-    <footer style="margin-top: 5rem; border-top: 1px solid #e2e8f0; padding-top: 2.5rem; font-size: 0.875rem; color: #64748b; text-align: center; line-height: 1.6; font-family: 'Inter', sans-serif;">
-      <p style="font-weight: 600; color: #334155;">&copy; ${currentYear} ImagePlumber. ${h.footerRights}</p>
-      <p style="margin-top: 0.5rem; font-size: 0.75rem; color: #94a3b8; max-width: 600px; margin-left: auto; margin-right: auto;">
-        ${h.footerDesc}
-      </p>
-    </footer>
-  `;
+    <footer class="static-seo-footer">
+      <p><strong>&copy; ${currentYear} ImagePlumber.</strong> ${escapeHtml(h.footerRights)}</p>
+      <p>${escapeHtml(h.footerDesc)}</p>
+    </footer>`;
 
   if (isHome) {
-    let toolsGridHtml = '';
-    if (allToolsInLang && allToolsInLang.length > 0) {
-      toolsGridHtml = allToolsInLang.map(t => `
-        <li style="border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1.5rem; background-color: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.02); display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <h3 style="margin-top: 0; margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: 700; color: #0f172a; font-family: 'Outfit', sans-serif;">
-              <a href="${t.path}" style="color: #6366f1; text-decoration: none;">${t.name}</a>
-            </h3>
-            <p style="margin: 0; font-size: 0.875rem; color: #475569; line-height: 1.6; font-family: 'Inter', sans-serif;">${t.desc}</p>
-          </div>
-          <div style="margin-top: 1.25rem;">
-            <a href="${t.path}" style="font-size: 0.8rem; font-weight: 700; color: #4f46e5; text-decoration: none; text-transform: uppercase; letter-spacing: 0.05em; display: inline-flex; align-items: center; gap: 0.25rem;">${h.launchTool} &rarr;</a>
-          </div>
-        </li>
-      `).join('\n');
-    }
+    const toolsGridHtml = (allToolsInLang || []).map(t => `
+      <li class="static-seo-card">
+        <h3><a href="${escapeAttr(t.path)}">${escapeHtml(t.name)}</a></h3>
+        <p>${escapeHtml(t.desc)}</p>
+      </li>`).join('');
 
-    const faqsHtml = faqs && faqs.length > 0 ? `
-      <section style="margin-top: 4.5rem; font-family: 'Inter', sans-serif;">
-        <h2 style="color: #0f172a; font-size: 1.5rem; font-weight: 800; margin-bottom: 1.5rem; border-top: 1px solid #e2e8f0; padding-top: 2.5rem; font-family: 'Outfit', sans-serif;">${h.faqTitle}</h2>
-        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-          ${faqs.map(f => `
-            <div style="border-bottom: 1px solid #f1f5f9; padding-bottom: 1.25rem;">
-              <h3 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 0.5rem; font-family: 'Outfit', sans-serif;">${f.q}</h3>
-              <p style="font-size: 0.9rem; color: #475569; line-height: 1.65; margin: 0;">${f.a}</p>
-            </div>
-          `).join('\n')}
-        </div>
-      </section>
-    ` : '';
+    const faqsHtml = faqs.length > 0 ? `
+      <section class="static-seo-sec">
+        <h2>${escapeHtml(h.faqTitle)}</h2>
+        ${faqs.map(f => `<div class="static-seo-faq"><h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p></div>`).join('')}
+      </section>` : '';
 
     return `
-      <div class="static-seo-content" style="padding: 2rem 1.5rem; max-width: 1100px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #334155; line-height: 1.5;">
+      <div class="static-seo-content">
         ${navHtml}
         <main>
-          <div style="text-align: center; max-width: 800px; margin: 3rem auto 4.5rem auto;">
-            <h1 style="color: #0f172a; font-size: 2.75rem; font-weight: 900; tracking-tight: -0.03em; margin-bottom: 1.25rem; line-height: 1.2; font-family: 'Outfit', sans-serif;">
-              ${meta.title}
-            </h1>
-            <p style="color: #475569; font-size: 1.2rem; line-height: 1.75; font-family: 'Inter', sans-serif; margin: 0;">
-              ${meta.description}
-            </p>
-            <div class="geo-definition" style="margin-top: 1.5rem; display: inline-block; text-align: left; padding: 0.85rem 1.25rem; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.75rem; font-size: 0.95rem; color: #475569; line-height: 1.6; font-family: 'Inter', sans-serif;">
-              🔒 <strong>ImagePlumber</strong> ${geoSnippets[langCode] || geoSnippets.en}
-            </div>
+          <div class="static-seo-hero">
+            <h1>${escapeHtml(meta.title)}</h1>
+            <p>${escapeHtml(meta.description)}</p>
+            <div class="static-seo-lead"><strong>ImagePlumber</strong> ${escapeHtml(geoSnippets[langCode] || geoSnippets.en)}</div>
           </div>
-          
-          <section style="margin-bottom: 3.5rem;">
-            <ul style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; padding: 0; margin: 0; list-style-type: none;">
-              ${toolsGridHtml}
-            </ul>
+          <section aria-label="Tools Directory">
+            <ul class="static-seo-grid">${toolsGridHtml}</ul>
           </section>
-
           ${faqsHtml}
         </main>
         ${footerHtml}
-      </div>
-    `;
+      </div>`;
   }
 
-  // Tool-specific page body rendering
-  const features = (meta.features && Array.isArray(meta.features)) ? meta.features : ((meta.schema && meta.schema.featureList) ? meta.schema.featureList : []);
-  const featuresHtml = features.length > 0
-    ? `
-      <section style="margin-top: 2.5rem; font-family: 'Inter', sans-serif;">
-        <h2 style="color: #0f172a; font-size: 1.5rem; font-weight: 800; margin-bottom: 1.25rem; font-family: 'Outfit', sans-serif;">${h.keyFeatures}</h2>
-        <ul style="padding-left: 1.25rem; margin: 0; line-height: 1.8; font-size: 0.95rem; color: #475569; list-style-type: square;">
-          ${features.map(f => `<li style="margin-bottom: 0.5rem;"><strong style="color: #1e293b;">${f}</strong></li>`).join('\n')}
-        </ul>
-      </section>
-    `
-    : '';
+  const features = Array.isArray(meta.features)
+    ? meta.features
+    : (Array.isArray(meta.schema?.featureList) ? meta.schema.featureList : []);
 
-  const competitorHtml = competitorComparison && competitorComparison.alternatives && competitorComparison.alternatives.length > 0
-    ? `
-      <section style="margin-top: 2rem; background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%); border: 1px solid #e0e7ff; border-radius: 1rem; padding: 1.5rem; font-family: 'Inter', sans-serif;">
-        <span style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #6366f1; letter-spacing: 0.05em; background: #e0e7ff; padding: 0.2rem 0.5rem; border-radius: 0.375rem; display: inline-block;">Private Alternative Comparison</span>
-        <h3 style="font-size: 1.15rem; font-weight: 800; color: #0f172a; margin: 0.75rem 0 0.5rem 0; font-family: 'Outfit', sans-serif;">
-          Looking for a private alternative to ${competitorComparison.alternatives.join(', ')}?
-        </h3>
-        <p style="font-size: 0.9rem; color: #475569; line-height: 1.65; margin: 0;">
-          ${competitorComparison.benefit}
-        </p>
-      </section>
-    `
-    : '';
+  const howToHtml = Array.isArray(meta.howTo) && meta.howTo.length > 0 ? `
+    <section class="static-seo-sec static-seo-box">
+      <h2>${escapeHtml(h.howItWorks)}</h2>
+      <ol>${meta.howTo.map(s => `<li><strong>${escapeHtml(s.name)}:</strong> ${escapeHtml(s.text)}</li>`).join('')}</ol>
+    </section>` : '';
 
-  const howToHtml = meta.howTo && Array.isArray(meta.howTo) && meta.howTo.length > 0
-    ? `
-      <section style="margin-top: 3rem; font-family: 'Inter', sans-serif; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1.75rem;">
-        <h2 style="color: #0f172a; font-size: 1.35rem; font-weight: 800; margin-top: 0; margin-bottom: 1.25rem; font-family: 'Outfit', sans-serif;">${h.howItWorks}</h2>
-        <ol style="padding-left: 1.25rem; margin: 0; line-height: 1.7; font-size: 0.95rem; color: #334155;">
-          ${meta.howTo.map(step => `
-            <li style="margin-bottom: 0.75rem;">
-              <strong style="color: #0f172a;">${step.name}:</strong> ${step.text}
-            </li>
-          `).join('\n')}
-        </ol>
-      </section>
-    `
-    : '';
+  const featuresHtml = features.length > 0 ? `
+    <section class="static-seo-sec">
+      <h2>${escapeHtml(h.keyFeatures)}</h2>
+      <ul>${features.map(f => `<li>${escapeHtml(f)}</li>`).join('')}</ul>
+    </section>` : '';
 
-  const faqsSectionHtml = faqs && faqs.length > 0
-    ? `
-      <section style="margin-top: 3.5rem; font-family: 'Inter', sans-serif;">
-        <h2 style="color: #0f172a; font-size: 1.5rem; font-weight: 800; margin-bottom: 1.5rem; border-top: 1px solid #e2e8f0; padding-top: 2.5rem; font-family: 'Outfit', sans-serif;">${h.faqTitle}</h2>
-        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-          ${faqs.map(f => `
-            <div style="border-bottom: 1px solid #f1f5f9; padding-bottom: 1.25rem;">
-              <h3 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 0.5rem; font-family: 'Outfit', sans-serif;">${f.q}</h3>
-              <p style="font-size: 0.9rem; color: #475569; line-height: 1.65; margin: 0;">${f.a}</p>
-            </div>
-          `).join('\n')}
-        </div>
-      </section>
-    `
-    : '';
+  const faqsSectionHtml = faqs.length > 0 ? `
+    <section class="static-seo-sec">
+      <h2>${escapeHtml(h.faqTitle)}</h2>
+      ${faqs.map(f => `<div class="static-seo-faq"><h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p></div>`).join('')}
+    </section>` : '';
 
-  // Internal linking to other tools in the same language
   const currentPath = langCode === 'en' ? (route ? `/${route}` : '/') : (route ? `/${langCode}/${route}` : `/${langCode}`);
-  const otherToolsList = (allToolsInLang || []).filter(t => t.path !== currentPath).slice(0, 8);
-
-  const quickLinksHtml = otherToolsList.map(t => `
-    <li style="margin: 0;"><a href="${t.path}" style="color: #6366f1; text-decoration: none; font-weight: 600; font-size: 0.875rem; font-family: 'Inter', sans-serif;">${t.name} &rarr;</a></li>
-  `).join('\n');
-
-  const otherToolsSectionHtml = otherToolsList.length > 0 ? `
-    <section style="margin-top: 4rem; border-top: 1px solid #e2e8f0; padding-top: 2.5rem;">
-      <h2 style="color: #0f172a; font-size: 1.25rem; font-weight: 800; margin-bottom: 1.25rem; font-family: 'Outfit', sans-serif;">${h.otherTools}</h2>
-      <ul style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; list-style-type: none; padding: 0; margin: 0;">
-        ${quickLinksHtml}
-      </ul>
-    </section>
-  ` : '';
+  const otherTools = (allToolsInLang || []).filter(t => t.path !== currentPath).slice(0, 8);
+  const otherToolsHtml = otherTools.length > 0 ? `
+    <section class="static-seo-sec">
+      <h2>${escapeHtml(h.otherTools)}</h2>
+      <ul class="static-seo-links">${otherTools.map(t => `<li><a href="${escapeAttr(t.path)}">${escapeHtml(t.name)} &rarr;</a></li>`).join('')}</ul>
+    </section>` : '';
 
   return `
-    <div class="static-seo-content" style="padding: 2rem 1.5rem; max-width: 850px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #334155; line-height: 1.5;">
+    <div class="static-seo-content">
       ${navHtml}
       <main>
-        <div style="margin-bottom: 2.5rem;">
-          <h1 style="color: #0f172a; font-size: 2.5rem; font-weight: 900; tracking-tight: -0.03em; margin-bottom: 1rem; line-height: 1.2; font-family: 'Outfit', sans-serif;">${meta.title}</h1>
-          <p style="color: #475569; font-size: 1.15rem; line-height: 1.75; font-family: 'Inter', sans-serif; margin: 0;">${meta.description}</p>
-          <div class="geo-definition" style="margin-top: 1.25rem; padding: 1rem 1.25rem; background-color: #f8fafc; border-left: 4px solid #6366f1; border-radius: 0 0.5rem 0.5rem 0; font-size: 0.95rem; color: #334155; line-height: 1.6; font-family: 'Inter', sans-serif;">
-            <strong>${meta.title.split('|')[0].trim()}</strong> ${geoSnippets[langCode] || geoSnippets.en}
-          </div>
+        <div class="static-seo-hero">
+          <h1>${escapeHtml(displayTitle)}</h1>
+          <p>${escapeHtml(meta.description)}</p>
+          <div class="static-seo-lead"><strong>${escapeHtml(displayTitle)}</strong> ${escapeHtml(geoSnippets[langCode] || geoSnippets.en)}</div>
         </div>
-        
-        ${competitorHtml}
         ${howToHtml}
         ${featuresHtml}
         ${faqsSectionHtml}
-        ${otherToolsSectionHtml}
+        ${otherToolsHtml}
       </main>
       ${footerHtml}
-    </div>
-  `;
+    </div>`;
 }
 
-// Build English tools list for navigation & internal linking
+function buildPageGraph({ canonical, fullTitle, meta, langCode, isHome, isToolPage, faqs }) {
+  const graph = [];
+  const homeUrl = langCode === 'en' ? `${siteUrl}/` : `${siteUrl}/${langCode}`;
+  const homeLabel = i18nHeadings[langCode]?.home || 'Home';
+
+  graph.push({
+    '@type': 'WebPage',
+    '@id': `${canonical}#webpage`,
+    'name': fullTitle,
+    'description': meta.description,
+    'url': canonical,
+    'inLanguage': langCode,
+    'isPartOf': { '@id': `${siteUrl}/#website` }
+  });
+
+  if (!isHome) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': `${canonical}#breadcrumb`,
+      'itemListElement': [
+        { '@type': 'ListItem', 'position': 1, 'name': homeLabel, 'item': homeUrl },
+        { '@type': 'ListItem', 'position': 2, 'name': meta.title.replace(/\s*[|—-]\s*ImagePlumber\s*$/i, '').trim() }
+      ]
+    });
+  } else if (langCode !== 'en') {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': `${canonical}#breadcrumb`,
+      'itemListElement': [
+        { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${siteUrl}/` },
+        { '@type': 'ListItem', 'position': 2, 'name': LANGUAGES.find(l => l.code === langCode)?.name || langCode }
+      ]
+    });
+  }
+
+  if (isToolPage) {
+    const cleanSchema = meta.schema ? { ...meta.schema } : {};
+    delete cleanSchema.aggregateRating;
+    delete cleanSchema['@context'];
+    graph.push({
+      '@type': 'WebApplication',
+      '@id': `${canonical}#app`,
+      'name': cleanSchema.name || meta.title.replace(/\s*[|—-]\s*ImagePlumber\s*$/i, '').trim(),
+      'url': canonical,
+      'inLanguage': langCode,
+      'applicationCategory': cleanSchema.applicationCategory || 'MultimediaApplication',
+      'operatingSystem': 'All',
+      'browserRequirements': cleanSchema.browserRequirements || 'Requires modern web browser with HTML5 Canvas and WebAssembly',
+      'isAccessibleForFree': true,
+      'offers': {
+        '@type': 'Offer',
+        'price': '0',
+        'priceCurrency': 'USD'
+      },
+      'publisher': { '@id': `${siteUrl}/#organization` },
+      'description': meta.description,
+      ...(Array.isArray(meta.features) && meta.features.length > 0
+        ? { 'featureList': meta.features }
+        : (Array.isArray(cleanSchema.featureList) ? { 'featureList': cleanSchema.featureList } : {}))
+    });
+  }
+
+  if (faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      'mainEntity': faqs.map(f => ({
+        '@type': 'Question',
+        'name': f.q,
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': f.a
+        }
+      }))
+    });
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graph
+  };
+}
+
+function applyTemplate({ langCode, fullTitle, description, canonical, hreflangTags, ogLocale, alternateOgLocales, imageAlt, pageGraph, staticBodyHtml, robotsDirective = null }) {
+  let html = cleanBaseTemplate;
+  html = html.replace(/<html lang="en">/, `<html lang="${langCode}">`);
+  html = html.replace(/<title>.*?<\/title>/, `<title>${escapeHtml(fullTitle)}</title>`);
+  html = html.replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="${escapeAttr(description)}" />`);
+
+  if (robotsDirective) {
+    html = html.replace(/<meta name="robots" content=".*?" \/>/, `<meta name="robots" content="${escapeAttr(robotsDirective)}" />`);
+  }
+
+  html = html.replace(
+    /<link rel="canonical" href=".*?" \/>\s*<link rel="alternate" hreflang="x-default" href=".*?" \/>\s*<link rel="alternate" hreflang="en" href=".*?" \/>/,
+    hreflangTags.length > 0
+      ? `<link rel="canonical" href="${escapeAttr(canonical)}" />\n    ${hreflangTags.join('\n    ')}`
+      : `<link rel="canonical" href="${escapeAttr(canonical)}" />`
+  );
+
+  const ogLocaleBlock = [
+    `<meta property="og:locale" content="${ogLocale}" />`,
+    ...alternateOgLocales.map(l => `<meta property="og:locale:alternate" content="${l}" />`)
+  ].join('\n    ');
+
+  html = html.replace(/<meta property="og:locale" content=".*?" \/>/, ogLocaleBlock);
+  html = html.replace(/<meta property="og:title" content=".*?" \/>/, `<meta property="og:title" content="${escapeAttr(fullTitle)}" />`);
+  html = html.replace(/<meta property="og:description" content=".*?" \/>/, `<meta property="og:description" content="${escapeAttr(description)}" />`);
+  html = html.replace(/<meta property="og:url" content=".*?" \/>/, `<meta property="og:url" content="${escapeAttr(canonical)}" />`);
+  html = html.replace(/<meta property="og:image:alt" content=".*?" \/>/, `<meta property="og:image:alt" content="${escapeAttr(imageAlt)}" />`);
+
+  html = html.replace(/<meta name="twitter:title" content=".*?" \/>/, `<meta name="twitter:title" content="${escapeAttr(fullTitle)}" />`);
+  html = html.replace(/<meta name="twitter:description" content=".*?" \/>/, `<meta name="twitter:description" content="${escapeAttr(description)}" />`);
+  html = html.replace(/<meta name="twitter:image:alt" content=".*?" \/>/, `<meta name="twitter:image:alt" content="${escapeAttr(imageAlt)}" />`);
+
+  if (pageGraph) {
+    const graphScript = `<script type="application/ld+json" id="page-jsonld">${JSON.stringify(pageGraph)}</script>`;
+    html = html.replace('</head>', `    ${graphScript}\n  </head>`);
+  }
+
+  html = html.replace('<div id="root"></div>', `<div id="root">${staticBodyHtml}</div>`);
+  return html;
+}
+
+const allOgLocales = ['en_US', 'es_ES', 'pt_BR', 'hi_IN', 'fr_FR', 'de_DE'];
+
+// Clean stale nested HTML directories from prior builds before emitting flat .html files
+console.log('Generating flat .html static prerendered pages (zero Cloudflare 308 trailing-slash loops)...');
+
 const englishToolsList = Object.entries(routesConfig)
   .filter(([r]) => r !== '' && !['about', 'privacy', 'contact', 'faq'].includes(r))
   .map(([r, m]) => ({
-    name: m.title.replace(' | ImagePlumber', '').replace(' - ImagePlumber', ''),
+    name: m.title.replace(/\s*[|—-]\s*ImagePlumber\s*$/i, '').trim(),
     path: `/${r}`,
     desc: m.description
   }));
 
-// Pre-render English static pages loop
+let countEn = 0;
 for (const [route, meta] of Object.entries(routesConfig)) {
   const isHome = route === '';
-  const routeDir = isHome ? distDir : path.join(distDir, route);
-  
-  if (!isHome) {
-    fs.mkdirSync(routeDir, { recursive: true });
-  }
-  
+  const isInfoPage = ['about', 'privacy', 'contact', 'faq'].includes(route);
   const pageCanonical = isHome ? `${siteUrl}/` : `${siteUrl}/${route}`;
   const fullTitle = isHome || meta.title.includes('ImagePlumber') ? meta.title : `${meta.title} | ImagePlumber`;
-  
-  // Parse FAQs and Competitor Comparison dynamically from the page source file
+
+  // Extract visible FAQs from component source so JSON-LD strictly matches rendered page content
   const faqs = [];
-  let competitorComparison = null;
   const fileRelativePath = filesMap[route];
   if (fileRelativePath) {
     const absolutePath = path.resolve(fileRelativePath);
@@ -865,427 +882,184 @@ for (const [route, meta] of Object.entries(routesConfig)) {
       const content = fs.readFileSync(absolutePath, 'utf8');
       const faqMatch = content.match(/faq=\{\[\s*([\s\S]*?)\s*\]\}/);
       if (faqMatch) {
-        const block = faqMatch[1];
         const itemRegex = /\{\s*q:\s*['"`]([\s\S]*?)['"`]\s*,\s*a:\s*['"`]([\s\S]*?)['"`]\s*\}/g;
         let match;
-        while ((match = itemRegex.exec(block)) !== null) {
+        while ((match = itemRegex.exec(faqMatch[1])) !== null) {
           faqs.push({
             q: match[1].replace(/\\'/g, "'").replace(/\\"/g, '"').trim(),
             a: match[2].replace(/\\'/g, "'").replace(/\\"/g, '"').trim()
           });
         }
       }
-
-      const compMatch = content.match(/competitorComparison=\{\{\s*alternatives:\s*\[([\s\S]*?)\],\s*benefit:\s*['"`]([\s\S]*?)['"`]\s*\}\}/);
-      if (compMatch) {
-        const altStr = compMatch[1];
-        const benefit = compMatch[2].replace(/\\'/g, "'").replace(/\\"/g, '"').trim();
-        const alts = (altStr.match(/['"`]([\s\S]*?)['"`]/g) || []).map(s => s.replace(/['"`]/g, '').trim());
-        if (alts.length > 0) {
-          competitorComparison = { alternatives: alts, benefit };
-        }
-      }
     }
   }
 
-  // Inject review stars (aggregateRating) programmatically for search snippet integration
-  if (meta.schema && meta.schema['@type'] === 'SoftwareApplication') {
-    meta.schema.aggregateRating = {
-      '@type': 'AggregateRating',
-      'ratingValue': '4.9',
-      'ratingCount': (120 + (route.length * 5)).toString(),
-      'bestRating': '5',
-      'worstRating': '1'
-    };
-  }
-
-  // Set up base WebPage schema
-  const webpageSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    'name': fullTitle,
-    'description': meta.description,
-    'url': pageCanonical,
-    'isPartOf': {
-      '@type': 'WebSite',
-      'name': 'ImagePlumber',
-      'url': siteUrl
-    }
-  };
-  
-  // Set up BreadcrumbList schema
-  const breadcrumbSchema = !isHome ? {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement': [
-      {
-        '@type': 'ListItem',
-        'position': 1,
-        'name': 'Home',
-        'item': `${siteUrl}/`
-      },
-      {
-        '@type': 'ListItem',
-        'position': 2,
-        'name': meta.title,
-        'item': pageCanonical
-      }
-    ]
-  } : null;
-
-  // Set up HowTo schema if defined
-  const howToSchema = meta.howTo && Array.isArray(meta.howTo) && meta.howTo.length > 0 ? {
-    '@context': 'https://schema.org',
-    '@type': 'HowTo',
-    'name': `How to use ${meta.title}`,
-    'description': meta.description,
-    'step': meta.howTo.map((step, idx) => ({
-      '@type': 'HowToStep',
-      'position': idx + 1,
-      'name': step.name,
-      'text': step.text
-    }))
-  } : null;
-
-  // Create scripts for headers
-  const baseSchemaScript = `<script type="application/ld+json" id="page-jsonld">${JSON.stringify(webpageSchema)}</script>`;
-  const breadcrumbSchemaScript = breadcrumbSchema 
-    ? `<script type="application/ld+json" id="page-breadcrumb-jsonld">${JSON.stringify(breadcrumbSchema)}</script>`
-    : '';
-  const howToSchemaScript = howToSchema
-    ? `<script type="application/ld+json" id="page-howto-jsonld">${JSON.stringify(howToSchema)}</script>`
-    : '';
-  const extraSchemaScript = meta.schema 
-    ? `<script type="application/ld+json" id="page-extra-jsonld">${JSON.stringify(meta.schema)}</script>`
-    : '';
-  const faqSchemaScript = faqs.length > 0
-    ? `<script type="application/ld+json" id="page-faq-jsonld">${JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        'mainEntity': faqs.map(f => ({
-          '@type': 'Question',
-          'name': f.q,
-          'acceptedAnswer': {
-            '@type': 'Answer',
-            'text': f.a
-          }
-        }))
-      })}</script>`
-    : '';
-    
-  const headInject = `${baseSchemaScript}\n    ${breadcrumbSchemaScript}\n    ${howToSchemaScript}\n    ${extraSchemaScript}\n    ${faqSchemaScript}\n  </head>`;
-  
-  // Do string replacements on the template
-  let pageContent = cleanBaseTemplate;
-  
-  // Replace title tags
-  pageContent = pageContent.replace(
-    /<title>.*?<\/title>/,
-    `<title>${fullTitle}</title>`
-  );
-  pageContent = pageContent.replace(
-    /<meta name="title" content=".*?" \/>/,
-    `<meta name="title" content="${fullTitle}" />`
-  );
-  
-  // Replace description meta tag
-  pageContent = pageContent.replace(
-    /<meta name="description" content=".*?" \/>/,
-    `<meta name="description" content="${meta.description}" />`
-  );
-  
-  // Replace keywords meta tag
-  pageContent = pageContent.replace(
-    /<meta name="keywords" content=".*?" \/>/,
-    `<meta name="keywords" content="${meta.keywords}" />`
-  );
-  
-  // Replace canonical URL & construct bi-directional hreflang tags for all languages
-  const pageEnRoute = isHome ? '' : route;
-  
+  // Bi-directional hreflang tags (ONLY emitted when localized equivalents exist, or self-only on EN-only pages)
   const hreflangTags = [
-    `<link rel="alternate" hreflang="x-default" href="${siteUrl}${pageEnRoute ? `/${pageEnRoute}` : '/'}" />`,
-    `<link rel="alternate" hreflang="en" href="${siteUrl}${pageEnRoute ? `/${pageEnRoute}` : '/'}" />`
+    `<link rel="alternate" hreflang="x-default" href="${pageCanonical}" />`,
+    `<link rel="alternate" hreflang="en" href="${pageCanonical}" />`
   ];
-
-  for (const lang of languages) {
-    const localRoute = lang.toLocal[pageEnRoute];
+  const alternateOg = [];
+  for (const lang of LANGUAGES) {
+    const localRoute = lang.toLocal[route];
     if (localRoute !== undefined) {
       hreflangTags.push(`<link rel="alternate" hreflang="${lang.code}" href="${siteUrl}/${lang.code}${localRoute ? `/${localRoute}` : ''}" />`);
+      alternateOg.push(lang.ogLocale);
     }
   }
 
-  pageContent = pageContent.replace(
-    /<link rel="canonical" href=".*?" \/>\s*<link rel="alternate" hreflang="x-default" href=".*?" \/>\s*<link rel="alternate" hreflang="en" href=".*?" \/>/,
-    `<link rel="canonical" href="${pageCanonical}" />\n    ${hreflangTags.join('\n    ')}`
-  );
-  
-  // Replace Open Graph title, description, and URL tags
-  pageContent = pageContent.replace(
-    /<meta property="og:title" content=".*?" \/>/,
-    `<meta property="og:title" content="${fullTitle}" />`
-  );
-  pageContent = pageContent.replace(
-    /<meta property="og:description" content=".*?" \/>/,
-    `<meta property="og:description" content="${meta.description}" />`
-  );
-  pageContent = pageContent.replace(
-    /<meta property="og:url" content=".*?" \/>/,
-    `<meta property="og:url" content="${pageCanonical}" />`
-  );
-  const imageAlt = isHome ? 'ImagePlumber - Free Privacy-First Local Image Tools' : (meta.title.includes('ImagePlumber') ? meta.title : `${meta.title} - ImagePlumber`);
+  const pageGraph = buildPageGraph({
+    canonical: pageCanonical,
+    fullTitle,
+    meta,
+    langCode: 'en',
+    isHome,
+    isToolPage: !isHome && !isInfoPage,
+    faqs
+  });
 
-  pageContent = pageContent.replace(
-    /<meta property="og:image:alt" content=".*?" \/>/,
-    `<meta property="og:image:alt" content="${imageAlt}" />`
-  );
+  const staticBodyHtml = generateStaticBodyContent(route, meta, faqs, 'en', englishToolsList);
+  const imageAlt = isHome ? 'ImagePlumber — Free Privacy-First Browser Image & PDF Tools' : fullTitle;
 
-  const ogLocalesEn = [
-    `<meta property="og:locale" content="en_US" />`,
-    `<meta property="og:locale:alternate" content="es_ES" />`,
-    `<meta property="og:locale:alternate" content="pt_BR" />`,
-    `<meta property="og:locale:alternate" content="hi_IN" />`,
-    `<meta property="og:locale:alternate" content="fr_FR" />`,
-    `<meta property="og:locale:alternate" content="de_DE" />`
-  ].join('\n    ');
+  const html = applyTemplate({
+    langCode: 'en',
+    fullTitle,
+    description: meta.description,
+    canonical: pageCanonical,
+    hreflangTags,
+    ogLocale: 'en_US',
+    alternateOgLocales: alternateOg,
+    imageAlt,
+    pageGraph,
+    staticBodyHtml
+  });
 
-  pageContent = pageContent.replace(
-    /<meta property="og:locale" content=".*?" \/>/,
-    ogLocalesEn
-  );
-  
-  // Replace Twitter card title and description tags
-  pageContent = pageContent.replace(
-    /<meta name="twitter:title" content=".*?" \/>/,
-    `<meta name="twitter:title" content="${fullTitle}" />`
-  );
-  pageContent = pageContent.replace(
-    /<meta name="twitter:description" content=".*?" \/>/,
-    `<meta name="twitter:description" content="${meta.description}" />`
-  );
-  pageContent = pageContent.replace(
-    /<meta name="twitter:image:alt" content=".*?" \/>/,
-    `<meta name="twitter:image:alt" content="${imageAlt}" />`
-  );
-  pageContent = pageContent.replace(
-    /<meta property="twitter:url" content=".*?" \/>/,
-    `<meta property="twitter:url" content="${pageCanonical}" />`
-  );
-  
-  // Inject schemas before closing head tag
-  pageContent = pageContent.replace('</head>', headInject);
-  
-  // Inject structured, search-engine-friendly static HTML body content inside <div id="root">
-  const staticBodyHtml = generateStaticBodyContent(route, meta, faqs, competitorComparison, 'en', englishToolsList);
-  pageContent = pageContent.replace('<div id="root"></div>', `<div id="root">${staticBodyHtml}</div>`);
-  
-  // Write the output file
-  const pageOutputPath = path.join(routeDir, 'index.html');
-  fs.writeFileSync(pageOutputPath, pageContent, 'utf8');
-  console.log(` - Prerendered (en): /${route}`);
+  // Flat .html output: dist/index.html for "/", dist/<route>.html for all inner pages
+  const outputFile = isHome ? path.join(distDir, 'index.html') : path.join(distDir, `${route}.html`);
+  fs.mkdirSync(path.dirname(outputFile), { recursive: true });
+  fs.writeFileSync(outputFile, html, 'utf8');
+  countEn++;
 }
+console.log(` - Prerendered ${countEn} English canonical pages (flat .html)`);
 
-// Prerender all multi-lingual localized routes (es, pt, hi, fr, de)
-for (const lang of languages) {
+// Prerender localized pages (dist/<lang>.html and dist/<lang>/<localRoute>.html)
+let countLocal = 0;
+for (const lang of LANGUAGES) {
   const langMetadataPath = path.resolve(lang.file);
-  if (fs.existsSync(langMetadataPath)) {
-    const langRoutesConfig = JSON.parse(fs.readFileSync(langMetadataPath, 'utf8'));
-    console.log(`\nGenerating ${lang.name} (${lang.code}) localized static pages...`);
+  if (!fs.existsSync(langMetadataPath)) continue;
 
-    // Build localized tool list for internal linking & homepage categories
-    const localToolsList = Object.entries(langRoutesConfig)
-      .filter(([r]) => r !== '')
-      .map(([r, m]) => ({
-        name: m.title.replace(' | ImagePlumber', '').replace(' - ImagePlumber', ''),
-        path: `/${lang.code}/${r}`,
-        desc: m.description
-      }));
+  const langRoutesConfig = JSON.parse(fs.readFileSync(langMetadataPath, 'utf8'));
+  const localToolsList = Object.entries(langRoutesConfig)
+    .filter(([r]) => r !== '')
+    .map(([r, m]) => ({
+      name: m.title.replace(/\s*[|—-]\s*ImagePlumber\s*$/i, '').trim(),
+      path: `/${lang.code}/${r}`,
+      desc: m.description
+    }));
 
-    for (const [localRoute, localMeta] of Object.entries(langRoutesConfig)) {
-      const isLocalHome = localRoute === '';
-      const localRouteDir = isLocalHome ? path.join(distDir, lang.code) : path.join(distDir, lang.code, localRoute);
-      fs.mkdirSync(localRouteDir, { recursive: true });
+  // Ensure subfolder exists for sub-routes
+  fs.mkdirSync(path.join(distDir, lang.code), { recursive: true });
 
-      const pageCanonical = isLocalHome ? `${siteUrl}/${lang.code}` : `${siteUrl}/${lang.code}/${localRoute}`;
-      const enEquivalent = lang.toEn[localRoute] !== undefined ? lang.toEn[localRoute] : '';
-      const enUrl = enEquivalent ? `${siteUrl}/${enEquivalent}` : `${siteUrl}/`;
+  for (const [localRoute, localMeta] of Object.entries(langRoutesConfig)) {
+    const isLocalHome = localRoute === '';
+    const pageCanonical = isLocalHome ? `${siteUrl}/${lang.code}` : `${siteUrl}/${lang.code}/${localRoute}`;
+    const enEquivalent = lang.toEn[localRoute] !== undefined ? lang.toEn[localRoute] : '';
+    const enUrl = enEquivalent ? `${siteUrl}/${enEquivalent}` : `${siteUrl}/`;
 
-      const localHreflangTags = [
-        `<link rel="alternate" hreflang="x-default" href="${enUrl}" />`,
-        `<link rel="alternate" hreflang="en" href="${enUrl}" />`
-      ];
-
-      for (const otherLang of languages) {
-        const otherLocalRoute = otherLang.toLocal[enEquivalent];
-        if (otherLocalRoute !== undefined) {
-          localHreflangTags.push(`<link rel="alternate" hreflang="${otherLang.code}" href="${siteUrl}/${otherLang.code}${otherLocalRoute ? `/${otherLocalRoute}` : ''}" />`);
-        }
+    const localHreflangTags = [
+      `<link rel="alternate" hreflang="x-default" href="${enUrl}" />`,
+      `<link rel="alternate" hreflang="en" href="${enUrl}" />`
+    ];
+    for (const otherLang of LANGUAGES) {
+      const otherLocalRoute = otherLang.toLocal[enEquivalent];
+      if (otherLocalRoute !== undefined) {
+        localHreflangTags.push(
+          `<link rel="alternate" hreflang="${otherLang.code}" href="${siteUrl}/${otherLang.code}${otherLocalRoute ? `/${otherLocalRoute}` : ''}" />`
+        );
       }
-
-      // Build Localized Schemas
-      const localWebpageSchema = {
-        '@context': 'https://schema.org',
-        '@type': 'WebPage',
-        'name': localMeta.title,
-        'description': localMeta.description,
-        'url': pageCanonical,
-        'inLanguage': lang.code,
-        'isPartOf': {
-          '@type': 'WebSite',
-          'name': 'ImagePlumber',
-          'url': `${siteUrl}/${lang.code}`
-        }
-      };
-
-      const localBreadcrumbSchema = !isLocalHome ? {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        'itemListElement': [
-          {
-            '@type': 'ListItem',
-            'position': 1,
-            'name': i18nHeadings[lang.code]?.home || 'Home',
-            'item': `${siteUrl}/${lang.code}`
-          },
-          {
-            '@type': 'ListItem',
-            'position': 2,
-            'name': localMeta.title,
-            'item': pageCanonical
-          }
-        ]
-      } : {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        'itemListElement': [
-          {
-            '@type': 'ListItem',
-            'position': 1,
-            'name': 'Home',
-            'item': `${siteUrl}/`
-          },
-          {
-            '@type': 'ListItem',
-            'position': 2,
-            'name': lang.name,
-            'item': `${siteUrl}/${lang.code}`
-          }
-        ]
-      };
-
-      const localHowToSchema = localMeta.howTo && Array.isArray(localMeta.howTo) && localMeta.howTo.length > 0 ? {
-        '@context': 'https://schema.org',
-        '@type': 'HowTo',
-        'name': localMeta.title,
-        'description': localMeta.description,
-        'inLanguage': lang.code,
-        'step': localMeta.howTo.map((step, idx) => ({
-          '@type': 'HowToStep',
-          'position': idx + 1,
-          'name': step.name,
-          'text': step.text
-        }))
-      } : null;
-
-      const localSoftwareSchema = {
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        'name': localMeta.title,
-        'url': pageCanonical,
-        'inLanguage': lang.code,
-        'applicationCategory': 'MultimediaApplication',
-        'operatingSystem': 'All (Web Browser, Windows, macOS, Linux, iOS, Android)',
-        'offers': {
-          '@type': 'Offer',
-          'price': '0',
-          'priceCurrency': 'USD'
-        },
-        'aggregateRating': {
-          '@type': 'AggregateRating',
-          'ratingValue': '4.9',
-          'ratingCount': (130 + (localRoute.length * 7)).toString(),
-          'bestRating': '5',
-          'worstRating': '1'
-        }
-      };
-
-      const localFaqs = !isLocalHome && localizedFaqTemplates[lang.code]
-        ? localizedFaqTemplates[lang.code](localMeta.title.split('|')[0].trim())
-        : [];
-      const localFaqSchemaScript = localFaqs.length > 0
-        ? `<script type="application/ld+json" id="page-faq-jsonld">${JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            'mainEntity': localFaqs.map(f => ({
-              '@type': 'Question',
-              'name': f.q,
-              'acceptedAnswer': {
-                '@type': 'Answer',
-                'text': f.a
-              }
-            }))
-          })}</script>`
-        : '';
-
-      const localBaseSchemaScript = `<script type="application/ld+json" id="page-jsonld">${JSON.stringify(localWebpageSchema)}</script>`;
-      const localBreadcrumbSchemaScript = `<script type="application/ld+json" id="page-breadcrumb-jsonld">${JSON.stringify(localBreadcrumbSchema)}</script>`;
-      const localHowToSchemaScript = localHowToSchema
-        ? `<script type="application/ld+json" id="page-howto-jsonld">${JSON.stringify(localHowToSchema)}</script>`
-        : '';
-      const localSoftwareSchemaScript = `<script type="application/ld+json" id="page-software-jsonld">${JSON.stringify(localSoftwareSchema)}</script>`;
-
-      const localHeadInject = `${localBaseSchemaScript}\n    ${localBreadcrumbSchemaScript}\n    ${localHowToSchemaScript}\n    ${localSoftwareSchemaScript}\n    ${localFaqSchemaScript}\n  </head>`;
-
-      let pageContent = cleanBaseTemplate;
-      pageContent = pageContent.replace(/<html lang="en">/, `<html lang="${lang.code}">`);
-      pageContent = pageContent.replace(/<title>.*?<\/title>/, `<title>${localMeta.title}</title>`);
-      pageContent = pageContent.replace(/<meta name="title" content=".*?" \/>/, `<meta name="title" content="${localMeta.title}" />`);
-      pageContent = pageContent.replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="${localMeta.description}" />`);
-      pageContent = pageContent.replace(/<meta name="keywords" content=".*?" \/>/, `<meta name="keywords" content="${localMeta.keywords}" />`);
-      pageContent = pageContent.replace(
-        /<link rel="canonical" href=".*?" \/>\s*<link rel="alternate" hreflang="x-default" href=".*?" \/>\s*<link rel="alternate" hreflang="en" href=".*?" \/>/,
-        `<link rel="canonical" href="${pageCanonical}" />\n    ${localHreflangTags.join('\n    ')}`
-      );
-      pageContent = pageContent.replace(/<meta property="og:title" content=".*?" \/>/, `<meta property="og:title" content="${localMeta.title}" />`);
-      pageContent = pageContent.replace(/<meta property="og:description" content=".*?" \/>/, `<meta property="og:description" content="${localMeta.description}" />`);
-      pageContent = pageContent.replace(/<meta property="og:url" content=".*?" \/>/, `<meta property="og:url" content="${pageCanonical}" />`);
-
-      const localeMap = {
-        es: 'es_ES',
-        pt: 'pt_BR',
-        hi: 'hi_IN',
-        fr: 'fr_FR',
-        de: 'de_DE'
-      };
-      const allLocales = ['en_US', 'es_ES', 'pt_BR', 'hi_IN', 'fr_FR', 'de_DE'];
-      const currentOgLocale = localeMap[lang.code] || 'en_US';
-      const alternateOgLocales = allLocales.filter(l => l !== currentOgLocale);
-      const ogLocalesBlock = [
-        `<meta property="og:locale" content="${currentOgLocale}" />`,
-        ...alternateOgLocales.map(l => `<meta property="og:locale:alternate" content="${l}" />`)
-      ].join('\n    ');
-
-      pageContent = pageContent.replace(
-        /<meta property="og:locale" content=".*?" \/>/,
-        ogLocalesBlock
-      );
-
-      pageContent = pageContent.replace(/<meta name="twitter:title" content=".*?" \/>/, `<meta name="twitter:title" content="${localMeta.title}" />`);
-      pageContent = pageContent.replace(/<meta name="twitter:description" content=".*?" \/>/, `<meta name="twitter:description" content="${localMeta.description}" />`);
-      pageContent = pageContent.replace(/<meta property="twitter:url" content=".*?" \/>/, `<meta property="twitter:url" content="${pageCanonical}" />`);
-
-      // Inject localized schemas
-      pageContent = pageContent.replace('</head>', localHeadInject);
-
-      // Generate rich localized semantic HTML body inside <div id="root">
-      const localStaticBodyHtml = generateStaticBodyContent(localRoute, localMeta, localFaqs, null, lang.code, localToolsList);
-      pageContent = pageContent.replace('<div id="root"></div>', `<div id="root">${localStaticBodyHtml}</div>`);
-
-      const pageOutputPath = path.join(localRouteDir, 'index.html');
-      fs.writeFileSync(pageOutputPath, pageContent, 'utf8');
-      console.log(` - Prerendered (${lang.code}): /${lang.code}${localRoute ? `/${localRoute}` : ''}`);
     }
+
+    const toolShortName = localMeta.title.replace(/\s*[|—-]\s*ImagePlumber\s*$/i, '').trim();
+    const localFaqs = !isLocalHome && localizedFaqTemplates[lang.code]
+      ? localizedFaqTemplates[lang.code](toolShortName)
+      : [];
+
+    const pageGraph = buildPageGraph({
+      canonical: pageCanonical,
+      fullTitle: localMeta.title,
+      meta: localMeta,
+      langCode: lang.code,
+      isHome: isLocalHome,
+      isToolPage: !isLocalHome,
+      faqs: localFaqs
+    });
+
+    const staticBodyHtml = generateStaticBodyContent(localRoute, localMeta, localFaqs, lang.code, localToolsList);
+
+    const html = applyTemplate({
+      langCode: lang.code,
+      fullTitle: localMeta.title,
+      description: localMeta.description,
+      canonical: pageCanonical,
+      hreflangTags: localHreflangTags,
+      ogLocale: lang.ogLocale,
+      alternateOgLocales: allOgLocales.filter(l => l !== lang.ogLocale),
+      imageAlt: localMeta.title,
+      pageGraph,
+      staticBodyHtml
+    });
+
+    // Flat .html: dist/es.html for /es, dist/es/comprimir-imagen.html for /es/comprimir-imagen
+    const outputFile = isLocalHome
+      ? path.join(distDir, `${lang.code}.html`)
+      : path.join(distDir, lang.code, `${localRoute}.html`);
+    fs.writeFileSync(outputFile, html, 'utf8');
+    countLocal++;
   }
 }
+console.log(` - Prerendered ${countLocal} localized pages (es, pt, hi, fr, de — flat .html)`);
 
-console.log('\nAll static meta index pages prerendered successfully with rich semantic bodies and full schemas!');
+// Generate true HTTP 404 page (dist/404.html) so Cloudflare Pages serves genuine 404 status (zero Soft 404s)
+const notFoundBody = `
+  <div class="static-seo-content">
+    <header class="static-seo-header">
+      <a href="/" class="static-seo-brand">Image<span>Plumber</span></a>
+      <span class="static-seo-badge">100% Client-Side Privacy</span>
+    </header>
+    <main>
+      <div class="static-seo-hero">
+        <h1>Page Not Found (404)</h1>
+        <p>The page or tool URL you requested does not exist. Explore our free, privacy-first browser tools below.</p>
+      </div>
+      <section class="static-seo-sec">
+        <h2>Popular Tools</h2>
+        <ul class="static-seo-links">
+          <li><a href="/">All ImagePlumber Tools &rarr;</a></li>
+          <li><a href="/image-compressor">Image Compressor &rarr;</a></li>
+          <li><a href="/background-remover">AI Background Remover &rarr;</a></li>
+          <li><a href="/batch-converter">Batch Image &amp; PDF Converter &rarr;</a></li>
+          <li><a href="/ocr-text-extractor">OCR Text Extractor &rarr;</a></li>
+          <li><a href="/sign-pdf">Electronic PDF Signer &rarr;</a></li>
+          <li><a href="/crop-image">Interactive Image Cropper &rarr;</a></li>
+        </ul>
+      </section>
+    </main>
+  </div>`;
+
+const notFoundHtml = applyTemplate({
+  langCode: 'en',
+  fullTitle: 'Page Not Found (404) | ImagePlumber',
+  description: 'The requested page could not be found on ImagePlumber. Browse our free privacy-first browser image and PDF tools.',
+  canonical: `${siteUrl}/404`,
+  hreflangTags: [],
+  ogLocale: 'en_US',
+  alternateOgLocales: [],
+  imageAlt: 'ImagePlumber — Page Not Found',
+  pageGraph: null,
+  staticBodyHtml: notFoundBody,
+  robotsDirective: 'noindex, follow'
+});
+
+fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
+console.log(' - Generated true HTTP 404 page: dist/404.html (noindex, follow)');
+console.log(`\nPrerender complete! Total pages: ${countEn + countLocal} indexable + 404.html`);

@@ -41,7 +41,12 @@ const COLOR_PRESETS = [
   { name: 'Emerald', color: '#047857', border: 'border-emerald-600' },
 ];
 
-export const BackgroundRemover: React.FC = () => {
+interface BackgroundRemoverProps {
+  pageTitle?: string;
+  pageSubtitle?: string;
+}
+
+export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle, pageSubtitle }) => {
   const [originalFile, setOriginalFile] = useState<File | null>(null);
   const [originalUrl, setOriginalUrl] = useState<string>('');
   const [processedUrl, setProcessedUrl] = useState<string>('');
@@ -737,10 +742,10 @@ export const BackgroundRemover: React.FC = () => {
             <span>100% In-RAM Local • On-Device Neural Vision</span>
           </div>
           <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-slate-50 mt-1 mb-2 tracking-tight">
-            AI Background Remover & Studio
+            {pageTitle || 'AI Background Remover & Studio'}
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium max-w-xl mx-auto mb-4 leading-relaxed">
-            Extract portraits and products with deep neural edge segmentation. Replace with studio colors, portrait blur, or transparent PNG.
+            {pageSubtitle || 'Extract portraits and products with deep neural edge segmentation. Replace with studio colors, portrait blur, or transparent PNG.'}
           </p>
 
           {/* AI Engine Model Mode Selector */}

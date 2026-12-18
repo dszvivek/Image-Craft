@@ -1,4 +1,4 @@
-# By default, force all HTML pages to revalidate freshness on every visit (prevent browser caching old index.html copies)
+# Global security headers and default HTML freshness revalidation
 /*
   Cache-Control: public, max-age=0, must-revalidate
   X-Frame-Options: SAMEORIGIN
@@ -7,28 +7,68 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
 
-# Production assets are fingerprinted and immutable, cache aggressively for 1 year
+# Fingerprinted build assets — detach default Cache-Control to avoid duplicate RFC 9111 directives
 /assets/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
-# Configuration and public metadata
+# Web manifest & static brand icons
 /site.webmanifest
+  ! Cache-Control
   Cache-Control: public, max-age=86400, must-revalidate
 
-# Graphic assets and branding
 /favicon.ico
-  Cache-Control: public, max-age=86400, must-revalidate
-/favicon.svg
-  Cache-Control: public, max-age=86400, must-revalidate
-/og-image.png
+  ! Cache-Control
   Cache-Control: public, max-age=86400, must-revalidate
 
-# Sitemaps and Crawlers
-/sitemap.xml
+/favicon.svg
+  ! Cache-Control
   Cache-Control: public, max-age=86400, must-revalidate
+
+/favicon-32x32.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/favicon-48x48.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/apple-touch-icon.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/android-chrome-192x192.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/android-chrome-512x512.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/og-image.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, must-revalidate
+
+# Crawlers, Sitemap & LLMs index
+/sitemap.xml
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, must-revalidate
   Content-Type: application/xml; charset=utf-8
   X-Robots-Tag: noindex
 
 /robots.txt
-  Cache-Control: public, max-age=86400, must-revalidate
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, must-revalidate
   Content-Type: text/plain; charset=utf-8
+
+/llms.txt
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, must-revalidate
+  Content-Type: text/plain; charset=utf-8
+
+# Keep 404 page strictly non-indexable
+/404
+  X-Robots-Tag: noindex, follow
+
+/404.html
+  X-Robots-Tag: noindex, follow

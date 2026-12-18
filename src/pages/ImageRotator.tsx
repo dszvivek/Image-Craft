@@ -5,7 +5,12 @@ import { SEO } from '../components/SEO';
 import { ToolGuide } from '../components/ToolGuide';
 import { DemoPreview } from '../components/DemoPreview';
 
-export const ImageRotator: React.FC = () => {
+interface ImageRotatorProps {
+  pageTitle?: string;
+  pageSubtitle?: string;
+}
+
+export const ImageRotator: React.FC<ImageRotatorProps> = ({ pageTitle, pageSubtitle }) => {
   const [file, setFile] = useState<File | null>(null);
   const [imageSrc, setImageSrc] = useState<string>('');
   const [imageSize, setImageSize] = useState<{ width: number; height: number }>({ width: 0, height: 0 });
@@ -173,10 +178,10 @@ schema={rotatorSchema}
             Geometry Engine
           </span>
           <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-slate-100 mt-3 mb-2">
-            Image Rotator & Straightener
+            {pageTitle || 'Image Rotator & Straightener'}
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
-            Rotate 90°, flip mirror orientations, or fine-tune angles to straighten crooked horizons in browser RAM.
+            {pageSubtitle || 'Rotate 90°, flip mirror orientations, or fine-tune angles to straighten crooked horizons in browser RAM.'}
           </p>
         </div>
 
@@ -186,7 +191,7 @@ schema={rotatorSchema}
               <DropZone
                 onFilesSelected={handleFilesSelected}
                 title="Drop image to rotate & flip"
-                subtitle="Supports JPG, PNG, WebP, HEIC up to 50MB"
+                subtitle="Supports JPG, PNG, WebP up to 50MB"
               />
             </div>
             <div className="md:col-span-5 flex">

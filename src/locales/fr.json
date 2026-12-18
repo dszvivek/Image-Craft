@@ -1,13 +1,11 @@
 {
   "": {
     "title": "ImagePlumber - Suite d'Outils d'Image 100% Gratuite et Privée",
-    "description": "Suite complète d'outils d'image et de documents sans aucun téléchargement sur le cloud. Compressez vos photos, supprimez l'arrière-plan avec l'IA et signez des PDF en local.",
-    "keywords": "outils image gratuits, compresser image, supprimer arriere plan IA, signer PDF en ligne, convertir PNG en JPG, editeur photo hors ligne"
+    "description": "Suite complète d'outils d'image et de documents sans aucun téléchargement sur le cloud. Compressez vos photos, supprimez l'arrière-plan avec l'IA et signez."
   },
   "compresser-image": {
-    "title": "Compresser une Image en Ligne Gratuitement (100% Privé) | ImagePlumber",
+    "title": "Compresser une Image en Ligne Gratuitement | ImagePlumber",
     "description": "Réduisez la taille de vos fichiers JPEG, PNG et WebP jusqu'à 90% sans perte de qualité. Traitement 100% local dans votre navigateur sans serveur cloud.",
-    "keywords": "compresser image, reduire taille photo, compresseur jpg gratuit, compresseur png en ligne, optimiser image web, alternative tinypng",
     "howTo": [
       {
         "name": "Sélectionnez l'Image",
@@ -32,7 +30,6 @@
   "supprimer-arriere-plan": {
     "title": "Supprimer l'Arrière-Plan d'une Image avec IA | ImagePlumber",
     "description": "Détourez vos photos en quelques secondes grâce à une IA locale. Obtenez un PNG transparent sans jamais envoyer vos fichiers sur un serveur externe.",
-    "keywords": "supprimer arriere plan, effacer fond photo, fond transparent gratuit, detourage IA en ligne, remove bg gratuit",
     "howTo": [
       {
         "name": "Ajoutez votre Photo",
@@ -57,7 +54,6 @@
   "convertisseur-par-lots": {
     "title": "Convertisseur d'Images et PDF par Lots Gratuit | ImagePlumber",
     "description": "Convertissez plusieurs images en WebP, PNG, JPEG ou PDF en lot. Fusionnez vos photos dans un document PDF unique en local.",
-    "keywords": "convertisseur image, images en pdf, convertir jpg en pdf, convertir png en pdf, fusionner photos en pdf",
     "howTo": [
       {
         "name": "Ajoutez vos Images",
@@ -80,9 +76,8 @@
     ]
   },
   "signer-pdf": {
-    "title": "Signer un PDF en Ligne Gratuitement (100% Sécurisé) | ImagePlumber",
+    "title": "Signer un PDF en Ligne Gratuitement | ImagePlumber",
     "description": "Signez vos contrats et documents PDF sans transfert cloud. Dessinez ou tapez votre signature numérique en toute confidentialité.",
-    "keywords": "signer pdf en ligne, signature electronique gratuite, signer document sans telechargement, remplir et signer pdf",
     "howTo": [
       {
         "name": "Ouvrez le Document PDF",
@@ -107,7 +102,6 @@
   "png-en-jpg": {
     "title": "Convertir PNG en JPG en Ligne Gratuit (100% Privé) | ImagePlumber",
     "description": "Convertissez des images PNG en JPG en lot avec une qualité optimale et zéro transfert serveur. Rapide et sécurisé.",
-    "keywords": "png en jpg, convertir png en jpg, transformer png en jpg gratuit, convertisseur png vers jpg",
     "howTo": [
       {
         "name": "Sélectionnez vos PNG",
@@ -132,7 +126,6 @@
   "jpg-en-png": {
     "title": "Convertir JPG en PNG en Ligne Gratuit (Sans Perte) | ImagePlumber",
     "description": "Convertissez des photos JPG et JPEG en format PNG sans perte de qualité directement dans votre navigateur.",
-    "keywords": "jpg en png, convertir jpg en png, transformer photo en png, convertisseur jpeg vers png",
     "howTo": [
       {
         "name": "Importez vos Photos JPG",
@@ -157,7 +150,6 @@
   "recadrer-image": {
     "title": "Recadrer une Image en Ligne Gratuit (16:9, Carré) | ImagePlumber",
     "description": "Recadrez vos photos en ligne gratuitement avec des formats prédéfinis (1:1, 4:5, 16:9, passeport 2x2 in). Règle des tiers et zéro upload.",
-    "keywords": "recadrer image en ligne, rogner photo gratuit, recadrer photo carre, recadrer photo passeport, recadrer photo instagram",
     "howTo": [
       {
         "name": "Choisir une Photo",
@@ -182,7 +174,6 @@
   "pivoter-image": {
     "title": "Faire Pivoter et Retourner une Image en Ligne | ImagePlumber",
     "description": "Faites pivoter vos photos à 90 ou 180 degrés en ligne. Redressez les horizons inclinés et appliquez un effet miroir sans envoyer de fichiers.",
-    "keywords": "faire pivoter image, retourner photo horizontal, effet miroir photo, redresser photo penchee, pivoter image 90 degres",
     "howTo": [
       {
         "name": "Ouvrir l'Image",
@@ -207,7 +198,6 @@
   "ajouter-bordure-image": {
     "title": "Ajouter une Bordure à une Photo en Ligne | ImagePlumber",
     "description": "Ajoutez des cadres colorés, des arrière-plans floutés et des coins arrondis à vos photos de manière 100% privée dans votre navigateur.",
-    "keywords": "ajouter bordure photo, cadre photo en ligne, bordure blanche photo, flou arriere plan instagram, encadrer image gratuit",
     "howTo": [
       {
         "name": "Importer une Image",
@@ -232,7 +222,6 @@
   "filtres-photos": {
     "title": "Filtres Photos et Effet Duotone en Ligne Gratuit | ImagePlumber",
     "description": "Appliquez des filtres vintage 1977, cyberpunk et duotone à vos photos dans votre navigateur sans serveur cloud.",
-    "keywords": "filtres photos en ligne, filtres vintage gratuit, effet duotone photo, filtre cyberpunk, retouche photo retro",
     "howTo": [
       {
         "name": "Sélectionner une Photo",
@@ -257,7 +246,6 @@
   "inverser-couleurs": {
     "title": "Inverser les Couleurs et Convertir en Noir et Blanc | ImagePlumber",
     "description": "Convertissez vos photos en négatif ou en noir et blanc contrasté avec seuil d'Otsu en local. Traitement d'image précis sans aucun téléversement.",
-    "keywords": "inverser couleurs en ligne, negatif photo gratuit, convertir noir et blanc, binariser image, solarisation photo",
     "howTo": [
       {
         "name": "Importer l'Image",
@@ -282,7 +270,6 @@
   "ajuster-image": {
     "title": "Ajuster Luminosité, Contraste et Couleurs Photo | ImagePlumber",
     "description": "Ajustez l'exposition, le contraste, la saturation et la netteté avec comparaison instantanée et auto-amélioration.",
-    "keywords": "ajuster luminosite photo, augmenter contraste image, saturation photo en ligne, amelioration photo auto, nettete photo",
     "howTo": [
       {
         "name": "Importer une Photo",
@@ -307,7 +294,6 @@
   "generateur-memes": {
     "title": "Générateur de Mèmes et Texte sur Photo en Ligne | ImagePlumber",
     "description": "Créez des mèmes personnalisés et ajoutez du texte avec polices et contours sans filigrane. Générateur de mèmes rapide, amusant et 100% gratuit.",
-    "keywords": "generateur de memes en ligne, ecrire texte sur photo gratuit, ajouter legende image, creer meme sans filigrane",
     "howTo": [
       {
         "name": "Sélectionner une Image",
@@ -330,9 +316,8 @@
     ]
   },
   "filigrane-image": {
-    "title": "Ajouter un Filigrane sur Photo en Ligne (Lots & ZIP) | ImagePlumber",
+    "title": "Ajouter un Filigrane sur Photo en Ligne | ImagePlumber",
     "description": "Ajoutez un filigrane texte ou logo sur plusieurs images en lot avec téléchargement ZIP sécurisé. Protégez vos créations visuelles dans le navigateur.",
-    "keywords": "ajouter filigrane photo, filigrane en lot gratuit, mettre logo sur photo, proteger images filigrane",
     "howTo": [
       {
         "name": "Importer les Photos",
@@ -357,7 +342,6 @@
   "supprimer-metadonnees": {
     "title": "Afficher et Supprimer Métadonnées EXIF Photo | ImagePlumber",
     "description": "Inspectez les données GPS et de l'appareil photo et supprimez toutes les données privées en local. Nettoyez les métadonnées EXIF en toute sécurité.",
-    "keywords": "supprimer metadonnees photo, effacer gps photo, visualiseur exif gratuit, nettoyer donnees exif",
     "howTo": [
       {
         "name": "Sélectionner les Photos",
@@ -382,7 +366,6 @@
   "pixel-art": {
     "title": "Générateur de Pixel Art et Convertisseur 8-Bits | ImagePlumber",
     "description": "Transformez vos photos en pixel art rétro avec palettes Game Boy, NES et tramage Floyd-Steinberg. Créez des graphismes de jeux 8 bits instantanément.",
-    "keywords": "generateur pixel art, convertir photo en 8 bits, filtre game boy en ligne, pixeliser image gratuit, art retro 8 bit",
     "howTo": [
       {
         "name": "Importer une Photo",
@@ -407,7 +390,6 @@
   "art-ascii": {
     "title": "Générateur d'Art ASCII et Texte depuis Photos | ImagePlumber",
     "description": "Convertissez des photos en art de texte ASCII avec thèmes Matrix vert, couleurs ANSI et export PNG. Art typographique créatif sans aucun envoi serveur.",
-    "keywords": "generateur art ascii, photo en texte lettres, convertir image en ascii gratuit, copier art ascii",
     "howTo": [
       {
         "name": "Importer une Image",
@@ -432,7 +414,6 @@
   "effet-glitch": {
     "title": "Générateur d'Effet Glitch et Lignes CRT en Ligne | ImagePlumber",
     "description": "Créez aberration chromatique RGB, datamoshing et distorsion rétro VHS 100% dans votre navigateur. Effets visuels glitch artistiques sans installation.",
-    "keywords": "generateur effet glitch, art glitch gratuit, filtre vhs retro, lignes crt television, distorsion photo",
     "howTo": [
       {
         "name": "Importer une Image",
@@ -457,7 +438,6 @@
   "comparer-photos": {
     "title": "Comparer Deux Photos Côte à Côte et Avant/Après | ImagePlumber",
     "description": "Combinez deux photos côte à côte ou verticalement avec badges personnalisables Avant/Après et bordures séparatrices.",
-    "keywords": "comparer deux photos cote a cote, combiner photo avant apres, fusionner deux photos en ligne gratuit, assembler photos",
     "howTo": [
       {
         "name": "Importer Deux Photos",
@@ -482,7 +462,6 @@
   "panorama-instagram": {
     "title": "Découper Panorama pour Carrousel Instagram & TikTok | ImagePlumber",
     "description": "Découpez vos photos panoramiques en carrousels continus sans coupure aux formats portrait 4:5 et carré avec téléchargement ZIP.",
-    "keywords": "decouper panorama instagram, carrousel continu instagram, couper photo pour swipe, carrousel panoramique gratuit",
     "howTo": [
       {
         "name": "Importer le Panorama",
@@ -507,7 +486,6 @@
   "grille-photos": {
     "title": "Créer une Grille et Collage Photo en Ligne Gratuit | ImagePlumber",
     "description": "Assemblez plusieurs photos dans des grilles et collages personnalisés directement dans votre navigateur sans filigrane.",
-    "keywords": "creer grille photo, collage photo en ligne gratuit, combiner plusieurs photos en une, assembleur photo gratuit",
     "howTo": [
       {
         "name": "Ajouter des Photos",
@@ -532,7 +510,6 @@
   "censurer-photo": {
     "title": "Censurer des Photos et Flouter des Visages en Ligne | ImagePlumber",
     "description": "Masquez informations confidentielles, floutez visages et ajoutez des barres noires sans aucun transfert sur serveur cloud.",
-    "keywords": "censurer photo en ligne, flouter visage photo gratuit, caviarder document image, barre noire censure photo",
     "howTo": [
       {
         "name": "Importer le Document ou Photo",
@@ -555,9 +532,8 @@
     ]
   },
   "steganographie-image": {
-    "title": "Cacher Texte Secret dans une Image (Stéganographie) | ImagePlumber",
+    "title": "Cacher Texte Secret dans une Image | ImagePlumber",
     "description": "Dissimulez des messages secrets et mots de passe dans vos images avec chiffrement et extraction 100% dans votre navigateur.",
-    "keywords": "steganographie image en ligne, cacher texte dans photo, message secret dans image, decodeur steganographie gratuit",
     "howTo": [
       {
         "name": "Choisir l'Image Porteuse",
@@ -582,7 +558,6 @@
   "analyseur-releve-bancaire": {
     "title": "Analyseur de Relevé Bancaire PDF en Excel/CSV | ImagePlumber",
     "description": "Analysez vos relevés de compte bancaire PDF et exportez les écritures en Excel et CSV hors ligne. 100% sécurisé et confidentiel.",
-    "keywords": "analyseur releve bancaire, convertir releve bancaire pdf excel, extraire compte bancaire csv, audit financier local",
     "howTo": [
       {
         "name": "Déposer le Relevé PDF",
@@ -607,7 +582,6 @@
   "extracteur-texte-ocr": {
     "title": "Extracteur de Texte OCR Gratuit en Ligne | ImagePlumber",
     "description": "Numérisez et extrayez le texte de vos photos, captures d'écran et documents scannés sans envoyer de fichiers.",
-    "keywords": "extracteur texte ocr, convertir image en texte gratuit, copier texte photo en ligne, ocr francais gratuit",
     "howTo": [
       {
         "name": "Choisir une Image",
@@ -632,7 +606,6 @@
   "vectoriseur-svg": {
     "title": "Vectoriseur SVG Gratuit (PNG/JPG en SVG) | ImagePlumber",
     "description": "Convertissez vos images PNG et JPG en tracés vectoriels SVG nets et évolutifs directement dans votre navigateur.",
-    "keywords": "vectoriseur svg, convertir png en svg gratuit, vectoriser logo en ligne, tracer image en svg",
     "howTo": [
       {
         "name": "Importer une Image",
@@ -657,7 +630,6 @@
   "art-formes": {
     "title": "Générateur d'Art Géométrique & Particules AI | ImagePlumber",
     "description": "Transformez vos photos en compositions artistiques avec étoiles cosmiques, nuages de particules et esquisses géométriques.",
-    "keywords": "generateur art formes, convertir photo en art particules, effet etoiles portrait, art generatif en ligne",
     "howTo": [
       {
         "name": "Importer une Photo",
@@ -682,7 +654,6 @@
   "visuels-ambiance": {
     "title": "Visuels d'Ambiance et Concentration Générative | ImagePlumber",
     "description": "Toile d'art génératif dynamique et animations relaxantes pour la concentration, la méditation et les fonds d'écran.",
-    "keywords": "visuels ambiance, art generatif relaxant, fond anime meditation, canvas particules fluides",
     "howTo": [
       {
         "name": "Sélectionner une Ambiance",

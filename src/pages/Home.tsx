@@ -981,9 +981,8 @@ export const Home: React.FC = () => {
                 { label: 'JPG to PNG', path: '/jpg-to-png' },
                 { label: 'WebP to JPG', path: '/webp-to-jpg' },
                 { label: 'WebP to PNG', path: '/webp-to-png' },
-                { label: 'HEIC to JPG', path: '/heic-to-jpg' },
-                { label: 'SVG to PNG', path: '/svg-to-png' },
-                { label: 'PNG to SVG', path: '/png-to-svg' },
+                { label: 'Batch to PDF', path: '/batch-converter' },
+                { label: 'PNG to SVG Vector', path: '/svg-vectorizer' },
               ].map((link) => (
                 <Link
                   key={link.path}
@@ -1007,9 +1006,8 @@ export const Home: React.FC = () => {
                 { label: 'Compress to 100KB', path: '/compress-image-to-100kb' },
                 { label: 'Compress to 50KB', path: '/compress-image-to-50kb' },
                 { label: 'Compress to 20KB', path: '/compress-image-to-20kb' },
-                { label: 'Compress PNG', path: '/compress-png' },
-                { label: 'Compress JPEG', path: '/compress-jpeg' },
-                { label: 'Compress WebP', path: '/compress-webp' },
+                { label: 'Smart Image Compressor', path: '/image-compressor' },
+                { label: 'Aspect Ratio Resizer', path: '/aspect-resizer' },
               ].map((link) => (
                 <Link
                   key={link.path}
@@ -1030,14 +1028,13 @@ export const Home: React.FC = () => {
             </div>
             <div className="flex flex-wrap gap-1.5">
               {[
-                { label: 'Photo Filters', path: '/photo-filters' },
-                { label: 'Duotone Generator', path: '/duotone-generator' },
-                { label: 'Invert Colors', path: '/invert-colors' },
+                { label: 'Photo & Duotone Filters', path: '/photo-filters' },
+                { label: 'Invert Colors & B&W', path: '/invert-colors' },
                 { label: 'Crop Image', path: '/crop-image' },
-                { label: 'Passport Photo', path: '/passport-photo-cropper' },
+                { label: 'Passport Photo (2x2)', path: '/passport-photo-cropper' },
                 { label: 'Rotate & Flip', path: '/rotate-image' },
                 { label: 'Add Border', path: '/add-border-to-image' },
-                { label: 'Sign PDF Online', path: '/sign-pdf-online' },
+                { label: 'Sign PDF Offline', path: '/sign-pdf' },
               ].map((link) => (
                 <Link
                   key={link.path}
