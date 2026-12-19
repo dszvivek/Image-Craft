@@ -41,6 +41,9 @@
   --studio-creative: #c026d3;
   --studio-layout: #0284c7;
 
+  /* Animated demo canvases */
+  --demo-checker: #d5deea;
+
   /* Ergonomics */
   --touch-target-min: 44px;
   --safe-area-bottom: env(safe-area-inset-bottom, 0px);
@@ -48,6 +51,7 @@
 
 .dark {
   color-scheme: dark;
+  --demo-checker: #1e293b;
   /* Deep Space Obsidian Layers */
   --bg-canvas: #050811;
   --bg-canvas-subtle: #0b1120;
