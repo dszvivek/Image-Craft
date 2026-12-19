@@ -1356,48 +1356,50 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
         
         {/* Header */}
         <div className="text-center mb-8 px-2 print:hidden">
-          <span className="text-xs font-bold text-teal-650 dark:text-teal-400 uppercase tracking-widest px-2.5 py-1 bg-teal-50 dark:bg-teal-950/40 border border-teal-100 dark:border-teal-900 rounded-full shadow-xs">
-            Finance & Ledger Tool
-          </span>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-slate-100 mt-3 mb-2">
-            {pageTitle || "Bank Statement Analyzer"}
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 rounded-full text-xs font-bold text-emerald-800 dark:text-emerald-300 shadow-2xs mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span>Privacy &amp; Docs · Local Finance Ledger Parser</span>
+          </div>
+          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white mt-1 mb-2 tracking-tight">
+            {pageTitle || 'Bank Statement Analyzer'}
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium max-w-2xl mx-auto">
-            {pageSubtitle || "Analyze credit card or bank statements locally on-device. Identify categories, cashflows, and dates securely."}
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium max-w-2xl mx-auto leading-relaxed">
+            {pageSubtitle || 'Analyze credit card or bank statements locally on-device. Export clean CSV/Excel sheets with zero server exposure.'}
           </p>
         </div>
 
         {/* State: Upload Area */}
         {!statementInfo && !isProcessing && !isScannedPdf && (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch max-w-5xl mx-auto animate-fade-in">
-            <div className="md:col-span-7 flex flex-col justify-center">
-              <DropZone 
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch max-w-5xl mx-auto animate-fade-in">
+            <div className="md:col-span-7 flex">
+              <DropZone
                 onFilesSelected={handleFilesSelected}
-                accept="*" // Accept all extensions so we validate manually in React
+                accept="*"
                 title="Drop statement file here"
                 subtitle="Supports PDF, CSV, Excel (.xlsx, .xls)"
+                ctaLabel="Select Statement File"
               />
             </div>
-            
+
             <div className="md:col-span-5 flex">
-              <div className="premium-bento rounded-3xl p-6 flex flex-col justify-between w-full shadow-sm hover:border-teal-350 transition-all duration-300">
-                <div className="space-y-3">
-                  <div className="text-[10px] font-bold text-teal-650 bg-teal-50/50 border border-teal-100/60 px-2 py-0.5 rounded uppercase tracking-wider inline-block">
+              <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
+                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-emerald-500 to-teal-500" />
+                <div className="space-y-2.5">
+                  <div className="text-[10px] font-extrabold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
                     On-Device Sandbox
                   </div>
-                  <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">100% Client-Side Parsing</h2>
-                  <p className="text-xs text-slate-555 dark:text-slate-400 leading-relaxed font-medium">
-                    Your sensitive banking sheets are processed entirely inside your local browser memory space.
-                    No data is ever dispatched to our server, keeping your financial privacy absolutely locked.
+                  <h2 className="text-base font-extrabold text-slate-950 dark:text-white">100% Client-Side Parsing</h2>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                    Your sensitive banking statements are parsed strictly inside local browser memory. Zero financial data ever leaves your device.
                   </p>
                 </div>
-                
+
                 <DemoPreview toolId="statement" alt="Bank Statement Analyzer Preview" />
 
                 <div className="pt-2">
                   <button
                     onClick={handleLoadDemo}
-                    className="w-full py-3 px-4 bg-gradient-to-r from-teal-650 to-indigo-650 hover:from-teal-555 hover:to-indigo-555 text-[11px] font-bold uppercase tracking-wider text-white rounded-xl shadow-lg shadow-teal-500/10 active:scale-98 transition flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3 px-4 bg-gradient-to-r from-teal-600 to-indigo-600 hover:from-teal-600 hover:to-indigo-600 text-[11px] font-bold uppercase tracking-wider text-white rounded-xl shadow-lg shadow-teal-500/10 active:scale-[0.98] transition flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <TrendingUp className="w-4 h-4" />
                     Load Demo Statement
@@ -1415,8 +1417,8 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
               <Info className="w-8 h-8 animate-bounce" />
             </div>
             <div className="space-y-2">
-              <p className="text-lg font-extrabold text-slate-900">Scanned Document Detected</p>
-              <p className="text-xs text-slate-555 leading-relaxed font-medium max-w-md">
+              <p className="text-lg font-extrabold text-slate-950 dark:text-white">Scanned Document Detected</p>
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium max-w-md">
                 The uploaded PDF <strong>{scannedPdfFile?.name}</strong> has no digital text layer and appears to be a scanned image or photo. 
                 We can run our local AI OCR scanner to digitize the text and extract transaction details.
               </p>
@@ -1424,14 +1426,16 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
             
             <div className="flex gap-3 w-full max-w-xs justify-center pt-2">
               <button
+                type="button"
                 onClick={runPdfOCR}
-                className="flex-1 py-3 px-4 bg-gradient-to-r from-teal-650 to-indigo-650 hover:from-teal-555 hover:to-indigo-555 text-[11px] font-bold uppercase tracking-wider text-white rounded-xl shadow-lg shadow-teal-500/10 transition cursor-pointer"
+                className="flex-1 min-h-[44px] py-3 px-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-xs font-bold uppercase tracking-wider text-white rounded-xl shadow-lg shadow-emerald-500/20 transition cursor-pointer"
               >
                 Run AI OCR Scanner
               </button>
               <button
+                type="button"
                 onClick={() => { setIsScannedPdf(false); setScannedPdfFile(null); }}
-                className="px-4 py-3 bg-white border border-slate-200 text-slate-655 hover:text-slate-800 text-[11px] font-bold uppercase tracking-wider rounded-xl transition cursor-pointer"
+                className="min-h-[44px] px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white text-xs font-bold uppercase tracking-wider rounded-xl transition cursor-pointer"
               >
                 Cancel
               </button>
@@ -1441,8 +1445,8 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
 
         {/* State: Processing Spinner */}
         {isProcessing && (
-          <div className="glass-card p-10 rounded-3xl flex flex-col items-center justify-center gap-6 max-w-2xl mx-auto">
-            <div className="w-14 h-14 rounded-2xl bg-teal-50 border border-teal-150/80 flex items-center justify-center animate-pulse text-teal-650 shadow-xs">
+          <div className="studio-card p-10 rounded-3xl flex flex-col items-center justify-center gap-6 max-w-2xl mx-auto">
+            <div className="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 flex items-center justify-center text-emerald-700 dark:text-emerald-300 shadow-xs">
               <RefreshCw className="w-7 h-7 animate-spin" />
             </div>
             
@@ -1452,8 +1456,8 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
               subLabel={statusMessage}
             />
 
-            <div className="p-3.5 bg-white/80 border border-slate-200/50 rounded-2xl max-w-sm flex items-start gap-2.5 text-[11px] text-slate-500 font-medium shadow-xs">
-              <Info className="w-4 h-4 text-teal-650 shrink-0 mt-0.5" />
+            <div className="p-3.5 bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-300 font-medium">
+              <Info className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
               <span>
                 Dynamic libraries compile the parser engine inside your current session memory. Nothing is stored.
               </span>
@@ -1466,25 +1470,25 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
           <div className="space-y-6">
             
             {/* Dashboard Document Header Card */}
-            <div className="glass-card p-6 rounded-3xl border border-slate-200/80 flex flex-col md:flex-row items-center justify-between gap-6 print:border-none print:shadow-none">
+            <div className="studio-card p-6 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 print:border-none print:shadow-none">
               
               <div className="flex items-center gap-4 text-left w-full md:w-auto">
-                <div className="p-4 bg-teal-50 border border-teal-100 rounded-2xl text-teal-600 shadow-xs shrink-0">
+                <div className="p-4 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 rounded-2xl text-emerald-700 dark:text-emerald-300 shrink-0">
                   <CreditCard className="w-7 h-7" />
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-455 font-bold uppercase tracking-wider block">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider block">
                     Statement Ledger
                   </span>
-                  <h2 className="text-xl font-extrabold text-slate-900">{statementInfo.bankName}</h2>
-                  <p className="text-xs text-slate-400 font-medium mt-0.5">
-                    Source: <strong className="font-semibold text-slate-600">{statementInfo.fileName}</strong> ({statementInfo.fileType})
+                  <h2 className="text-xl font-extrabold text-slate-950 dark:text-white">{statementInfo.bankName}</h2>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
+                    Source: <strong className="font-semibold text-slate-800 dark:text-slate-200">{statementInfo.fileName}</strong> ({statementInfo.fileType})
                   </p>
                   <div className="flex flex-wrap gap-2 mt-2">
-                    <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-teal-50 text-teal-700 border border-teal-100 shadow-3xs">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-400/30">
                       Currency: {detectedCurrency.code} ({detectedCurrency.symbol})
                     </span>
-                    <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-100 shadow-3xs">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-400/30">
                       Date Format: {detectedDateFormat}
                     </span>
                   </div>
@@ -1494,23 +1498,26 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
               {/* Action Triggers */}
               <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 w-full md:w-auto justify-stretch sm:justify-end print:hidden">
                 <button
+                  type="button"
                   onClick={handleExportCSV}
                   disabled={filteredTransactions.length === 0}
-                  className="flex-1 sm:flex-initial px-3.5 sm:px-4.5 py-2.5 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 border border-slate-200 dark:border-slate-700 hover:border-slate-350 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-slate-900 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer shadow-xs disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex-1 sm:flex-initial min-h-[42px] px-3.5 sm:px-4.5 py-2.5 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white rounded-xl transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Download className="w-4 h-4" />
                   <span>Export CSV</span>
                 </button>
                 <button
+                  type="button"
                   onClick={() => window.print()}
-                  className="flex-1 sm:flex-initial px-3.5 sm:px-4.5 py-2.5 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 border border-slate-200 dark:border-slate-700 hover:border-slate-350 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-slate-900 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                  className="flex-1 sm:flex-initial min-h-[42px] px-3.5 sm:px-4.5 py-2.5 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <FileText className="w-4 h-4" />
                   <span>Print Report</span>
                 </button>
                 <button
+                  type="button"
                   onClick={handleReset}
-                  className="w-full sm:w-auto px-3.5 sm:px-4.5 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full sm:w-auto min-h-[42px] px-3.5 sm:px-4.5 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <RefreshCw className="w-4 h-4" />
                   <span>Clear File</span>
@@ -1523,78 +1530,78 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               
               {/* Metric: Income/Credit */}
-              <div className="glass-card p-5 rounded-2xl border border-emerald-100/60 bg-emerald-50/10 flex flex-col justify-between min-h-[110px] relative overflow-hidden shadow-xs">
-                <div className="absolute right-3.5 top-3.5 p-2 bg-emerald-50 text-emerald-650 rounded-xl border border-emerald-100 shadow-2xs">
+              <div className="studio-card p-5 rounded-2xl border-emerald-200/70 dark:border-emerald-500/25 flex flex-col justify-between min-h-[110px] relative overflow-hidden">
+                <div className="absolute right-3.5 top-3.5 p-2 bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 rounded-xl border border-emerald-200 dark:border-emerald-400/30">
                   <ArrowUpRight className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Total Credits</span>
-                  <div className="text-2xl font-black text-slate-900 tracking-tight mt-1.5">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider block">Total Credits</span>
+                  <div className="text-2xl font-black text-slate-950 dark:text-white tracking-tight mt-1.5 tabular-nums">
                     {detectedCurrency.symbol}{metrics.totalCredit.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </div>
                 </div>
-                <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50/80 px-2 py-0.5 rounded border border-emerald-100/50 w-fit mt-2">
+                <span className="text-[10px] text-emerald-700 dark:text-emerald-300 font-bold bg-emerald-50 dark:bg-emerald-500/15 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-400/30 w-fit mt-2">
                   {metrics.creditCount} transactions
                 </span>
               </div>
 
               {/* Metric: Expense/Debit */}
-              <div className="glass-card p-5 rounded-2xl border border-rose-100/60 bg-rose-50/10 flex flex-col justify-between min-h-[110px] relative overflow-hidden shadow-xs">
-                <div className="absolute right-3.5 top-3.5 p-2 bg-rose-50 text-rose-650 rounded-xl border border-rose-100 shadow-2xs">
+              <div className="studio-card p-5 rounded-2xl border-rose-200/70 dark:border-rose-500/25 flex flex-col justify-between min-h-[110px] relative overflow-hidden">
+                <div className="absolute right-3.5 top-3.5 p-2 bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 rounded-xl border border-rose-200 dark:border-rose-400/30">
                   <ArrowDownLeft className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Total Debits</span>
-                  <div className="text-2xl font-black text-slate-900 tracking-tight mt-1.5">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider block">Total Debits</span>
+                  <div className="text-2xl font-black text-slate-950 dark:text-white tracking-tight mt-1.5 tabular-nums">
                     {detectedCurrency.symbol}{metrics.totalDebit.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </div>
                 </div>
-                <span className="text-[10px] text-rose-700 font-bold bg-rose-50/80 px-2 py-0.5 rounded border border-rose-100/50 w-fit mt-2">
+                <span className="text-[10px] text-rose-700 dark:text-rose-300 font-bold bg-rose-50 dark:bg-rose-500/15 px-2 py-0.5 rounded border border-rose-200 dark:border-rose-400/30 w-fit mt-2">
                   {metrics.debitCount} transactions
                 </span>
               </div>
 
               {/* Metric: Net Cashflow */}
-              <div className={`glass-card p-5 rounded-2xl border flex flex-col justify-between min-h-[110px] relative overflow-hidden shadow-xs ${
+              <div className={`studio-card p-5 rounded-2xl flex flex-col justify-between min-h-[110px] relative overflow-hidden ${
                 metrics.netFlow >= 0 
-                  ? 'border-emerald-100/60 bg-emerald-50/10' 
-                  : 'border-rose-100/60 bg-rose-50/10'
+                  ? 'border-emerald-200/70 dark:border-emerald-500/25' 
+                  : 'border-rose-200/70 dark:border-rose-500/25'
               }`}>
-                <div className={`absolute right-3.5 top-3.5 p-2 rounded-xl border shadow-2xs ${
-                  metrics.netFlow >= 0 ? 'bg-emerald-50 text-emerald-650 border-emerald-100' : 'bg-rose-50 text-rose-650 border-rose-100'
+                <div className={`absolute right-3.5 top-3.5 p-2 rounded-xl border ${
+                  metrics.netFlow >= 0 ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-400/30' : 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-400/30'
                 }`}>
                   <TrendingUp className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Net Cashflow</span>
-                  <div className={`text-2xl font-black tracking-tight mt-1.5 ${metrics.netFlow >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider block">Net Cashflow</span>
+                  <div className={`text-2xl font-black tracking-tight mt-1.5 tabular-nums ${metrics.netFlow >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>
                     {metrics.netFlow >= 0 ? '+' : '-'}{detectedCurrency.symbol}{Math.abs(metrics.netFlow).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </div>
                 </div>
                 <span className={`text-[10px] font-bold px-2 py-0.5 rounded border w-fit mt-2 ${
                   metrics.netFlow >= 0 
-                    ? 'text-emerald-700 bg-emerald-50/80 border-emerald-100/50' 
-                    : 'text-rose-700 bg-rose-50/80 border-rose-100/50'
+                    ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border-emerald-200 dark:border-emerald-400/30' 
+                    : 'text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-500/15 border-rose-200 dark:border-rose-400/30'
                 }`}>
                   {metrics.netFlow >= 0 ? 'Surplus Flow' : 'Deficit Flow'}
                 </span>
               </div>
 
               {/* Metric: Balance Progression */}
-              <div className="glass-card p-5 rounded-2xl border border-indigo-100/60 bg-indigo-50/10 flex flex-col justify-between min-h-[110px] relative overflow-hidden shadow-xs">
-                <div className="absolute right-3.5 top-3.5 p-2 bg-indigo-50 text-indigo-650 rounded-xl border border-indigo-100 shadow-2xs">
+              <div className="studio-card p-5 rounded-2xl border-indigo-200/70 dark:border-indigo-500/25 flex flex-col justify-between min-h-[110px] relative overflow-hidden">
+                <div className="absolute right-3.5 top-3.5 p-2 bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 rounded-xl border border-indigo-200 dark:border-indigo-400/30">
                   <Wallet className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Closing Balance</span>
-                  <div className="text-2xl font-black text-slate-900 tracking-tight mt-1.5">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider block">Closing Balance</span>
+                  <div className="text-2xl font-black text-slate-950 dark:text-white tracking-tight mt-1.5 tabular-nums">
                     {metrics.endBal !== null 
                       ? `${detectedCurrency.symbol}${metrics.endBal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` 
                       : 'N/A'
                     }
                   </div>
                 </div>
-                <span className="text-[10px] text-indigo-700 font-bold bg-indigo-50/80 px-2 py-0.5 rounded border border-indigo-100/50 w-fit mt-2">
+                <span className="text-[10px] text-indigo-700 dark:text-indigo-300 font-bold bg-indigo-50 dark:bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-400/30 w-fit mt-2">
                   Opening: {metrics.startBal !== null ? `${detectedCurrency.symbol}${metrics.startBal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : 'N/A'}
                 </span>
               </div>
@@ -1602,18 +1609,18 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
             </div>
 
             {/* Filter Dashboard Section */}
-            <div className="glass-card p-6 rounded-3xl border border-slate-200/80 space-y-5 print:hidden">
+            <div className="studio-card p-6 rounded-3xl space-y-5 print:hidden">
               
               {/* Dynamic Date selectors */}
               <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
                 
                 <div className="flex items-center gap-3.5">
-                  <div className="p-2.5 bg-teal-50 border border-teal-100 rounded-xl text-teal-650 shadow-xs">
+                  <div className="p-2.5 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 rounded-xl text-emerald-700 dark:text-emerald-300">
                     <Calendar className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[10px] text-slate-455 font-bold uppercase tracking-wider block">Date Range Filter</span>
-                    <p className="text-xs text-slate-800 font-bold">Restrict ledger transaction limits</p>
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider block">Date Range Filter</span>
+                    <p className="text-xs text-slate-900 dark:text-white font-bold">Restrict ledger transaction limits</p>
                   </div>
                 </div>
 
@@ -1651,37 +1658,40 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
                   </button>
                 </div>
 
-                <div className="flex items-center gap-3 bg-white/70 border border-slate-200 p-2 rounded-xl shadow-2xs self-center">
+                <div className="flex items-center gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-2 rounded-xl self-center">
                   <input
                     type="date"
+                    aria-label="Start date"
                     value={startDate}
                     onChange={(e) => { setStartDate(e.target.value); setCurrentPage(1); }}
-                    className="bg-transparent border-none text-xs font-semibold text-slate-700 focus:outline-none cursor-pointer"
+                    className="bg-transparent border-none text-xs font-semibold text-slate-800 dark:text-slate-200 focus:outline-none cursor-pointer"
                   />
-                  <span className="text-xs text-slate-350 font-bold select-none">to</span>
+                  <span className="text-xs text-slate-400 font-bold select-none">to</span>
                   <input
                     type="date"
+                    aria-label="End date"
                     value={endDate}
                     onChange={(e) => { setEndDate(e.target.value); setCurrentPage(1); }}
-                    className="bg-transparent border-none text-xs font-semibold text-slate-700 focus:outline-none cursor-pointer"
+                    className="bg-transparent border-none text-xs font-semibold text-slate-800 dark:text-slate-200 focus:outline-none cursor-pointer"
                   />
                 </div>
 
               </div>
 
-              <hr className="border-slate-150" />
+              <hr className="border-slate-200 dark:border-slate-800" />
 
               {/* Text Search & Category Dropdowns */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                
+
                 {/* Search */}
                 <div className="relative">
                   <input
                     type="text"
+                    aria-label="Search payee or description"
                     placeholder="Search payee or description..."
                     value={searchQuery}
                     onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }}
-                    className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl focus:border-teal-500 focus:ring-1 focus:ring-teal-500/20 focus:outline-none text-xs font-medium placeholder-slate-400 shadow-2xs"
+                    className="w-full min-h-[44px] pl-10 pr-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none text-base sm:text-xs font-medium text-slate-900 dark:text-slate-100 placeholder-slate-400"
                   />
                   <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 </div>
@@ -1689,9 +1699,10 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
                 {/* Category Select */}
                 <div className="relative">
                   <select
+                    aria-label="Filter by category"
                     value={selectedCategory}
                     onChange={(e) => { setSelectedCategory(e.target.value); setCurrentPage(1); }}
-                    className="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-teal-500 text-xs font-semibold text-slate-700 cursor-pointer shadow-2xs appearance-none"
+                    className="w-full min-h-[44px] pl-9 pr-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500 text-base sm:text-xs font-semibold text-slate-900 dark:text-slate-100 cursor-pointer appearance-none"
                   >
                     <option value="all">All Categories</option>
                     {CATEGORIES.map(cat => (
@@ -1704,9 +1715,10 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
                 {/* Type selector */}
                 <div className="relative">
                   <select
+                    aria-label="Filter by transaction flow"
                     value={selectedType}
                     onChange={(e) => { setSelectedType(e.target.value as any); setCurrentPage(1); }}
-                    className="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-teal-500 text-xs font-semibold text-slate-700 cursor-pointer shadow-2xs appearance-none"
+                    className="w-full min-h-[44px] pl-9 pr-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500 text-base sm:text-xs font-semibold text-slate-900 dark:text-slate-100 cursor-pointer appearance-none"
                   >
                     <option value="all">All Flows (Debits/Credits)</option>
                     <option value="debit">Debits Only</option>
@@ -1718,9 +1730,10 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
                 {/* Sort Option */}
                 <div className="relative">
                   <select
+                    aria-label="Sort transactions"
                     value={sortOption}
                     onChange={(e) => setSortOption(e.target.value as any)}
-                    className="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-teal-500 text-xs font-semibold text-slate-700 cursor-pointer shadow-2xs appearance-none"
+                    className="w-full min-h-[44px] pl-9 pr-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500 text-base sm:text-xs font-semibold text-slate-900 dark:text-slate-100 cursor-pointer appearance-none"
                   >
                     <option value="date-desc">Newest First</option>
                     <option value="date-asc">Oldest First</option>
@@ -1735,53 +1748,54 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
             </div>
 
             {/* Transactions List Table */}
-            <div className="glass-card rounded-3xl border border-slate-200/85 overflow-hidden shadow-xs flex flex-col min-h-[450px]">
-              
-              <div className="bg-slate-50/40 border-b border-slate-200/50 px-6 py-4 flex justify-between items-center print:border-none">
+            <div className="studio-card rounded-3xl overflow-hidden flex flex-col min-h-[450px]">
+
+              <div className="bg-slate-50 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex justify-between items-center print:border-none">
                 <div>
-                  <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Ledger Records</span>
-                  <p className="text-sm font-extrabold text-slate-800 mt-0.5">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider block">Ledger Records</span>
+                  <p className="text-sm font-extrabold text-slate-900 dark:text-white mt-0.5">
                     {filteredTransactions.length} of {transactions.length} transactions match filters
                   </p>
                 </div>
 
                 {/* Print layout summary header */}
                 <div className="hidden print:block text-right">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase block">Date Range Printed</span>
-                  <span className="text-xs font-bold text-slate-800">{startDate} to {endDate}</span>
+                  <span className="text-[10px] text-slate-500 font-bold uppercase block">Date Range Printed</span>
+                  <span className="text-xs font-bold text-slate-900">{startDate} to {endDate}</span>
                 </div>
               </div>
 
               <div className="overflow-x-auto flex-1">
                 <table className="w-full text-left border-collapse min-w-[700px]">
                   <thead>
-                    <tr className="bg-slate-50/20 text-[10px] font-bold text-slate-450 uppercase tracking-wider border-b border-slate-150 select-none">
+                    <tr className="bg-slate-50/80 dark:bg-slate-900/80 text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800 select-none">
                       <th className="py-3.5 px-6">Date</th>
                       <th className="py-3.5 px-4">Category</th>
-                      <th className="py-3.5 px-4">Payee & Narrative Description</th>
+                      <th className="py-3.5 px-4">Payee &amp; Narrative Description</th>
                       <th className="py-3.5 px-4 text-right">Debit (- {detectedCurrency.symbol})</th>
                       <th className="py-3.5 px-4 text-right">Credit (+ {detectedCurrency.symbol})</th>
                       <th className="py-3.5 px-6 text-right">Balance ({detectedCurrency.symbol})</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-150">
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                     {paginatedTransactions.length > 0 ? (
                       paginatedTransactions.map((tx) => (
-                        <tr key={tx.id} className="hover:bg-slate-50/30 text-xs transition-colors group">
+                        <tr key={tx.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 text-xs transition-colors group">
                           {/* Date */}
-                          <td className="py-4 px-6 text-slate-655 font-bold whitespace-nowrap">
+                          <td className="py-4 px-6 text-slate-700 dark:text-slate-300 font-bold whitespace-nowrap">
                             {tx.date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: '2-digit' })}
                           </td>
-                          
+
                           {/* Category Badge */}
                           <td className="py-4 px-4 whitespace-nowrap">
                             {editingTxId === tx.id ? (
                               <select
+                                aria-label="Edit transaction category"
                                 value={tx.category}
                                 onChange={(e) => handleUpdateCategory(tx.id, e.target.value)}
                                 onBlur={() => setEditingTxId(null)}
                                 autoFocus
-                                className="bg-white border border-slate-200 rounded-lg p-1 text-[11px] font-bold text-slate-700 focus:outline-none"
+                                className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg p-1 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none"
                               >
                                 {CATEGORIES.map(cat => (
                                   <option key={cat} value={cat}>{cat}</option>
@@ -1789,38 +1803,39 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
                               </select>
                             ) : (
                               <button
+                                type="button"
                                 onClick={() => setEditingTxId(tx.id)}
-                                className="px-2.5 py-1 bg-slate-100 hover:bg-teal-50 hover:text-teal-700 border border-slate-150 hover:border-teal-200 rounded-md text-[10px] font-bold text-slate-600 transition flex items-center gap-1.5 cursor-pointer shadow-3xs"
+                                className="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-500/15 hover:text-emerald-700 dark:hover:text-emerald-300 border border-slate-200 dark:border-slate-700 hover:border-emerald-300 dark:hover:border-emerald-500/40 rounded-md text-[10px] font-bold text-slate-700 dark:text-slate-200 transition flex items-center gap-1.5 cursor-pointer"
                               >
-                                <Tag className="w-3 h-3 text-slate-400 group-hover:text-teal-600" />
+                                <Tag className="w-3 h-3 text-slate-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400" />
                                 {tx.category}
                               </button>
                             )}
                           </td>
-                          
+
                           {/* Description */}
-                          <td className="py-4 px-4 font-semibold text-slate-800 break-words max-w-[280px]">
+                          <td className="py-4 px-4 font-semibold text-slate-900 dark:text-slate-100 break-words max-w-[280px]">
                             {tx.description}
                           </td>
-                          
+
                           {/* Debit */}
-                          <td className="py-4 px-4 text-right font-bold text-rose-600 whitespace-nowrap">
+                          <td className="py-4 px-4 text-right font-bold text-rose-600 dark:text-rose-400 whitespace-nowrap">
                             {tx.debit !== null 
                               ? `-${detectedCurrency.symbol}${tx.debit.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` 
                               : ''
                             }
                           </td>
-                          
+
                           {/* Credit */}
-                          <td className="py-4 px-4 text-right font-bold text-emerald-600 whitespace-nowrap">
+                          <td className="py-4 px-4 text-right font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
                             {tx.credit !== null 
                               ? `+${detectedCurrency.symbol}${tx.credit.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` 
                               : ''
                             }
                           </td>
-                          
+
                           {/* Balance */}
-                          <td className="py-4 px-6 text-right font-semibold text-slate-500 whitespace-nowrap">
+                          <td className="py-4 px-6 text-right font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">
                             {tx.balance !== null 
                               ? `${detectedCurrency.symbol}${tx.balance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` 
                               : '-'
@@ -1830,7 +1845,7 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
                       ))
                     ) : (
                       <tr>
-                        <td colSpan={6} className="py-20 text-center text-slate-400 font-semibold">
+                        <td colSpan={6} className="py-20 text-center text-slate-500 dark:text-slate-400 font-semibold">
                           No transactions found matching your criteria. Try adjusting the filters.
                         </td>
                       </tr>
@@ -1841,14 +1856,15 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
 
               {/* Table Pagination Controls */}
               {filteredTransactions.length > 0 && (
-                <div className="bg-slate-50/20 border-t border-slate-150 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 print:hidden select-none">
-                  
+                <div className="bg-slate-50/70 dark:bg-slate-900/60 border-t border-slate-200 dark:border-slate-800 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 print:hidden select-none">
+
                   {/* Left: Page Size Selector */}
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold text-slate-450 uppercase tracking-wider">Show Rows:</span>
-                    <div className="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 shadow-3xs">
+                    <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Show Rows:</span>
+                    <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700">
                       {([15, 30, 50, 100, 'all'] as const).map((size) => (
                         <button
+                          type="button"
                           key={size}
                           onClick={() => {
                             setItemsPerPage(size);
@@ -1856,8 +1872,8 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
                           }}
                           className={`px-2.5 py-1 rounded text-[10px] font-extrabold uppercase transition cursor-pointer ${
                             itemsPerPage === size
-                              ? 'bg-slate-800 text-white shadow-2xs'
-                              : 'text-slate-550 hover:text-slate-800'
+                              ? 'bg-slate-900 dark:bg-emerald-600 text-white'
+                              : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
                           }`}
                         >
                           {size === 'all' ? 'All' : size}
@@ -1869,19 +1885,21 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
                   {/* Right: Page Navigation (if multiple pages exist) */}
                   {totalPages > 1 ? (
                     <div className="flex items-center gap-3">
-                      <span className="text-[11px] font-bold text-slate-500">
+                      <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">
                         Page {currentPage} of {totalPages}
                       </span>
-                      
+
                       <div className="flex items-center gap-1">
                         <button
+                          type="button"
+                          aria-label="Previous page"
                           onClick={() => handlePageChange(currentPage - 1)}
                           disabled={currentPage === 1}
-                          className="p-1.5 bg-white border border-slate-200 rounded-lg text-slate-500 hover:text-slate-800 disabled:opacity-50 transition active:scale-95 cursor-pointer shadow-3xs"
+                          className="p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white disabled:opacity-50 transition active:scale-95 cursor-pointer"
                         >
                           <ChevronLeft className="w-4 h-4" />
                         </button>
-                        
+
                         {/* Render dynamic page numbers with ellipsis */}
                         {getPageNumbers().map((pageNum, idx) => {
                           if (pageNum === '...') {
@@ -1893,12 +1911,13 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
                           }
                           return (
                             <button
+                              type="button"
                               key={`page-${pageNum}`}
                               onClick={() => handlePageChange(pageNum as number)}
                               className={`px-3 py-1.5 rounded-lg text-[11px] font-bold transition cursor-pointer ${
                                 currentPage === pageNum
-                                  ? 'bg-teal-650 text-white shadow-2xs'
-                                  : 'bg-white border border-slate-200 text-slate-655 hover:text-slate-800 shadow-3xs'
+                                  ? 'bg-emerald-600 text-white shadow-xs'
+                                  : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
                               }`}
                             >
                               {pageNum}
@@ -1907,16 +1926,18 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
                         })}
 
                         <button
+                          type="button"
+                          aria-label="Next page"
                           onClick={() => handlePageChange(currentPage + 1)}
                           disabled={currentPage === totalPages}
-                          className="p-1.5 bg-white border border-slate-200 rounded-lg text-slate-500 hover:text-slate-800 disabled:opacity-50 transition active:scale-95 cursor-pointer shadow-3xs"
+                          className="p-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white disabled:opacity-50 transition active:scale-95 cursor-pointer"
                         >
                           <ChevronRight className="w-4 h-4" />
                         </button>
                       </div>
                     </div>
                   ) : (
-                    <span className="text-[11px] font-bold text-slate-450 uppercase tracking-wider">
+                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                       Showing all {filteredTransactions.length} transactions
                     </span>
                   )}

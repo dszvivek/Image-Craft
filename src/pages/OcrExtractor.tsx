@@ -418,31 +418,46 @@ export const OcrExtractor: React.FC<OcrExtractorProps> = ({
         
         {/* Header */}
         <div className="text-center mb-8 px-2">
-          <span className="text-xs font-bold text-emerald-650 dark:text-emerald-400 uppercase tracking-widest px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900 rounded-full shadow-xs">
-            Utility Tool
-          </span>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-slate-100 mt-3 mb-2">{pageTitle || "OCR Text Extractor"}</h1>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium max-w-2xl mx-auto">{pageSubtitle || "Perform optical character recognition directly inside your browser cache. Secure & offline."}</p>
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 rounded-full text-xs font-bold text-emerald-800 dark:text-emerald-300 shadow-2xs mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span>Privacy &amp; Docs · Local Tesseract OCR</span>
+          </div>
+          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white mt-1 mb-2 tracking-tight">
+            {pageTitle || 'OCR Text Extractor'}
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium max-w-2xl mx-auto leading-relaxed">
+            {pageSubtitle || 'Perform optical character recognition directly inside your browser cache. Secure & offline.'}
+          </p>
         </div>
 
-        {/* Setup configuration language selector (Always visible to guide user) */}
-        <div className="glass-card p-4 rounded-3xl mb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <div className="p-2.5 bg-emerald-50/60 border border-emerald-100 rounded-xl text-emerald-600 shadow-xs">
-              <Globe className="w-5 h-5 animate-pulse" />
+        {/* Setup configuration language selector (Full Dark Mode + Accessible Label) */}
+        <div className="studio-card p-4 sm:p-5 rounded-2xl mb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 relative overflow-hidden">
+          <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500" />
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-11 h-11 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 rounded-xl text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
+              <Globe className="w-5 h-5" />
             </div>
-            <div>
-              <span className="text-[10px] text-slate-455 font-bold uppercase tracking-wider block">Recognition Language</span>
-              <p className="text-xs text-slate-800 font-bold">Select the script matching your image</p>
+            <div className="min-w-0">
+              <label
+                htmlFor="ocr-language-select"
+                className="text-[11px] text-emerald-700 dark:text-emerald-300 font-extrabold uppercase tracking-wider block"
+              >
+                Recognition Language
+              </label>
+              <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-100 font-bold">
+                Select the script matching your image
+              </p>
             </div>
           </div>
           <select
+            id="ocr-language-select"
+            name="ocr-language"
             value={language}
             onChange={handleLangChange}
-            className="w-full sm:w-60 bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-emerald-500 transition-all cursor-pointer shadow-xs"
+            className="w-full sm:w-64 min-h-[44px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-base sm:text-sm font-semibold text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all cursor-pointer shadow-2xs"
           >
             {languages.map((l) => (
-              <option key={l.code} value={l.code}>
+              <option key={l.code} value={l.code} className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">
                 {l.name}
               </option>
             ))}
@@ -450,105 +465,106 @@ export const OcrExtractor: React.FC<OcrExtractorProps> = ({
         </div>
 
         {!originalFile && (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch max-w-5xl mx-auto">
-            <div className="md:col-span-7 flex flex-col justify-center">
-              <DropZone 
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch max-w-5xl mx-auto">
+            <div className="md:col-span-7 flex">
+              <DropZone
                 onFilesSelected={handleFilesSelected}
                 title="Drop image containing text"
-                subtitle="Supports scanned PDFs, screenshots, JPEG, PNG"
+                subtitle="Supports screenshots, scans, JPEG, PNG, WebP"
+                ctaLabel="Select Image to Scan"
               />
             </div>
             <div className="md:col-span-5 flex">
-              <div className="premium-bento rounded-3xl p-6 flex flex-col justify-between w-full shadow-sm hover:border-indigo-350 transition-all duration-300">
-                <div className="space-y-4">
-                  <div className="text-[10px] font-bold text-indigo-650 bg-indigo-50/30 border border-indigo-100/60 px-2 py-0.5 rounded uppercase tracking-wider inline-block">Demo Preview</div>
-                  <h2 className="text-base font-extrabold text-slate-900">How OCR Text Extractor Works</h2>
-                  <p className="text-xs text-slate-500 leading-relaxed font-medium">
-                    Run highly accurate optical character recognition locally. Isolate multi-language scripts, scanned books, and document images without third-party network uploads.
+              <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
+                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-emerald-500 to-teal-500" />
+                <div className="space-y-2.5">
+                  <div className="text-[10px] font-extrabold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
+                    Demo Preview
+                  </div>
+                  <h2 className="text-base font-extrabold text-slate-950 dark:text-white">How OCR Text Extractor Works</h2>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                    Run high-accuracy optical character recognition locally. Extract multi-language text from receipts, books, and screenshots without cloud uploads.
                   </p>
                 </div>
-                <DemoPreview
-                  toolId="ocr"
-                  alt="OCR Extractor Demo"
-                />
+                <DemoPreview toolId="ocr" alt="OCR Extractor Demo" />
               </div>
             </div>
           </div>
         )}
 
         {isProcessing && (
-          <div className="glass-card p-10 rounded-3xl flex flex-col items-center justify-center gap-6">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-150/80 flex items-center justify-center animate-pulse text-emerald-650 shadow-xs">
+          <div className="studio-card p-8 sm:p-10 rounded-2xl flex flex-col items-center justify-center gap-6">
+            <div className="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 flex items-center justify-center animate-pulse text-emerald-700 dark:text-emerald-300">
               <FileText className="w-7 h-7" />
             </div>
-            
-            <ProgressBar 
+
+            <ProgressBar
               progress={progress}
               label="OCR Engine Processing"
               subLabel={statusMessage}
             />
 
-            <div className="p-3.5 bg-white/80 border border-slate-200/50 rounded-2xl max-w-sm flex items-start gap-2.5 text-[11px] text-slate-500 font-medium shadow-xs">
-              <ShieldAlert className="w-4 h-4 text-emerald-650 shrink-0 mt-0.5" />
+            <div className="p-3.5 bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-xl max-w-md flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-300 font-medium">
+              <ShieldAlert className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
               <span>
-                Initial run loads language parameters (1-5MB) into memory. Subsequent runs extract text instantaneously and locally.
+                Initial run caches language weights (1–5MB) locally. Subsequent scans extract text instantaneously and offline.
               </span>
             </div>
           </div>
         )}
 
         {!isProcessing && originalFile && ocrText && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Scanned Image Preview */}
-            <div className="lg:col-span-5 space-y-4 order-2 lg:order-1">
-              <span className="text-[10px] font-bold text-slate-450 uppercase tracking-widest block">
+            <div className="lg:col-span-5 space-y-3 order-2 lg:order-1">
+              <span className="text-[11px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-widest block">
                 Source Document
               </span>
-              <div className="w-full h-[360px] bg-slate-50/30 border border-slate-200/80 rounded-2xl overflow-hidden flex items-center justify-center p-2">
-                <img src={originalUrl} alt="Source" className="max-w-full max-h-full object-contain rounded-lg shadow-sm" />
+              <div className="w-full h-[360px] bg-slate-100/70 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden flex items-center justify-center p-2">
+                <img src={originalUrl} alt="Source document" className="max-w-full max-h-full object-contain rounded-lg shadow-sm" />
               </div>
             </div>
 
             {/* Extracted Text Result */}
-            <div className="lg:col-span-7 space-y-4 order-1 lg:order-2">
-              <span className="text-[10px] font-bold text-emerald-650 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-100 uppercase tracking-widest inline-block font-semibold">
+            <div className="lg:col-span-7 space-y-3 order-1 lg:order-2">
+              <span className="text-[11px] font-extrabold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 px-2.5 py-1 rounded-md border border-emerald-200 dark:border-emerald-400/30 uppercase tracking-widest inline-block">
                 Extracted Text Output
               </span>
 
               {detectedLangInfo && (
-                <div className="bg-emerald-50 border border-emerald-100/65 px-4 py-2.5 text-xs text-emerald-700 rounded-xl flex items-center justify-between shadow-xs font-semibold">
+                <div className="bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 px-4 py-2.5 text-xs text-emerald-800 dark:text-emerald-200 rounded-xl flex flex-wrap items-center justify-between gap-2 font-semibold">
                   <span>
-                    Detected Script: <span className="font-extrabold text-emerald-800">{detectedLangInfo.script}</span> (Mapped to <span className="font-extrabold text-emerald-800">{detectedLangInfo.langName}</span>)
+                    Detected Script: <strong className="font-extrabold">{detectedLangInfo.script}</strong> ({detectedLangInfo.langName})
                   </span>
-                  <span className="opacity-80 text-[10px] font-mono">
+                  <span className="text-[11px] font-mono tabular-nums">
                     Confidence: {detectedLangInfo.confidence}%
                   </span>
                 </div>
               )}
 
-              <div className="glass-card rounded-3xl overflow-hidden flex flex-col h-[360px]">
-                
+              <div className="studio-card rounded-2xl overflow-hidden flex flex-col h-[360px]">
                 {/* Result Control Bar */}
-                <div className="bg-slate-50/40 border-b border-slate-200/50 px-4 py-3 flex justify-between items-center">
-                  <span className="text-[10px] text-slate-455 font-bold uppercase tracking-wider">
-                    Copy or Edit Raw Output
-                  </span>
-                  
+                <div className="bg-slate-50 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex flex-wrap justify-between items-center gap-2">
+                  <label htmlFor="ocr-output-textarea" className="text-[11px] text-slate-600 dark:text-slate-300 font-extrabold uppercase tracking-wider">
+                    Editable Output
+                  </label>
+
                   <div className="flex gap-2">
                     <button
+                      type="button"
                       onClick={handleCopy}
-                      className="px-3 py-1.5 bg-white hover:bg-slate-50/50 border border-slate-200/60 hover:border-slate-350 text-[10px] font-bold text-slate-655 hover:text-slate-900 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer shadow-xs active:scale-95"
+                      className="px-3 py-2 min-h-[38px] bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-100 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer"
                     >
-                      {copied ? <Check className="w-3.5 h-3.5 text-emerald-600 font-extrabold" /> : <Copy className="w-3.5 h-3.5 text-slate-500" />}
+                      {copied ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                       {copied ? 'Copied!' : 'Copy'}
                     </button>
 
                     <button
+                      type="button"
                       onClick={handleDownloadText}
-                      className="px-3 py-1.5 bg-white hover:bg-slate-50/50 border border-slate-200/60 hover:border-slate-350 text-[10px] font-bold text-slate-655 hover:text-slate-900 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer shadow-xs active:scale-95"
+                      className="px-3 py-2 min-h-[38px] bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white rounded-xl transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
                     >
-                      <Download className="w-3.5 h-3.5 text-slate-500" />
+                      <Download className="w-3.5 h-3.5" />
                       Download TXT
                     </button>
                   </div>
@@ -556,26 +572,26 @@ export const OcrExtractor: React.FC<OcrExtractorProps> = ({
 
                 {/* Text Area */}
                 <textarea
+                  id="ocr-output-textarea"
+                  name="ocr-output"
                   value={ocrText}
                   onChange={(e) => setOcrText(e.target.value)}
-                  className="flex-1 w-full bg-slate-50/20 p-5 text-xs md:text-sm font-mono text-slate-800 border-none outline-none focus:ring-0 resize-none overflow-y-auto"
+                  className="flex-1 w-full bg-white dark:bg-[#0b1120] p-4 sm:p-5 text-base sm:text-sm font-mono text-slate-900 dark:text-slate-100 border-none outline-none focus:ring-0 resize-none overflow-y-auto"
                 />
-
               </div>
 
               {/* Reset Control */}
               <div className="flex justify-end">
                 <button
+                  type="button"
                   onClick={handleReset}
-                  className="py-2.5 px-5 bg-white hover:bg-slate-50/50 border border-slate-200/60 hover:border-slate-350 text-[11px] font-bold uppercase tracking-wider text-slate-655 hover:text-slate-900 rounded-xl transition flex items-center gap-2 cursor-pointer shadow-xs"
+                  className="py-2.5 px-5 min-h-[44px] bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-100 rounded-xl transition flex items-center gap-2 cursor-pointer"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
-                  Reset OCR Scanner
+                  Scan Another Image
                 </button>
               </div>
-
             </div>
-
           </div>
         )}
 

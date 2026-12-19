@@ -291,41 +291,43 @@ export const CollageMaker: React.FC<CollageMakerProps> = ({
       <div className="max-w-6xl mx-auto">
         
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8 md:mb-12">
-          <span className="text-xs font-bold text-pink-650 uppercase tracking-widest px-2.5 py-1 bg-pink-50 border border-pink-100 rounded-full shadow-sm">
-            Creative Layout Suite
-          </span>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight leading-tight mt-3 mb-2">
-            {pageTitle || "Photo Collage & Grid Maker"}
+        <div className="text-center max-w-3xl mx-auto mb-8">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 rounded-full text-xs font-bold text-sky-800 dark:text-sky-300 shadow-2xs mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
+            <span>Layout &amp; Formats · Multi-Photo Grid Studio</span>
+          </div>
+          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white tracking-tight leading-tight mt-1 mb-2">
+            {pageTitle || 'Photo Collage & Grid Maker'}
           </h1>
-          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300">
-            {pageSubtitle || "Combine multiple photos into tailored grids locally in your browser with adjustable border spacing, corner rounding, and lossless PNG output."}
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium max-w-xl mx-auto leading-relaxed">
+            {pageSubtitle || 'Combine multiple photos into tailored grids locally in your browser with adjustable border spacing, corner rounding, and lossless PNG output.'}
           </p>
         </div>
 
         {images.length === 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch max-w-5xl mx-auto">
-            <div className="md:col-span-7 flex flex-col justify-center">
-              <DropZone 
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch max-w-5xl mx-auto">
+            <div className="md:col-span-7 flex">
+              <DropZone
                 onFilesSelected={handleFilesSelected}
                 multiple={true}
-                title="Select photos to combine"
-                subtitle="Upload 2 to 4 images. JPG, PNG, WebP supported."
+                title="Select 2 to 4 photos to combine"
+                subtitle="JPG, PNG, WebP supported · Lossless PNG export"
+                ctaLabel="Select Photos (2–4)"
               />
             </div>
             <div className="md:col-span-5 flex">
-              <div className="premium-bento rounded-3xl p-6 bg-white border border-slate-200/50 flex flex-col justify-between w-full shadow-sm hover:border-indigo-300 transition-all duration-300">
-                <div className="space-y-4">
-                  <div className="text-[10px] font-bold text-indigo-650 bg-indigo-50/50 border border-indigo-100/60 px-2 py-0.5 rounded uppercase tracking-wider inline-block">Demo Preview</div>
-                  <h2 className="text-base font-extrabold text-slate-900">How Collage Maker Works</h2>
-                  <p className="text-xs text-slate-500 leading-relaxed font-medium">
+              <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
+                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-sky-500 to-cyan-500" />
+                <div className="space-y-2.5">
+                  <div className="text-[10px] font-extrabold text-sky-800 dark:text-sky-300 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
+                    Demo Preview
+                  </div>
+                  <h2 className="text-base font-extrabold text-slate-950 dark:text-white">How Collage Maker Works</h2>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                     Upload up to 4 images and arrange them dynamically. Customize spacing, border thickness, border colors, and corner roundness client-side.
                   </p>
                 </div>
-                <DemoPreview
-                  toolId="collage"
-                  alt="Collage Maker Demo"
-                />
+                <DemoPreview toolId="collage" alt="Collage Maker Demo" />
               </div>
             </div>
           </div>
@@ -497,7 +499,7 @@ export const CollageMaker: React.FC<CollageMakerProps> = ({
                   <button
                     onClick={handleDownload}
                     disabled={isAssembling || !canvasUrl}
-                    className="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 disabled:opacity-50 text-xs font-bold text-white rounded-xl shadow-lg active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 disabled:opacity-50 text-xs font-bold text-white rounded-xl shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Download className="w-4 h-4" />
                     Download Collage
@@ -550,9 +552,8 @@ export const CollageMaker: React.FC<CollageMakerProps> = ({
           </div>
         )}
 
-        <div className="mt-16 border-t border-slate-200/60 dark:border-slate-800 pt-12">
-          <ToolGuide
-            toolName="Photo Collage Maker"
+        <ToolGuide
+          toolName="Photo Collage Maker"
             introText="Create custom photo grids and collages on-device. Control styling parameters including spacing, border colors, and border radius in real time."
             competitorComparison={{
               alternatives: ['Canva Collage Maker', 'BeFunky', 'PicMonkey'],
@@ -598,8 +599,6 @@ export const CollageMaker: React.FC<CollageMakerProps> = ({
               }
             ]}
           />
-        </div>
-
       </div>
     </div>
   );

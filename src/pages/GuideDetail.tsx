@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, CheckCircle, Clock, ShieldCheck, ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle, Clock, ShieldCheck, ChevronDown, ChevronUp, Sparkles, Home, ChevronRight } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { GUIDES, GUIDES_BY_SLUG } from '../data/guides';
 import { NotFound } from './NotFound';
@@ -41,13 +41,16 @@ export const GuideDetail: React.FC<GuideDetailProps> = ({ slug }) => {
         faqs={guide.faqs}
       />
 
-      {/* Breadcrumb Back Link */}
-      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400 mb-6">
-        <Link to="/" className="hover:text-indigo-600 dark:hover:text-indigo-400">Home</Link>
-        <span>/</span>
-        <Link to="/guides" className="hover:text-indigo-600 dark:hover:text-indigo-400">Guides</Link>
-        <span>/</span>
-        <span className="text-slate-700 dark:text-slate-300 truncate">{guide.category}</span>
+      {/* Breadcrumb Back Link (Consistent with Studio Breadcrumb) */}
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 mb-6 pb-3 border-b border-slate-200/70 dark:border-slate-800/80">
+        <Link to="/" className="inline-flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+          <Home className="w-3.5 h-3.5" />
+          <span>Home</span>
+        </Link>
+        <ChevronRight className="w-3.5 h-3.5 text-slate-300 dark:text-slate-600" />
+        <Link to="/guides" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Guides</Link>
+        <ChevronRight className="w-3.5 h-3.5 text-slate-300 dark:text-slate-600" />
+        <span className="text-slate-900 dark:text-white font-bold truncate">{guide.category}</span>
       </nav>
 
       {/* Header */}

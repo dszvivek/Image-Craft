@@ -41,7 +41,7 @@ export const UI_TRANSLATIONS: Record<SupportedLocale, UiTranslations> = {
     heroTitle2: 'Local Image Tools',
     heroSubtitle: 'Compress, crop, redact, filter, convert, and sign images directly on your device. Powered by WebAssembly and local browser memory with zero cloud uploads.',
     heroCta: 'Explore All Tools',
-    searchPlaceholder: 'Search 24+ private image & PDF tools (e.g. crop, blur, convert)...',
+    searchPlaceholder: 'Search 30 private image & PDF tools (e.g. crop, blur, convert)...',
     allTools: 'All Tools',
     categories: {
       all: 'All Tools',

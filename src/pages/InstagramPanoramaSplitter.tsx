@@ -280,23 +280,23 @@ schema={panoramaSchema}
       />
 
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-8 md:mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gradient-to-r from-pink-500/10 via-purple-500/10 to-indigo-500/10 border border-pink-200 dark:border-pink-800 text-pink-650 dark:text-pink-300 text-xs font-semibold uppercase tracking-wider mb-4">
-          <Maximize2 className="w-3.5 h-3.5" />
-          <span>Seamless Social Swipe Engine</span>
+      <div className="text-center max-w-3xl mx-auto mb-8">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 text-sky-800 dark:text-sky-300 text-xs font-bold tracking-wide mb-3">
+          <Maximize2 className="w-3.5 h-3.5 shrink-0" />
+          <span>Layout &amp; Formats · Seamless Social Swipe Engine</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight leading-tight mb-4">
-          {pageTitle || "Instagram Panorama Splitter"}
+        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white tracking-tight leading-tight mb-2.5">
+          {pageTitle || 'Instagram Panorama Splitter'}
         </h1>
-        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300">
-          {pageSubtitle || "Transform wide panoramic photos into seamless swipeable multi-slide carousels for Instagram (4:5 Portrait & 1:1 Square) with zero line breaks."}
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl mx-auto font-medium leading-relaxed">
+          {pageSubtitle || 'Transform wide panoramic photos into seamless swipeable multi-slide carousels for Instagram (4:5 Portrait & 1:1 Square) with zero line breaks.'}
         </p>
       </div>
 
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         {!imageUrl ? (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch max-w-5xl mx-auto">
-            <div className="md:col-span-7 flex flex-col justify-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch max-w-5xl mx-auto">
+            <div className="md:col-span-7 flex">
               <DropZone
                 onFilesSelected={handleFilesSelected}
                 title="Drop wide panorama or landscape photo"
@@ -304,13 +304,14 @@ schema={panoramaSchema}
               />
             </div>
             <div className="md:col-span-5 flex">
-              <div className="premium-bento rounded-3xl p-6 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 flex flex-col justify-between w-full shadow-sm">
-                <div className="space-y-4">
-                  <div className="text-[10px] font-bold text-pink-650 dark:text-pink-400 bg-pink-50 dark:bg-pink-950/50 border border-pink-100 dark:border-pink-900 px-2 py-0.5 rounded uppercase tracking-wider inline-block">
+              <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
+                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-sky-500 to-cyan-500" />
+                <div className="space-y-2.5">
+                  <div className="text-[10px] font-extrabold text-sky-800 dark:text-sky-300 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
                     Swipeable Feed Magic
                   </div>
-                  <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">Zero-Gap Continuous Panoramic Swipes</h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                  <h2 className="text-base font-extrabold text-slate-950 dark:text-white">Zero-Gap Panoramic Swipes</h2>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                     Slice your panoramic landscapes into 1080×1350px slides that flow seamlessly into each other as followers swipe on Instagram.
                   </p>
                 </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Download, RefreshCw, Files, FileText, CheckCircle, Trash2, ShieldCheck, AlertTriangle } from 'lucide-react';
 import { DropZone } from '../components/DropZone';
 import { SEO } from '../components/SEO';
@@ -30,6 +30,7 @@ export const BatchConverter: React.FC<BatchConverterProps> = ({
   pageTitle,
   pageSubtitle,
 }) => {
+  const location = useLocation();
   const [files, setFiles] = useState<BatchFile[]>([]);
   const [format, setFormat] = useState<string>(defaultFormat);
 
@@ -473,15 +474,22 @@ schema={batchSchema}
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <span className="text-xs font-bold text-indigo-650 uppercase tracking-widest px-2.5 py-1 bg-indigo-50 border border-indigo-100 rounded-full shadow-sm">
-            Batch Utility
-          </span>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mt-3 mb-2">{pageTitle || 'Batch Image Converter'}</h1>
-          <p className="text-sm text-slate-500 mb-4">{pageSubtitle || 'Convert image directories in bulk or package photos into multi-page PDFs locally in RAM.'}</p>
-          
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 text-sky-800 dark:text-sky-300 text-xs font-bold tracking-wide mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-sky-500" />
+            <span>Layout &amp; Formats · Batch Converter &amp; PDF Compiler</span>
+          </div>
+          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white mt-1 mb-2 tracking-tight">
+            {pageTitle || 'Batch Image Converter'}
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-5 max-w-xl mx-auto font-medium leading-relaxed">
+            {pageSubtitle || 'Convert image directories in bulk or package photos into multi-page PDFs locally in RAM.'}
+          </p>
+
           {/* Quick Format Presets Bar */}
-          <div className="flex flex-wrap items-center justify-center gap-1.5 max-w-2xl mx-auto">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mr-1">Quick Presets:</span>
+          <div className="flex flex-wrap items-center justify-center gap-2 max-w-3xl mx-auto">
+            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mr-1">
+              Quick Presets:
+            </span>
             {[
               { label: 'PNG to JPG', path: '/png-to-jpg', fmt: 'image/jpeg' },
               { label: 'JPG to PNG', path: '/jpg-to-png', fmt: 'image/png' },
@@ -489,34 +497,46 @@ schema={batchSchema}
               { label: 'WebP to PNG', path: '/webp-to-png', fmt: 'image/png' },
               { label: 'Batch & PDF', path: '/batch-converter', fmt: 'image/webp' },
               { label: 'PNG to SVG', path: '/svg-vectorizer', fmt: 'image/svg+xml' },
-            ].map((p) => (
-              <Link
-                key={p.path}
-                to={p.path}
-                className="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-slate-100/80 hover:bg-indigo-50 text-slate-600 hover:text-indigo-600 border border-slate-200/60 hover:border-indigo-200 transition-all cursor-pointer shadow-2xs"
-              >
-                {p.label}
-              </Link>
-            ))}
+            ].map((p) => {
+              const isActive = location.pathname.endsWith(p.path);
+              return (
+                <Link
+                  key={p.path}
+                  to={p.path}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`min-h-[36px] inline-flex items-center text-xs font-bold px-3 py-1.5 rounded-xl border transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-sky-700 text-white border-sky-700 shadow-sm shadow-sky-700/25'
+                      : 'bg-white dark:bg-[#0e1526] hover:bg-sky-50 dark:hover:bg-sky-500/15 text-slate-700 dark:text-slate-200 hover:text-sky-700 dark:hover:text-sky-300 border-slate-200 dark:border-slate-800 hover:border-sky-300 dark:hover:border-sky-400/40'
+                  }`}
+                >
+                  {p.label}
+                </Link>
+              );
+            })}
           </div>
         </div>
 
         {files.length === 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch max-w-5xl mx-auto">
             <div className="md:col-span-7 flex flex-col justify-center">
-              <DropZone 
+              <DropZone
                 onFilesSelected={handleFilesSelected}
                 multiple={true}
                 title="Select or drop images to convert"
                 subtitle="Upload files in bulk. JPEG, PNG, WebP supported."
+                ctaLabel="Select Local Images"
               />
             </div>
             <div className="md:col-span-5 flex">
-              <div className="premium-bento rounded-3xl p-6 bg-white border border-slate-200/50 flex flex-col justify-between w-full shadow-sm hover:border-indigo-300 transition-all duration-300">
-                <div className="space-y-4">
-                  <div className="text-[10px] font-bold text-indigo-650 bg-indigo-50/50 border border-indigo-100/60 px-2 py-0.5 rounded uppercase tracking-wider inline-block">Demo Preview</div>
-                  <h2 className="text-base font-extrabold text-slate-900">How Batch Converter Works</h2>
-                  <p className="text-xs text-slate-500 leading-relaxed font-medium">
+              <div className="studio-card relative overflow-hidden rounded-3xl p-6 flex flex-col justify-between w-full">
+                <div className="h-[3px] w-full bg-gradient-to-r from-sky-500 via-cyan-400 to-blue-500 absolute top-0 left-0 right-0" />
+                <div className="space-y-3">
+                  <div className="text-[11px] font-bold text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
+                    Demo Preview
+                  </div>
+                  <h2 className="text-base font-extrabold text-slate-950 dark:text-white">How Batch Converter Works</h2>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                     Drop multiple images, choose output format and quality, then package everything into a ZIP archive or multi-page PDF — all processed locally in your browser.
                   </p>
                 </div>
@@ -529,30 +549,31 @@ schema={batchSchema}
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
+
             {/* Left Controls column */}
             <div className="lg:col-span-4 flex flex-col gap-6 order-2 lg:order-1">
-              <div className="premium-bento p-6 rounded-3xl bg-white space-y-6 shadow-sm">
-                <h2 className="font-bold text-slate-800 border-b border-slate-100 pb-3 flex items-center gap-2">
-                  <Files className="w-4.5 h-4.5 text-indigo-500" />
+              <div className="studio-card p-6 rounded-3xl space-y-6">
+                <h2 className="font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-3 flex items-center gap-2 text-sm">
+                  <Files className="w-4.5 h-4.5 text-sky-600 dark:text-sky-400" />
                   Conversion Preset
                 </h2>
 
                 {/* Target Format */}
                 <div className="space-y-2.5">
-                  <label className="text-[10px] font-bold text-slate-455 uppercase tracking-widest block">
+                  <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     Output Format
                   </label>
                   <div className="grid grid-cols-4 gap-1.5">
                     {['image/webp', 'image/jpeg', 'image/png', 'application/pdf'].map((f) => (
                       <button
                         key={f}
+                        type="button"
                         onClick={() => setFormat(f)}
                         disabled={isProcessing || isPackaging}
-                        className={`py-2 px-1 rounded-xl text-[10px] font-bold border transition-all cursor-pointer disabled:opacity-50 text-center ${
+                        className={`min-h-[40px] py-2 px-1 rounded-xl text-[11px] font-bold border transition-all cursor-pointer disabled:opacity-50 text-center ${
                           format === f
-                            ? 'bg-indigo-600 border-indigo-500 text-white shadow-md shadow-indigo-500/10'
-                            : 'bg-white/80 border-slate-200/70 text-slate-655 hover:text-slate-900 hover:bg-slate-50/50'
+                            ? 'bg-sky-700 border-sky-600 text-white shadow-md shadow-sky-700/20'
+                            : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:border-sky-300 dark:hover:border-sky-500/40'
                         }`}
                       >
                         {formatLabels[f]}
@@ -565,14 +586,15 @@ schema={batchSchema}
                 {format !== 'image/png' && format !== 'application/pdf' && (
                   <div className="space-y-3">
                     <div className="flex justify-between items-center">
-                      <label className="text-[10px] font-bold text-slate-455 uppercase tracking-widest">
+                      <label htmlFor="batch-quality-slider" className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
                         Compression Quality
                       </label>
-                      <span className="text-[10px] font-bold text-indigo-650 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded shadow-xs">
+                      <span className="text-xs font-bold text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 px-2 py-0.5 rounded">
                         {quality}%
                       </span>
                     </div>
                     <input
+                      id="batch-quality-slider"
                       type="range"
                       min="10"
                       max="100"
@@ -587,35 +609,35 @@ schema={batchSchema}
                 {/* PDF Export Options */}
                 {format === 'application/pdf' && (
                   <div className="space-y-3">
-                    <label className="text-[10px] font-bold text-slate-455 uppercase tracking-widest block">
+                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                       PDF Export Option
-                    </label>
+                    </span>
                     <div className="flex flex-col gap-2">
-                      <label className="flex items-center gap-2 text-xs text-slate-655 font-semibold cursor-pointer">
+                      <label className="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-200 font-semibold cursor-pointer">
                         <input
                           type="radio"
                           name="pdfMergeMode"
                           checked={pdfMergeMode}
                           onChange={() => setPdfMergeMode(true)}
                           disabled={isProcessing || isPackaging}
-                          className="w-4 h-4 text-indigo-600 border-slate-300 focus:ring-indigo-550"
+                          className="w-4 h-4 text-sky-600 border-slate-300 dark:border-slate-700 focus:ring-sky-500"
                         />
                         <span>Merge into single PDF ({files.length} {files.length === 1 ? 'page' : 'pages'})</span>
                       </label>
-                      <label className="flex items-center gap-2 text-xs text-slate-655 font-semibold cursor-pointer">
+                      <label className="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-200 font-semibold cursor-pointer">
                         <input
                           type="radio"
                           name="pdfMergeMode"
                           checked={!pdfMergeMode}
                           onChange={() => setPdfMergeMode(false)}
                           disabled={isProcessing || isPackaging}
-                          className="w-4 h-4 text-indigo-600 border-slate-300 focus:ring-indigo-550"
+                          className="w-4 h-4 text-sky-600 border-slate-300 dark:border-slate-700 focus:ring-sky-500"
                         />
                         <span>Separate PDF for each image</span>
                       </label>
                     </div>
                     {pdfMergeMode && files.length > 1 && (
-                      <p className="text-[10px] text-indigo-600 font-medium italic">
+                      <p className="text-[11px] text-sky-700 dark:text-sky-300 font-medium italic">
                         Tip: You can reorder pages by clicking the arrow buttons next to the images in the queue.
                       </p>
                     )}
@@ -623,14 +645,14 @@ schema={batchSchema}
                 )}
 
                 {/* Info Card */}
-                <div className="bg-slate-50/40 border border-slate-200/60 rounded-2xl p-4.5 space-y-3.5 shadow-xs">
+                <div className="bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
                   <div className="flex justify-between items-center text-xs font-semibold">
-                    <span className="text-slate-455">Total Images:</span>
-                    <span className="font-bold text-slate-805">{files.length} Files</span>
+                    <span className="text-slate-500 dark:text-slate-400">Total Images:</span>
+                    <span className="font-bold text-slate-900 dark:text-white">{files.length} Files</span>
                   </div>
                   <div className="flex justify-between items-center text-xs font-semibold">
-                    <span className="text-slate-455">Batch Action:</span>
-                    <span className="text-indigo-655 font-bold">
+                    <span className="text-slate-500 dark:text-slate-400">Batch Action:</span>
+                    <span className="text-sky-700 dark:text-sky-300 font-bold">
                       {format === 'application/pdf'
                         ? pdfMergeMode
                           ? 'Combine to Single PDF'
@@ -643,9 +665,10 @@ schema={batchSchema}
                 {/* CTA Action list */}
                 <div className="flex flex-col gap-2.5 pt-2">
                   <button
+                    type="button"
                     onClick={handleConvertAll}
                     disabled={isProcessing || isPackaging || files.length === 0}
-                    className="w-full py-3 bg-indigo-600 hover:bg-indigo-550 disabled:opacity-50 text-[11px] font-bold uppercase tracking-wider text-white rounded-xl shadow-md active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full min-h-[44px] py-3 bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 disabled:opacity-50 text-xs font-bold uppercase tracking-wider text-white rounded-xl shadow-md shadow-sky-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <RefreshCw className={`w-4 h-4 ${isProcessing ? 'animate-spin' : ''}`} />
                     {format === 'application/pdf'
@@ -656,64 +679,66 @@ schema={batchSchema}
                   </button>
 
                   {hasCompleted && (
-                    <>
-                      <div className="border-t border-slate-100 my-2 pt-2">
-                        <label className="text-[10px] font-bold text-slate-450 uppercase tracking-widest block mb-2 text-center">
-                          Batch Downloads
-                        </label>
-                        {format === 'application/pdf' && pdfMergeMode ? (
+                    <div className="border-t border-slate-200 dark:border-slate-800 my-2 pt-3">
+                      <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block mb-2 text-center">
+                        Batch Downloads
+                      </span>
+                      {format === 'application/pdf' && pdfMergeMode ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (mergedPdfUrl) {
+                              const link = document.createElement('a');
+                              link.href = mergedPdfUrl;
+                              link.download = `combined_document_${Date.now()}.pdf`;
+                              document.body.appendChild(link);
+                              link.click();
+                              document.body.removeChild(link);
+                            }
+                          }}
+                          className="w-full min-h-[42px] py-2.5 px-3 bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-xs font-bold uppercase tracking-wider text-white rounded-xl shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                          Download Combined PDF
+                        </button>
+                      ) : (
+                        <div className="grid grid-cols-2 gap-2">
                           <button
-                            onClick={() => {
-                              if (mergedPdfUrl) {
-                                const link = document.createElement('a');
-                                link.href = mergedPdfUrl;
-                                link.download = `combined_document_${Date.now()}.pdf`;
-                                document.body.appendChild(link);
-                                link.click();
-                                document.body.removeChild(link);
-                              }
-                            }}
-                            className="w-full py-2.5 px-2 bg-gradient-to-r from-indigo-600 to-purple-650 hover:from-indigo-550 hover:to-purple-550 text-[10px] font-bold uppercase tracking-wider text-white rounded-xl shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5"
+                            type="button"
+                            onClick={handleDownloadZip}
+                            disabled={isProcessing || isPackaging}
+                            className="min-h-[42px] py-2.5 px-2 bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-[11px] font-bold uppercase tracking-wider text-white rounded-xl shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5"
                           >
                             <Download className="w-3.5 h-3.5" />
-                            Download Combined PDF
+                            ZIP Package
                           </button>
-                        ) : (
-                          <div className="grid grid-cols-2 gap-2">
-                            <button
-                              onClick={handleDownloadZip}
-                              disabled={isProcessing || isPackaging}
-                              className="py-2.5 px-2 bg-gradient-to-r from-indigo-600 to-purple-650 hover:from-indigo-550 hover:to-purple-550 text-[10px] font-bold uppercase tracking-wider text-white rounded-xl shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5"
-                            >
-                              <Download className="w-3.5 h-3.5" />
-                              ZIP package
-                            </button>
 
-                            <button
-                              onClick={handleDownloadPDF}
-                              disabled={isProcessing || isPackaging}
-                              className="py-2.5 px-2 bg-white/80 hover:bg-slate-50/50 border border-slate-200/60 hover:border-slate-350 text-[10px] font-bold uppercase tracking-wider text-slate-655 hover:text-slate-900 rounded-xl shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5"
-                            >
-                              <FileText className="w-3.5 h-3.5 text-indigo-500" />
-                              PDF Document
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                    </>
+                          <button
+                            type="button"
+                            onClick={handleDownloadPDF}
+                            disabled={isProcessing || isPackaging}
+                            className="min-h-[42px] py-2.5 px-2 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 rounded-xl shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5"
+                          >
+                            <FileText className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
+                            PDF Document
+                          </button>
+                        </div>
+                      )}
+                    </div>
                   )}
 
                   <button
+                    type="button"
                     onClick={handleReset}
                     disabled={isProcessing || isPackaging}
-                    className="w-full py-3 bg-white/80 hover:bg-slate-50/50 text-[11px] font-bold uppercase tracking-wider text-slate-655 hover:text-slate-900 border border-slate-200/60 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer shadow-xs disabled:opacity-50"
+                    className="w-full min-h-[44px] py-3 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     Clear All
                   </button>
                 </div>
 
-                <div className="flex items-center gap-2 text-[10px] text-slate-505 bg-slate-50/30 p-2.5 rounded-xl border border-slate-200/60 shadow-xs font-medium">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                <div className="flex items-center gap-2 text-[11px] text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/70 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 font-medium">
+                  <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                   Your photos convert 100% locally in browser.
                 </div>
               </div>
@@ -723,21 +748,21 @@ schema={batchSchema}
             <div className="lg:col-span-8 space-y-4 w-full order-1 lg:order-2">
               {/* Progress Panel */}
               {(isProcessing || isPackaging) && (
-                <div className="premium-bento p-5 rounded-3xl bg-white border border-slate-200/50 shadow-sm">
-                  <ProgressBar 
-                    progress={progress} 
-                    label={isProcessing ? 'Converting Images...' : `Compiling ${packageType?.toUpperCase()} package...`} 
-                    subLabel={statusMessage} 
+                <div className="studio-card p-5 rounded-3xl">
+                  <ProgressBar
+                    progress={progress}
+                    label={isProcessing ? 'Converting Images...' : `Compiling ${packageType?.toUpperCase()} package...`}
+                    subLabel={statusMessage}
                   />
                 </div>
               )}
 
               {/* Title bar */}
-              <div className="flex justify-between items-center bg-white border border-slate-200/50 rounded-2xl px-4 py-3 shadow-xs">
-                <span className="text-xs font-bold text-slate-800">
+              <div className="flex justify-between items-center studio-card rounded-2xl px-4 py-3">
+                <span className="text-xs font-bold text-slate-900 dark:text-white">
                   Batch Images Queue ({files.length})
                 </span>
-                <label className="text-[10px] text-indigo-650 hover:text-indigo-755 font-bold flex items-center gap-1 cursor-pointer">
+                <label className="text-xs text-sky-700 dark:text-sky-300 hover:underline font-bold flex items-center gap-1 cursor-pointer">
                   <span>+ Add More Images</span>
                   <input
                     type="file"
@@ -755,38 +780,40 @@ schema={batchSchema}
               {/* File List cards */}
               <div className="flex flex-col gap-3 max-h-[500px] overflow-y-auto pr-1">
                 {files.map((f, index) => (
-                  <div 
+                  <div
                     key={f.id}
-                    className="premium-bento p-3.5 rounded-2xl bg-white border border-slate-200/40 flex items-center justify-between gap-4 hover:border-slate-300 transition-all shadow-xs"
+                    className="studio-card p-3.5 rounded-2xl flex items-center justify-between gap-4 transition-all"
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="w-10 h-10 bg-white/80 border border-slate-150 rounded-xl flex items-center justify-center shrink-0 text-slate-400">
-                        <Files className="w-5 h-5 text-slate-400" />
+                      <div className="w-10 h-10 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center justify-center shrink-0 text-slate-500 dark:text-slate-400">
+                        <Files className="w-5 h-5" />
                       </div>
                       <div className="min-w-0">
-                        <div className="text-xs font-bold text-slate-850 truncate max-w-[180px] md:max-w-[280px]" title={f.file.name}>
+                        <div className="text-xs font-bold text-slate-900 dark:text-white truncate max-w-[180px] md:max-w-[280px]" title={f.file.name}>
                           {f.file.name}
                         </div>
-                        <div className="flex items-center gap-2 mt-0.5 text-[10px] text-slate-450 font-medium">
+                        <div className="flex items-center gap-2 mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
                           <span>Original: {formatSize(f.originalSize)}</span>
                           {f.convertedSize && (
                             <>
-                              <span className="text-slate-300">•</span>
-                              <span className="text-indigo-600 font-bold">Converted: {formatSize(f.convertedSize)}</span>
+                              <span className="text-slate-300 dark:text-slate-600">•</span>
+                              <span className="text-sky-700 dark:text-sky-300 font-bold">Converted: {formatSize(f.convertedSize)}</span>
                             </>
                           )}
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2.5 shrink-0">
                       {/* Reordering Buttons */}
                       {!isProcessing && !isPackaging && files.length > 1 && (
-                        <div className="flex items-center gap-0.5 shrink-0 bg-slate-50/40 border border-slate-200/60 rounded-lg p-0.5 shadow-xs">
+                        <div className="flex items-center gap-0.5 shrink-0 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-0.5">
                           <button
+                            type="button"
                             onClick={() => moveFile(index, -1)}
                             disabled={index === 0}
-                            className="p-1 hover:bg-slate-200/80 rounded text-slate-500 hover:text-slate-800 disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer transition-colors"
+                            aria-label="Move page up"
+                            className="p-1 hover:bg-slate-200 dark:hover:bg-slate-700 rounded text-slate-600 dark:text-slate-300 disabled:opacity-30 cursor-pointer transition-colors"
                             title="Move Page Up"
                           >
                             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
@@ -794,9 +821,11 @@ schema={batchSchema}
                             </svg>
                           </button>
                           <button
+                            type="button"
                             onClick={() => moveFile(index, 1)}
                             disabled={index === files.length - 1}
-                            className="p-1 hover:bg-slate-200/80 rounded text-slate-500 hover:text-slate-800 disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer transition-colors"
+                            aria-label="Move page down"
+                            className="p-1 hover:bg-slate-200 dark:hover:bg-slate-700 rounded text-slate-600 dark:text-slate-300 disabled:opacity-30 cursor-pointer transition-colors"
                             title="Move Page Down"
                           >
                             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
@@ -807,25 +836,26 @@ schema={batchSchema}
                       )}
 
                       {f.status === 'pending' && (
-                        <span className="text-[10px] font-bold text-slate-400 bg-white/80 border border-slate-200/80 px-2 py-0.5 rounded">
+                        <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-2 py-0.5 rounded">
                           Pending
                         </span>
                       )}
                       {f.status === 'processing' && (
-                        <span className="text-[10px] font-bold text-indigo-650 bg-indigo-50 border border-indigo-150 animate-pulse px-2 py-0.5 rounded">
+                        <span className="text-[11px] font-bold text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 animate-pulse px-2 py-0.5 rounded">
                           Processing...
                         </span>
                       )}
                       {f.status === 'completed' && (
                         <div className="flex items-center gap-2">
-                          <span className="text-[9px] font-bold text-emerald-650 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded flex items-center gap-1">
-                            <CheckCircle className="w-3 h-3 text-emerald-600" /> Finished
+                          <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 px-2 py-0.5 rounded flex items-center gap-1">
+                            <CheckCircle className="w-3 h-3" /> Finished
                           </span>
                           {f.convertedUrl && (
                             <a
                               href={f.convertedUrl}
                               download={f.convertedName!}
-                              className="p-1.5 bg-white/80 hover:bg-slate-50/50 border border-slate-200 rounded-lg text-slate-550 hover:text-slate-900 transition-colors shadow-xs"
+                              aria-label={`Download ${f.convertedName}`}
+                              className="p-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-sky-500/20 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-700 dark:text-slate-200 transition-colors"
                               title="Download single file"
                             >
                               <Download className="w-3.5 h-3.5" />
@@ -834,15 +864,17 @@ schema={batchSchema}
                         </div>
                       )}
                       {f.status === 'error' && (
-                        <span className="text-[10px] font-bold text-red-655 bg-red-50 border border-red-100 px-2 py-0.5 rounded flex items-center gap-1">
-                          <AlertTriangle className="w-3 h-3 text-red-600" /> Error
+                        <span className="text-[11px] font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-400/30 px-2 py-0.5 rounded flex items-center gap-1">
+                          <AlertTriangle className="w-3 h-3" /> Error
                         </span>
                       )}
 
                       <button
+                        type="button"
                         onClick={() => removeFile(f.id)}
                         disabled={isProcessing || isPackaging}
-                        className="p-1.5 hover:bg-red-50 rounded-lg text-slate-400 hover:text-red-650 transition cursor-pointer disabled:opacity-50"
+                        aria-label={`Remove ${f.file.name}`}
+                        className="p-1.5 hover:bg-rose-50 dark:hover:bg-rose-500/15 rounded-lg text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition cursor-pointer disabled:opacity-50"
                         title="Remove"
                       >
                         <Trash2 className="w-3.5 h-3.5" />

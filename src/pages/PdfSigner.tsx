@@ -676,59 +676,64 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <span className="text-xs font-bold text-indigo-650 uppercase tracking-widest px-2.5 py-1 bg-indigo-50 border border-indigo-100 rounded-full shadow-sm">
-            PDF Tool
-          </span>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mt-3 mb-2">{pageTitle || 'Electronic PDF Signer'}</h1>
-          <p className="text-sm text-slate-500">{pageSubtitle || 'Electronically sign PDFs offline in your browser. Draw, type, or upload custom signatures.'}</p>
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 rounded-full text-xs font-bold text-emerald-800 dark:text-emerald-300 shadow-2xs mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span>Privacy &amp; Docs · Offline Vector PDF Signer</span>
+          </div>
+          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white mt-1 mb-2 tracking-tight">
+            {pageTitle || 'Electronic PDF Signer'}
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium max-w-xl mx-auto leading-relaxed">
+            {pageSubtitle || 'Electronically sign PDFs offline in your browser. Draw, type, or upload custom signatures with zero uploads.'}
+          </p>
         </div>
 
         {/* Error Alert */}
         {errorMessage && (
-          <div className="mb-6 p-4 bg-red-50 border border-red-200 text-red-700 rounded-xl text-xs font-semibold flex items-center justify-between">
+          <div role="alert" className="mb-6 p-4 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 rounded-xl text-xs font-semibold flex items-center justify-between">
             <span>{errorMessage}</span>
-            <button onClick={() => setErrorMessage('')} className="text-red-900 font-bold hover:scale-105 transition">Clear</button>
+            <button type="button" onClick={() => setErrorMessage('')} className="text-rose-900 dark:text-rose-200 font-bold hover:underline cursor-pointer">
+              Clear
+            </button>
           </div>
         )}
 
         {/* Loading overlay */}
         {isProcessing && (
-          <div className="mb-6 premium-bento p-8 rounded-3xl bg-white flex flex-col items-center justify-center gap-6">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center animate-spin text-indigo-650">
+          <div className="mb-6 studio-card p-8 rounded-2xl flex flex-col items-center justify-center gap-6">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 flex items-center justify-center animate-spin text-emerald-700 dark:text-emerald-300">
               <RefreshCw className="w-6 h-6" />
             </div>
-            <ProgressBar 
-              progress={progress}
-              label="PDF Signature Engine"
-              subLabel={statusMessage}
-            />
+            <ProgressBar progress={progress} label="PDF Signature Engine" subLabel={statusMessage} />
           </div>
         )}
 
         {/* Main Work Area */}
         {!pdfBytes && !isProcessing && (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch max-w-5xl mx-auto">
-            <div className="md:col-span-7 flex flex-col justify-center">
-              <DropZone 
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch max-w-5xl mx-auto">
+            <div className="md:col-span-7 flex">
+              <DropZone
                 onFilesSelected={handleFilesSelected}
                 accept="application/pdf"
                 title="Drop PDF here to sign"
                 subtitle="Supports standard document PDFs up to 50MB"
+                ctaLabel="Select Local PDF"
                 icon={FileText}
               />
             </div>
             <div className="md:col-span-5 flex">
-              <div className="premium-bento rounded-3xl p-6 bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800 flex flex-col justify-between w-full shadow-sm hover:border-indigo-300 transition-all duration-300">
+              <div className="studio-card relative overflow-hidden rounded-3xl p-6 flex flex-col justify-between w-full">
+                <div className="h-[3px] w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-500 absolute top-0 left-0 right-0" />
                 <div className="space-y-3">
-                  <div className="text-[10px] font-bold text-indigo-650 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900 px-2 py-0.5 rounded uppercase tracking-wider inline-block">Security Check</div>
-                  <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">100% Local Vector Signing</h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                  <div className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">Security Check</div>
+                  <h2 className="text-base font-extrabold text-slate-950 dark:text-white">100% Local Vector Signing</h2>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                     Most PDF signers upload sensitive contracts to remote servers. ImagePlumber embeds high-precision vector signatures locally in WebAssembly memory.
                   </p>
                 </div>
                 <DemoPreview toolId="sign" alt="Electronic PDF Signer Preview" />
-                <div className="flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900 rounded-full px-3 py-1.5 w-fit">
-                  <Lock className="w-4 h-4" />
+                <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 rounded-full px-3 py-1.5 w-fit mt-3">
+                  <Lock className="w-3.5 h-3.5" />
                   No Upload Sandbox
                 </div>
               </div>
@@ -745,7 +750,7 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
               <div className="glass-card p-5 rounded-3xl space-y-5">
                 <div className="flex justify-between items-center">
                   <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-200 flex items-center gap-2">
-                    <span className="w-1.5 h-3.5 bg-indigo-650 rounded-full" />
+                    <span className="w-1.5 h-3.5 bg-indigo-600 rounded-full" />
                     1. Create Signature
                   </h2>
                 </div>
@@ -773,7 +778,7 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
                 {/* Controls: Color swatch */}
                 {signatureMode !== 'upload' && (
                   <div className="space-y-2">
-                    <label className="text-[10px] font-bold uppercase tracking-wider text-slate-450 dark:text-slate-400 block">Stroke Color</label>
+                    <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Stroke Color</label>
                     <div className="flex gap-2">
                       {['#000000', '#0f172a', '#1e3a8a', '#b91c1c'].map(col => (
                         <button
@@ -811,7 +816,7 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
                       />
                       <button
                         onClick={clearDrawing}
-                        className="absolute bottom-2.5 right-2.5 px-3 py-1.5 bg-white/90 dark:bg-slate-800/90 hover:bg-white dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10px] font-bold uppercase text-slate-655 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100 rounded-lg shadow-sm transition cursor-pointer active:scale-95"
+                        className="absolute bottom-2.5 right-2.5 px-3 py-1.5 bg-white/90 dark:bg-slate-800/90 hover:bg-white dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10px] font-bold uppercase text-slate-700 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100 rounded-lg shadow-sm transition cursor-pointer active:scale-95"
                       >
                         Clear
                       </button>
@@ -823,7 +828,7 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
                 {signatureMode === 'type' && (
                   <div className="space-y-3">
                     <div className="space-y-1.5">
-                      <label className="text-[10px] font-bold uppercase tracking-wider text-slate-450 dark:text-slate-400 block">Your Name</label>
+                      <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Your Name</label>
                       <input
                         type="text"
                         placeholder="Type signature..."
@@ -834,7 +839,7 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-[10px] font-bold uppercase tracking-wider text-slate-450 dark:text-slate-400 block">Select Script Font</label>
+                      <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Select Script Font</label>
                       <div className="grid grid-cols-2 gap-2">
                         {[
                           { id: 'font-handwritten-1', name: 'Signature 1', style: { fontFamily: 'Cedarville Cursive' } },
@@ -846,7 +851,7 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
                             key={font.id}
                             onClick={() => setTypedFont(font.id)}
                             className={`p-3 rounded-xl border text-center transition cursor-pointer flex flex-col justify-center items-center shadow-xs active:scale-95 ${
-                              typedFont === font.id ? 'border-indigo-600 bg-indigo-50/20 dark:bg-indigo-950/40' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750'
+                              typedFont === font.id ? 'border-indigo-600 bg-indigo-50/20 dark:bg-indigo-950/40' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700'
                             }`}
                           >
                             <span className="text-[11px] font-bold text-slate-400 block mb-1">{font.name}</span>
@@ -872,7 +877,7 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
                       />
                       <Upload className="w-7.5 h-7.5 text-slate-400 mb-2" />
                       <span className="text-xs font-bold text-slate-700 dark:text-slate-300 block">Choose Signature Image</span>
-                      <span className="text-[10px] text-slate-450 dark:text-slate-400 mt-1 font-medium">Supports PNG, JPEG, or WebP formats</span>
+                      <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 font-medium">Supports PNG, JPEG, or WebP formats</span>
                     </div>
 
                     {uploadedImageSrc && (
@@ -889,7 +894,7 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
                   disabled={!activeSignature}
                   className={`w-full py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white shadow-md transition flex items-center justify-center gap-2 cursor-pointer ${
                     activeSignature 
-                      ? 'bg-indigo-600 hover:bg-indigo-550 shadow-indigo-500/20 active:scale-98' 
+                      ? 'bg-indigo-600 hover:bg-indigo-600 shadow-indigo-500/20 active:scale-[0.98]' 
                       : 'bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed shadow-none'
                   }`}
                 >
@@ -902,11 +907,11 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
               {selectedPlacement && selectedPlacement.page === currentPage && (
                 <div className="glass-card p-5 rounded-3xl space-y-4 animate-fade-in">
                   <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-                    <span className="w-1.5 h-3.5 bg-indigo-650 rounded-full" />
+                    <span className="w-1.5 h-3.5 bg-indigo-600 rounded-full" />
                     2. Adjust Placed Signature
                   </h2>
                   <div className="space-y-2">
-                    <div className="flex justify-between items-center text-[10px] font-bold uppercase tracking-wider text-slate-450">
+                    <div className="flex justify-between items-center text-[10px] font-bold uppercase tracking-wider text-slate-500">
                       <span>Width: {Math.round(selectedPlacement.width)}px</span>
                       <span>Resize Box</span>
                     </div>
@@ -938,7 +943,7 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
                 {/* Page Navigation header */}
                 <div className="w-full flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-slate-200/60 dark:border-slate-800 pb-4 mb-5 gap-3">
                   <div className="space-y-0.5 min-w-0 max-w-full">
-                    <span className="text-[10px] font-bold text-indigo-655 dark:text-indigo-400 uppercase tracking-widest block">PDF document preview</span>
+                    <span className="text-[10px] font-bold text-indigo-700 dark:text-indigo-400 uppercase tracking-widest block">PDF document preview</span>
                     <p className="font-extrabold text-sm text-slate-900 dark:text-slate-100 truncate">{pdfFile?.name}</p>
                   </div>
 
@@ -949,7 +954,7 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
                         onClick={() => setZoomScale(Math.max(0.6, zoomScale - 0.2))}
                         disabled={zoomScale <= 0.6}
                         className={`p-1.5 rounded-lg transition cursor-pointer ${
-                          zoomScale <= 0.6 ? 'text-slate-300 dark:text-slate-600 cursor-not-allowed' : 'text-slate-655 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 hover:shadow-xs'
+                          zoomScale <= 0.6 ? 'text-slate-300 dark:text-slate-600 cursor-not-allowed' : 'text-slate-700 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 hover:shadow-xs'
                         }`}
                         title="Zoom Out"
                       >
@@ -962,7 +967,7 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
                         onClick={() => setZoomScale(Math.min(3.0, zoomScale + 0.2))}
                         disabled={zoomScale >= 3.0}
                         className={`p-1.5 rounded-lg transition cursor-pointer ${
-                          zoomScale >= 3.0 ? 'text-slate-300 dark:text-slate-600 cursor-not-allowed' : 'text-slate-655 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 hover:shadow-xs'
+                          zoomScale >= 3.0 ? 'text-slate-300 dark:text-slate-600 cursor-not-allowed' : 'text-slate-700 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 hover:shadow-xs'
                         }`}
                         title="Zoom In"
                       >
@@ -981,7 +986,7 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
                       >
                         <ChevronLeft className="w-4 h-4" />
                       </button>
-                      <span className="text-xs font-bold px-2 text-slate-750 dark:text-slate-200">
+                      <span className="text-xs font-bold px-2 text-slate-700 dark:text-slate-200">
                         {currentPage} / {numPages}
                       </span>
                       <button
@@ -1059,7 +1064,7 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
                               e.stopPropagation();
                               removePlacement(placement.id);
                             }}
-                            className="absolute -top-3.5 -right-3.5 w-6 h-6 rounded-full bg-red-50 hover:bg-red-150 border border-red-200 text-red-500 hover:text-red-700 flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition duration-150 cursor-pointer z-30"
+                            className="absolute -top-3.5 -right-3.5 w-6 h-6 rounded-full bg-red-50 hover:bg-red-200 border border-red-200 text-red-500 hover:text-red-700 flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition duration-150 cursor-pointer z-30"
                             title="Remove signature"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -1072,8 +1077,9 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
                 {/* Final Sign & reset options footer */}
                 <div className="w-full flex flex-col sm:flex-row items-center justify-between border-t border-slate-200/60 pt-5 mt-6 gap-3">
                   <button
+                    type="button"
                     onClick={handleReset}
-                    className="w-full sm:w-auto px-5 py-2.5 bg-white hover:bg-slate-50 border border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-655 hover:text-slate-800 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                    className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
                   >
                     <RefreshCw className="w-4 h-4" /> Start Over
                   </button>
@@ -1081,12 +1087,12 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
                   <button
                     onClick={compileAndDownloadSignedPdf}
                     disabled={placements.length === 0}
-                    className={`w-full sm:w-auto px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-white rounded-xl shadow-lg transition flex items-center justify-center gap-2 cursor-pointer active:scale-98 ${
+                    className={`w-full sm:w-auto px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-white rounded-xl shadow-lg transition flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] ${
                       placements.length === 0
                         ? 'bg-slate-200 text-slate-400 cursor-not-allowed shadow-none'
                         : downloaded
                           ? 'bg-emerald-500 shadow-emerald-500/20'
-                          : 'bg-gradient-to-r from-indigo-600 to-purple-650 hover:from-indigo-550 hover:to-purple-550 shadow-indigo-500/20'
+                          : 'bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-600 hover:to-purple-600 shadow-indigo-500/20'
                     }`}
                   >
                     {downloaded ? (

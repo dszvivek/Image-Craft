@@ -310,23 +310,23 @@ schema={filterSchema}
       />
 
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-8 md:mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-800 text-purple-650 dark:text-purple-300 text-xs font-semibold uppercase tracking-wider mb-4">
-          <Wand2 className="w-3.5 h-3.5" />
-          <span>Aesthetic Color Grading & Filters</span>
+      <div className="text-center max-w-3xl mx-auto mb-8">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-500/15 border border-violet-200 dark:border-violet-400/30 text-violet-700 dark:text-violet-300 text-xs font-bold tracking-wide mb-3">
+          <Wand2 className="w-3.5 h-3.5 shrink-0" />
+          <span>Photo &amp; AI Studio · Aesthetic Color Grading</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight leading-tight mb-4">
-          {pageTitle || "Photo Filters & Duotone Studio"}
+        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white tracking-tight leading-tight mb-2.5">
+          {pageTitle || 'Photo Filters & Duotone Studio'}
         </h1>
-        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300">
-          {pageSubtitle || "Transform your photos with aesthetic vintage presets, cinematic color grading, or custom 2-color duotones directly inside your browser."}
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl mx-auto font-medium leading-relaxed">
+          {pageSubtitle || 'Transform your photos with aesthetic vintage presets, cinematic color grading, or custom 2-color duotones directly inside your browser.'}
         </p>
       </div>
 
       <div className="max-w-5xl mx-auto">
         {!imageSrc ? (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch max-w-5xl mx-auto">
-            <div className="md:col-span-7 flex flex-col justify-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch max-w-5xl mx-auto">
+            <div className="md:col-span-7 flex">
               <DropZone
                 onFilesSelected={handleFilesSelected}
                 title="Drop photo to apply filters"
@@ -334,13 +334,14 @@ schema={filterSchema}
               />
             </div>
             <div className="md:col-span-5 flex">
-              <div className="premium-bento rounded-3xl p-6 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 flex flex-col justify-between w-full shadow-sm">
-                <div className="space-y-4">
-                  <div className="text-[10px] font-bold text-purple-650 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/50 border border-purple-100 dark:border-purple-900 px-2 py-0.5 rounded uppercase tracking-wider inline-block">
+              <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
+                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-violet-500 to-purple-500" />
+                <div className="space-y-2.5">
+                  <div className="text-[10px] font-extrabold text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-500/15 border border-violet-200 dark:border-violet-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
                     Grading Studio
                   </div>
-                  <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">12 Aesthetic Film Presets</h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                  <h2 className="text-base font-extrabold text-slate-950 dark:text-white">12 Aesthetic Film Presets</h2>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                     Apply vintage Polaroid tones, cyberpunk neon, or Spotify duotones with live opacity blending.
                   </p>
                 </div>
@@ -470,7 +471,7 @@ schema={filterSchema}
                 {/* Intensity Slider with Steppers */}
                 <div className="space-y-2">
                   <div className="flex justify-between items-center text-xs font-bold">
-                    <span className="text-[10px] text-slate-450 dark:text-slate-400 uppercase tracking-widest flex items-center gap-1">
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-widest flex items-center gap-1">
                       <Sliders className="w-3 h-3 text-purple-500" />
                       Filter Intensity
                     </span>
@@ -506,7 +507,7 @@ schema={filterSchema}
                 {/* Export Format & Quality */}
                 <div className="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest">
+                    <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
                       Output Format
                     </label>
                     <div className="flex gap-1.5">
@@ -548,7 +549,7 @@ schema={filterSchema}
                 <div className="flex gap-3 pt-2">
                   <button
                     onClick={handleReset}
-                    className="flex-1 py-3 px-4 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-300 font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-95"
+                    className="flex-1 py-3 px-4 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-95"
                   >
                     <RefreshCw className="w-4 h-4" />
                     <span>Reset</span>
@@ -622,7 +623,7 @@ schema={filterSchema}
 
         {/* Floating Mobile Bottom Action Dock */}
         {imageSrc && (
-          <div className="fixed bottom-4 left-4 right-4 sm:hidden z-30 flex items-center justify-between p-2.5 bg-slate-900/90 dark:bg-slate-850/95 text-white rounded-2xl backdrop-blur-xl shadow-2xl border border-white/10 animate-fade-in">
+          <div className="fixed bottom-4 left-4 right-4 sm:hidden z-30 flex items-center justify-between p-2.5 bg-slate-900/90 dark:bg-slate-900/95 text-white rounded-2xl backdrop-blur-xl shadow-2xl border border-white/10 animate-fade-in">
             <button
               onClick={() => {
                 previewContainerRef.current?.scrollIntoView({ behavior: 'smooth' });

@@ -374,16 +374,16 @@ schema={compareSchema}
       />
 
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-8 md:mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 text-blue-650 dark:text-blue-300 text-xs font-semibold uppercase tracking-wider mb-4">
-          <ArrowLeftRight className="w-3.5 h-3.5" />
-          <span>Before & After Compositor</span>
+      <div className="text-center max-w-3xl mx-auto mb-8">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 text-sky-800 dark:text-sky-300 text-xs font-bold tracking-wide mb-3">
+          <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" />
+          <span>Layout &amp; Formats · Before &amp; After Compositor</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight leading-tight mb-4">
-          {pageTitle || "Side by Side & Before/After Combiner"}
+        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white tracking-tight leading-tight mb-2.5">
+          {pageTitle || 'Side-by-Side & Before/After Combiner'}
         </h1>
-        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300">
-          {pageSubtitle || "Combine two photos side-by-side or vertically with custom Before/After badges, divider borders, and aspect ratio normalization."}
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl mx-auto font-medium leading-relaxed">
+          {pageSubtitle || 'Combine two photos side-by-side or vertically with custom Before/After badges, divider borders, and aspect ratio normalization.'}
         </p>
       </div>
 
@@ -416,17 +416,20 @@ schema={compareSchema}
               </div>
             </div>
 
-            <div className="premium-bento rounded-3xl p-6 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
-              <div className="space-y-2 max-w-md">
-                <div className="text-[10px] font-bold text-blue-650 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-900 px-2 py-0.5 rounded uppercase tracking-wider inline-block">
+            <div className="studio-card relative overflow-hidden rounded-3xl p-6 flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="h-[3px] w-full bg-gradient-to-r from-sky-500 via-cyan-400 to-blue-500 absolute top-0 left-0 right-0" />
+              <div className="space-y-2.5 max-w-md">
+                <div className="text-[11px] font-bold text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
                   Dual Image Stitcher
                 </div>
-                <h3 className="text-sm font-bold text-slate-800 dark:text-slate-200">Side-by-Side & Transformation Showcases</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                <h2 className="text-base font-extrabold text-slate-950 dark:text-white">Side-by-Side &amp; Transformation Showcases</h2>
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                   Perfect for fitness transformations, design mockups, photo editing comparisons, and real estate progress posts.
                 </p>
               </div>
-              <DemoPreview toolId="compare" alt="Side by Side Preview" />
+              <div className="w-full md:w-72 shrink-0">
+                <DemoPreview toolId="compare" alt="Side by Side Preview" className="mt-0" />
+              </div>
             </div>
           </div>
         ) : (
@@ -553,9 +556,10 @@ schema={compareSchema}
                             Position
                           </label>
                           <select
+                            aria-label="Badge position"
                             value={badgePosition}
                             onChange={(e) => setBadgePosition(e.target.value as any)}
-                            className="w-full px-2 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold cursor-pointer"
+                            className="w-full min-h-[40px] px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-base sm:text-xs font-bold cursor-pointer"
                           >
                             <option value="top-left">Top Left</option>
                             <option value="top-right">Top Right</option>

@@ -737,43 +737,51 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
         
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-violet-50 dark:bg-violet-950/60 border border-violet-200/80 dark:border-violet-800 rounded-full text-xs font-bold text-violet-700 dark:text-violet-300 shadow-xs mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-violet-50 dark:bg-violet-500/15 border border-violet-200 dark:border-violet-400/30 rounded-full text-xs font-bold text-violet-700 dark:text-violet-300 shadow-2xs mb-3">
             <span className="w-1.5 h-1.5 rounded-full bg-violet-500 animate-pulse" />
-            <span>100% In-RAM Local • On-Device Neural Vision</span>
+            <span>Photo &amp; AI Studio · On-Device Neural Vision</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-slate-50 mt-1 mb-2 tracking-tight">
+          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white mt-1 mb-2 tracking-tight">
             {pageTitle || 'AI Background Remover & Studio'}
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium max-w-xl mx-auto mb-4 leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium max-w-xl mx-auto mb-5 leading-relaxed">
             {pageSubtitle || 'Extract portraits and products with deep neural edge segmentation. Replace with studio colors, portrait blur, or transparent PNG.'}
           </p>
 
-          {/* AI Engine Model Mode Selector */}
-          <div className="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xs">
+          {/* AI Engine Model Mode Selector (Responsive stack on mobile — zero squished icons!) */}
+          <div className="w-full sm:w-auto inline-flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs max-w-md sm:max-w-none mx-auto">
             <button
+              type="button"
               onClick={() => handleSelectEngine('fast')}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
+              className={`px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer ${
                 aiEngine === 'fast'
-                  ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-600'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-violet-600 text-white shadow-sm'
+                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
             >
-              <Zap className="w-3.5 h-3.5 text-amber-500" />
-              <span>Turbo Fast (Sub-Second • Mobile Ready)</span>
-              <span className="text-[10px] px-1.5 py-0.2 bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-400 rounded-md font-extrabold">
+              <Zap className={`w-4 h-4 shrink-0 ${aiEngine === 'fast' ? 'text-amber-300' : 'text-amber-500'}`} />
+              <span>Turbo Fast · Sub-Second</span>
+              <span
+                className={`text-[10px] px-2 py-0.5 rounded-md font-extrabold shrink-0 ${
+                  aiEngine === 'fast'
+                    ? 'bg-white/20 text-white'
+                    : 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                }`}
+              >
                 Recommended
               </span>
             </button>
             <button
+              type="button"
               onClick={() => handleSelectEngine('studio')}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
+              className={`px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer ${
                 aiEngine === 'studio'
-                  ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-xs ring-1 ring-slate-200/80 dark:ring-slate-600'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-violet-600 text-white shadow-sm'
+                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
             >
-              <Wand2 className="w-3.5 h-3.5 text-purple-500" />
-              <span>Studio HD (1024px • Fine Hair)</span>
+              <Wand2 className={`w-4 h-4 shrink-0 ${aiEngine === 'studio' ? 'text-violet-200' : 'text-violet-500'}`} />
+              <span>Studio HD · 1024px Fine Hair</span>
             </button>
           </div>
         </div>
@@ -781,23 +789,24 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
         {/* State: Idle / DropZone */}
         {loadingState === 'idle' && (
           <div className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch max-w-5xl mx-auto">
-              <div className="md:col-span-7 flex flex-col justify-center">
-                <DropZone 
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch max-w-5xl mx-auto">
+              <div className="md:col-span-7 flex">
+                <DropZone
                   onFilesSelected={handleFilesSelected}
                   title="Drop image to remove background"
-                  subtitle={`Running on ${aiEngine === 'fast' ? '⚡ Turbo Fast Engine (Sub-Second)' : '🪄 Studio HD Engine (1024px)'} • Native resolution retained`}
+                  subtitle={aiEngine === 'fast' ? 'Turbo Fast Engine · Native Res Export' : 'Studio HD Engine · 1024px Edge Matting'}
                   icon={Scissors}
                 />
               </div>
 
               <div className="md:col-span-5 flex">
-                <div className="crisp-tool-card rounded-2xl p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between w-full shadow-sm hover:border-violet-300 dark:hover:border-violet-700 transition-all duration-300">
-                  <div className="space-y-4">
-                    <div className="text-[10px] font-bold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/50 border border-purple-100 dark:border-purple-900 px-2 py-0.5 rounded uppercase tracking-wider inline-block">
+                <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
+                  <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-violet-500 to-purple-500" />
+                  <div className="space-y-2.5">
+                    <div className="text-[10px] font-extrabold text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-500/15 border border-violet-200 dark:border-violet-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
                       Demo Preview
                     </div>
-                    <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">
+                    <h2 className="text-base font-extrabold text-slate-950 dark:text-white">
                       How AI Background Remover Works
                     </h2>
                     <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
@@ -817,7 +826,7 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
         {/* State: Loading / Processing */}
         {(loadingState === 'loading-model' || loadingState === 'processing-image') && (
           <div className="crisp-tool-card p-10 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center gap-6 shadow-md">
-            <div className="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-150/80 dark:border-indigo-800 flex items-center justify-center animate-pulse text-indigo-600 dark:text-indigo-400 shadow-xs">
+            <div className="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800 flex items-center justify-center animate-pulse text-indigo-600 dark:text-indigo-400 shadow-xs">
               {aiEngine === 'fast' ? <Zap className="w-7 h-7 text-amber-500" /> : <Cpu className="w-7 h-7" />}
             </div>
             
@@ -1000,7 +1009,7 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
                 <div className="space-y-2">
-                  <span className="text-[10px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest block">
+                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     Original Image
                   </span>
                   <div className="w-full h-[360px] bg-slate-50/50 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800 rounded-3xl overflow-hidden flex items-center justify-center p-3">
@@ -1155,7 +1164,7 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
                       onChange={(e) => setFeatherAndRecomposite(Number(e.target.value))}
                       className="w-full accent-indigo-600 cursor-pointer"
                     />
-                    <div className="flex justify-between text-[10px] text-slate-450 dark:text-slate-400">
+                    <div className="flex justify-between text-[10px] text-slate-500 dark:text-slate-400">
                       <span>Sharp AI Edge (0px)</span>
                       <span>Soft Blend (5px)</span>
                     </div>
@@ -1216,7 +1225,7 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
                 <button
                   onClick={handleCopyToClipboard}
                   disabled={isExporting}
-                  className="py-3 px-4 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer shadow-2xs active:scale-95 min-h-[48px] disabled:opacity-60"
+                  className="py-3 px-4 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer shadow-2xs active:scale-95 min-h-[48px] disabled:opacity-60"
                   title="Copy cutout image directly to clipboard"
                 >
                   {copied ? (
@@ -1232,7 +1241,7 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
                 <button
                   onClick={handleDownload}
                   disabled={isExporting}
-                  className={`flex-1 sm:flex-initial px-6 py-3 text-xs font-bold uppercase tracking-wider text-white rounded-xl shadow-sm hover:shadow-md active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[48px] ${
+                  className={`flex-1 sm:flex-initial px-6 py-3 text-xs font-bold uppercase tracking-wider text-white rounded-xl shadow-sm hover:shadow-md active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[48px] ${
                     downloaded
                       ? 'bg-emerald-600 shadow-emerald-600/20'
                       : isExporting
@@ -1253,7 +1262,7 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
             </div>
 
             {/* Floating Mobile Bottom Action Dock */}
-            <div className="fixed bottom-4 left-4 right-4 sm:hidden z-30 flex items-center justify-between p-2.5 bg-slate-900/90 dark:bg-slate-850/95 text-white rounded-2xl backdrop-blur-xl shadow-2xl border border-white/10 animate-fade-in">
+            <div className="fixed bottom-4 left-4 right-4 sm:hidden z-30 flex items-center justify-between p-2.5 bg-slate-900/90 dark:bg-slate-900/95 text-white rounded-2xl backdrop-blur-xl shadow-2xl border border-white/10 animate-fade-in">
               <button
                 onClick={handleReset}
                 className="py-2 px-3 bg-white/10 hover:bg-white/20 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer active:scale-95 transition min-h-[44px]"

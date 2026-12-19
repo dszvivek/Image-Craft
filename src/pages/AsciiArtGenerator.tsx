@@ -326,23 +326,23 @@ schema={asciiSchema}
       />
 
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-8 md:mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-650 dark:text-emerald-300 text-xs font-semibold uppercase tracking-wider mb-4">
-          <Terminal className="w-3.5 h-3.5" />
-          <span>Typographic & ANSI Art Lab</span>
+      <div className="text-center max-w-3xl mx-auto mb-8">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fuchsia-50 dark:bg-fuchsia-500/15 border border-fuchsia-200 dark:border-fuchsia-400/30 text-fuchsia-700 dark:text-fuchsia-300 text-xs font-bold tracking-wide mb-3">
+          <Terminal className="w-3.5 h-3.5 shrink-0" />
+          <span>Creative Art &amp; FX · Typographic &amp; ANSI Art Lab</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight leading-tight mb-4">
-          {pageTitle || "ASCII & Text Art Generator"}
+        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white tracking-tight leading-tight mb-2.5">
+          {pageTitle || 'ASCII & Text Art Studio'}
         </h1>
-        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300">
-          {pageSubtitle || "Convert photos into terminal ASCII character artwork with Matrix green phosphor glow, full-color ANSI HTML, and 1-click clipboard/PNG export."}
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl mx-auto font-medium leading-relaxed">
+          {pageSubtitle || 'Convert photos into terminal ASCII character artwork with Matrix green phosphor glow, full-color ANSI HTML, and 1-click clipboard/PNG export.'}
         </p>
       </div>
 
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         {!imageUrl ? (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch max-w-5xl mx-auto">
-            <div className="md:col-span-7 flex flex-col justify-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch max-w-5xl mx-auto">
+            <div className="md:col-span-7 flex">
               <DropZone
                 onFilesSelected={handleFilesSelected}
                 title="Drop photo to convert to ASCII text art"
@@ -350,13 +350,14 @@ schema={asciiSchema}
               />
             </div>
             <div className="md:col-span-5 flex">
-              <div className="premium-bento rounded-3xl p-6 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 flex flex-col justify-between w-full shadow-sm">
-                <div className="space-y-4">
-                  <div className="text-[10px] font-bold text-emerald-650 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-100 dark:border-emerald-900 px-2 py-0.5 rounded uppercase tracking-wider inline-block">
+              <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
+                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-fuchsia-500 to-pink-500" />
+                <div className="space-y-2.5">
+                  <div className="text-[10px] font-extrabold text-fuchsia-700 dark:text-fuchsia-300 bg-fuchsia-50 dark:bg-fuchsia-500/15 border border-fuchsia-200 dark:border-fuchsia-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
                     Terminal Typographer
                   </div>
-                  <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">Luminance Character Mapping</h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                  <h2 className="text-base font-extrabold text-slate-950 dark:text-white">Luminance Character Mapping</h2>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                     Map image brightness onto custom character sets to render high-contrast cyberpunk ASCII portraits.
                   </p>
                 </div>
@@ -373,7 +374,7 @@ schema={asciiSchema}
                 
                 {/* 1-Tap Quick Style Presets */}
                 <div className="space-y-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                  <span className="text-[10px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest block">
+                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     ASCII Art Presets
                   </span>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -434,7 +435,7 @@ schema={asciiSchema}
 
                 {/* Character Set Selector */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest block">
+                  <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     Character Set
                   </label>
                   <div className="space-y-1.5">
@@ -442,7 +443,7 @@ schema={asciiSchema}
                       <button
                         key={cs.id}
                         onClick={() => setCharSetId(cs.id)}
-                        className={`w-full p-2.5 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-3 active:scale-98 ${
+                        className={`w-full p-2.5 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-3 active:scale-[0.98] ${
                           charSetId === cs.id
                             ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-400 dark:border-emerald-600 shadow-sm ring-1 ring-emerald-500/20'
                             : 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -466,7 +467,7 @@ schema={asciiSchema}
 
                 {/* Color Theme Selector */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest block">
+                  <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     Display & Color Theme
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -548,7 +549,7 @@ schema={asciiSchema}
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       onClick={handleCopyText}
-                      className="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-750 text-slate-800 dark:text-slate-200 font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5 active:scale-95"
+                      className="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5 active:scale-95"
                     >
                       {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                       <span>{copied ? 'Copied!' : 'Copy Text'}</span>
@@ -556,7 +557,7 @@ schema={asciiSchema}
 
                     <button
                       onClick={handleDownloadTxt}
-                      className="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-750 text-slate-800 dark:text-slate-200 font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5 active:scale-95"
+                      className="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5 active:scale-95"
                     >
                       <FileText className="w-3.5 h-3.5" />
                       <span>Save .TXT</span>
@@ -566,7 +567,7 @@ schema={asciiSchema}
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       onClick={handleDownloadHtml}
-                      className="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-750 text-slate-800 dark:text-slate-200 font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5 active:scale-95"
+                      className="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5 active:scale-95"
                     >
                       <Code className="w-3.5 h-3.5" />
                       <span>Save .HTML</span>
@@ -584,7 +585,7 @@ schema={asciiSchema}
 
                   <button
                     onClick={handleReset}
-                    className="w-full py-2.5 px-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-750 text-slate-500 font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5 active:scale-95"
+                    className="w-full py-2.5 px-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500 font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5 active:scale-95"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span>Reset Image</span>
@@ -672,7 +673,7 @@ schema={asciiSchema}
 
         {/* Floating Mobile Bottom Action Dock */}
         {imageUrl && (
-          <div className="fixed bottom-4 left-4 right-4 sm:hidden z-30 flex items-center justify-between p-2.5 bg-slate-900/90 dark:bg-slate-850/95 text-white rounded-2xl backdrop-blur-xl shadow-2xl border border-white/10 animate-fade-in">
+          <div className="fixed bottom-4 left-4 right-4 sm:hidden z-30 flex items-center justify-between p-2.5 bg-slate-900/90 dark:bg-slate-900/95 text-white rounded-2xl backdrop-blur-xl shadow-2xl border border-white/10 animate-fade-in">
             <button
               onClick={handleCopyText}
               className="py-2 px-3 bg-white/10 hover:bg-white/20 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer active:scale-95 transition"

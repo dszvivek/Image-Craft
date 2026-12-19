@@ -249,23 +249,23 @@ export const GlitchArtStudio: React.FC<GlitchArtStudioProps> = ({
       />
 
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-8 md:mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-pink-50 dark:bg-pink-950/50 border border-pink-200 dark:border-pink-800 text-pink-650 dark:text-pink-300 text-xs font-semibold uppercase tracking-wider mb-4">
-          <Zap className="w-3.5 h-3.5" />
-          <span>Vaporwave & Cyberpunk FX</span>
+      <div className="text-center max-w-3xl mx-auto mb-8">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fuchsia-50 dark:bg-fuchsia-500/15 border border-fuchsia-200 dark:border-fuchsia-400/30 text-fuchsia-700 dark:text-fuchsia-300 text-xs font-bold tracking-wide mb-3">
+          <Zap className="w-3.5 h-3.5 shrink-0" />
+          <span>Creative Art &amp; FX · Vaporwave &amp; Cyberpunk CRT</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight leading-tight mb-4">
-          {pageTitle || "Glitch Art Studio"}
+        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white tracking-tight leading-tight mb-2.5">
+          {pageTitle || 'Glitch Art & CRT Studio'}
         </h1>
-        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300">
-          {pageSubtitle || "Transform photos into aesthetic retro glitch art with RGB channel displacement, CRT scanlines, and VHS datamosh slice distortion."}
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl mx-auto font-medium leading-relaxed">
+          {pageSubtitle || 'Transform photos into retro glitch art with RGB channel displacement, CRT scanlines, and VHS datamosh slice distortion.'}
         </p>
       </div>
 
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         {!imageUrl ? (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch max-w-5xl mx-auto">
-            <div className="md:col-span-7 flex flex-col justify-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch max-w-5xl mx-auto">
+            <div className="md:col-span-7 flex">
               <DropZone
                 onFilesSelected={handleFilesSelected}
                 title="Drop photo for glitch processing"
@@ -273,14 +273,15 @@ export const GlitchArtStudio: React.FC<GlitchArtStudioProps> = ({
               />
             </div>
             <div className="md:col-span-5 flex">
-              <div className="premium-bento rounded-3xl p-6 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 flex flex-col justify-between w-full shadow-sm">
-                <div className="space-y-4">
-                  <div className="text-[10px] font-bold text-pink-650 dark:text-pink-400 bg-pink-50 dark:bg-pink-950/50 border border-pink-100 dark:border-pink-900 px-2 py-0.5 rounded uppercase tracking-wider inline-block">
-                    Realtime GPU/Canvas 2D
+              <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
+                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-fuchsia-500 to-pink-500" />
+                <div className="space-y-2.5">
+                  <div className="text-[10px] font-extrabold text-fuchsia-700 dark:text-fuchsia-300 bg-fuchsia-50 dark:bg-fuchsia-500/15 border border-fuchsia-200 dark:border-fuchsia-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
+                    Realtime Canvas 2D
                   </div>
-                  <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">Chromatic Channel Split</h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
-                    Shift red and blue pixel buffers horizontally to recreate authentic analog CRT television monitor artifacts and retro VHS distortion.
+                  <h2 className="text-base font-extrabold text-slate-950 dark:text-white">Chromatic Channel Split</h2>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                    Shift red and blue pixel buffers horizontally to recreate authentic analog CRT monitor artifacts and retro VHS distortion.
                   </p>
                 </div>
                 <DemoPreview toolId="glitch" alt="Glitch Art Studio Preview" />
@@ -296,7 +297,7 @@ export const GlitchArtStudio: React.FC<GlitchArtStudioProps> = ({
                 
                 {/* 1-Tap Quick Style Presets */}
                 <div className="space-y-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                  <span className="text-[10px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest block">
+                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     Glitch Presets
                   </span>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -574,7 +575,7 @@ export const GlitchArtStudio: React.FC<GlitchArtStudioProps> = ({
 
         {/* Floating Mobile Bottom Action Dock */}
         {imageUrl && (
-          <div className="fixed bottom-4 left-4 right-4 sm:hidden z-30 flex items-center justify-between p-2.5 bg-slate-900/90 dark:bg-slate-850/95 text-white rounded-2xl backdrop-blur-xl shadow-2xl border border-white/10 animate-fade-in">
+          <div className="fixed bottom-4 left-4 right-4 sm:hidden z-30 flex items-center justify-between p-2.5 bg-slate-900/90 dark:bg-slate-900/95 text-white rounded-2xl backdrop-blur-xl shadow-2xl border border-white/10 animate-fade-in">
             <button
               onClick={handleRandomGlitch}
               className="py-2 px-3 bg-white/10 hover:bg-white/20 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer active:scale-95 transition"

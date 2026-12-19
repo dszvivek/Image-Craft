@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Download, RefreshCw, Sparkles, AlertTriangle, CheckCircle, ArrowRight, Eye, Minus, Plus } from 'lucide-react';
 import { DropZone } from '../components/DropZone';
 import { SEO } from '../components/SEO';
@@ -21,6 +21,7 @@ export const Compressor: React.FC<CompressorProps> = ({
   pageTitle,
   pageSubtitle,
 }) => {
+  const location = useLocation();
   const [originalFile, setOriginalFile] = useState<File | null>(null);
   const [originalUrl, setOriginalUrl] = useState<string>('');
   const [compressedUrl, setCompressedUrl] = useState<string>('');
@@ -287,63 +288,75 @@ export const Compressor: React.FC<CompressorProps> = ({
 schema={compressorSchema}
       />
 
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800 rounded-full text-xs font-bold text-emerald-700 dark:text-emerald-300 shadow-xs mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>100% In-RAM Local • Zero Cloud Uploads</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 rounded-full text-xs font-bold text-sky-800 dark:text-sky-300 shadow-2xs mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
+            <span>Layout &amp; Formats · 100% Local RAM Compression</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-slate-50 mt-1 mb-2 tracking-tight">
+          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white mt-1 mb-2 tracking-tight">
             {pageTitle || 'Smart Image Compressor'}
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium max-w-xl mx-auto mb-4 leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium max-w-xl mx-auto mb-5 leading-relaxed">
             {pageSubtitle || 'Reduce file size up to 90% in local memory using multi-threaded WebAssembly. Your photos never leave your device.'}
           </p>
           
-          {/* Quick Target Size Presets Bar */}
-          <div className="flex flex-wrap items-center justify-center gap-1.5 max-w-2xl mx-auto">
-            <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mr-1">Exact Target Size:</span>
+          {/* Quick Target Size Presets Bar (Active Indicator + Ergonomic Touch Height) */}
+          <div className="flex flex-wrap items-center justify-center gap-2 max-w-2xl mx-auto">
+            <span className="text-[11px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-wider mr-1">
+              Exact Target Size:
+            </span>
             {[
-              { label: 'Auto Compressor', path: '/image-compressor' },
-              { label: 'Under 100 KB', path: '/compress-image-to-100kb' },
-              { label: 'Under 50 KB', path: '/compress-image-to-50kb' },
-              { label: 'Under 20 KB', path: '/compress-image-to-20kb' },
-            ].map((p) => (
-              <Link
-                key={p.path}
-                to={p.path}
-                className="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-slate-100/80 dark:bg-slate-800/80 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 border border-slate-200/60 dark:border-slate-700 transition-all cursor-pointer shadow-2xs"
-              >
-                {p.label}
-              </Link>
-            ))}
+              { label: 'Auto Compressor', path: '/image-compressor', kb: null },
+              { label: 'Under 100 KB', path: '/compress-image-to-100kb', kb: 100 },
+              { label: 'Under 50 KB', path: '/compress-image-to-50kb', kb: 50 },
+              { label: 'Under 20 KB', path: '/compress-image-to-20kb', kb: 20 },
+            ].map((p) => {
+              const isActive =
+                location.pathname === p.path ||
+                (p.kb !== null && activeTargetKb === p.kb) ||
+                (p.kb === null && activeTargetKb === null && location.pathname.endsWith('compressor'));
+              return (
+                <Link
+                  key={p.path}
+                  to={p.path}
+                  className={`text-xs font-bold px-3 py-2 min-h-[38px] inline-flex items-center rounded-xl border transition-all ${
+                    isActive
+                      ? 'bg-sky-700 text-white border-sky-700 shadow-sm shadow-sky-700/25'
+                      : 'bg-white dark:bg-slate-800/90 hover:bg-sky-50 dark:hover:bg-sky-500/15 text-slate-700 dark:text-slate-200 hover:text-sky-700 dark:hover:text-sky-300 border-slate-200/90 dark:border-slate-700'
+                  }`}
+                >
+                  {p.label}
+                </Link>
+              );
+            })}
           </div>
         </div>
 
         {!originalFile ? (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch max-w-5xl mx-auto">
-            <div className="md:col-span-7 flex flex-col justify-center">
-              <DropZone 
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch max-w-5xl mx-auto">
+            <div className="md:col-span-7 flex">
+              <DropZone
                 onFilesSelected={handleFilesSelected}
                 title="Drop image to compress"
                 subtitle="Supports JPG, PNG, WebP up to 50MB"
               />
             </div>
             <div className="md:col-span-5 flex">
-              <div className="premium-bento rounded-3xl p-6 bg-white border border-slate-200/50 flex flex-col justify-between w-full shadow-sm hover:border-indigo-300 transition-all duration-300">
-                <div className="space-y-4">
-                  <div className="text-[10px] font-bold text-indigo-650 bg-indigo-50/50 border border-indigo-100/60 px-2 py-0.5 rounded uppercase tracking-wider inline-block">Demo Preview</div>
-                  <h2 className="text-base font-extrabold text-slate-900">How Compressor Works</h2>
-                  <p className="text-xs text-slate-500 leading-relaxed font-medium">
-                    Run local, sandboxed file compression inside your browser cache. Adjust quality dynamically and compare originals side-by-side without cloud transmission.
+              <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
+                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-sky-500 to-cyan-500" />
+                <div className="space-y-2.5">
+                  <div className="text-[10px] font-extrabold text-sky-800 dark:text-sky-300 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
+                    Demo Preview
+                  </div>
+                  <h2 className="text-base font-extrabold text-slate-950 dark:text-white">How Compressor Works</h2>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                    Run local, sandboxed file compression inside browser memory. Hit exact 20KB/50KB/100KB targets or tune quality live with a Before/After slider.
                   </p>
                 </div>
-                <DemoPreview
-                  toolId="compressor"
-                  alt="Compressor Demo"
-                />
+                <DemoPreview toolId="compressor" alt="Compressor Demo" />
               </div>
             </div>
           </div>
@@ -361,7 +374,7 @@ schema={compressorSchema}
                 {/* Exact Target File Size (KB) Selector */}
                 <div className="space-y-2 pb-2 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest">
+                    <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
                       Target File Size (KB)
                     </label>
                     {activeTargetKb && (
@@ -411,7 +424,7 @@ schema={compressorSchema}
                 {/* 1-Tap Compression Quality Presets (Manual Mode) */}
                 {!activeTargetKb && format !== 'image/png' && (
                   <div className="space-y-2 pb-2">
-                    <label className="text-[10px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest block">
+                    <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                       Target Quality Preset
                     </label>
                     <div className="grid grid-cols-3 gap-1.5">
@@ -438,7 +451,7 @@ schema={compressorSchema}
 
                 {/* Output Format */}
                 <div className="space-y-2.5">
-                  <label className="text-[10px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest block">
+                  <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     Output Format
                   </label>
                   <div className="grid grid-cols-3 gap-2">
@@ -449,7 +462,7 @@ schema={compressorSchema}
                         className={`py-2.5 px-3 rounded-xl text-[11px] font-bold border transition-all cursor-pointer active:scale-95 ${
                           format === f
                             ? 'bg-indigo-600 border-indigo-500 text-white shadow-md shadow-indigo-500/10'
-                            : 'bg-white/80 dark:bg-slate-800/80 border-slate-200/70 dark:border-slate-700 text-slate-655 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50/50 dark:hover:bg-slate-750'
+                            : 'bg-white/80 dark:bg-slate-800/80 border-slate-200/70 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50/50 dark:hover:bg-slate-700'
                         }`}
                       >
                         {formatLabels[f]}
@@ -462,7 +475,7 @@ schema={compressorSchema}
                 {format !== 'image/png' ? (
                   <div className="space-y-3">
                     <div className="flex justify-between items-center">
-                      <label className="text-[10px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest">
+                      <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
                         Quality
                       </label>
                       <div className="flex items-center gap-1.5 font-mono">
@@ -472,7 +485,7 @@ schema={compressorSchema}
                         >
                           <Minus className="w-3 h-3" />
                         </button>
-                        <span className="text-[10px] font-bold text-indigo-650 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900 px-2 py-0.5 rounded shadow-xs min-w-[36px] text-center">
+                        <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900 px-2 py-0.5 rounded shadow-xs min-w-[36px] text-center">
                           {quality}%
                         </span>
                         <button 
@@ -513,20 +526,20 @@ schema={compressorSchema}
                 {/* Stats */}
                 <div className="bg-white/70 dark:bg-slate-800/60 border border-slate-200/50 dark:border-slate-700 rounded-2xl p-4.5 space-y-3.5 shadow-sm">
                   <div className="flex justify-between items-center text-xs font-semibold">
-                    <span className="text-slate-450 dark:text-slate-400">Original Size:</span>
+                    <span className="text-slate-500 dark:text-slate-400">Original Size:</span>
                     <span className="font-mono text-slate-700 dark:text-slate-200">{formatSize(originalFile.size)}</span>
                   </div>
                   
                   {compressedSize && (
                     <div className="flex justify-between items-center text-xs font-semibold">
-                      <span className="text-slate-450 dark:text-slate-400">Compressed:</span>
+                      <span className="text-slate-500 dark:text-slate-400">Compressed:</span>
                       <span className="font-mono text-indigo-600 dark:text-indigo-400 font-bold">{formatSize(compressedSize)}</span>
                     </div>
                   )}
 
                   {dimensions.width > 0 && (
                     <div className="flex justify-between items-center text-xs font-semibold">
-                      <span className="text-slate-450 dark:text-slate-400">Dimensions:</span>
+                      <span className="text-slate-500 dark:text-slate-400">Dimensions:</span>
                       <span className="font-mono text-slate-600 dark:text-slate-300">
                         {(outputDimensions.width || dimensions.width)} × {(outputDimensions.height || dimensions.height)}
                       </span>
@@ -535,7 +548,7 @@ schema={compressorSchema}
 
                   {compressionSavings > 0 && (
                     <div className="border-t border-slate-200/60 dark:border-slate-700 pt-3 flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-750 dark:text-slate-200 flex items-center gap-1.5">
+                      <span className="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
                         <CheckCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> Saved:
                       </span>
                       <span className="text-sm font-black text-emerald-600 dark:text-emerald-400">
@@ -550,7 +563,7 @@ schema={compressorSchema}
                   <button
                     onClick={handleDownload}
                     disabled={isProcessing || !compressedUrl}
-                    className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-[12px] font-bold uppercase tracking-wider text-white rounded-xl shadow-sm hover:shadow-md active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-[12px] font-bold uppercase tracking-wider text-white rounded-xl shadow-sm hover:shadow-md active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     {isProcessing ? (
                       <RefreshCw className="w-4 h-4 animate-spin" />
@@ -562,7 +575,7 @@ schema={compressorSchema}
 
                   <button
                     onClick={handleReset}
-                    className="w-full py-3 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-750 text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-700 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer shadow-2xs active:scale-98"
+                    className="w-full py-3 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-700 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer shadow-2xs active:scale-[0.98]"
                   >
                     <RefreshCw className="w-4 h-4" />
                     Upload New Image
@@ -596,8 +609,8 @@ schema={compressorSchema}
                 {isProcessing && (
                   <div className="absolute inset-0 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xs flex items-center justify-center z-20">
                     <div className="flex flex-col items-center gap-2.5">
-                      <RefreshCw className="w-8 h-8 text-indigo-650 dark:text-indigo-400 animate-spin" />
-                      <span className="text-xs font-bold text-slate-750 dark:text-slate-200">Compressing...</span>
+                      <RefreshCw className="w-8 h-8 text-indigo-600 dark:text-indigo-400 animate-spin" />
+                      <span className="text-xs font-bold text-slate-700 dark:text-slate-200">Compressing...</span>
                     </div>
                   </div>
                 )}
@@ -659,7 +672,7 @@ schema={compressorSchema}
 
         {/* Floating Mobile Bottom Action Dock */}
         {compressedUrl && (
-          <div className="fixed bottom-4 left-4 right-4 sm:hidden z-30 flex items-center justify-between p-2.5 bg-slate-900/90 dark:bg-slate-850/95 text-white rounded-2xl backdrop-blur-xl shadow-2xl border border-white/10 animate-fade-in">
+          <div className="fixed bottom-4 left-4 right-4 sm:hidden z-30 flex items-center justify-between p-2.5 bg-slate-900/90 dark:bg-slate-900/95 text-white rounded-2xl backdrop-blur-xl shadow-2xl border border-white/10 animate-fade-in">
             <button
               onClick={() => {
                 containerRef.current?.scrollIntoView({ behavior: 'smooth' });

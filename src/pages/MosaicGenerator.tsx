@@ -448,45 +448,43 @@ export const MosaicGenerator: React.FC = () => {
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-bold shadow-xs">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Photomosaic Engine • 🔒 100% Client-Side Private</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fuchsia-50 dark:bg-fuchsia-500/15 border border-fuchsia-200 dark:border-fuchsia-400/30 text-fuchsia-700 dark:text-fuchsia-300 text-xs font-bold shadow-2xs mb-3">
+            <Sparkles className="w-3.5 h-3.5 shrink-0" />
+            <span>Creative Art &amp; FX · 100% Local Photomosaic Engine</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mt-3 mb-2 tracking-tight">
+          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white mt-1 mb-2 tracking-tight">
             Photo Mosaic Generator
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">
-            Rebuild any image out of hundreds of small photos using rapid downscaling matching math.
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium max-w-xl mx-auto leading-relaxed">
+            Rebuild any target photo out of hundreds of color-matched photo tiles directly inside browser memory.
           </p>
         </div>
 
         {!targetFile ? (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch max-w-5xl mx-auto">
-            <div className="md:col-span-7 flex flex-col justify-center">
-              <DropZone 
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch max-w-5xl mx-auto">
+            <div className="md:col-span-7 flex">
+              <DropZone
                 onFilesSelected={handleTargetSelected}
                 title="Drop main target photo"
-                subtitle="This image will serve as the mosaic template"
+                subtitle="Serves as the mosaic template · JPG, PNG, WebP"
               />
             </div>
             <div className="md:col-span-5 flex">
-              <div className="premium-bento rounded-3xl p-6 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 flex flex-col justify-between w-full shadow-sm hover:border-indigo-350 dark:hover:border-indigo-700 transition-all duration-300">
-                <div className="space-y-4">
-                  <div className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50/30 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900 px-2 py-0.5 rounded uppercase tracking-wider inline-block">
-                    Local Processing
+              <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
+                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-fuchsia-500 to-pink-500" />
+                <div className="space-y-2.5">
+                  <div className="text-[10px] font-extrabold text-fuchsia-700 dark:text-fuchsia-300 bg-fuchsia-50 dark:bg-fuchsia-500/15 border border-fuchsia-200 dark:border-fuchsia-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
+                    Demo Preview
                   </div>
-                  <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">
+                  <h2 className="text-base font-extrabold text-slate-950 dark:text-white">
                     How Photo Mosaics Work
                   </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
-                    Upload a main template image and a batch of source tile photos. The system slices the template into a micro-grid, maps each grid cell to the closest matching tile by color distance, and creates a high-fidelity mosaic image locally.
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                    Upload a target image and a batch of source tile photos. Our engine maps every grid cell to the closest matching tile by RGB color distance locally.
                   </p>
                 </div>
 
-                <DemoPreview
-                  toolId="mosaic"
-                  alt="Photo Mosaic Preview"
-                />
+                <DemoPreview toolId="mosaic" alt="Photo Mosaic Preview" />
 
                 <div className="bg-white/70 dark:bg-slate-800/60 border border-slate-100/70 dark:border-slate-700/60 rounded-2xl p-4 space-y-3 shadow-sm">
                   <div className="flex items-start gap-2.5 text-[10px] text-slate-500 dark:text-slate-400 font-medium">
@@ -511,7 +509,7 @@ export const MosaicGenerator: React.FC = () => {
 
                 {/* 1-Tap Quick Style Presets */}
                 <div className="space-y-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                  <span className="text-[10px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest block">
+                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     Mosaic Presets
                   </span>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -539,7 +537,7 @@ export const MosaicGenerator: React.FC = () => {
                 {/* Grid Density with Steppers */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between items-center">
-                    <label className="text-[10px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest block">
+                    <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                       Grid Density (Cols)
                     </label>
                     <div className="flex items-center gap-1.5 font-mono">
@@ -576,7 +574,7 @@ export const MosaicGenerator: React.FC = () => {
 
                 {/* Aspect Ratio */}
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest block">
+                  <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     Tile Shape (Aspect Ratio)
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -585,7 +583,7 @@ export const MosaicGenerator: React.FC = () => {
                       className={`py-2 px-1 text-[10px] font-bold border rounded-xl transition-all cursor-pointer active:scale-95 ${
                         cellRatio === 1
                           ? 'bg-indigo-600 border-indigo-500 text-white shadow-md'
-                          : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-750'
+                          : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'
                       }`}
                     >
                       Square 1:1
@@ -595,7 +593,7 @@ export const MosaicGenerator: React.FC = () => {
                       className={`py-2 px-1 text-[10px] font-bold border rounded-xl transition-all cursor-pointer active:scale-95 ${
                         cellRatio === 1.33
                           ? 'bg-indigo-600 border-indigo-500 text-white shadow-md'
-                          : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-750'
+                          : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'
                       }`}
                     >
                       Landscape 4:3
@@ -605,7 +603,7 @@ export const MosaicGenerator: React.FC = () => {
                       className={`py-2 px-1 text-[10px] font-bold border rounded-xl transition-all cursor-pointer active:scale-95 ${
                         cellRatio === 0.75
                           ? 'bg-indigo-600 border-indigo-500 text-white shadow-md'
-                          : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-750'
+                          : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'
                       }`}
                     >
                       Portrait 3:4
@@ -616,7 +614,7 @@ export const MosaicGenerator: React.FC = () => {
                 {/* Repetition variety slider with Steppers */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between items-center">
-                    <label className="text-[10px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest block">
+                    <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                       Tile Variety (De-duplication)
                     </label>
                     <div className="flex items-center gap-1.5 font-mono">
@@ -654,7 +652,7 @@ export const MosaicGenerator: React.FC = () => {
                 {/* Color Tinting Slider with Steppers */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between items-center">
-                    <label className="text-[10px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest block">
+                    <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                       Tile Color Tinting
                     </label>
                     <div className="flex items-center gap-1.5 font-mono">
@@ -692,7 +690,7 @@ export const MosaicGenerator: React.FC = () => {
                 {/* Overlay Blend Slider with Steppers */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between items-center">
-                    <label className="text-[10px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest block">
+                    <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                       Original Image Overlay
                     </label>
                     <div className="flex items-center gap-1.5 font-mono">
@@ -740,7 +738,7 @@ export const MosaicGenerator: React.FC = () => {
                         onChange={(e) => setUseDummyTiles(e.target.checked)}
                         className="sr-only peer"
                       />
-                      <div className="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-350 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+                      <div className="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
                     </label>
                   </div>
                   <span className="text-[9px] text-slate-400 font-medium block leading-normal">
@@ -750,10 +748,11 @@ export const MosaicGenerator: React.FC = () => {
 
                 {/* Export Quality */}
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest block">
+                  <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     Export Print Quality
                   </label>
                   <select
+                    aria-label="Export print quality"
                     value={tileRenderSize}
                     onChange={(e) => setTileRenderSize(Number(e.target.value))}
                     className="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-indigo-500 transition cursor-pointer shadow-xs"
@@ -775,7 +774,7 @@ export const MosaicGenerator: React.FC = () => {
                   <button
                     onClick={generateMosaic}
                     disabled={isGenerateDisabled}
-                    className="w-full py-3 bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-550 hover:to-indigo-650 disabled:opacity-50 text-[11px] font-bold uppercase tracking-wider text-white rounded-xl shadow-lg active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer border-0"
+                    className="w-full py-3 bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-600 hover:to-indigo-600 disabled:opacity-50 text-[11px] font-bold uppercase tracking-wider text-white rounded-xl shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer border-0"
                   >
                     <Play className="w-4 h-4" />
                     <span>{isProcessing ? 'Processing Mosaic...' : 'Generate Mosaic'}</span>
@@ -793,7 +792,7 @@ export const MosaicGenerator: React.FC = () => {
 
                   <button
                     onClick={handleReset}
-                    className="w-full py-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750 text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-700 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer shadow-xs active:scale-95"
+                    className="w-full py-3 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-700 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer shadow-xs active:scale-95"
                   >
                     <RefreshCw className="w-4 h-4" />
                     <span>Reset Generator</span>
@@ -885,7 +884,7 @@ export const MosaicGenerator: React.FC = () => {
                 {/* Loaded tiles list */}
                 {tiles.length > 0 && (
                   <div className="space-y-2 mt-2">
-                    <span className="text-[9px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest block">
+                    <span className="text-[9px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                       Tile Collection (Previews)
                     </span>
                     <div className="grid grid-cols-6 sm:grid-cols-8 gap-2 max-h-[148px] overflow-y-auto p-2 bg-slate-50/30 dark:bg-slate-950/50 border border-slate-200/50 dark:border-slate-800 rounded-2xl shadow-inner scrollbar-thin">
@@ -1039,7 +1038,7 @@ export const MosaicGenerator: React.FC = () => {
 
         {/* Floating Mobile Bottom Action Dock */}
         {previewUrl && (
-          <div className="fixed bottom-4 left-4 right-4 sm:hidden z-30 flex items-center justify-between p-2.5 bg-slate-900/90 dark:bg-slate-850/95 text-white rounded-2xl backdrop-blur-xl shadow-2xl border border-white/10 animate-fade-in">
+          <div className="fixed bottom-4 left-4 right-4 sm:hidden z-30 flex items-center justify-between p-2.5 bg-slate-900/90 dark:bg-slate-900/95 text-white rounded-2xl backdrop-blur-xl shadow-2xl border border-white/10 animate-fade-in">
             <button
               onClick={() => {
                 previewContainerRef.current?.scrollIntoView({ behavior: 'smooth' });

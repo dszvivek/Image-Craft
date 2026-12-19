@@ -1,9 +1,11 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Upload, Image as ImageIcon } from 'lucide-react';
+import { Upload, Image as ImageIcon, FileText } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { popPendingTransferFile } from '../utils/sharedImageTransfer';
 import { GUIDE_UI_COPY, parseRouteLocale } from '../utils/localeLoader';
+import { getCategoryThemeForPathname } from '../data/toolsCatalog';
+import { getLocalizedToolPath } from '../utils/i18n';
 
 interface DropZoneProps {
   onFilesSelected: (files: File[]) => void;
@@ -12,12 +14,26 @@ interface DropZoneProps {
   maxSizeMB?: number;
   title?: string;
   subtitle?: string;
+  ctaLabel?: string;
   icon?: LucideIcon;
 }
 
 // Active DropZone tracking for multi-instance paste disambiguation
 let activeDropZoneId: string | null = null;
 let activeDropZoneCount = 0;
+
+function resolveSmartCtaLabel(accept: string, multiple: boolean, explicit?: string): string {
+  if (explicit) return explicit;
+  const lower = (accept || '').toLowerCase();
+  const acceptsPdf = lower.includes('pdf');
+  const acceptsSpreadsheet = lower.includes('csv') || lower.includes('xlsx') || lower.includes('xls');
+  const acceptsImage = lower.includes('image') || lower.includes('png') || lower.includes('jpg') || lower.includes('webp');
+
+  if (acceptsSpreadsheet && acceptsPdf) return 'Select Statement File';
+  if (acceptsPdf && !acceptsImage) return multiple ? 'Select Local PDFs' : 'Select Local PDF';
+  if (acceptsPdf && acceptsImage) return multiple ? 'Select Files or Images' : 'Select Image or PDF';
+  return multiple ? 'Select Local Images' : 'Select Local Image';
+}
 
 export const DropZone: React.FC<DropZoneProps> = ({
   onFilesSelected,
@@ -26,6 +42,7 @@ export const DropZone: React.FC<DropZoneProps> = ({
   maxSizeMB = 100,
   title = 'Drag & drop image here',
   subtitle = 'Supports PNG, JPEG, WebP, GIF',
+  ctaLabel,
   icon: CustomIcon,
 }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -33,6 +50,8 @@ export const DropZone: React.FC<DropZoneProps> = ({
   const location = useLocation();
   const { locale } = parseRouteLocale(location.pathname);
   const dzCopy = GUIDE_UI_COPY[locale] || GUIDE_UI_COPY.en;
+  const catTheme = getCategoryThemeForPathname(location.pathname, (p) => getLocalizedToolPath(p, locale));
+
   const [isDragActive, setIsDragActive] = useState(false);
   const [justDropped, setJustDropped] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -138,12 +157,10 @@ export const DropZone: React.FC<DropZoneProps> = ({
   // Clipboard paste listener (Ctrl+V / Cmd+V)
   useEffect(() => {
     const handlePaste = (e: ClipboardEvent) => {
-      // Disambiguate multi-DropZone paste: only active/hovered instance responds
       if (activeDropZoneCount > 1 && activeDropZoneId !== instanceIdRef.current) {
         return;
       }
 
-      // Do not intercept paste if user is typing in an active text input or textarea
       const activeEl = document.activeElement;
       if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || (activeEl as HTMLElement).isContentEditable)) {
         if (activeEl !== fileInputRef.current) {
@@ -183,11 +200,12 @@ export const DropZone: React.FC<DropZoneProps> = ({
     fileInputRef.current?.click();
   };
 
-  // Determine icon to show
-  const IconComponent = CustomIcon ?? (multiple ? ImageIcon : Upload);
+  const isPdfOnly = accept.toLowerCase().includes('pdf') && !accept.toLowerCase().includes('image');
+  const IconComponent = CustomIcon ?? (isPdfOnly ? FileText : multiple ? ImageIcon : Upload);
+  const resolvedCta = locale === 'en' ? resolveSmartCtaLabel(accept, multiple, ctaLabel) : dzCopy.dropCta;
 
   return (
-    <div className="w-full">
+    <div className="w-full h-full flex flex-col">
       <div
         onDragEnter={handleDrag}
         onDragOver={handleDrag}
@@ -195,17 +213,13 @@ export const DropZone: React.FC<DropZoneProps> = ({
         onDrop={handleDrop}
         onClick={onButtonClick}
         onMouseEnter={() => { activeDropZoneId = instanceIdRef.current; }}
-        onFocus={() => { activeDropZoneId = instanceIdRef.current; }}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => e.key === 'Enter' && onButtonClick()}
-        aria-label={title}
-        className={`craft-dock relative rounded-2xl p-8 md:p-10 text-center cursor-pointer flex flex-col items-center justify-center gap-4 transition-all duration-200 select-none ${
-          isDragActive
-            ? 'is-dragover scale-[1.01]'
-            : ''
+        className={`craft-dock relative flex-1 min-h-[280px] p-7 sm:p-9 text-center cursor-pointer flex flex-col items-center justify-center gap-4 transition-all duration-200 select-none overflow-hidden ${catTheme.dropzoneRing} ${
+          isDragActive ? 'is-dragover scale-[1.01]' : ''
         }`}
       >
+        {/* Subtle Luminous Category Top Accent Strip */}
+        <div className={`absolute top-0 inset-x-0 h-1 bg-gradient-to-r ${catTheme.topBar} opacity-80`} />
+
         <input
           ref={fileInputRef}
           type="file"
@@ -213,30 +227,29 @@ export const DropZone: React.FC<DropZoneProps> = ({
           accept={accept}
           multiple={multiple}
           onChange={handleFileInputChange}
+          aria-label={title}
         />
 
-        {/* Icon */}
-        <div className={`w-14 h-14 rounded-2xl flex items-center justify-center border transition-all duration-200 ${
-          isDragActive
-            ? 'text-indigo-600 border-indigo-300 bg-indigo-50 scale-110 shadow-md dark:text-indigo-400 dark:border-indigo-500 dark:bg-indigo-950/60'
-            : justDropped
-            ? 'text-indigo-600 border-indigo-300 bg-indigo-50 shadow-md dark:text-indigo-400 dark:border-indigo-500 dark:bg-indigo-950/60'
-            : 'text-indigo-600 border-indigo-100 bg-indigo-50/60 shadow-xs dark:text-indigo-400 dark:border-indigo-900/60 dark:bg-indigo-950/40'
+        {/* Icon Capsule */}
+        <div className={`w-15 h-15 rounded-2xl flex items-center justify-center border transition-all duration-200 shadow-xs ${catTheme.iconBox} ${
+          isDragActive || justDropped ? 'scale-110 shadow-md' : ''
         }`}>
           <IconComponent className={`w-7 h-7 transition-all ${isDragActive ? 'animate-pulse' : ''}`} />
         </div>
 
         {/* Text */}
-        <div className="flex flex-col gap-1 max-w-sm">
-          <span className={`font-extrabold text-base md:text-lg tracking-tight transition-colors ${isDragActive ? 'text-indigo-700 dark:text-indigo-400' : 'text-slate-900 dark:text-slate-100'}`}>
+        <div className="flex flex-col gap-1 max-w-md">
+          <span className={`font-extrabold text-lg sm:text-xl tracking-tight transition-colors ${
+            isDragActive ? catTheme.accentText : 'text-slate-900 dark:text-white'
+          }`}>
             {isDragActive ? dzCopy.dropRelease : (locale === 'en' ? title : dzCopy.dropCta)}
           </span>
-          <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+          <span className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium">
             {dzCopy.dropHint}
           </span>
         </div>
 
-        {/* High-Visibility Action CTA Button */}
+        {/* Single Semantic Primary CTA Button (Eliminates nested button a11y conflicts) */}
         <div className="pt-1">
           <button
             type="button"
@@ -244,22 +257,31 @@ export const DropZone: React.FC<DropZoneProps> = ({
               e.stopPropagation();
               onButtonClick();
             }}
-            className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-md shadow-indigo-600/20 active:scale-95 transition-all flex items-center gap-2 cursor-pointer uppercase tracking-wider"
+            onFocus={() => { activeDropZoneId = instanceIdRef.current; }}
+            className={`px-6 py-3 min-h-[46px] bg-gradient-to-r ${catTheme.ctaGradient} text-white text-xs sm:text-sm font-bold rounded-xl shadow-md active:scale-[0.98] transition-all inline-flex items-center gap-2 cursor-pointer tracking-wide`}
           >
-            <Upload className="w-3.5 h-3.5" />
-            <span>{locale === 'en' ? 'Select Local Image' : dzCopy.dropCta}</span>
+            <Upload className="w-4 h-4 shrink-0" />
+            <span>{resolvedCta}</span>
           </button>
         </div>
 
-        {/* Subtitle Pill */}
-        <span className="text-[10px] md:text-[11px] font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/90 px-3 py-1 rounded-full border border-slate-200 dark:border-slate-700">
-          {locale === 'en' ? `${subtitle} • ${dzCopy.localRamTag}` : dzCopy.localRamTag}
-        </span>
+        {/* Clean Format & Privacy Metadata Bar */}
+        <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+          {locale === 'en' && (
+            <span className="px-3 py-1 rounded-full bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80">
+              {subtitle}
+            </span>
+          )}
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-400/30">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400" />
+            <span>{dzCopy.localRamTag}</span>
+          </span>
+        </div>
       </div>
 
       {error && (
-        <div className="mt-3 p-3 rounded-xl text-xs md:text-sm text-center animate-fade-in flex items-center justify-center gap-2 bg-[#fff0f0] border border-[#fca5a5] text-[#dc2626] dark:bg-red-950/40 dark:border-red-900/50 dark:text-red-400">
-          <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div role="alert" className="mt-3 p-3.5 rounded-xl text-xs sm:text-sm text-center animate-fade-in flex items-center justify-center gap-2 bg-rose-50 border border-rose-200 text-rose-700 dark:bg-rose-950/50 dark:border-rose-800 dark:text-rose-300 font-medium">
+          <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
           </svg>
           {error}

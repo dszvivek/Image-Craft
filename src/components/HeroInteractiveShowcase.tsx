@@ -94,7 +94,7 @@ export const HeroInteractiveShowcase: React.FC = () => {
             >
               <Icon className="w-3.5 h-3.5" />
               <span>{p.title}</span>
-              <span className={`text-[9px] font-mono font-semibold px-1.5 py-0.2 rounded-full ${
+              <span className={`text-[9px] font-mono font-semibold px-1.5 py-0.5 rounded-full ${
                 isActive ? 'bg-white/20 text-white dark:bg-slate-900/20 dark:text-slate-900' : 'bg-slate-100 dark:bg-slate-700 text-slate-500'
               }`}>
                 {p.badge}

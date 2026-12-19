@@ -223,20 +223,21 @@ schema={borderSchema}
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <span className="text-xs font-bold text-indigo-650 uppercase tracking-widest px-2.5 py-1 bg-indigo-50 border border-indigo-100 rounded-full shadow-sm">
-            Geometry Engine
-          </span>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-slate-100 mt-3 mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 rounded-full text-xs font-bold text-sky-800 dark:text-sky-300 shadow-2xs mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
+            <span>Layout &amp; Formats · Framing &amp; Padding Studio</span>
+          </div>
+          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white mt-1 mb-2 tracking-tight">
             {pageTitle || 'Canvas Border & Padding Expander'}
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium max-w-xl mx-auto leading-relaxed">
             {pageSubtitle || 'Add borders, rounded corners, drop shadows, and aesthetic blurred padding for social media mockups in RAM.'}
           </p>
         </div>
 
         {!imageSrc ? (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch max-w-5xl mx-auto">
-            <div className="md:col-span-7 flex flex-col justify-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch max-w-5xl mx-auto">
+            <div className="md:col-span-7 flex">
               <DropZone
                 onFilesSelected={handleFilesSelected}
                 title="Drop image to add border & frame"
@@ -244,14 +245,15 @@ schema={borderSchema}
               />
             </div>
             <div className="md:col-span-5 flex">
-              <div className="premium-bento rounded-3xl p-6 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 flex flex-col justify-between w-full shadow-sm">
-                <div className="space-y-4">
-                  <div className="text-[10px] font-bold text-indigo-650 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900 px-2 py-0.5 rounded uppercase tracking-wider inline-block">
+              <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
+                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-sky-500 to-cyan-500" />
+                <div className="space-y-2.5">
+                  <div className="text-[10px] font-extrabold text-sky-800 dark:text-sky-300 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
                     Demo Preview
                   </div>
-                  <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">Social Media Framing</h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
-                    Add clean white frames, frosted glass blurred backgrounds, and rounded corners for Instagram and Twitter posts.
+                  <h2 className="text-base font-extrabold text-slate-950 dark:text-white">Social Media Framing</h2>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                    Add clean white frames, frosted glass blurred backgrounds, and rounded corners for Instagram and X posts.
                   </p>
                 </div>
                 <DemoPreview toolId="border" alt="Border Expander Preview" />
@@ -366,7 +368,7 @@ schema={borderSchema}
 
                 {/* 1-Tap Framing Style Presets */}
                 <div className="space-y-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                  <span className="text-[10px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest block">
+                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     Border Presets
                   </span>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -396,7 +398,7 @@ schema={borderSchema}
                 {/* Padding / Border Thickness Slider with Steppers */}
                 <div className="space-y-2">
                   <div className="flex justify-between items-center text-xs font-bold">
-                    <span className="text-[10px] text-slate-450 dark:text-slate-400 uppercase tracking-widest">Border Thickness</span>
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-widest">Border Thickness</span>
                     <div className="flex items-center gap-1.5 font-mono">
                       <button 
                         onClick={() => setUniformPadding(Math.max(0, uniformPadding - 5))}
@@ -429,7 +431,7 @@ schema={borderSchema}
                 {/* Corner Radius Slider with Steppers */}
                 <div className="space-y-2">
                   <div className="flex justify-between items-center text-xs font-bold">
-                    <span className="text-[10px] text-slate-450 dark:text-slate-400 uppercase tracking-widest">Rounded Corners</span>
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-widest">Rounded Corners</span>
                     <div className="flex items-center gap-1.5 font-mono">
                       <button 
                         onClick={() => setBorderRadius(Math.max(0, borderRadius - 2))}
@@ -462,7 +464,7 @@ schema={borderSchema}
                 {/* Drop Shadow Toggle & Blur */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest">
+                    <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
                       Soft Drop Shadow
                     </label>
                     <button
@@ -488,7 +490,7 @@ schema={borderSchema}
 
                 {/* Export Format */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest block">
+                  <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     Export Format
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -503,7 +505,7 @@ schema={borderSchema}
                         className={`py-2 px-1 rounded-xl text-[11px] font-bold border transition-all cursor-pointer text-center active:scale-95 ${
                           exportFormat === fmt.id
                             ? 'bg-indigo-600 border-indigo-600 text-white shadow-md shadow-indigo-500/10'
-                            : 'bg-slate-50 dark:bg-slate-800/80 border-slate-200/60 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-750'
+                            : 'bg-slate-50 dark:bg-slate-800/80 border-slate-200/60 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
                         }`}
                       >
                         {fmt.label}
@@ -543,7 +545,7 @@ schema={borderSchema}
 
                   <button
                     onClick={handleReset}
-                    className="w-full py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-750 text-slate-600 dark:text-slate-300 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                    className="w-full py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span>Upload New Image</span>
@@ -610,7 +612,7 @@ schema={borderSchema}
 
         {/* Floating Mobile Bottom Action Dock */}
         {imageSrc && (
-          <div className="fixed bottom-4 left-4 right-4 sm:hidden z-30 flex items-center justify-between p-2.5 bg-slate-900/90 dark:bg-slate-850/95 text-white rounded-2xl backdrop-blur-xl shadow-2xl border border-white/10 animate-fade-in">
+          <div className="fixed bottom-4 left-4 right-4 sm:hidden z-30 flex items-center justify-between p-2.5 bg-slate-900/90 dark:bg-slate-900/95 text-white rounded-2xl backdrop-blur-xl shadow-2xl border border-white/10 animate-fade-in">
             <button
               onClick={() => {
                 previewContainerRef.current?.scrollIntoView({ behavior: 'smooth' });

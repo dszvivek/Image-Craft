@@ -234,23 +234,23 @@ schema={inverterSchema}
       />
 
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-8 md:mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-indigo-650 dark:text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-4">
-          <Moon className="w-3.5 h-3.5" />
-          <span>Negative Color & Monochrome Engine</span>
+      <div className="text-center max-w-3xl mx-auto mb-8">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-500/15 border border-violet-200 dark:border-violet-400/30 text-violet-700 dark:text-violet-300 text-xs font-bold tracking-wide mb-3">
+          <Moon className="w-3.5 h-3.5 shrink-0" />
+          <span>Photo &amp; AI Studio · Negative &amp; Monochrome Engine</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight leading-tight mb-4">
-          {pageTitle || "Invert Colors & B&W Converter"}
+        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white tracking-tight leading-tight mb-2.5">
+          {pageTitle || 'Invert Colors & B&W Converter'}
         </h1>
-        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300">
-          {pageSubtitle || "Invert RGB channels to photo negatives, extract pure 1-bit black & white scans, or apply solarization effects directly in your browser."}
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl mx-auto font-medium leading-relaxed">
+          {pageSubtitle || 'Invert RGB channels to photo negatives, extract pure 1-bit black & white scans, or apply solarization effects directly in your browser.'}
         </p>
       </div>
 
       <div className="max-w-5xl mx-auto">
         {!imageSrc ? (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch max-w-5xl mx-auto">
-            <div className="md:col-span-7 flex flex-col justify-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch max-w-5xl mx-auto">
+            <div className="md:col-span-7 flex">
               <DropZone
                 onFilesSelected={handleFilesSelected}
                 title="Drop photo to invert colors or convert to B&W"
@@ -258,14 +258,15 @@ schema={inverterSchema}
               />
             </div>
             <div className="md:col-span-5 flex">
-              <div className="premium-bento rounded-3xl p-6 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 flex flex-col justify-between w-full shadow-sm">
-                <div className="space-y-4">
-                  <div className="text-[10px] font-bold text-indigo-650 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900 px-2 py-0.5 rounded uppercase tracking-wider inline-block">
+              <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
+                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-violet-500 to-indigo-500" />
+                <div className="space-y-2.5">
+                  <div className="text-[10px] font-extrabold text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-500/15 border border-violet-200 dark:border-violet-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
                     Inverter Studio
                   </div>
-                  <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">Negative & Otsu Binarization</h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
-                    Convert photographs to photographic negatives or extract pure 1-bit high-contrast black & white scans for OCR.
+                  <h2 className="text-base font-extrabold text-slate-950 dark:text-white">Negative &amp; Otsu Binarization</h2>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                    Convert photographs to photographic negatives or extract pure 1-bit high-contrast black &amp; white scans for OCR.
                   </p>
                 </div>
                 <DemoPreview toolId="invert" alt="Color Inverter Preview" />

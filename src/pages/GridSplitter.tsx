@@ -243,118 +243,122 @@ schema={gridSchema}
         
         {/* Header */}
         <div className="text-center mb-8">
-          <span className="text-xs font-bold text-orange-655 uppercase tracking-widest px-2.5 py-1 bg-orange-50 border border-orange-100 rounded-full shadow-sm">
-            Social Tool
-          </span>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mt-3 mb-2">Instagram Grid Splitter</h1>
-          <p className="text-sm text-slate-500">Crop images into modular tiles for social feeds. Processed locally in high resolution.</p>
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 rounded-full text-xs font-bold text-sky-800 dark:text-sky-300 shadow-2xs mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
+            <span>Layout &amp; Formats · 3×3 / 4×4 / 5×5 Slicer</span>
+          </div>
+          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white mt-1 mb-2 tracking-tight">
+            Instagram Grid Splitter
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium max-w-xl mx-auto leading-relaxed">
+            Crop images into modular square tiles for Instagram profile feeds. Processed locally in high resolution.
+          </p>
         </div>
 
         {!originalFile ? (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch max-w-5xl mx-auto">
-            <div className="md:col-span-7 flex flex-col justify-center">
-              <DropZone 
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch max-w-5xl mx-auto">
+            <div className="md:col-span-7 flex">
+              <DropZone
                 onFilesSelected={handleFilesSelected}
                 title="Drop image to split into grid"
                 subtitle="JPG, PNG, WebP up to 40MB"
               />
             </div>
             <div className="md:col-span-5 flex">
-              <div className="premium-bento rounded-3xl p-6 bg-white border border-slate-200/50 flex flex-col justify-between w-full shadow-sm hover:border-indigo-300 transition-all duration-300">
-                <div className="space-y-4">
-                  <div className="text-[10px] font-bold text-indigo-650 bg-indigo-50/50 border border-indigo-100/60 px-2 py-0.5 rounded uppercase tracking-wider inline-block">Demo Preview</div>
-                  <h2 className="text-base font-extrabold text-slate-900">How Grid Splitter Works</h2>
-                  <p className="text-xs text-slate-500 leading-relaxed font-medium">
-                    Segment large square images into 3x3, 4x4, or 5x5 Instagram feeds. Preview the grid layout, then download all files bundled inside a zip archive instantly.
+              <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
+                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-sky-500 to-cyan-500" />
+                <div className="space-y-2.5">
+                  <div className="text-[10px] font-extrabold text-sky-800 dark:text-sky-300 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
+                    Demo Preview
+                  </div>
+                  <h2 className="text-base font-extrabold text-slate-950 dark:text-white">How Grid Splitter Works</h2>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                    Segment large photos into 3×3, 4×4, or 5×5 Instagram feeds. Preview every tile, then download all lossless slices inside a single ZIP archive.
                   </p>
                 </div>
-                <DemoPreview
-                  toolId="splitter"
-                  alt="Grid Splitter Demo"
-                />
+                <DemoPreview toolId="splitter" alt="Grid Splitter Demo" />
               </div>
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Left Controls */}
             <div className="lg:col-span-4 flex flex-col gap-6 order-2 lg:order-1">
-              <div className="glass-card p-6 rounded-3xl space-y-6">
-                
-                <h2 className="font-bold text-slate-800 border-b border-slate-100 pb-3 flex items-center gap-2">
-                  <Grid className="w-4.5 h-4.5 text-indigo-500" />
+              <div className="studio-card p-6 rounded-2xl space-y-6">
+                <h2 className="font-extrabold text-slate-900 dark:text-white border-b border-slate-200/80 dark:border-slate-800 pb-3 flex items-center gap-2 text-sm">
+                  <Grid className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                   Grid Configuration
                 </h2>
 
                 {/* Grid Type Select */}
                 <div className="space-y-2.5">
-                  <label className="text-[10px] font-bold text-slate-450 uppercase tracking-widest block">
+                  <label className="text-[11px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-widest block">
                     Grid Layout Size
                   </label>
                   <div className="grid grid-cols-3 gap-2">
                     {[3, 4, 5].map((size) => (
                       <button
                         key={size}
+                        type="button"
                         onClick={() => setGridSize(size)}
-                        className={`py-2.5 px-3 rounded-xl text-[11px] font-bold border transition-all cursor-pointer active:scale-95 ${
+                        className={`py-2.5 min-h-[44px] px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer active:scale-95 ${
                           gridSize === size
-                            ? 'bg-indigo-600 border-indigo-500 text-white shadow-md shadow-indigo-500/10'
-                            : 'bg-white/80 border-slate-200/70 text-slate-655 hover:text-slate-900 hover:bg-slate-50/50'
+                            ? 'bg-sky-600 border-sky-500 text-white shadow-md shadow-sky-500/20'
+                            : 'bg-slate-50 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-sky-400'
                         }`}
                       >
                         {size} × {size}
                       </button>
                     ))}
                   </div>
-                  <span className="text-[10px] text-slate-450 mt-1 block font-medium">
+                  <span className="text-xs text-slate-500 dark:text-slate-400 mt-1 block font-medium">
                     Splits image into {gridSize * gridSize} square tiles.
                   </span>
                 </div>
 
                 {/* Stats / Details */}
-                <div className="bg-white/70 border border-slate-200/50 rounded-2xl p-4.5 space-y-3 shadow-sm">
+                <div className="bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 space-y-2.5">
                   <div className="flex justify-between items-center text-xs font-semibold">
-                    <span className="text-slate-455">Original File:</span>
-                    <span className="font-mono text-slate-700 text-right truncate max-w-[120px]" title={originalFile.name}>
+                    <span className="text-slate-500 dark:text-slate-400">Original File:</span>
+                    <span className="font-mono text-slate-800 dark:text-slate-100 text-right truncate max-w-[140px]" title={originalFile.name}>
                       {originalFile.name}
                     </span>
                   </div>
                   <div className="flex justify-between items-center text-xs font-semibold">
-                    <span className="text-slate-455">Total Tiles:</span>
-                    <span className="font-bold text-indigo-650">{gridSize * gridSize} Squares</span>
+                    <span className="text-slate-500 dark:text-slate-400">Total Tiles:</span>
+                    <span className="font-bold font-mono tabular-nums text-sky-700 dark:text-sky-300">{gridSize * gridSize} Squares</span>
                   </div>
                 </div>
 
                 {/* Actions */}
-                <div className="flex flex-col gap-2.5 pt-2">
+                <div className="flex flex-col gap-2.5 pt-1">
                   <button
+                    type="button"
                     onClick={handleDownloadAll}
                     disabled={isProcessing || isZipping}
-                    className="w-full py-3 bg-gradient-to-r from-indigo-600 to-purple-655 hover:from-indigo-550 hover:to-purple-550 disabled:opacity-50 text-[11px] font-bold uppercase tracking-wider text-white rounded-xl shadow-lg active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full min-h-[46px] py-3 bg-gradient-to-r from-sky-600 via-blue-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 disabled:opacity-50 text-xs font-bold uppercase tracking-wider text-white rounded-xl shadow-md active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Download className="w-4 h-4" />
                     Download ZIP Package
                   </button>
 
                   <button
+                    type="button"
                     onClick={handleReset}
-                    className="w-full py-3 bg-white hover:bg-slate-50/50 text-[11px] font-bold uppercase tracking-wider text-slate-655 hover:text-slate-900 border border-slate-200/60 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                    className="w-full min-h-[44px] py-2.5 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <RefreshCw className="w-4 h-4" />
                     Upload Different Image
                   </button>
                 </div>
-
               </div>
             </div>
 
             {/* Right Preview */}
             <div className="lg:col-span-8 space-y-4 order-1 lg:order-2">
-              
               {isZipping && (
-                <div className="glass-card p-6 rounded-3xl border border-indigo-100/60 shadow-xs">
-                  <ProgressBar 
+                <div className="studio-card p-6 rounded-2xl">
+                  <ProgressBar
                     progress={zippingProgress}
                     label="Generating ZIP Archive"
                     subLabel="Rendering PNG tiles at high resolution..."
@@ -362,55 +366,52 @@ schema={gridSchema}
                 </div>
               )}
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2 glass-card rounded-2xl px-4 py-3 shadow-xs">
-                <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2 studio-card rounded-2xl px-4 py-3">
+                <span className="text-xs font-bold text-slate-900 dark:text-white">
                   Cropped Grid Layout Preview
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Center-square crop matches feed dimensions
                 </span>
               </div>
 
-              {/* Grid Preview Container */}
               {isProcessing ? (
-                <div className="w-full h-[400px] border border-slate-200/80 rounded-2xl bg-slate-50/30 flex items-center justify-center">
+                <div className="w-full h-[400px] border border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-100/60 dark:bg-slate-900/60 flex items-center justify-center">
                   <div className="flex flex-col items-center gap-2.5">
-                    <RefreshCw className="w-8 h-8 text-indigo-600 animate-spin" />
-                    <span className="text-xs font-bold text-slate-650">Slicing images...</span>
+                    <RefreshCw className="w-8 h-8 text-sky-600 dark:text-sky-400 animate-spin" />
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300">Slicing images...</span>
                   </div>
                 </div>
               ) : (
-                <div 
-                  className="w-full max-w-[500px] mx-auto aspect-square border border-slate-200/80 rounded-2xl bg-slate-50/30 p-4 grid gap-1.5"
+                <div
+                  className="w-full max-w-[500px] mx-auto aspect-square border border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-100/70 dark:bg-slate-900/70 p-4 grid gap-1.5"
                   style={{
                     gridTemplateColumns: `repeat(${gridSize}, minmax(0, 1fr))`,
                   }}
                 >
                   {tiles.map((tile, i) => (
-                    <div 
-                      key={i} 
-                      className="aspect-square bg-white rounded-lg overflow-hidden border border-slate-200 hover:border-indigo-500/50 group relative transition-colors shadow-sm"
+                    <div
+                      key={i}
+                      className="aspect-square bg-white dark:bg-slate-800 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 hover:border-sky-500 group relative transition-colors shadow-xs"
                     >
-                      <img 
-                        src={tile} 
-                        alt={`Tile ${i+1}`} 
-                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200" 
+                      <img
+                        src={tile}
+                        alt={`Tile ${i + 1}`}
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200"
                       />
-                      <div className="absolute bottom-1 right-1 bg-white/95 border border-slate-200 text-[9px] font-bold px-1.5 py-0.5 rounded text-slate-500">
-                        #{i+1}
+                      <div className="absolute bottom-1 right-1 bg-slate-950/85 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded text-white">
+                        #{i + 1}
                       </div>
                     </div>
                   ))}
                 </div>
               )}
 
-              <div className="text-center flex justify-center items-center gap-1.5 text-[11px] text-slate-505">
-                <CheckCircle className="w-3.5 h-3.5 text-emerald-650" />
-                Preview renders JPG slices. Download package yields lossless high-res PNG tiles.
+              <div className="text-center flex justify-center items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400 font-medium">
+                <CheckCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <span>Preview renders JPG slices. Download package yields lossless high-res PNG tiles.</span>
               </div>
-
             </div>
-
           </div>
         )}
 

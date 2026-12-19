@@ -227,8 +227,8 @@ export const AmbientVisuals: React.FC<AmbientVisualsProps> = ({
   return (
     <div className={
       isImmersive
-        ? "fixed inset-0 z-50 bg-slate-950 text-white w-screen h-screen overflow-hidden select-none font-sans"
-        : "relative w-full min-h-[calc(100vh-8rem)] flex flex-col font-sans select-none overflow-hidden rounded-3xl border border-slate-200/60 dark:border-slate-800 bg-slate-950 text-white"
+        ? "fixed inset-0 z-50 bg-slate-950 text-white w-screen h-screen h-dvh overflow-hidden select-none font-sans"
+        : "relative w-full min-h-[calc(100dvh-10rem)] flex flex-col font-sans select-none overflow-hidden rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-slate-950 text-white shadow-xl"
     }>
       
       {/* Background Generative Canvas with Double-Tap Fullscreen Gesture */}
@@ -299,25 +299,25 @@ export const AmbientVisuals: React.FC<AmbientVisualsProps> = ({
         </div>
       )}
 
-      {/* Landing Experience Content (Shown when NOT in full immersive mode) */}
+      {/* Landing Experience Content (Fits comfortably above the fold on 1440×900 desktop) */}
       {!isImmersive && (
-        <div className="relative z-20 flex-1 max-w-5xl mx-auto px-6 py-12 flex flex-col justify-between">
+        <div className="relative z-20 flex-1 max-w-5xl mx-auto px-5 sm:px-6 py-7 sm:py-8 flex flex-col justify-between gap-5">
           {/* Header Tagline */}
-          <div className="text-center space-y-4 max-w-2xl mx-auto px-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-extrabold uppercase tracking-widest text-indigo-300">
+          <div className="text-center space-y-2.5 max-w-2xl mx-auto px-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/35 text-[11px] font-extrabold uppercase tracking-widest text-fuchsia-300">
               <Sparkles className="w-3.5 h-3.5" />
-              A Quiet Place on the Internet
+              <span>Creative Art &amp; FX · Quiet Focus Space</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight text-white">
+            <h1 className="text-3xl sm:text-4xl font-black tracking-tight leading-tight text-white">
               {pageTitle || "Slow down for a few minutes."}
             </h1>
-            <p className="text-xs sm:text-sm md:text-base text-slate-300 font-medium leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed">
               {pageSubtitle || "Continuously evolving generative visuals for calming down, focusing, visual breaks, sleep, or ambient digital art."}
             </p>
           </div>
 
           {/* Core Primary CTAs & Mode Selector Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 my-10">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 my-2">
             {Object.values(MODES).map((mode) => {
               const isActive = activeMode === mode.id;
               return (
@@ -377,13 +377,14 @@ export const AmbientVisuals: React.FC<AmbientVisualsProps> = ({
           </div>
 
           {/* Primary Launch Button */}
-          <div className="text-center pt-8">
+          <div className="text-center pt-2">
             <button
+              type="button"
               onClick={() => setIsImmersive(true)}
-              className="px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-full shadow-2xl shadow-indigo-600/40 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer uppercase text-xs tracking-wider inline-flex items-center gap-2"
+              className="px-7 py-3.5 min-h-[48px] bg-gradient-to-r from-fuchsia-600 via-violet-600 to-indigo-600 hover:from-fuchsia-500 hover:to-indigo-500 text-white font-bold rounded-full shadow-2xl shadow-violet-600/40 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer uppercase text-xs tracking-wider inline-flex items-center gap-2"
             >
               <Eye className="w-4 h-4" />
-              Enter Full Experience
+              <span>Enter Full Experience</span>
             </button>
           </div>
         </div>

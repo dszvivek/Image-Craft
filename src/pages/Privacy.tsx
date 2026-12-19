@@ -1,97 +1,109 @@
 import React from 'react';
-import { Lock, ShieldAlert, CheckCircle } from 'lucide-react';
+import { Lock, ShieldCheck, CheckCircle } from 'lucide-react';
 import { SEO } from '../components/SEO';
 
 export const Privacy: React.FC = () => {
   return (
     <div className="w-full max-w-4xl mx-auto py-6">
-      <SEO 
-        title="Privacy Policy - No Data Collection" 
-        description="Read ImagePlumber's privacy policy. Your images and files are processed strictly in your browser RAM and never uploaded to any server. No cookies, no tracking, no analytics." 
-        keywords="privacy policy, no data collection, GDPR compliant, CCPA compliant, no cookie tracking, private image editor, image privacy"
-/>
+      <SEO
+        title="Privacy Policy - Zero File Uploads"
+        description="Read ImagePlumber's privacy policy. Your images and PDFs are processed strictly in your browser RAM and never uploaded to any server."
+        keywords="privacy policy, zero uploads, GDPR compliant, CCPA compliant, private image editor, image privacy"
+      />
 
-      <div className="text-center mb-12">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 border border-emerald-100 rounded-full text-xs font-semibold text-emerald-650 mb-4 tracking-wide shadow-sm">
-          <Lock className="w-4 h-4 text-emerald-600" />
-          GDPR & CCPA Compliant
+      <div className="text-center mb-10">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 rounded-full text-xs font-bold text-emerald-800 dark:text-emerald-300 mb-3.5 tracking-wide">
+          <Lock className="w-3.5 h-3.5" />
+          <span>GDPR &amp; CCPA Friendly · Zero File Uploads</span>
         </span>
-        <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4">Privacy Policy</h1>
-        <p className="text-sm md:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
-          How we enforce security at the browser level. We collect no cookies, no images, and no user profiles.
+        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white mb-3 tracking-tight">
+          Privacy Policy
+        </h1>
+        <p className="text-sm md:text-base text-slate-600 dark:text-slate-300 max-w-xl mx-auto leading-relaxed font-medium">
+          How we enforce privacy at the browser architecture level — your files never leave your device memory.
         </p>
       </div>
 
-      <div className="glass-card p-8 rounded-3xl space-y-8 text-xs md:text-sm text-slate-555 leading-relaxed">
-        
+      <div className="studio-card p-6 sm:p-8 rounded-2xl space-y-8 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed relative overflow-hidden">
+        <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500" />
+
         <section className="space-y-3">
-          <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-            <CheckCircle className="w-5 h-5 text-indigo-500" />
-            1. Core Data Policy
+          <h2 className="text-lg font-extrabold text-slate-950 dark:text-white flex items-center gap-2">
+            <CheckCircle className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <span>1. Core Local-Only File Policy</span>
           </h2>
           <p className="font-medium">
-            Our core value proposition is: <strong className="text-slate-900 font-bold">"Your files never leave your device."</strong>
+            Our core architectural promise is simple:{' '}
+            <strong className="text-slate-900 dark:text-white font-bold">"Your files never leave your device."</strong>
           </p>
           <p className="font-medium">
-            When you select or drop a file in any tool (such as the Image Compressor, AI Background Remover, or Collage Maker), the file is read directly into the browser's sandboxed local memory. It is processed inside Web Workers and Javascript scripts running on your CPU or GPU.
+            Whenever you drop or select an image, PDF, or bank statement in any ImagePlumber tool, the file is read directly into your browser's local sandboxed memory (RAM). Processing runs locally inside Web Workers, HTML5 Canvas, and WebAssembly on your device CPU/GPU.
           </p>
           <p className="font-medium">
-            There is absolutely no network transmission of your images. There are no server uploads, backups, or cloud caching layers.
+            We operate zero file-upload servers, zero cloud storage buckets, and zero server-side processing queues for your media or documents.
           </p>
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-            <CheckCircle className="w-5 h-5 text-indigo-500" />
-            2. AI Models and Weights
+          <h2 className="text-lg font-extrabold text-slate-950 dark:text-white flex items-center gap-2">
+            <CheckCircle className="w-5 h-5 text-violet-600 dark:text-violet-400 shrink-0" />
+            <span>2. Local AI Models &amp; Cache</span>
           </h2>
           <p className="font-medium">
-            The machine learning models used in our tools (such as the RMBG-1.4 model for background segmentation) are downloaded directly from open-source repositories on Hugging Face CDN.
-          </p>
-          <p className="font-medium">
-            Once downloaded, they are cached in your browser's local Cache storage. The model weights are loaded into your local browser's ONNX Web Assembly runtime. No telemetry or image pixels are ever reported back to Hugging Face or any other third parties.
+            Machine learning weights used for local AI Background Removal (MODNet / RMBG-1.4) and local OCR (Tesseract.js) are fetched directly to your browser and cached in your browser's local storage. Inference runs inside your device's ONNX / WebAssembly runtime — zero image pixels are ever transmitted externally.
           </p>
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-            <CheckCircle className="w-5 h-5 text-indigo-500" />
-            3. Analytics & Ad Placements
+          <h2 className="text-lg font-extrabold text-slate-950 dark:text-white flex items-center gap-2">
+            <CheckCircle className="w-5 h-5 text-sky-600 dark:text-sky-400 shrink-0" />
+            <span>3. Site Analytics &amp; Advertising Disclosure</span>
           </h2>
           <p className="font-medium">
-            To keep our tools free, we place non-intrusive Google AdSense scripts on the page. We support cookie-free implementations where possible.
+            To keep all 30 tools 100% free without subscriptions, ImagePlumber loads standard aggregated page-view analytics (Google Analytics) and optional non-intrusive ad scripts (Google AdSense) on web pages.
           </p>
           <p className="font-medium">
-            We do not share your files, file metadata, or any processed outcomes with advertisers. Advertisers only receive basic analytics profiles according to standard web browsing specifications.
+            No uploaded images, PDF contents, extracted text, EXIF metadata, or processed outputs are ever accessible to or shared with analytics or advertising scripts.
           </p>
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
-            <CheckCircle className="w-5 h-5 text-indigo-500" />
-            4. Browser DevTools Verification
+          <h2 className="text-lg font-extrabold text-slate-950 dark:text-white flex items-center gap-2">
+            <CheckCircle className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <span>4. Verify It Yourself in DevTools</span>
           </h2>
-          <p className="font-medium">
-            You can verify our privacy assertions at any time:
-          </p>
-          <ol className="list-decimal pl-5 space-y-1.5 text-slate-450 font-mono text-xs">
-            <li>Press <strong className="text-slate-800">F12</strong> or right-click and select <strong className="text-slate-800">Inspect</strong> to open Developer Tools.</li>
-            <li>Click the <strong className="text-slate-800">Network</strong> tab.</li>
-            <li>Drop an image into the Background Remover or OCR tool.</li>
-            <li>Observe that no network requests containing your image bytes or binary arrays are generated.</li>
+          <p className="font-medium">You can verify zero file transmission in 10 seconds:</p>
+          <ol className="list-decimal pl-5 space-y-2 text-slate-700 dark:text-slate-300 font-mono text-xs bg-slate-50 dark:bg-slate-900/80 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800">
+            <li>
+              Press <strong className="text-slate-950 dark:text-white">F12</strong> or right-click →{' '}
+              <strong className="text-slate-950 dark:text-white">Inspect</strong> to open Browser DevTools.
+            </li>
+            <li>
+              Open the <strong className="text-slate-950 dark:text-white">Network</strong> tab and clear logs.
+            </li>
+            <li>Drop any sensitive image or PDF into a tool and run the conversion.</li>
+            <li>Observe that zero bytes of your file are transmitted over the network.</li>
           </ol>
         </section>
 
-        <div className="p-4 bg-white/80 border border-slate-200/50 rounded-2xl flex items-start gap-3 mt-4 shadow-xs">
-          <ShieldAlert className="w-5.5 h-5.5 text-amber-600 shrink-0 mt-0.5 animate-bounce" />
+        <div className="p-4 sm:p-5 bg-emerald-50/70 dark:bg-emerald-500/10 border border-emerald-200/90 dark:border-emerald-400/25 rounded-2xl flex items-start gap-3">
+          <ShieldCheck className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
           <div>
-            <p className="text-xs font-bold text-slate-800">Got questions?</p>
-            <p className="text-[11px] text-slate-450 mt-0.5 font-medium">
-              If you have any questions or would like to review our local execution code, please visit our <a href="https://github.com/dszvivek/Image-Craft" target="_blank" rel="noreferrer" className="text-indigo-600 hover:underline font-semibold">GitHub repository</a> or contact our support team.
+            <p className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">Open-Source Auditability</p>
+            <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 font-medium">
+              Inspect our complete client-side pipeline anytime on our{' '}
+              <a
+                href="https://github.com/dszvivek/Image-Craft"
+                target="_blank"
+                rel="noreferrer"
+                className="text-indigo-700 dark:text-indigo-300 hover:underline font-bold"
+              >
+                GitHub repository
+              </a>
+              .
             </p>
           </div>
         </div>
-
       </div>
     </div>
   );

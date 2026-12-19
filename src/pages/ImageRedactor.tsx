@@ -366,37 +366,38 @@ schema={redactorSchema}
       />
 
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-8 md:mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-red-650 dark:text-red-300 text-xs font-semibold uppercase tracking-wider mb-4">
-          <ShieldAlert className="w-3.5 h-3.5" />
-          <span>Zero-Leak Local Redaction</span>
+      <div className="text-center max-w-3xl mx-auto mb-8">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-400/30 text-rose-700 dark:text-rose-300 text-xs font-bold tracking-wide mb-3">
+          <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
+          <span>Privacy &amp; Docs · Zero-Leak Local Redaction</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight leading-tight mb-4">
-          {pageTitle || "Photo Redactor & Censor Studio"}
+        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white tracking-tight leading-tight mb-2.5">
+          {pageTitle || 'Photo Redactor & Censor Studio'}
         </h1>
-        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300">
-          {pageSubtitle || "Permanently sanitize photos, blur faces, black-out credit card numbers, and redact private document text directly in your browser memory."}
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl mx-auto font-medium leading-relaxed">
+          {pageSubtitle || 'Permanently sanitize photos, blur faces, black-out card numbers, and redact private text directly in browser memory.'}
         </p>
       </div>
 
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         {!imageUrl ? (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch max-w-5xl mx-auto">
-            <div className="md:col-span-7 flex flex-col justify-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch max-w-5xl mx-auto">
+            <div className="md:col-span-7 flex">
               <DropZone
                 onFilesSelected={handleFilesSelected}
-                title="Drop photo, ID card, or document screenshot"
+                title="Drop photo, ID card, or screenshot"
                 subtitle="Supports JPG, PNG, WebP up to 50MB"
               />
             </div>
             <div className="md:col-span-5 flex">
-              <div className="premium-bento rounded-3xl p-6 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 flex flex-col justify-between w-full shadow-sm">
-                <div className="space-y-4">
-                  <div className="text-[10px] font-bold text-red-650 dark:text-red-400 bg-red-50 dark:bg-red-950/50 border border-red-100 dark:border-red-900 px-2 py-0.5 rounded uppercase tracking-wider inline-block">
+              <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
+                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-rose-500 via-emerald-500 to-teal-500" />
+                <div className="space-y-2.5">
+                  <div className="text-[10px] font-extrabold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
                     Irreversible Sanitization
                   </div>
-                  <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">Military-Grade Pixel Obliteration</h2>
-                  <p className="text-xs text-slate-555 dark:text-slate-400 leading-relaxed font-medium">
+                  <h2 className="text-base font-extrabold text-slate-950 dark:text-white">Permanent Pixel Obliteration</h2>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                     Unlike standard editors that place a recoverable sticker layer, our canvas directly mutates the raw pixel buffer so redacted areas cannot be recovered.
                   </p>
                 </div>
@@ -413,7 +414,7 @@ schema={redactorSchema}
                 
                 {/* 1-Tap Quick Censor Presets */}
                 <div className="space-y-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                  <span className="text-[10px] font-bold text-slate-450 dark:text-slate-400 uppercase tracking-widest block">
+                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     Censor Presets
                   </span>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -780,7 +781,7 @@ schema={redactorSchema}
 
             {/* Floating Mobile Bottom Action Dock */}
             {imageUrl && (
-              <div className="fixed bottom-4 left-4 right-4 sm:hidden z-30 flex items-center justify-between p-2.5 bg-slate-900/90 dark:bg-slate-850/95 text-white rounded-2xl backdrop-blur-xl shadow-2xl border border-white/10 animate-fade-in">
+              <div className="fixed bottom-4 left-4 right-4 sm:hidden z-30 flex items-center justify-between p-2.5 bg-slate-900/90 dark:bg-slate-900/95 text-white rounded-2xl backdrop-blur-xl shadow-2xl border border-white/10 animate-fade-in">
                 <button
                   onClick={() => {
                     previewContainerRef.current?.scrollIntoView({ behavior: 'smooth' });

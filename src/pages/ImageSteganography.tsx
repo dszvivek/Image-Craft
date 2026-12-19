@@ -329,41 +329,43 @@ schema={stegoSchema}
       />
 
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-8 md:mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-650 dark:text-emerald-300 text-xs font-semibold uppercase tracking-wider mb-4">
-          <Lock className="w-3.5 h-3.5" />
-          <span>LSB Steganographic Cryptography</span>
+      <div className="text-center max-w-3xl mx-auto mb-8">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 text-emerald-800 dark:text-emerald-300 text-xs font-bold tracking-wide mb-3">
+          <Lock className="w-3.5 h-3.5 shrink-0" />
+          <span>Privacy &amp; Docs · LSB Steganography</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight leading-tight mb-4">
-          {pageTitle || "Image Steganography Studio"}
+        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white tracking-tight leading-tight mb-2.5">
+          {pageTitle || 'Image Steganography Studio'}
         </h1>
-        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300">
-          {pageSubtitle || "Embed secret text messages inside the Least Significant Bits (LSB) of photos with 0% visible change, or extract hidden messages with a passcode."}
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl mx-auto font-medium leading-relaxed">
+          {pageSubtitle || 'Embed secret text messages inside the Least Significant Bits (LSB) of photos with 0% visible change, or extract hidden messages with a passcode.'}
         </p>
 
-        {/* Tab Switcher */}
-        <div className="inline-flex p-1.5 bg-slate-100 dark:bg-slate-800 rounded-2xl mt-6 border border-slate-200 dark:border-slate-700">
+        {/* Responsive Tab Switcher (Stack cleanly on narrow mobile, never squish icons!) */}
+        <div className="w-full sm:w-auto inline-flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 p-1.5 bg-white dark:bg-slate-900 rounded-2xl mt-5 border border-slate-200 dark:border-slate-800 shadow-xs max-w-md sm:max-w-none mx-auto">
           <button
+            type="button"
             onClick={() => setActiveTab('encode')}
-            className={`py-2 px-6 rounded-xl text-xs font-extrabold transition-all cursor-pointer flex items-center gap-2 ${
+            className={`py-2.5 px-5 min-h-[44px] rounded-xl text-xs font-extrabold transition-all cursor-pointer flex items-center justify-center gap-2 ${
               activeTab === 'encode'
-                ? 'bg-emerald-600 text-white shadow-md'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                ? 'bg-emerald-700 text-white shadow-sm'
+                : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
-            <Lock className="w-3.5 h-3.5" />
-            <span>Encode (Hide Secret Message)</span>
+            <Lock className="w-4 h-4 shrink-0" />
+            <span>Encode · Hide Secret Message</span>
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('decode')}
-            className={`py-2 px-6 rounded-xl text-xs font-extrabold transition-all cursor-pointer flex items-center gap-2 ${
+            className={`py-2.5 px-5 min-h-[44px] rounded-xl text-xs font-extrabold transition-all cursor-pointer flex items-center justify-center gap-2 ${
               activeTab === 'decode'
-                ? 'bg-emerald-600 text-white shadow-md'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                ? 'bg-emerald-700 text-white shadow-sm'
+                : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
-            <Unlock className="w-3.5 h-3.5" />
-            <span>Decode (Reveal Message)</span>
+            <Unlock className="w-4 h-4 shrink-0" />
+            <span>Decode · Reveal Message</span>
           </button>
         </div>
       </div>
@@ -373,22 +375,23 @@ schema={stegoSchema}
         {activeTab === 'encode' && (
           <div>
             {!encodeImageUrl ? (
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch max-w-5xl mx-auto">
-                <div className="md:col-span-7 flex flex-col justify-center">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch max-w-5xl mx-auto">
+                <div className="md:col-span-7 flex">
                   <DropZone
                     onFilesSelected={handleEncodeFiles}
                     title="Drop photo to hide message inside"
-                    subtitle="PNG, JPG, WebP supported (will export as lossless PNG)"
+                    subtitle="PNG, JPG, WebP supported · Exports lossless PNG"
                   />
                 </div>
                 <div className="md:col-span-5 flex">
-                  <div className="premium-bento rounded-3xl p-6 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 flex flex-col justify-between w-full shadow-sm">
-                    <div className="space-y-4">
-                      <div className="text-[10px] font-bold text-emerald-650 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-100 dark:border-emerald-900 px-2 py-0.5 rounded uppercase tracking-wider inline-block">
+                  <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
+                    <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-emerald-500 to-teal-500" />
+                    <div className="space-y-2.5">
+                      <div className="text-[10px] font-extrabold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
                         Invisible Bit Storage
                       </div>
-                      <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">Zero Visual Distortion</h2>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                      <h2 className="text-base font-extrabold text-slate-950 dark:text-white">Zero Visual Distortion</h2>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                         LSB Steganography modifies only the lowest binary bit of RGB color values, making the embedded data completely invisible to the human eye.
                       </p>
                     </div>
@@ -511,7 +514,7 @@ schema={stegoSchema}
                 <div className="md:col-span-5 flex">
                   <div className="premium-bento rounded-3xl p-6 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 flex flex-col justify-between w-full shadow-sm">
                     <div className="space-y-4">
-                      <div className="text-[10px] font-bold text-teal-650 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/50 border border-teal-100 dark:border-teal-900 px-2 py-0.5 rounded uppercase tracking-wider inline-block">
+                      <div className="text-[10px] font-bold text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/50 border border-teal-100 dark:border-teal-900 px-2 py-0.5 rounded uppercase tracking-wider inline-block">
                         Payload Extraction
                       </div>
                       <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">Extract Secret Payloads</h2>
