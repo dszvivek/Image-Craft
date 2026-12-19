@@ -2,7 +2,7 @@
 
 ImagePlumber is a fast, responsive, 100% client-side web application offering **30 browser-based image and PDF utilities** plus step-by-step privacy guides in 6 languages (`en`, `es`, `pt`, `hi`, `fr`, `de`). Every transformation, target-KB compression, OCR scan, PDF signature, and AI background removal runs **entirely inside your browser memory** via WebAssembly (WASM), Web Workers, and ONNX Runtime Web. Your files never leave your device.
 
-**Official Site:** [https://imageplumber.com](https://imageplumber.com) · **Guides:** [imageplumber.com/guides](https://imageplumber.com/guides) · **LLMs Index:** [imageplumber.com/llms.txt](https://imageplumber.com/llms.txt)
+**Quick Links:** [Live App](https://imageplumber.com) · [Compress to 20KB](https://imageplumber.com/compress-image-to-20kb) · [Compress to 50KB](https://imageplumber.com/compress-image-to-50kb) · [AI Background Remover](https://imageplumber.com/background-remover) · [Offline PDF Signer](https://imageplumber.com/sign-pdf) · [Bank Statement to CSV](https://imageplumber.com/bank-statement-analyzer) · [EXIF Stripper](https://imageplumber.com/metadata-stripper) · [Guides](https://imageplumber.com/guides) · [LLMs Index](https://imageplumber.com/llms.txt) · [MIT License](LICENSE)
 
 ---
 
@@ -63,3 +63,9 @@ npm run indexnow   # Submit canonical sitemap URLs to IndexNow
 ## Security & Privacy Guarantee
 
 ImagePlumber operates with **zero backend servers**. Open DevTools (`F12`) → **Network** while processing any image or PDF to verify that zero file bytes are uploaded.
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE) © 2026 Vivek Gupta (ImagePlumber).

@@ -1,15 +1,27 @@
 import React from 'react';
-import { Cpu, ShieldCheck, Zap, Lock, Info, Terminal } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Cpu, ShieldCheck, Zap, Lock, Info, Terminal, ArrowRight, BookOpen } from 'lucide-react';
 import { SEO } from '../components/SEO';
+
+const QUICK_LINKS = [
+  { label: 'Image Compressor', path: '/image-compressor', desc: 'JPEG, PNG & WebP with quality slider' },
+  { label: 'Compress to 20KB', path: '/compress-image-to-20kb', desc: 'Exact binary-search limit for signatures' },
+  { label: 'Compress to 50KB', path: '/compress-image-to-50kb', desc: 'Exact limit for passport & exam photos' },
+  { label: 'AI Background Remover', path: '/background-remover', desc: 'Local MODNet & RMBG-1.4 PNG cutout' },
+  { label: 'Electronic PDF Signer', path: '/sign-pdf', desc: 'Sign contracts offline without uploads' },
+  { label: 'Bank Statement Analyzer', path: '/bank-statement-analyzer', desc: 'Parse PDF ledgers to CSV/Excel locally' },
+  { label: 'EXIF Metadata Stripper', path: '/metadata-stripper', desc: 'Inspect & wipe GPS and camera metadata' },
+  { label: 'Image Redactor', path: '/redact-image', desc: 'Blur or black out faces and IDs permanently' },
+  { label: 'OCR Text Extractor', path: '/ocr-text-extractor', desc: 'Local Tesseract.js multi-language scan' },
+];
 
 export const About: React.FC = () => {
   return (
     <div className="w-full max-w-4xl mx-auto py-6">
-      <SEO 
-        title="About ImagePlumber - Privacy-First Image Tools" 
-        description="Learn how ImagePlumber processes all images directly in your browser with zero uploads. Discover our offline-first technology stack, Web Worker processing, and privacy-by-design security structure." 
-        keywords="about ImagePlumber, privacy image tools, offline image processing, browser image editor, client-side image tools, no upload image editor"
-/>
+      <SEO
+        title="About ImagePlumber — Open-Source Privacy Tools"
+        description="Learn how ImagePlumber processes images and PDFs locally in your browser with WebAssembly, ONNX Runtime, and zero cloud uploads. Open-source under MIT License."
+      />
 
       <div className="text-center mb-12">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/30 rounded-full text-xs font-semibold text-indigo-650 dark:text-indigo-400 mb-4 tracking-wide shadow-sm">
@@ -18,23 +30,22 @@ export const About: React.FC = () => {
         </span>
         <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-slate-50 mb-4">About ImagePlumber</h1>
         <p className="text-sm md:text-base text-slate-600 dark:text-slate-400 max-w-xl mx-auto leading-relaxed">
-          A collection of fully local, sandboxed image processing and AI tools that respect your privacy.
+          30 free, open-source (MIT License) image and PDF utilities that run entirely inside your browser memory with zero file uploads.
         </p>
       </div>
 
       <div className="space-y-12">
-        
         {/* Core Philosophy */}
         <section className="premium-bento p-8 rounded-3xl bg-white dark:bg-slate-900/50 space-y-4 shadow-xs border border-transparent dark:border-slate-800">
           <h2 className="text-xl font-black text-slate-900 dark:text-slate-100 flex items-center gap-2.5">
             <Lock className="w-5.5 h-5.5 text-indigo-500" />
             Why Client-Side Only?
           </h2>
-          <p className="text-xs md:text-sm text-slate-550 dark:text-slate-400 leading-relaxed font-medium">
-            In the modern web, almost every image utility uploads your files to remote cloud servers. This exposes your receipts, screenshots, documents, and portraits to potential server data leaks, cloud processing logging, and unauthorized AI training.
+          <p className="text-xs md:text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+            Most free online image and PDF utilities upload your files to remote servers. That exposes passport photos, handwritten signatures, NDAs, and bank statements to unnecessary server storage, logging, and third-party processing.
           </p>
-          <p className="text-xs md:text-sm text-slate-550 dark:text-slate-400 leading-relaxed font-medium">
-            ImagePlumber was created to challenge this paradigm. By moving 100% of the image compression, AI modeling, OCR scanning, and collage mapping engines directly into your browser's runtime memory, <span className="text-indigo-650 dark:text-indigo-400 font-bold">your files never leave your device.</span> You receive desktop-class speeds with absolute privacy.
+          <p className="text-xs md:text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+            ImagePlumber moves 100% of compression, AI background removal, OCR text extraction, PDF signing, and statement parsing directly into your browser runtime. <span className="text-indigo-600 dark:text-indigo-400 font-bold">Your files never leave your device.</span>
           </p>
         </section>
 
@@ -42,14 +53,13 @@ export const About: React.FC = () => {
         <section className="space-y-6">
           <h2 className="text-xl font-black text-slate-900 dark:text-slate-100 text-center">Under the Hood</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            
             <div className="premium-bento p-6 rounded-3xl bg-white dark:bg-slate-900/50 border border-transparent dark:border-slate-800 space-y-3 shadow-xs">
               <div className="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/30 border border-purple-100 dark:border-purple-900/30 flex items-center justify-center text-purple-600 dark:text-purple-400 shadow-xs">
                 <Cpu className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-slate-805 dark:text-slate-200 text-sm">Transformers.js</h3>
+              <h3 className="font-bold text-slate-805 dark:text-slate-200 text-sm">Transformers.js &amp; ONNX</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
-                Compiles PyTorch models into ONNX runtime weights that execute locally in browser Web Workers, utilizing CPU/GPU multi-threading.
+                Runs quantized neural models (MODNet &amp; RMBG-1.4) inside browser Web Workers for crisp background cutouts with zero cloud calls.
               </p>
             </div>
 
@@ -59,7 +69,7 @@ export const About: React.FC = () => {
               </div>
               <h3 className="font-bold text-slate-805 dark:text-slate-200 text-sm">WebAssembly (WASM)</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
-                Loads high-performance C++ binaries in the browser to run complex OCR parsing (via Tesseract.js) at close to native speeds.
+                Executes high-speed multi-language OCR (via Tesseract.js) and native browser codecs locally without server queues.
               </p>
             </div>
 
@@ -67,114 +77,81 @@ export const About: React.FC = () => {
               <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shadow-xs">
                 <Zap className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-slate-805 dark:text-slate-200 text-sm">Offscreen Canvas</h3>
+              <h3 className="font-bold text-slate-805 dark:text-slate-200 text-sm">HTML5 Canvas</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
-                Decouples heavy image transformations and slicing operations from the main DOM thread to guarantee a fluid 60fps UI.
+                Powers binary-search 20KB/50KB/100KB compression, EXIF metadata stripping, cropping, redaction, and vector/art generators in RAM.
               </p>
             </div>
-
           </div>
         </section>
 
-        {/* Security checklist */}
+        {/* Verifiable Privacy & Open-Source Transparency */}
         <section className="premium-bento p-8 rounded-3xl bg-white dark:bg-slate-900/50 border border-transparent dark:border-slate-800 shadow-xs">
           <h2 className="text-xl font-black text-slate-900 dark:text-slate-100 mb-5 flex items-center gap-2">
             <ShieldCheck className="w-5.5 h-5.5 text-emerald-600" />
-            Security &amp; Trust Audits
+            Verifiable Privacy &amp; Open Source
           </h2>
-          <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm text-slate-655 dark:text-slate-400 font-medium">
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm text-slate-600 dark:text-slate-400 font-medium">
             <li className="flex items-start gap-2.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0 animate-pulse" />
-              <span><strong>Zero server uploads:</strong> Verify via browser DevTools (Network tab).</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
+              <span><strong>Zero file uploads:</strong> Open DevTools (F12) → Network to verify zero image/PDF bytes leave your device.</span>
             </li>
             <li className="flex items-start gap-2.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0 animate-pulse" />
-              <span><strong>Offline capable:</strong> The site operates offline once models cache.</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
+              <span><strong>Offline capable:</strong> Tools continue working offline after assets cache in your browser.</span>
             </li>
             <li className="flex items-start gap-2.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0 animate-pulse" />
-              <span><strong>Cookie-Free:</strong> We do not track user movements or build profiles.</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
+              <span><strong>No account walls:</strong> Zero registrations, zero watermarks, and zero per-file quotas.</span>
             </li>
             <li className="flex items-start gap-2.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0 animate-pulse" />
-              <span><strong>Sandboxed files:</strong> Web Worker isolation protects system memory.</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
+              <span>
+                <strong>MIT Licensed:</strong> Inspect or fork the source code on{' '}
+                <a
+                  href="https://github.com/dszvivek/Image-Craft"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-indigo-600 dark:text-indigo-400 underline font-semibold"
+                >
+                  GitHub
+                </a>.
+              </span>
             </li>
           </ul>
         </section>
 
-        {/* Testimonials Section */}
-        <section className="space-y-6 pt-6 border-t border-slate-200/60 dark:border-slate-800">
-          <h2 className="text-xl font-black text-slate-900 dark:text-slate-100 text-center">User Testimonials</h2>
-          <p className="text-xs text-slate-550 dark:text-slate-400 text-center max-w-md mx-auto leading-relaxed">
-            See what professionals and creators are saying about ImagePlumber's sandbox performance.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              {
-                quote: "Zero uploads means I can compress confidential brand visuals without worrying about compliance or NDA issues. ImagePlumber is an essential daily utility.",
-                author: "Jane Doe",
-                role: "Lead Brand Designer",
-                avatarColor: "bg-indigo-100 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-400",
-                initials: "JD"
-              },
-              {
-                quote: "The background cutout runs completely in-browser! Once the cached model is loaded, it executes instantly. Incredible design.",
-                author: "Marcus Chen",
-                role: "UX Lead at FlowState",
-                avatarColor: "bg-purple-100 text-purple-700 dark:bg-purple-950/50 dark:text-purple-400",
-                initials: "MC"
-              },
-              {
-                quote: "Splitting grid layouts for Instagram is seamless. No ads covering the download button, no payment walls, and original resolution is preserved.",
-                author: "Sarah Lund",
-                role: "Digital Creator",
-                avatarColor: "bg-pink-100 text-pink-700 dark:bg-pink-950/50 dark:text-pink-400",
-                initials: "SL"
-              },
-              {
-                quote: "The OCR text extraction auto-detects English and Hindi flawlessly. Incredible to see such complex tools compile entirely client-side.",
-                author: "Alex Rivera",
-                role: "Frontend Engineer",
-                avatarColor: "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400",
-                initials: "AR"
-              },
-              {
-                quote: "I love the Color Palette Extractor. I drop an asset, copy the generated Tailwind configuration codes, and apply it directly. Highly recommend!",
-                author: "Elena Rostova",
-                role: "UI Developer",
-                avatarColor: "bg-cyan-100 text-cyan-700 dark:bg-cyan-950/50 dark:text-cyan-400",
-                initials: "ER"
-              }
-            ].map((test, index) => (
-              <div 
-                key={index} 
-                className="premium-bento p-6 rounded-3xl bg-white dark:bg-slate-900/50 border border-slate-200/50 dark:border-slate-800 flex flex-col justify-between gap-4 hover:scale-[1.01] transition-transform shadow-xs"
+        {/* Quick Links to Popular Tools & Guides */}
+        <section className="space-y-5 pt-6 border-t border-slate-200/60 dark:border-slate-800">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h2 className="text-xl font-black text-slate-900 dark:text-slate-100">Quick Links to Core Tools</h2>
+            <Link
+              to="/guides"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
+            >
+              <BookOpen className="w-3.5 h-3.5" /> Read Privacy &amp; Exam Guides
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            {QUICK_LINKS.map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                className="flex items-center justify-between p-4 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 transition-all group"
               >
-                {/* Star rating */}
-                <div className="flex items-center gap-0.5">
-                  {[...Array(5)].map((_, i) => (
-                    <svg key={i} className="w-3.5 h-3.5 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                  ))}
-                </div>
-                <p className="text-xs md:text-sm text-slate-550 dark:text-slate-400 leading-relaxed font-medium italic">
-                  "{test.quote}"
-                </p>
-                <div className="flex items-center gap-3">
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold border border-slate-250/50 dark:border-slate-700/50 ${test.avatarColor}`}>
-                    {test.initials}
+                <div className="min-w-0 pr-2">
+                  <div className="text-xs font-bold text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 truncate">
+                    {item.label}
                   </div>
-                  <div>
-                    <p className="text-xs font-black text-slate-800 dark:text-slate-200">{test.author}</p>
-                    <p className="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wide">{test.role}</p>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                    {item.desc}
                   </div>
                 </div>
-              </div>
+                <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-600 shrink-0" />
+              </Link>
             ))}
           </div>
         </section>
-
       </div>
     </div>
   );
