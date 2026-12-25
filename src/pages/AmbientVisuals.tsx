@@ -2,7 +2,7 @@
  * Ambient Generative Visuals Page ("A quiet place on the internet")
  */
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { 
   Sparkles, 
@@ -19,6 +19,7 @@ import { DeskClockOverlay } from '../features/ambient/components/DeskClockOverla
 import { saveFavorite, loadFavorites } from '../features/ambient/storage/ambientStorage';
 import type { FavoriteScene } from '../features/ambient/storage/ambientStorage';
 import { PALETTES } from '../features/ambient/engine/PaletteManager';
+import { ambientAudioSynth } from '../features/ambient/engine/AmbientAudioSynth';
 
 interface AmbientVisualsProps {
   pageTitle?: string;
@@ -31,8 +32,10 @@ export const AmbientVisuals: React.FC<AmbientVisualsProps> = ({
 }) => {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const urlMode = searchParams.get('mode') || 'calm';
-  const urlSeed = searchParams.get('seed') ? parseInt(searchParams.get('seed')!, 10) : undefined;
+  const rawUrlMode = searchParams.get('mode') || 'calm';
+  const urlMode = MODES[rawUrlMode] ? rawUrlMode : 'calm';
+  const parsedSeed = searchParams.get('seed') ? parseInt(searchParams.get('seed')!, 10) : NaN;
+  const urlSeed = Number.isFinite(parsedSeed) && parsedSeed > 0 ? parsedSeed : undefined;
 
   const [isImmersive, setIsImmersive] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -48,11 +51,24 @@ export const AmbientVisuals: React.FC<AmbientVisualsProps> = ({
 
   // Toast Notification
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const showToast = (msg: string) => {
+  const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 3000);
-  };
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => {
+      setToastMessage(null);
+      toastTimerRef.current = null;
+    }, 3000);
+  }, []);
+
+  // Clean up audio & timers on unmount so sound stops when leaving /ambient
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      ambientAudioSynth.destroy();
+    };
+  }, []);
 
   const {
     canvasRef,
@@ -78,6 +94,13 @@ export const AmbientVisuals: React.FC<AmbientVisualsProps> = ({
     );
   }, [activeMode, seed, setSearchParams]);
 
+  // Re-measure canvas immediately when toggling immersive fullscreen layout
+  useEffect(() => {
+    if (!engine) return;
+    const rafId = requestAnimationFrame(() => engine.resize());
+    return () => cancelAnimationFrame(rafId);
+  }, [isImmersive, engine]);
+
   // Mode Timer Countdown Effect
   useEffect(() => {
     if (activeTimerMinutes === null && !isPomodoroActive) {
@@ -86,7 +109,9 @@ export const AmbientVisuals: React.FC<AmbientVisualsProps> = ({
       return;
     }
 
-    const duration = isPomodoroActive ? 25 : (activeTimerMinutes || 25);
+    const duration = isPomodoroActive
+      ? (activeMode === 'break' ? 5 : 25)
+      : (activeTimerMinutes || 25);
     setRemainingSeconds(duration * 60);
     setIsSessionComplete(false);
 
@@ -113,7 +138,7 @@ export const AmbientVisuals: React.FC<AmbientVisualsProps> = ({
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [activeTimerMinutes, isPomodoroActive, activeMode, changeMode]);
+  }, [activeTimerMinutes, isPomodoroActive, activeMode, changeMode, showToast]);
 
   const handleSelectTimer = (minutes: number | null) => {
     if (isPomodoroActive) setIsPomodoroActive(false);
@@ -208,12 +233,16 @@ export const AmbientVisuals: React.FC<AmbientVisualsProps> = ({
             url: shareUrl,
           })
           .catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard
+          .writeText(shareUrl)
+          .then(() => showToast('Share link copied to clipboard!'))
+          .catch(() => showToast('Could not copy link — copy it from the address bar.'));
       } else {
-        navigator.clipboard.writeText(shareUrl);
-        showToast('Share link copied to clipboard!');
+        showToast('Share link ready in your address bar.');
       }
     },
-    [seed, activeMode]
+    [seed, activeMode, showToast]
   );
 
   const handleSelectFavoriteScene = (fav: FavoriteScene) => {

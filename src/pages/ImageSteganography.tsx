@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Download, RefreshCw, Lock, Unlock, Key, Copy, Check, AlertCircle } from 'lucide-react';
 import { DropZone } from '../components/DropZone';
 import { SEO } from '../components/SEO';
 import { ToolGuide } from '../components/ToolGuide';
 import { DemoPreview } from '../components/DemoPreview';
+import { stripFileExtension } from '../utils/canvasExport';
 
 const MAGIC_HEADER = [0x53, 0x54, 0x45, 0x47]; // "STEG"
 
@@ -24,9 +25,11 @@ export const ImageSteganography: React.FC<ImageSteganographyProps> = ({
   const [encodeFile, setEncodeFile] = useState<File | null>(null);
   const [encodeImageUrl, setEncodeImageUrl] = useState<string>('');
   const [encodeImageSize, setEncodeImageSize] = useState<{ width: number; height: number }>({ width: 0, height: 0 });
+  const [opaquePixelCount, setOpaquePixelCount] = useState<number>(0);
   const [secretMessage, setSecretMessage] = useState<string>('');
   const [encodePassword, setEncodePassword] = useState<string>('');
   const [encodedResultUrl, setEncodedResultUrl] = useState<string>('');
+  const [encodeError, setEncodeError] = useState<string | null>(null);
   const [isEncoding, setIsEncoding] = useState<boolean>(false);
 
   // Decode State
@@ -38,8 +41,33 @@ export const ImageSteganography: React.FC<ImageSteganographyProps> = ({
   const [isDecoding, setIsDecoding] = useState<boolean>(false);
   const [isCopied, setIsCopied] = useState<boolean>(false);
 
-  // Calculate max capacity for encode
-  const maxCapacityChars = Math.max(0, Math.floor((encodeImageSize.width * encodeImageSize.height * 3 - 64) / 8));
+  const encodeImageUrlRef = useRef<string>('');
+  const encodedResultUrlRef = useRef<string>('');
+  const decodeImageUrlRef = useRef<string>('');
+
+  useEffect(() => {
+    encodeImageUrlRef.current = encodeImageUrl;
+  }, [encodeImageUrl]);
+
+  useEffect(() => {
+    encodedResultUrlRef.current = encodedResultUrl;
+  }, [encodedResultUrl]);
+
+  useEffect(() => {
+    decodeImageUrlRef.current = decodeImageUrl;
+  }, [decodeImageUrl]);
+
+  useEffect(() => {
+    return () => {
+      if (encodeImageUrlRef.current) URL.revokeObjectURL(encodeImageUrlRef.current);
+      if (encodedResultUrlRef.current) URL.revokeObjectURL(encodedResultUrlRef.current);
+      if (decodeImageUrlRef.current) URL.revokeObjectURL(decodeImageUrlRef.current);
+    };
+  }, []);
+
+  // Calculate max capacity in UTF-8 bytes using fully opaque pixels
+  const maxCapacityBytes = Math.max(0, Math.floor((opaquePixelCount * 3 - 64) / 8));
+  const secretByteLength = new TextEncoder().encode(secretMessage).length;
 
   const handleEncodeFiles = (files: File[]) => {
     if (files.length > 0) {
@@ -50,12 +78,32 @@ export const ImageSteganography: React.FC<ImageSteganographyProps> = ({
       const url = URL.createObjectURL(f);
       setEncodeImageUrl(url);
       setEncodedResultUrl('');
+      setEncodeError(null);
 
       const img = new Image();
-      img.src = url;
       img.onload = () => {
         setEncodeImageSize({ width: img.naturalWidth, height: img.naturalHeight });
+        // Count fully opaque pixels (alpha === 255) so transparent PNGs never lose RGB LSBs
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth;
+        c.height = img.naturalHeight;
+        const cctx = c.getContext('2d');
+        if (cctx) {
+          cctx.drawImage(img, 0, 0);
+          const d = cctx.getImageData(0, 0, c.width, c.height).data;
+          let count = 0;
+          for (let p = 3; p < d.length; p += 4) {
+            if (d[p] === 255) count++;
+          }
+          setOpaquePixelCount(count);
+        } else {
+          setOpaquePixelCount(img.naturalWidth * img.naturalHeight);
+        }
       };
+      img.onerror = () => {
+        setEncodeError('Failed to decode the selected image.');
+      };
+      img.src = url;
     }
   };
 
@@ -86,15 +134,20 @@ export const ImageSteganography: React.FC<ImageSteganographyProps> = ({
   const handleEncode = () => {
     if (!encodeImageUrl || !secretMessage.trim()) return;
     setIsEncoding(true);
+    setEncodeError(null);
 
     const img = new Image();
-    img.src = encodeImageUrl;
+    img.onerror = () => {
+      setEncodeError('Could not load carrier image for encoding.');
+      setIsEncoding(false);
+    };
     img.onload = () => {
       const canvas = document.createElement('canvas');
       canvas.width = img.naturalWidth;
       canvas.height = img.naturalHeight;
       const ctx = canvas.getContext('2d');
       if (!ctx) {
+        setEncodeError('Canvas context unavailable.');
         setIsEncoding(false);
         return;
       }
@@ -110,10 +163,15 @@ export const ImageSteganography: React.FC<ImageSteganographyProps> = ({
 
       const totalHeaderSize = 4 + 4; // 8 bytes = 64 bits
       const totalBitsNeeded = (totalHeaderSize + payloadLength) * 8;
-      const totalBitsAvailable = canvas.width * canvas.height * 3; // 3 bits per pixel (R, G, B)
+
+      let usableOpaquePixels = 0;
+      for (let p = 3; p < data.length; p += 4) {
+        if (data[p] === 255) usableOpaquePixels++;
+      }
+      const totalBitsAvailable = usableOpaquePixels * 3; // 3 bits per fully opaque pixel (R, G, B)
 
       if (totalBitsNeeded > totalBitsAvailable) {
-        alert('Message is too long for this image size. Please choose a larger image or shorten the message.');
+        setEncodeError('Message is too long for the opaque pixel capacity of this image. Choose a larger image or shorten the message.');
         setIsEncoding(false);
         return;
       }
@@ -121,29 +179,30 @@ export const ImageSteganography: React.FC<ImageSteganographyProps> = ({
       const payload = new Uint8Array(totalHeaderSize + payloadLength);
       // Magic Header
       payload.set(MAGIC_HEADER, 0);
-      // Length (32-bit integer, Big Endian)
-      payload[4] = (payloadLength >> 24) & 0xff;
-      payload[5] = (payloadLength >> 16) & 0xff;
-      payload[6] = (payloadLength >> 8) & 0xff;
+      // Length (unsigned 32-bit integer, Big Endian)
+      payload[4] = (payloadLength >>> 24) & 0xff;
+      payload[5] = (payloadLength >>> 16) & 0xff;
+      payload[6] = (payloadLength >>> 8) & 0xff;
       payload[7] = payloadLength & 0xff;
       // Encrypted Text
       payload.set(encryptedBytes, 8);
 
-      // 2. Embed payload into LSB of RGB channels
+      // 2. Embed payload into LSB of RGB channels on fully opaque pixels
       let bitIndex = 0;
       const totalBits = payload.length * 8;
 
-      for (let i = 0; i < data.length && bitIndex < totalBits; i++) {
-        // Skip Alpha channel (every 4th byte: index % 4 === 3)
-        if (i % 4 === 3) continue;
+      for (let p = 0; p < data.length && bitIndex < totalBits; p += 4) {
+        // Skip transparent/semi-transparent pixels so PNG alpha premultiplication never corrupts LSBs
+        if (data[p + 3] !== 255) continue;
 
-        const byteIdx = Math.floor(bitIndex / 8);
-        const bitOffset = 7 - (bitIndex % 8);
-        const bitValue = (payload[byteIdx] >> bitOffset) & 1;
+        for (let c = 0; c < 3 && bitIndex < totalBits; c++) {
+          const byteIdx = Math.floor(bitIndex / 8);
+          const bitOffset = 7 - (bitIndex % 8);
+          const bitValue = (payload[byteIdx] >> bitOffset) & 1;
 
-        // Replace LSB (data[i] & ~1 | bitValue)
-        data[i] = (data[i] & 0xfe) | bitValue;
-        bitIndex++;
+          data[p + c] = (data[p + c] & 0xfe) | bitValue;
+          bitIndex++;
+        }
       }
 
       ctx.putImageData(imgData, 0, 0);
@@ -151,6 +210,7 @@ export const ImageSteganography: React.FC<ImageSteganographyProps> = ({
       // Lossless PNG export
       canvas.toBlob((blob) => {
         if (!blob) {
+          setEncodeError('Failed to export encoded PNG.');
           setIsEncoding(false);
           return;
         }
@@ -160,6 +220,7 @@ export const ImageSteganography: React.FC<ImageSteganographyProps> = ({
         setIsEncoding(false);
       }, 'image/png');
     };
+    img.src = encodeImageUrl;
   };
 
   // Decode Secret Message from LSB
@@ -170,13 +231,17 @@ export const ImageSteganography: React.FC<ImageSteganographyProps> = ({
     setDecodeError(null);
 
     const img = new Image();
-    img.src = decodeImageUrl;
+    img.onerror = () => {
+      setDecodeError('Could not load image for decoding.');
+      setIsDecoding(false);
+    };
     img.onload = () => {
       const canvas = document.createElement('canvas');
       canvas.width = img.naturalWidth;
       canvas.height = img.naturalHeight;
       const ctx = canvas.getContext('2d');
       if (!ctx) {
+        setDecodeError('Canvas context unavailable.');
         setIsDecoding(false);
         return;
       }
@@ -185,20 +250,38 @@ export const ImageSteganography: React.FC<ImageSteganographyProps> = ({
       const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
       const data = imgData.data;
 
-      // 1. Read first 64 bits to check Magic Header and Payload Length
-      const headerBytes = new Uint8Array(8);
-      let bitIndex = 0;
+      // Helper to read bits sequentially from opaque RGB channels
+      const extractBits = (startBit: number, bitCount: number): Uint8Array | null => {
+        const byteLen = Math.ceil(bitCount / 8);
+        const out = new Uint8Array(byteLen);
+        let seenBits = 0;
+        let writtenBits = 0;
 
-      for (let i = 0; i < data.length && bitIndex < 64; i++) {
-        if (i % 4 === 3) continue; // skip alpha
+        for (let p = 0; p < data.length && writtenBits < bitCount; p += 4) {
+          if (data[p + 3] !== 255) continue;
 
-        const bitValue = data[i] & 1;
-        const byteIdx = Math.floor(bitIndex / 8);
-        headerBytes[byteIdx] = (headerBytes[byteIdx] << 1) | bitValue;
-        bitIndex++;
+          for (let c = 0; c < 3 && writtenBits < bitCount; c++) {
+            if (seenBits >= startBit) {
+              const bitValue = data[p + c] & 1;
+              const byteIdx = Math.floor(writtenBits / 8);
+              out[byteIdx] = (out[byteIdx] << 1) | bitValue;
+              writtenBits++;
+            }
+            seenBits++;
+          }
+        }
+
+        return writtenBits === bitCount ? out : null;
+      };
+
+      // 1. Read first 64 bits (Magic Header + 32-bit Payload Length)
+      const headerBytes = extractBits(0, 64);
+      if (!headerBytes) {
+        setDecodeError('Image is too small to contain a steganographic payload.');
+        setIsDecoding(false);
+        return;
       }
 
-      // Check Magic Header
       const isMagicValid =
         headerBytes[0] === MAGIC_HEADER[0] &&
         headerBytes[1] === MAGIC_HEADER[1] &&
@@ -212,35 +295,29 @@ export const ImageSteganography: React.FC<ImageSteganographyProps> = ({
       }
 
       const payloadLength =
-        (headerBytes[4] << 24) |
-        (headerBytes[5] << 16) |
-        (headerBytes[6] << 8) |
-        headerBytes[7];
+        ((headerBytes[4] << 24) |
+          (headerBytes[5] << 16) |
+          (headerBytes[6] << 8) |
+          headerBytes[7]) >>> 0;
 
-      if (payloadLength <= 0 || payloadLength > (data.length * 3) / 8) {
+      let usableOpaquePixels = 0;
+      for (let p = 3; p < data.length; p += 4) {
+        if (data[p] === 255) usableOpaquePixels++;
+      }
+      const maxPossiblePayloadBytes = Math.max(0, Math.floor((usableOpaquePixels * 3 - 64) / 8));
+
+      if (payloadLength <= 0 || payloadLength > maxPossiblePayloadBytes) {
         setDecodeError('Corrupted or invalid hidden data structure.');
         setIsDecoding(false);
         return;
       }
 
-      // 2. Read Encrypted Text Payload Bits
-      const payloadBytes = new Uint8Array(payloadLength);
-      const totalPayloadBits = payloadLength * 8;
-      let payloadBitIndex = 0;
-
-      for (let i = 0; i < data.length && payloadBitIndex < totalPayloadBits; i++) {
-        if (i % 4 === 3) continue;
-
-        // Skip the first 64 bits (header)
-        if (bitIndex < 64) {
-          bitIndex++;
-          continue;
-        }
-
-        const bitValue = data[i] & 1;
-        const byteIdx = Math.floor(payloadBitIndex / 8);
-        payloadBytes[byteIdx] = (payloadBytes[byteIdx] << 1) | bitValue;
-        payloadBitIndex++;
+      // 2. Read Encrypted Text Payload Bits starting strictly at bit offset 64
+      const payloadBytes = extractBits(64, payloadLength * 8);
+      if (!payloadBytes) {
+        setDecodeError('Truncated steganographic payload.');
+        setIsDecoding(false);
+        return;
       }
 
       // 3. Decrypt and Decode UTF-8
@@ -254,22 +331,31 @@ export const ImageSteganography: React.FC<ImageSteganographyProps> = ({
 
       setIsDecoding(false);
     };
+    img.src = decodeImageUrl;
   };
 
   const handleCopyText = () => {
-    if (!extractedMessage) return;
-    navigator.clipboard.writeText(extractedMessage);
-    setIsCopied(true);
-    setTimeout(() => setIsCopied(false), 2000);
+    if (!extractedMessage || !navigator.clipboard) return;
+    navigator.clipboard
+      .writeText(extractedMessage)
+      .then(() => {
+        setIsCopied(true);
+        setTimeout(() => setIsCopied(false), 2000);
+      })
+      .catch(() => {
+        // Clipboard permission denied
+      });
   };
 
   const handleDownloadStego = () => {
     if (!encodedResultUrl) return;
     const a = document.createElement('a');
     a.href = encodedResultUrl;
-    const baseName = encodeFile?.name.replace(/\.[^/.]+$/, '') || 'image';
+    const baseName = encodeFile ? stripFileExtension(encodeFile.name) : 'image';
     a.download = `${baseName}-stego.png`;
+    document.body.appendChild(a);
     a.click();
+    document.body.removeChild(a);
   };
 
   const handleResetEncode = () => {
@@ -278,9 +364,11 @@ export const ImageSteganography: React.FC<ImageSteganographyProps> = ({
     setEncodeFile(null);
     setEncodeImageUrl('');
     setEncodeImageSize({ width: 0, height: 0 });
+    setOpaquePixelCount(0);
     setSecretMessage('');
     setEncodePassword('');
     setEncodedResultUrl('');
+    setEncodeError(null);
   };
 
   const handleResetDecode = () => {
@@ -291,14 +379,6 @@ export const ImageSteganography: React.FC<ImageSteganographyProps> = ({
     setExtractedMessage(null);
     setDecodeError(null);
   };
-
-  React.useEffect(() => {
-    return () => {
-      if (encodeImageUrl) URL.revokeObjectURL(encodeImageUrl);
-      if (encodedResultUrl) URL.revokeObjectURL(encodedResultUrl);
-      if (decodeImageUrl) URL.revokeObjectURL(decodeImageUrl);
-    };
-  }, [encodeImageUrl, encodedResultUrl, decodeImageUrl]);
 
   const stegoSchema = {
     '@context': 'https://schema.org',
@@ -409,10 +489,16 @@ schema={stegoSchema}
                     <div className="space-y-2">
                       <div className="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300">
                         <span>Secret Text Message</span>
-                        <span className="font-mono text-emerald-600 text-[11px]">
-                          {secretMessage.length} / {maxCapacityChars.toLocaleString()} chars
+                        <span className={`font-mono text-[11px] ${secretByteLength > maxCapacityBytes ? 'text-rose-600' : 'text-emerald-600'}`}>
+                          {secretByteLength.toLocaleString()} / {maxCapacityBytes.toLocaleString()} bytes
                         </span>
                       </div>
+                      {encodeError && (
+                        <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 flex items-start gap-2 text-rose-600 dark:text-rose-300 text-xs">
+                          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                          <span>{encodeError}</span>
+                        </div>
+                      )}
                       <textarea
                         rows={5}
                         value={secretMessage}

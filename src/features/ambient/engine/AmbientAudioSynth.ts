@@ -15,6 +15,7 @@ export class AmbientAudioSynth {
   // Active Web Audio Nodes for current soundscape
   private activeNodes: (AudioNode | OscillatorNode | AudioBufferSourceNode)[] = [];
   private currentSoundGain: GainNode | null = null;
+  private startTimer: ReturnType<typeof setTimeout> | null = null;
 
   private getAudioContext(): AudioContext {
     if (!this.ctx) {
@@ -41,12 +42,18 @@ export class AmbientAudioSynth {
   public setSound(sound: SoundType): void {
     if (sound === this.currentSound) return;
 
+    if (this.startTimer !== null) {
+      clearTimeout(this.startTimer);
+      this.startTimer = null;
+    }
+
     this.fadeAndStopCurrentSound();
     this.currentSound = sound;
 
     if (sound !== 'off') {
       // Short delay for smooth crossfade
-      setTimeout(() => {
+      this.startTimer = setTimeout(() => {
+        this.startTimer = null;
         if (this.currentSound === sound) {
           this.startSound(sound);
         }
@@ -258,7 +265,32 @@ export class AmbientAudioSynth {
   }
 
   public destroy(): void {
-    this.fadeAndStopCurrentSound();
+    if (this.startTimer !== null) {
+      clearTimeout(this.startTimer);
+      this.startTimer = null;
+    }
+    this.currentSound = 'off';
+    const nodesToCleanup = [...this.activeNodes];
+    this.activeNodes = [];
+    this.currentSoundGain = null;
+    for (const node of nodesToCleanup) {
+      try {
+        if ('stop' in node && typeof (node as OscillatorNode).stop === 'function') {
+          (node as OscillatorNode).stop();
+        }
+        node.disconnect();
+      } catch {
+        // Audio node already stopped or disconnected
+      }
+    }
+    if (this.masterGain) {
+      try {
+        this.masterGain.disconnect();
+      } catch {
+        // Already disconnected
+      }
+      this.masterGain = null;
+    }
     if (this.ctx) {
       try {
         this.ctx.close();

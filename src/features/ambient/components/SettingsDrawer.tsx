@@ -24,8 +24,6 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
   onClose,
   settings,
   onUpdateSettings,
-  onPatternSelect,
-  onPaletteSelect,
 }) => {
   const [activeTab, setActiveTab] = useState<'visuals' | 'motion' | 'comfort'>('visuals');
 
@@ -35,8 +33,6 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
 
   const handleResetDefaults = () => {
     onUpdateSettings(DEFAULT_SETTINGS);
-    onPatternSelect(DEFAULT_SETTINGS.patternId);
-    onPaletteSelect(DEFAULT_SETTINGS.paletteId);
   };
 
   return (
@@ -122,7 +118,6 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                         key={pat.id}
                         onClick={() => {
                           onUpdateSettings({ patternId: pat.id });
-                          onPatternSelect(pat.id);
                         }}
                         className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between group ${
                           isSelected
@@ -158,7 +153,6 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                         key={pal.id}
                         onClick={() => {
                           onUpdateSettings({ paletteId: pal.id });
-                          onPaletteSelect(pal.id);
                         }}
                         className={`p-2.5 rounded-2xl border text-left transition-all cursor-pointer space-y-2 ${
                           isSelected

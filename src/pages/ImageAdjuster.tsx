@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Download, Sliders, Eye, RotateCcw, Sparkles, Minus, Plus } from 'lucide-react';
+import { Download, Sliders, Eye, RotateCcw, Sparkles, Minus, Plus, RefreshCw } from 'lucide-react';
 import { DropZone } from '../components/DropZone';
 import { SEO } from '../components/SEO';
 import { ToolGuide } from '../components/ToolGuide';
 import { DemoPreview } from '../components/DemoPreview';
+import { downloadCanvasSafe, stripFileExtension } from '../utils/canvasExport';
 
 interface ImageAdjusterProps {
   initialMode?: 'general' | 'brightness-contrast';
@@ -43,6 +44,17 @@ export const ImageAdjuster: React.FC<ImageAdjusterProps> = ({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const originalCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const previewContainerRef = useRef<HTMLDivElement>(null);
+  const imageSrcRef = useRef<string>('');
+
+  useEffect(() => {
+    imageSrcRef.current = imageSrc;
+  }, [imageSrc]);
+
+  useEffect(() => {
+    return () => {
+      if (imageSrcRef.current) URL.revokeObjectURL(imageSrcRef.current);
+    };
+  }, []);
 
   const handleFilesSelected = (files: File[]) => {
     if (files.length > 0) {
@@ -53,11 +65,8 @@ export const ImageAdjuster: React.FC<ImageAdjusterProps> = ({
       setImageSrc(url);
 
       const img = new Image();
-      img.src = url;
       img.onload = () => {
-        setImageSize({ width: img.naturalWidth, height: img.naturalHeight });
-        
-        // Cache original canvas
+        // Cache original canvas before triggering imageSize render
         const origCanvas = document.createElement('canvas');
         origCanvas.width = img.naturalWidth;
         origCanvas.height = img.naturalHeight;
@@ -66,7 +75,9 @@ export const ImageAdjuster: React.FC<ImageAdjusterProps> = ({
           origCtx.drawImage(img, 0, 0);
           originalCanvasRef.current = origCanvas;
         }
+        setImageSize({ width: img.naturalWidth, height: img.naturalHeight });
       };
+      img.src = url;
     }
   };
 
@@ -209,28 +220,6 @@ export const ImageAdjuster: React.FC<ImageAdjusterProps> = ({
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
     }
-
-    // 7. Split View Comparison Overlay
-    if (showSplitView) {
-      const splitX = (compareSplit / 100) * w;
-      // Draw original left half
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(0, 0, splitX, h);
-      ctx.clip();
-      ctx.drawImage(originalCanvasRef.current, 0, 0);
-      ctx.restore();
-
-      // Divider line
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 2;
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
-      ctx.shadowBlur = 4;
-      ctx.beginPath();
-      ctx.moveTo(splitX, 0);
-      ctx.lineTo(splitX, h);
-      ctx.stroke();
-    }
   }, [
     imageSrc,
     imageSize,
@@ -243,31 +232,25 @@ export const ImageAdjuster: React.FC<ImageAdjusterProps> = ({
     sharpness,
     blur,
     vignette,
-    showSplitView,
-    compareSplit,
   ]);
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
     setIsProcessing(true);
-    canvas.toBlob(
-      (blob) => {
-        if (!blob) return;
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        const originalName = file?.name.replace(/\.[^/.]+$/, '') || 'adjusted-image';
-        const ext = exportFormat === 'image/png' ? 'png' : exportFormat === 'image/webp' ? 'webp' : 'jpg';
-        a.download = `${originalName}-adjusted-${Date.now()}.${ext}`;
-        a.click();
-        URL.revokeObjectURL(url);
-        setIsProcessing(false);
-      },
-      exportFormat,
-      exportFormat === 'image/jpeg' ? jpegQuality / 100 : undefined
-    );
+    try {
+      const originalName = file ? stripFileExtension(file.name) : 'adjusted-image';
+      const ext = exportFormat === 'image/png' ? 'png' : exportFormat === 'image/webp' ? 'webp' : 'jpg';
+      await downloadCanvasSafe(
+        canvas,
+        `${originalName}-adjusted-${Date.now()}.${ext}`,
+        exportFormat,
+        exportFormat === 'image/jpeg' ? jpegQuality / 100 : undefined
+      );
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   const handleReset = () => {
@@ -280,6 +263,17 @@ export const ImageAdjuster: React.FC<ImageAdjusterProps> = ({
     setSharpness(0);
     setBlur(0);
     setVignette(0);
+  };
+
+  const handleClearImage = () => {
+    if (imageSrc) URL.revokeObjectURL(imageSrc);
+    originalCanvasRef.current = null;
+    setFile(null);
+    setImageSrc('');
+    setImageSize({ width: 0, height: 0 });
+    setShowSplitView(false);
+    setIsComparing(false);
+    handleReset();
   };
 
   const adjusterSchema = {
@@ -661,21 +655,30 @@ schema={adjusterSchema}
                 </div>
 
                 {/* Actions */}
-                <div className="flex gap-3 pt-2">
+                <div className="space-y-2.5 pt-2">
+                  <div className="flex gap-3">
+                    <button
+                      onClick={handleReset}
+                      className="flex-1 py-3 px-4 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-95"
+                    >
+                      <RotateCcw className="w-4 h-4" />
+                      <span>Reset Sliders</span>
+                    </button>
+                    <button
+                      onClick={handleDownload}
+                      disabled={isProcessing}
+                      className="flex-2 py-3 px-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xs shadow-lg shadow-blue-500/20 transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 active:scale-95"
+                    >
+                      <Download className="w-4 h-4" />
+                      <span>{isProcessing ? 'Processing...' : 'Download Image'}</span>
+                    </button>
+                  </div>
                   <button
-                    onClick={handleReset}
-                    className="flex-1 py-3 px-4 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-95"
+                    onClick={handleClearImage}
+                    className="w-full py-2.5 px-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-95"
                   >
-                    <RotateCcw className="w-4 h-4" />
-                    <span>Reset Sliders</span>
-                  </button>
-                  <button
-                    onClick={handleDownload}
-                    disabled={isProcessing}
-                    className="flex-2 py-3 px-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xs shadow-lg shadow-blue-500/20 transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 active:scale-95"
-                  >
-                    <Download className="w-4 h-4" />
-                    <span>{isProcessing ? 'Processing...' : 'Download Image'}</span>
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    <span>Upload New Photo</span>
                   </button>
                 </div>
 
@@ -734,12 +737,30 @@ schema={adjusterSchema}
               </div>
 
               <div className="relative rounded-3xl bg-slate-950/5 dark:bg-slate-950/50 border border-slate-200/80 dark:border-slate-800 p-4 min-h-[420px] flex items-center justify-center overflow-hidden">
-                <canvas
-                  ref={canvasRef}
-                  className={`max-w-full max-h-[600px] object-contain rounded-2xl shadow-xl transition-all ${
-                    isComparing ? 'opacity-0' : 'opacity-100'
-                  }`}
-                />
+                <div className="relative inline-block max-w-full leading-none">
+                  <canvas
+                    ref={canvasRef}
+                    className={`block max-w-full max-h-[600px] w-auto h-auto rounded-2xl shadow-xl transition-opacity ${
+                      isComparing ? 'opacity-0' : 'opacity-100'
+                    }`}
+                  />
+
+                  {/* Non-destructive Split View Overlay (never baked into exported canvas!) */}
+                  {showSplitView && !isComparing && (
+                    <>
+                      <img
+                        src={imageSrc}
+                        alt="Original before adjustments"
+                        className="absolute inset-0 w-full h-full object-contain rounded-2xl pointer-events-none select-none"
+                        style={{ clipPath: `inset(0 ${100 - compareSplit}% 0 0)` }}
+                      />
+                      <div
+                        className="absolute inset-y-0 w-0.5 bg-white shadow-[0_0_8px_rgba(0,0,0,0.65)] pointer-events-none z-10"
+                        style={{ left: `${compareSplit}%` }}
+                      />
+                    </>
+                  )}
+                </div>
 
                 {/* Hold to Compare Overlay */}
                 {isComparing && (

@@ -6,6 +6,7 @@ import { SEO } from '../components/SEO';
 import { ToolGuide } from '../components/ToolGuide';
 import { detectSmartCrop, warpPerspective } from '../utils/smartCrop';
 import type { SmartCropResult } from '../utils/smartCrop';
+import { stripFileExtension } from '../utils/canvasExport';
 
 interface Preset {
   id: string;
@@ -48,6 +49,23 @@ export const AspectResizer: React.FC = () => {
 
   const imageRef = useRef<HTMLImageElement>(null);
   const cropContainerRef = useRef<HTMLDivElement>(null);
+  const imageUrlRef = useRef<string>('');
+  const previewUrlRef = useRef<string>('');
+
+  useEffect(() => {
+    imageUrlRef.current = imageUrl;
+  }, [imageUrl]);
+
+  useEffect(() => {
+    previewUrlRef.current = previewUrl;
+  }, [previewUrl]);
+
+  useEffect(() => {
+    return () => {
+      if (imageUrlRef.current) URL.revokeObjectURL(imageUrlRef.current);
+      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+    };
+  }, []);
 
 
 
@@ -77,12 +95,14 @@ export const AspectResizer: React.FC = () => {
 
   const activePreset = React.useMemo(() => {
     if (presetId === 'custom') {
+      const safeW = Math.min(8000, Math.max(10, customWidth || 10));
+      const safeH = Math.min(8000, Math.max(10, customHeight || 10));
       return {
         id: 'custom',
         name: 'Custom Ratio',
-        width: customWidth,
-        height: customHeight,
-        ratioText: `${customWidth}:${customHeight}`,
+        width: safeW,
+        height: safeH,
+        ratioText: `${safeW}:${safeH}`,
       };
     }
     return presets.find((p) => p.id === presetId) || presets[0];
@@ -152,11 +172,19 @@ export const AspectResizer: React.FC = () => {
     // Compute dimensions of the flattened document
     const widthA = Math.sqrt(Math.pow(br.x - bl.x, 2) + Math.pow(br.y - bl.y, 2));
     const widthB = Math.sqrt(Math.pow(tr.x - tl.x, 2) + Math.pow(tr.y - tl.y, 2));
-    const destW = Math.round(Math.max(widthA, widthB));
+    let destW = Math.round(Math.max(widthA, widthB));
 
     const heightA = Math.sqrt(Math.pow(tr.x - br.x, 2) + Math.pow(tr.y - br.y, 2));
     const heightB = Math.sqrt(Math.pow(tl.x - bl.x, 2) + Math.pow(tl.y - bl.y, 2));
-    const destH = Math.round(Math.max(heightA, heightB));
+    let destH = Math.round(Math.max(heightA, heightB));
+
+    if (destW < 10 || destH < 10) return;
+    const maxWarpDim = 4096;
+    if (destW > maxWarpDim || destH > maxWarpDim) {
+      const scale = Math.min(maxWarpDim / destW, maxWarpDim / destH);
+      destW = Math.max(10, Math.round(destW * scale));
+      destH = Math.max(10, Math.round(destH * scale));
+    }
 
     const img = new Image();
     img.src = imageUrl;
@@ -168,7 +196,7 @@ export const AspectResizer: React.FC = () => {
         if (blob) {
           const warpedFile = new File(
             [blob],
-            `${file.name.substring(0, file.name.lastIndexOf('.'))}_scanned.png`,
+            `${stripFileExtension(file.name)}_scanned.png`,
             { type: 'image/png' }
           );
           
@@ -519,27 +547,38 @@ export const AspectResizer: React.FC = () => {
           
           ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
         } else {
-          // CONTAIN / ASPECT FIT: Scale down to fit, add blurred padding background
-          
+          // CONTAIN / ASPECT FIT: Scale down to fit, add blurred cover-cropped padding background
           ctx.save();
           let bgSx = 0;
           let bgSy = 0;
           let bgSw = imgW;
           let bgSh = imgH;
 
+          // Proper cover crop: crop width when source is wider than target, height when taller
           if (imgRatio > targetRatio) {
-            bgSh = imgW / targetRatio;
-            bgSy = (imgH - bgSh) / 2;
-          } else {
             bgSw = imgH * targetRatio;
             bgSx = (imgW - bgSw) / 2;
+          } else {
+            bgSh = imgW / targetRatio;
+            bgSy = (imgH - bgSh) / 2;
           }
 
-          ctx.drawImage(img, bgSx, bgSy, bgSw, bgSh, 0, 0, targetW, targetH);
-          
           if (blurRadius > 0) {
             ctx.filter = `blur(${blurRadius}px)`;
-            ctx.drawImage(canvas, 0, 0);
+            const overscan = blurRadius * 2;
+            ctx.drawImage(
+              img,
+              bgSx,
+              bgSy,
+              bgSw,
+              bgSh,
+              -overscan,
+              -overscan,
+              targetW + overscan * 2,
+              targetH + overscan * 2
+            );
+          } else {
+            ctx.drawImage(img, bgSx, bgSy, bgSw, bgSh, 0, 0, targetW, targetH);
           }
           ctx.restore();
 
@@ -567,21 +606,22 @@ export const AspectResizer: React.FC = () => {
           setIsAssembling(false);
         }, 'image/png');
       };
+      img.onerror = () => {
+        setIsAssembling(false);
+      };
     };
 
     const timer = setTimeout(resizeImage, 100); // 100ms debounce for smoother crops
     return () => clearTimeout(timer);
-  }, [imageUrl, presetId, fitStyle, blurRadius, crop.x, crop.y, crop.w, crop.h]);
+  }, [imageUrl, presetId, activePreset.width, activePreset.height, fitStyle, blurRadius, crop.x, crop.y, crop.w, crop.h]);
 
   const handleDownload = () => {
     if (!previewUrl || !file) return;
-    const lastDot = file.name.lastIndexOf('.');
-    const ext = lastDot > 0 ? file.name.substring(lastDot) : '.png';
-    const origName = lastDot > 0 ? file.name.substring(0, lastDot) : file.name;
+    const origName = stripFileExtension(file.name);
     
     const link = document.createElement('a');
     link.href = previewUrl;
-    link.download = `${origName}_resized_${presetId}${ext}`;
+    link.download = `${origName}_resized_${presetId}.png`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -600,24 +640,6 @@ export const AspectResizer: React.FC = () => {
     setCrop({ x: 0, y: 0, w: 1, h: 1 });
     setDragState(null);
   };
-
-  const imageUrlRef = useRef(imageUrl);
-  const previewUrlRef = useRef(previewUrl);
-
-  useEffect(() => {
-    imageUrlRef.current = imageUrl;
-  }, [imageUrl]);
-
-  useEffect(() => {
-    previewUrlRef.current = previewUrl;
-  }, [previewUrl]);
-
-  useEffect(() => {
-    return () => {
-      if (imageUrlRef.current) URL.revokeObjectURL(imageUrlRef.current);
-      if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
-    };
-  }, []);
 
   const aspectSchema = {
     '@context': 'https://schema.org',
@@ -743,7 +765,11 @@ schema={aspectSchema}
                         min="10"
                         max="8000"
                         value={customWidth}
-                        onChange={(e) => setCustomWidth(Math.max(10, parseInt(e.target.value) || 0))}
+                        onChange={(e) => {
+                          const v = parseInt(e.target.value, 10);
+                          setCustomWidth(Number.isNaN(v) ? 0 : Math.min(8000, Math.max(0, v)));
+                        }}
+                        onBlur={() => setCustomWidth((w) => Math.min(8000, Math.max(10, w || 10)))}
                         className="w-full min-h-[40px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-base sm:text-xs font-mono font-bold text-slate-900 dark:text-slate-100 focus:outline-none focus:border-violet-500"
                       />
                     </div>
@@ -757,7 +783,11 @@ schema={aspectSchema}
                         min="10"
                         max="8000"
                         value={customHeight}
-                        onChange={(e) => setCustomHeight(Math.max(10, parseInt(e.target.value) || 0))}
+                        onChange={(e) => {
+                          const v = parseInt(e.target.value, 10);
+                          setCustomHeight(Number.isNaN(v) ? 0 : Math.min(8000, Math.max(0, v)));
+                        }}
+                        onBlur={() => setCustomHeight((h) => Math.min(8000, Math.max(10, h || 10)))}
                         className="w-full min-h-[40px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-base sm:text-xs font-mono font-bold text-slate-900 dark:text-slate-100 focus:outline-none focus:border-violet-500"
                       />
                     </div>

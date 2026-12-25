@@ -4,6 +4,7 @@ import { DropZone } from '../components/DropZone';
 import { SEO } from '../components/SEO';
 import { ToolGuide } from '../components/ToolGuide';
 import { DemoPreview } from '../components/DemoPreview';
+import { downloadCanvasSafe, stripFileExtension } from '../utils/canvasExport';
 
 interface SideBySideCompareProps {
   initialOrientation?: 'horizontal' | 'vertical';
@@ -47,6 +48,23 @@ export const SideBySideCompare: React.FC<SideBySideCompareProps> = ({
   const [jpegQuality, setJpegQuality] = useState<number>(92);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const image1SrcRef = useRef<string>('');
+  const image2SrcRef = useRef<string>('');
+
+  useEffect(() => {
+    image1SrcRef.current = image1Src;
+  }, [image1Src]);
+
+  useEffect(() => {
+    image2SrcRef.current = image2Src;
+  }, [image2Src]);
+
+  useEffect(() => {
+    return () => {
+      if (image1SrcRef.current) URL.revokeObjectURL(image1SrcRef.current);
+      if (image2SrcRef.current) URL.revokeObjectURL(image2SrcRef.current);
+    };
+  }, []);
 
   const handleFilesSelected1 = (files: File[]) => {
     if (files.length > 0) {
@@ -97,6 +115,7 @@ export const SideBySideCompare: React.FC<SideBySideCompareProps> = ({
   useEffect(() => {
     if (!image1Src || !image2Src || size1.width === 0 || size2.width === 0) return;
 
+    let cancelled = false;
     const img1 = new Image();
     const img2 = new Image();
     img1.src = image1Src;
@@ -105,22 +124,22 @@ export const SideBySideCompare: React.FC<SideBySideCompareProps> = ({
     let loadedCount = 0;
     const onLoaded = () => {
       loadedCount++;
-      if (loadedCount < 2) return;
+      if (loadedCount < 2 || cancelled) return;
 
       const canvas = canvasRef.current;
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
-      let drawW1 = size1.width;
-      let drawH1 = size1.height;
-      let drawW2 = size2.width;
-      let drawH2 = size2.height;
+      let drawW1: number;
+      let drawH1: number;
+      let drawW2: number;
+      let drawH2: number;
 
-      let totalCanvasW = 0;
-      let totalCanvasH = 0;
-      let pos1 = { x: 0, y: 0, w: 0, h: 0 };
-      let pos2 = { x: 0, y: 0, w: 0, h: 0 };
+      let totalCanvasW: number;
+      let totalCanvasH: number;
+      let pos1: { x: number; y: number; w: number; h: number };
+      let pos2: { x: number; y: number; w: number; h: number };
 
       const pad = outerPadding;
       const div = dividerWidth;
@@ -134,8 +153,8 @@ export const SideBySideCompare: React.FC<SideBySideCompareProps> = ({
           drawW2 = Math.round(size2.width * (targetH / size2.height));
           drawH2 = targetH;
         } else {
-          // Equal square width & height
-          const commonSize = Math.max(size1.height, size2.height, size1.width, size2.width);
+          // Equal square cell (capped reasonably to avoid huge canvas allocation)
+          const commonSize = Math.min(2048, Math.max(size1.height, size2.height, size1.width, size2.width));
           drawW1 = commonSize;
           drawH1 = commonSize;
           drawW2 = commonSize;
@@ -157,7 +176,7 @@ export const SideBySideCompare: React.FC<SideBySideCompareProps> = ({
           drawW2 = targetW;
           drawH2 = Math.round(size2.height * (targetW / size2.width));
         } else {
-          const commonSize = Math.max(size1.height, size2.height, size1.width, size2.width);
+          const commonSize = Math.min(2048, Math.max(size1.height, size2.height, size1.width, size2.width));
           drawW1 = commonSize;
           drawH1 = commonSize;
           drawW2 = commonSize;
@@ -188,11 +207,12 @@ export const SideBySideCompare: React.FC<SideBySideCompareProps> = ({
         }
       }
 
-      // Helper function to draw rounded image
+      // Helper function to draw rounded image (center-crop cover when Equal Square mode is active)
       const drawImageRounded = (
         img: HTMLImageElement,
         pos: { x: number; y: number; w: number; h: number },
-        radius: number
+        radius: number,
+        coverCrop: boolean
       ) => {
         ctx.save();
         if (radius > 0) {
@@ -210,12 +230,30 @@ export const SideBySideCompare: React.FC<SideBySideCompareProps> = ({
           ctx.closePath();
           ctx.clip();
         }
-        ctx.drawImage(img, pos.x, pos.y, pos.w, pos.h);
+        if (coverCrop && img.naturalWidth > 0 && img.naturalHeight > 0) {
+          const imgRatio = img.naturalWidth / img.naturalHeight;
+          const boxRatio = pos.w / pos.h;
+          let sx = 0;
+          let sy = 0;
+          let sw = img.naturalWidth;
+          let sh = img.naturalHeight;
+          if (imgRatio > boxRatio) {
+            sw = img.naturalHeight * boxRatio;
+            sx = (img.naturalWidth - sw) / 2;
+          } else {
+            sh = img.naturalWidth / boxRatio;
+            sy = (img.naturalHeight - sh) / 2;
+          }
+          ctx.drawImage(img, sx, sy, sw, sh, pos.x, pos.y, pos.w, pos.h);
+        } else {
+          ctx.drawImage(img, pos.x, pos.y, pos.w, pos.h);
+        }
         ctx.restore();
       };
 
-      drawImageRounded(img1, pos1, borderRadius);
-      drawImageRounded(img2, pos2, borderRadius);
+      const useCover = alignmentMode === 'crop-equal';
+      drawImageRounded(img1, pos1, borderRadius, useCover);
+      drawImageRounded(img2, pos2, borderRadius, useCover);
 
       // 3. Draw Badges
       if (showBadges) {
@@ -282,6 +320,9 @@ export const SideBySideCompare: React.FC<SideBySideCompareProps> = ({
 
     img1.onload = onLoaded;
     img2.onload = onLoaded;
+    return () => {
+      cancelled = true;
+    };
   }, [
     image1Src,
     image2Src,
@@ -303,28 +344,25 @@ export const SideBySideCompare: React.FC<SideBySideCompareProps> = ({
     badgeOpacity,
   ]);
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
     setIsProcessing(true);
-    canvas.toBlob(
-      (blob) => {
-        if (!blob) return;
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        const name1 = file1?.name.replace(/\.[^/.]+$/, '') || 'before';
-        const name2 = file2?.name.replace(/\.[^/.]+$/, '') || 'after';
-        const ext = exportFormat === 'image/png' ? 'png' : exportFormat === 'image/webp' ? 'webp' : 'jpg';
-        a.download = `${name1}-vs-${name2}-compare.${ext}`;
-        a.click();
-        URL.revokeObjectURL(url);
-        setIsProcessing(false);
-      },
-      exportFormat,
-      exportFormat === 'image/jpeg' ? jpegQuality / 100 : undefined
-    );
+    try {
+      const name1 = file1 ? stripFileExtension(file1.name) : 'before';
+      const name2 = file2 ? stripFileExtension(file2.name) : 'after';
+      const ext = exportFormat === 'image/png' ? 'png' : exportFormat === 'image/webp' ? 'webp' : 'jpg';
+      await downloadCanvasSafe(
+        canvas,
+        `${name1}-vs-${name2}-compare.${ext}`,
+        exportFormat,
+        exportFormat === 'image/jpeg' ? jpegQuality / 100 : undefined,
+        bgColor
+      );
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   const handleReset = () => {
@@ -337,13 +375,6 @@ export const SideBySideCompare: React.FC<SideBySideCompareProps> = ({
     setSize1({ width: 0, height: 0 });
     setSize2({ width: 0, height: 0 });
   };
-
-  useEffect(() => {
-    return () => {
-      if (image1Src) URL.revokeObjectURL(image1Src);
-      if (image2Src) URL.revokeObjectURL(image2Src);
-    };
-  }, [image1Src, image2Src]);
 
   const compareSchema = {
     '@context': 'https://schema.org',

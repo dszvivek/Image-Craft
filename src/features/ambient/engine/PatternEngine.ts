@@ -43,6 +43,7 @@ export class PatternEngine {
   private lastSceneSwitchTime = 0;
 
   private onTickCallback?: (elapsedSeconds: number) => void;
+  private onPatternChangeCallback?: (patternId: string) => void;
 
   constructor(initialConfig: Partial<EngineConfig> = {}) {
     this.config = {
@@ -63,6 +64,7 @@ export class PatternEngine {
   }
 
   public attachCanvas(canvas: HTMLCanvasElement): void {
+    if (this.canvas === canvas && this.animFrameId !== null) return;
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d', { alpha: false });
     this.resize();
@@ -105,6 +107,9 @@ export class PatternEngine {
     this.activePattern = freshPattern;
     this.config.patternId = freshPattern.id;
     this.lastSceneSwitchTime = this.elapsedTime;
+    if (this.onPatternChangeCallback) {
+      this.onPatternChangeCallback(freshPattern.id);
+    }
 
     if (this.canvas && this.ctx) {
       const renderCtx = this.getRenderContext(0);
@@ -130,6 +135,10 @@ export class PatternEngine {
 
   public setOnTick(cb?: (elapsed: number) => void): void {
     this.onTickCallback = cb;
+  }
+
+  public setOnPatternChange(cb?: (patternId: string) => void): void {
+    this.onPatternChangeCallback = cb;
   }
 
   public resize(): void {

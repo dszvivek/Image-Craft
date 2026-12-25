@@ -10,7 +10,7 @@ interface TileImage {
   name: string;
   url: string;
   avgColor: { r: number; g: number; b: number };
-  imgElement: HTMLImageElement;
+  imgElement: HTMLImageElement | HTMLCanvasElement;
 }
 
 export const MosaicGenerator: React.FC = () => {
@@ -43,7 +43,7 @@ export const MosaicGenerator: React.FC = () => {
   const previewContainerRef = useRef<HTMLDivElement>(null);
   
   const minTilesRequired = 5;
-  const tilePoolSize = tiles.length > 0 ? tiles.length : (useDummyTiles ? 16 : 0);
+  const tilePoolSize = tiles.length + (useDummyTiles ? 16 : 0);
   const isGenerateDisabled = isProcessing || tilePoolSize < minTilesRequired;
   
   const targetImageRef = useRef<HTMLImageElement>(null);
@@ -193,16 +193,13 @@ export const MosaicGenerator: React.FC = () => {
       if (ctx) {
         ctx.fillStyle = `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
         ctx.fillRect(0, 0, 40, 40);
-        
-        const img = new Image();
-        img.src = canvas.toDataURL();
-        
+
         dummyTiles.push({
           id: `dummy-${index}`,
           name: `Color-${index}`,
-          url: img.src,
+          url: '',
           avgColor: rgb,
-          imgElement: img,
+          imgElement: canvas,
         });
       }
     });
@@ -247,22 +244,26 @@ export const MosaicGenerator: React.FC = () => {
 
   const drawTileCenterCrop = (
     ctx: CanvasRenderingContext2D,
-    img: HTMLImageElement,
+    img: HTMLImageElement | HTMLCanvasElement,
     dx: number,
     dy: number,
     dw: number,
     dh: number
   ) => {
-    const imgRatio = img.width / img.height;
+    const srcW = img instanceof HTMLImageElement ? img.naturalWidth || img.width : img.width;
+    const srcH = img instanceof HTMLImageElement ? img.naturalHeight || img.height : img.height;
+    if (srcW <= 0 || srcH <= 0) return;
+
+    const imgRatio = srcW / srcH;
     const cellRatio = dw / dh;
-    let sx = 0, sy = 0, sw = img.width, sh = img.height;
+    let sx = 0, sy = 0, sw = srcW, sh = srcH;
 
     if (imgRatio > cellRatio) {
-      sw = img.height * cellRatio;
-      sx = (img.width - sw) / 2;
+      sw = srcH * cellRatio;
+      sx = (srcW - sw) / 2;
     } else {
-      sh = img.width / cellRatio;
-      sy = (img.height - sh) / 2;
+      sh = srcW / cellRatio;
+      sy = (srcH - sh) / 2;
     }
     ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
   };
@@ -270,7 +271,7 @@ export const MosaicGenerator: React.FC = () => {
   const generateMosaic = async () => {
     if (!targetUrl || !targetSize || !targetImageRef.current) return;
     
-    const tilePool = tiles.length > 0 ? tiles : (useDummyTiles ? generateSolidColorTiles() : []);
+    const tilePool = useDummyTiles ? [...tiles, ...generateSolidColorTiles()] : tiles;
     if (tilePool.length < minTilesRequired) {
       alert(`Please upload at least ${minTilesRequired} tile images to construct a recognizable mosaic.`);
       return;
@@ -282,10 +283,10 @@ export const MosaicGenerator: React.FC = () => {
     const targetW = targetSize.width;
     const targetH = targetSize.height;
 
-    const cols = gridCols;
+    const cols = Math.max(1, gridCols);
     const cellW = targetW / cols;
     const cellH = cellW / cellRatio;
-    const rows = Math.round(targetH / cellH);
+    const rows = Math.max(1, Math.round(targetH / cellH));
 
     const downscaleCanvas = document.createElement('canvas');
     downscaleCanvas.width = cols;
@@ -298,8 +299,14 @@ export const MosaicGenerator: React.FC = () => {
     downscaleCtx.drawImage(targetImageRef.current, 0, 0, cols, rows);
     const targetBuffer = downscaleCtx.getImageData(0, 0, cols, rows).data;
 
-    const outputTileW = tileRenderSize;
-    const outputTileH = Math.round(outputTileW / cellRatio);
+    let outputTileW = tileRenderSize;
+    let outputTileH = Math.max(1, Math.round(outputTileW / cellRatio));
+    const maxDim = 8192;
+    if (cols * outputTileW > maxDim || rows * outputTileH > maxDim) {
+      const scale = Math.min(maxDim / (cols * outputTileW), maxDim / (rows * outputTileH));
+      outputTileW = Math.max(4, Math.floor(outputTileW * scale));
+      outputTileH = Math.max(4, Math.floor(outputTileH * scale));
+    }
     const outputW = cols * outputTileW;
     const outputH = rows * outputTileH;
 

@@ -203,6 +203,7 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
 
   const handleFilesSelected = (files: File[]) => {
     if (files.length > 0) {
+      if (imageUrl) URL.revokeObjectURL(imageUrl);
       const f = files[0];
       setFile(f);
       setImageUrl(URL.createObjectURL(f));
@@ -217,12 +218,20 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
   useEffect(() => {
     if (!imageUrl) return;
 
+    let cancelled = false;
+
     const vectorize = () => {
+      if (cancelled) return;
       setIsProcessing(true);
       const img = new Image();
       img.src = imageUrl;
 
+      img.onerror = () => {
+        if (!cancelled) setIsProcessing(false);
+      };
+
       img.onload = () => {
+        if (cancelled) return;
         const origW = img.naturalWidth;
         const origH = img.naturalHeight;
         
@@ -334,8 +343,8 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
 
           const centroids: [number, number, number][] = [];
           if (sampleColors.length > 0) {
-            // First centroid randomly
-            centroids.push(sampleColors[Math.floor(Math.random() * sampleColors.length)]);
+            // Deterministic first centroid prevents random palette flicker when adjusting sliders
+            centroids.push(sampleColors[Math.floor(sampleColors.length / 2)]);
             
             // K-means++ centroid initialization
             const K = Math.min(settings.colors, sampleColors.length);
@@ -520,7 +529,10 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
     };
 
     const timer = setTimeout(vectorize, 300); // debounce changes
-    return () => clearTimeout(timer);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [imageUrl, settings]);
 
   const handleDownload = () => {
@@ -537,10 +549,14 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
 
   const handleCopyCode = () => {
     if (!svgContent) return;
-    navigator.clipboard.writeText(svgContent).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    });
+    navigator.clipboard.writeText(svgContent)
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => {
+        // Clipboard API unavailable or denied
+      });
   };
 
   const handleReset = () => {
@@ -1034,9 +1050,9 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
                     Understanding Vector Tracing Controls:
                   </span>
                   <ul className="list-disc pl-3.5 space-y-0.5 text-slate-500 dark:text-slate-400">
-                    <li>**Tracing Mode**: Choose *Color Palette* for continuous color designs, or *B&W Outline* for logos and line sketches.</li>
-                    <li>**Path Smoothing (Epsilon)**: Higher values reduce vector file size and yield smoother edges. Lower values retain pixel accuracy.</li>
-                    <li>**Speckle Noise Filter**: Removes small stray pixel contours. Increase this if you see random dots or specs in your output.</li>
+                    <li><strong>Tracing Mode</strong>: Choose <em>Color Palette</em> for continuous color designs, or <em>B&amp;W Outline</em> for logos and line sketches.</li>
+                    <li><strong>Path Smoothing (Epsilon)</strong>: Higher values reduce vector file size and yield smoother edges. Lower values retain pixel accuracy.</li>
+                    <li><strong>Speckle Noise Filter</strong>: Removes small stray pixel contours. Increase this if you see random dots or specs in your output.</li>
                   </ul>
                 </div>
               </div>

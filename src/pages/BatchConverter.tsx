@@ -8,6 +8,7 @@ import { ProgressBar } from '../components/ProgressBar';
 import { DemoPreview } from '../components/DemoPreview';
 import JSZip from 'jszip';
 import { jsPDF } from 'jspdf';
+import { makeUniqueFilename, stripFileExtension } from '../utils/canvasExport';
 
 interface BatchFile {
   id: string;
@@ -78,34 +79,76 @@ export const BatchConverter: React.FC<BatchConverterProps> = ({
     });
   };
 
+  const renderImageToWhiteJpegDataUrl = (img: HTMLImageElement, q = 0.92): string => {
+    const canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Canvas context unavailable');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0);
+    return canvas.toDataURL('image/jpeg', q);
+  };
+
+  const resetConversionStatuses = () => {
+    setFiles((prev) =>
+      prev.map((f) => {
+        if (f.convertedUrl) URL.revokeObjectURL(f.convertedUrl);
+        return {
+          ...f,
+          status: 'pending',
+          convertedSize: null,
+          convertedUrl: null,
+          convertedName: null,
+        };
+      })
+    );
+    if (mergedPdfUrl) {
+      URL.revokeObjectURL(mergedPdfUrl);
+      setMergedPdfUrl(null);
+    }
+  };
+
+  const handleFormatChange = (nextFormat: string) => {
+    if (nextFormat === format) return;
+    setFormat(nextFormat);
+    resetConversionStatuses();
+  };
+
+  const handlePdfMergeModeChange = (nextMerge: boolean) => {
+    if (nextMerge === pdfMergeMode) return;
+    setPdfMergeMode(nextMerge);
+    resetConversionStatuses();
+  };
+
   const convertSingleFile = (batchFile: BatchFile): Promise<BatchFile> => {
     return new Promise((resolve) => {
       const reader = new FileReader();
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
+          const origName = stripFileExtension(batchFile.file.name);
           if (format === 'application/pdf') {
             try {
               const w = img.naturalWidth;
               const h = img.naturalHeight;
               const orientation = w > h ? 'l' : 'p';
+              const jpegDataUrl = renderImageToWhiteJpegDataUrl(img, 0.92);
               const pdf = new jsPDF({
                 orientation,
                 unit: 'px',
                 format: [w, h]
               });
-              pdf.addImage(img, 'JPEG', 0, 0, w, h);
+              pdf.addImage(jpegDataUrl, 'JPEG', 0, 0, w, h);
               const blob = pdf.output('blob');
               const url = URL.createObjectURL(blob);
-              const lastDot = batchFile.file.name.lastIndexOf('.');
-              const origName = lastDot > 0 ? batchFile.file.name.substring(0, lastDot) : batchFile.file.name;
-              const newName = `${origName}.pdf`;
               resolve({
                 ...batchFile,
                 status: 'completed',
                 convertedSize: blob.size,
                 convertedUrl: url,
-                convertedName: newName,
+                convertedName: `${origName}.pdf`,
               });
             } catch (_err) {
               resolve({ ...batchFile, status: 'error' });
@@ -123,11 +166,13 @@ export const BatchConverter: React.FC<BatchConverterProps> = ({
             return;
           }
 
+          if (format === 'image/jpeg') {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+          }
           ctx.drawImage(img, 0, 0);
 
-          const ext = format.split('/')[1];
-          const lastDot = batchFile.file.name.lastIndexOf('.');
-          const origName = lastDot > 0 ? batchFile.file.name.substring(0, lastDot) : batchFile.file.name;
+          const ext = format === 'image/jpeg' ? 'jpg' : format.split('/')[1];
           const newName = `${origName}.${ext}`;
 
           canvas.toBlob(
@@ -216,7 +261,8 @@ export const BatchConverter: React.FC<BatchConverterProps> = ({
           }
 
           if (pdf) {
-            pdf.addImage(img, 'JPEG', 0, 0, w, h);
+            const jpegDataUrl = renderImageToWhiteJpegDataUrl(img, 0.92);
+            pdf.addImage(jpegDataUrl, 'JPEG', 0, 0, w, h);
           }
 
           updatedFiles[i] = {
@@ -288,10 +334,16 @@ export const BatchConverter: React.FC<BatchConverterProps> = ({
     setStatusMessage('Bundling files into ZIP archive...');
 
     const zip = new JSZip();
+    const usedNames = new Set<string>();
     const fetchPromises = completedFiles.map(async (f, idx) => {
       const res = await fetch(f.convertedUrl!);
       const blob = await res.blob();
-      zip.file(f.convertedName!, blob);
+      const rawName = f.convertedName!;
+      const lastDot = rawName.lastIndexOf('.');
+      const base = lastDot > 0 ? rawName.slice(0, lastDot) : rawName;
+      const ext = lastDot > 0 ? rawName.slice(lastDot) : '';
+      const uniqueName = makeUniqueFilename(base, ext, usedNames);
+      zip.file(uniqueName, blob);
       setProgress(Math.round(10 + ((idx + 1) / completedFiles.length) * 60));
     });
 
@@ -309,7 +361,7 @@ export const BatchConverter: React.FC<BatchConverterProps> = ({
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 
     setIsPackaging(false);
     setPackageType(null);
@@ -318,7 +370,7 @@ export const BatchConverter: React.FC<BatchConverterProps> = ({
   };
 
   const handleDownloadPDF = async () => {
-    const completedFiles = files.filter((f) => f.status === 'completed' && f.convertedUrl);
+    const completedFiles = files.filter((f) => f.status === 'completed');
     if (completedFiles.length === 0) return;
 
     setIsPackaging(true);
@@ -326,12 +378,12 @@ export const BatchConverter: React.FC<BatchConverterProps> = ({
     setProgress(10);
     setStatusMessage('Packaging images into PDF page list...');
 
-    // Load images and build PDF
-    const loadImg = (url: string): Promise<HTMLImageElement> => {
+    // Load images (if already converted to PDF individually, read from source image file)
+    const loadImgFromUrl = (url: string): Promise<HTMLImageElement> => {
       return new Promise((resolve, reject) => {
         const img = new Image();
         img.onload = () => resolve(img);
-        img.onerror = () => reject();
+        img.onerror = () => reject(new Error('Image load failed'));
         img.src = url;
       });
     };
@@ -342,7 +394,18 @@ export const BatchConverter: React.FC<BatchConverterProps> = ({
       for (let i = 0; i < completedFiles.length; i++) {
         const f = completedFiles[i];
         setStatusMessage(`Adding page ${i + 1} of ${completedFiles.length}...`);
-        const img = await loadImg(f.convertedUrl!);
+        let tempUrl: string | null = null;
+        let imgSrc = f.convertedUrl;
+        if (format === 'application/pdf' || !imgSrc) {
+          tempUrl = URL.createObjectURL(f.file);
+          imgSrc = tempUrl;
+        }
+        let img: HTMLImageElement;
+        try {
+          img = await loadImgFromUrl(imgSrc);
+        } finally {
+          if (tempUrl) URL.revokeObjectURL(tempUrl);
+        }
         
         const w = img.naturalWidth;
         const h = img.naturalHeight;
@@ -360,7 +423,8 @@ export const BatchConverter: React.FC<BatchConverterProps> = ({
         }
 
         if (pdf) {
-          pdf.addImage(img, 'JPEG', 0, 0, w, h);
+          const jpegDataUrl = renderImageToWhiteJpegDataUrl(img, 0.92);
+          pdf.addImage(jpegDataUrl, 'JPEG', 0, 0, w, h);
         }
         
         setProgress(Math.round(10 + ((i + 1) / completedFiles.length) * 80));
@@ -371,6 +435,7 @@ export const BatchConverter: React.FC<BatchConverterProps> = ({
         setProgress(95);
         pdf.save(`image_package_${Date.now()}.pdf`);
       }
+      setStatusMessage('PDF package downloaded successfully.');
     } catch (e) {
       console.error(e);
       setStatusMessage('Error compiling PDF file.');
@@ -379,7 +444,6 @@ export const BatchConverter: React.FC<BatchConverterProps> = ({
     setIsPackaging(false);
     setPackageType(null);
     setProgress(100);
-    setStatusMessage('PDF package downloaded successfully.');
   };
 
   const handleReset = () => {
@@ -568,7 +632,7 @@ schema={batchSchema}
                       <button
                         key={f}
                         type="button"
-                        onClick={() => setFormat(f)}
+                        onClick={() => handleFormatChange(f)}
                         disabled={isProcessing || isPackaging}
                         className={`min-h-[40px] py-2 px-1 rounded-xl text-[11px] font-bold border transition-all cursor-pointer disabled:opacity-50 text-center ${
                           format === f
@@ -618,7 +682,7 @@ schema={batchSchema}
                           type="radio"
                           name="pdfMergeMode"
                           checked={pdfMergeMode}
-                          onChange={() => setPdfMergeMode(true)}
+                          onChange={() => handlePdfMergeModeChange(true)}
                           disabled={isProcessing || isPackaging}
                           className="w-4 h-4 text-sky-600 border-slate-300 dark:border-slate-700 focus:ring-sky-500"
                         />
@@ -629,7 +693,7 @@ schema={batchSchema}
                           type="radio"
                           name="pdfMergeMode"
                           checked={!pdfMergeMode}
-                          onChange={() => setPdfMergeMode(false)}
+                          onChange={() => handlePdfMergeModeChange(false)}
                           disabled={isProcessing || isPackaging}
                           className="w-4 h-4 text-sky-600 border-slate-300 dark:border-slate-700 focus:ring-sky-500"
                         />
@@ -772,6 +836,7 @@ schema={batchSchema}
                     disabled={isProcessing || isPackaging}
                     onChange={(e) => {
                       if (e.target.files) handleFilesSelected(Array.from(e.target.files));
+                      e.target.value = '';
                     }}
                   />
                 </label>

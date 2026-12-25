@@ -627,7 +627,7 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
         return (
           <div className="w-full h-full p-4 flex flex-col justify-center gap-2.5 bg-slate-50 dark:bg-[#090d16]">
             <div className="flex h-12 rounded-xl overflow-hidden border border-slate-300 dark:border-slate-700 shadow-md">
-              <div className="flex-1 bg-[var(--demo-checker, #1e293b)]" />
+              <div className="flex-1 bg-[#1e293b]" />
               <div className="flex-1 bg-[#7c3aed]" />
               <div className="flex-1 bg-[#0ea5e9]" />
               <div className="flex-1 bg-[#10b981]" />

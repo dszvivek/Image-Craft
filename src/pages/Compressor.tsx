@@ -30,6 +30,7 @@ export const Compressor: React.FC<CompressorProps> = ({
   const [format, setFormat] = useState<string>(defaultFormat);
   const [activeTargetKb, setActiveTargetKb] = useState<number | null>(targetSizeKb ?? null);
   const [effectiveQualityUsed, setEffectiveQualityUsed] = useState<number | null>(null);
+  const [actualOutputFormat, setActualOutputFormat] = useState<string>(defaultFormat);
   const [outputDimensions, setOutputDimensions] = useState<{ width: number; height: number }>({ width: 0, height: 0 });
 
   useEffect(() => {
@@ -48,6 +49,24 @@ export const Compressor: React.FC<CompressorProps> = ({
   const [dimensions, setDimensions] = useState<{ width: number; height: number }>({ width: 0, height: 0 });
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const originalUrlRef = useRef<string>('');
+  const compressedUrlRef = useRef<string>('');
+
+  useEffect(() => {
+    originalUrlRef.current = originalUrl;
+  }, [originalUrl]);
+
+  useEffect(() => {
+    compressedUrlRef.current = compressedUrl;
+  }, [compressedUrl]);
+
+  // Clean up Object URLs to prevent memory leaks on unmount
+  useEffect(() => {
+    return () => {
+      if (originalUrlRef.current) URL.revokeObjectURL(originalUrlRef.current);
+      if (compressedUrlRef.current) URL.revokeObjectURL(compressedUrlRef.current);
+    };
+  }, []);
 
   const formatLabels: Record<string, string> = {
     'image/jpeg': 'JPEG',
@@ -64,6 +83,9 @@ export const Compressor: React.FC<CompressorProps> = ({
       const url = URL.createObjectURL(file);
       setOriginalUrl(url);
       setCompressedUrl('');
+      setCompressedSize(null);
+      setEffectiveQualityUsed(null);
+      setOutputDimensions({ width: 0, height: 0 });
     }
   };
 
@@ -151,6 +173,7 @@ export const Compressor: React.FC<CompressorProps> = ({
             setCompressedUrl(URL.createObjectURL(bestBlob));
             setCompressedSize(bestBlob.size);
             setEffectiveQualityUsed(bestQ);
+            setActualOutputFormat(lossyFormat);
             setOutputDimensions({ width: bestW, height: bestH });
           }
           if (!cancelled) setIsProcessing(false);
@@ -178,6 +201,7 @@ export const Compressor: React.FC<CompressorProps> = ({
           setCompressedUrl(URL.createObjectURL(blob));
           setCompressedSize(blob.size);
           setEffectiveQualityUsed(quality);
+          setActualOutputFormat(format);
           setOutputDimensions({ width: img.naturalWidth, height: img.naturalHeight });
         }
         if (!cancelled) setIsProcessing(false);
@@ -195,25 +219,6 @@ export const Compressor: React.FC<CompressorProps> = ({
     };
   }, [originalUrl, originalFile, quality, format, activeTargetKb]);
 
-  const originalUrlRef = useRef(originalUrl);
-  const compressedUrlRef = useRef(compressedUrl);
-
-  useEffect(() => {
-    originalUrlRef.current = originalUrl;
-  }, [originalUrl]);
-
-  useEffect(() => {
-    compressedUrlRef.current = compressedUrl;
-  }, [compressedUrl]);
-
-  // Clean up Object URLs to prevent memory leaks on unmount
-  useEffect(() => {
-    return () => {
-      if (originalUrlRef.current) URL.revokeObjectURL(originalUrlRef.current);
-      if (compressedUrlRef.current) URL.revokeObjectURL(compressedUrlRef.current);
-    };
-  }, []);
-
   const handleSliderMove = (e: React.MouseEvent | React.TouchEvent) => {
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
@@ -225,7 +230,7 @@ export const Compressor: React.FC<CompressorProps> = ({
 
   const handleDownload = () => {
     if (!compressedUrl || !originalFile) return;
-    const ext = format.split('/')[1];
+    const ext = actualOutputFormat === 'image/jpeg' ? 'jpg' : actualOutputFormat === 'image/webp' ? 'webp' : 'png';
     const lastDot = originalFile.name.lastIndexOf('.');
     const baseName = lastDot > 0 ? originalFile.name.substring(0, lastDot) : originalFile.name;
     const link = document.createElement('a');
@@ -243,8 +248,13 @@ export const Compressor: React.FC<CompressorProps> = ({
     setOriginalUrl('');
     setCompressedUrl('');
     setCompressedSize(null);
-    setQuality(80);
-    setFormat('image/jpeg');
+    setEffectiveQualityUsed(null);
+    setDimensions({ width: 0, height: 0 });
+    setOutputDimensions({ width: 0, height: 0 });
+    setQuality(defaultQuality);
+    setFormat(defaultFormat);
+    setActualOutputFormat(defaultFormat);
+    setActiveTargetKb(targetSizeKb ?? null);
   };
 
   const formatSize = (bytes: number) => {
@@ -480,7 +490,10 @@ schema={compressorSchema}
                       </label>
                       <div className="flex items-center gap-1.5 font-mono">
                         <button 
-                          onClick={() => setQuality(Math.max(5, quality - 5))}
+                          onClick={() => {
+                            setActiveTargetKb(null);
+                            setQuality(Math.max(5, quality - 5));
+                          }}
                           className="w-5 h-5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-xs font-black cursor-pointer active:scale-90 transition"
                         >
                           <Minus className="w-3 h-3" />
@@ -489,7 +502,10 @@ schema={compressorSchema}
                           {quality}%
                         </span>
                         <button 
-                          onClick={() => setQuality(Math.min(100, quality + 5))}
+                          onClick={() => {
+                            setActiveTargetKb(null);
+                            setQuality(Math.min(100, quality + 5));
+                          }}
                           className="w-5 h-5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-xs font-black cursor-pointer active:scale-90 transition"
                         >
                           <Plus className="w-3 h-3" />

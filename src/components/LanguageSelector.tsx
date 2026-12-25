@@ -239,7 +239,6 @@ const TOOL_ALIASES: Record<string, string> = {
   'add-logo-to-photo': 'watermark-overlay',
   'add-text-to-image': 'meme-generator',
   'caption-generator': 'meme-generator',
-  'photo-mosaic-generator': 'collage-maker',
   'bank-statement-to-excel': 'bank-statement-analyzer',
   'sign-pdf-online': 'sign-pdf',
   'passport-photo-cropper': 'crop-image',
@@ -259,7 +258,6 @@ const TOOL_ALIASES: Record<string, string> = {
   'seamless-carousel': 'instagram-panorama-splitter',
   'photo-grid-maker': 'collage-maker',
   'photo-joiner': 'collage-maker',
-  'instagram-grid-splitter': 'collage-maker',
   'blur-faces': 'redact-image',
   'pixelate-face': 'redact-image',
   'censor-photo': 'redact-image',
@@ -447,12 +445,10 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
     if (targetLang.code === currentLangCode) return;
 
     // Resolve base English tool key, checking aliases first
-    let enToolKey = '';
-    if (currentLangCode === 'en') {
-      enToolKey = TOOL_ALIASES[currentPath] || currentPath;
-    } else {
-      enToolKey = LOCAL_TO_EN_MAP[currentPath] || '';
-    }
+    const enToolKey =
+      currentLangCode === 'en'
+        ? TOOL_ALIASES[currentPath] || currentPath
+        : LOCAL_TO_EN_MAP[currentPath] || '';
 
     let targetPath = targetLang.pathPrefix;
 
@@ -524,7 +520,9 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
         <div
           role="listbox"
           aria-label="Available languages"
-          className="absolute right-0 mt-2 w-48 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 shadow-2xl py-1.5 z-50 animate-fade-in"
+          className={`absolute right-0 w-48 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 shadow-2xl py-1.5 z-50 animate-fade-in ${
+            variant === 'footer' ? 'bottom-full mb-2' : 'mt-2'
+          }`}
         >
           <div className="px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800 mb-1">
             Select Language

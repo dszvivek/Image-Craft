@@ -4,6 +4,7 @@ import { DropZone } from '../components/DropZone';
 import { SEO } from '../components/SEO';
 import { ToolGuide } from '../components/ToolGuide';
 import { DemoPreview } from '../components/DemoPreview';
+import { downloadCanvasSafe, stripFileExtension } from '../utils/canvasExport';
 
 interface ColorInverterProps {
   initialMode?: 'invert' | 'bw' | 'solarize';
@@ -37,6 +38,18 @@ export const ColorInverter: React.FC<ColorInverterProps> = ({
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const originalCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const imageSrcRef = useRef<string>('');
+
+  useEffect(() => {
+    imageSrcRef.current = imageSrc;
+  }, [imageSrc]);
+
+  useEffect(() => {
+    return () => {
+      if (imageSrcRef.current) URL.revokeObjectURL(imageSrcRef.current);
+    };
+  }, []);
 
   const handleFilesSelected = (files: File[]) => {
     if (files.length > 0) {
@@ -47,68 +60,72 @@ export const ColorInverter: React.FC<ColorInverterProps> = ({
       setImageSrc(url);
 
       const img = new Image();
-      img.src = url;
       img.onload = () => {
+        const origCanvas = document.createElement('canvas');
+        origCanvas.width = img.naturalWidth;
+        origCanvas.height = img.naturalHeight;
+        const origCtx = origCanvas.getContext('2d');
+        if (origCtx) {
+          origCtx.drawImage(img, 0, 0);
+          originalCanvasRef.current = origCanvas;
+        }
         setImageSize({ width: img.naturalWidth, height: img.naturalHeight });
       };
+      img.src = url;
     }
   };
 
   // Render & Process Canvas
   useEffect(() => {
-    if (!imageSrc || imageSize.width === 0 || imageSize.height === 0) return;
+    if (!imageSrc || imageSize.width === 0 || imageSize.height === 0 || !originalCanvasRef.current) return;
 
-    const img = new Image();
-    img.src = imageSrc;
-    img.onload = () => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
 
-      const w = imageSize.width;
-      const h = imageSize.height;
-      canvas.width = w;
-      canvas.height = h;
+    const w = imageSize.width;
+    const h = imageSize.height;
+    canvas.width = w;
+    canvas.height = h;
 
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-      ctx.drawImage(img, 0, 0, w, h);
-      const imgData = ctx.getImageData(0, 0, w, h);
-      const data = imgData.data;
+    ctx.drawImage(originalCanvasRef.current, 0, 0, w, h);
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const data = imgData.data;
 
-      for (let i = 0; i < data.length; i += 4) {
-        const r = data[i];
-        const g = data[i + 1];
-        const b = data[i + 2];
-        const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+    for (let i = 0; i < data.length; i += 4) {
+      const r = data[i];
+      const g = data[i + 1];
+      const b = data[i + 2];
+      const luma = 0.299 * r + 0.587 * g + 0.114 * b;
 
-        if (mode === 'invert') {
-          if (invertRed) data[i] = 255 - r;
-          if (invertGreen) data[i + 1] = 255 - g;
-          if (invertBlue) data[i + 2] = 255 - b;
-        } else if (mode === 'bw') {
-          if (isGrayscaleMode) {
-            // Smooth grayscale
-            data[i] = luma;
-            data[i + 1] = luma;
-            data[i + 2] = luma;
-          } else {
-            // 1-bit high-contrast black & white binarization
-            const val = luma >= bwThreshold ? 255 : 0;
-            data[i] = val;
-            data[i + 1] = val;
-            data[i + 2] = val;
-          }
-        } else if (mode === 'solarize') {
-          // Solarization: Invert values above threshold
-          data[i] = r > solarizeThreshold ? 255 - r : r;
-          data[i + 1] = g > solarizeThreshold ? 255 - g : g;
-          data[i + 2] = b > solarizeThreshold ? 255 - b : b;
+      if (mode === 'invert') {
+        if (invertRed) data[i] = 255 - r;
+        if (invertGreen) data[i + 1] = 255 - g;
+        if (invertBlue) data[i + 2] = 255 - b;
+      } else if (mode === 'bw') {
+        if (isGrayscaleMode) {
+          // Smooth grayscale
+          data[i] = luma;
+          data[i + 1] = luma;
+          data[i + 2] = luma;
+        } else {
+          // 1-bit high-contrast black & white binarization
+          const val = luma >= bwThreshold ? 255 : 0;
+          data[i] = val;
+          data[i + 1] = val;
+          data[i + 2] = val;
         }
+      } else if (mode === 'solarize') {
+        // Solarization: Invert values above threshold
+        data[i] = r > solarizeThreshold ? 255 - r : r;
+        data[i + 1] = g > solarizeThreshold ? 255 - g : g;
+        data[i + 2] = b > solarizeThreshold ? 255 - b : b;
       }
+    }
 
-      ctx.putImageData(imgData, 0, 0);
-    };
+    ctx.putImageData(imgData, 0, 0);
   }, [
     imageSrc,
     imageSize,
@@ -121,22 +138,20 @@ export const ColorInverter: React.FC<ColorInverterProps> = ({
     isGrayscaleMode,
   ]);
 
-  // Otsu's optimal thresholding calculation
+  // Otsu's optimal thresholding calculation on the UNMODIFIED original image
   const applyAutoOtsu = () => {
-    if (!imageSrc || imageSize.width === 0 || imageSize.height === 0) return;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    if (!originalCanvasRef.current || imageSize.width === 0 || imageSize.height === 0) return;
+    const origCtx = originalCanvasRef.current.getContext('2d');
+    if (!origCtx) return;
 
-    const imgData = ctx.getImageData(0, 0, imageSize.width, imageSize.height);
+    const imgData = origCtx.getImageData(0, 0, imageSize.width, imageSize.height);
     const data = imgData.data;
 
     // Histogram computation
     const hist = new Array(256).fill(0);
     const total = imageSize.width * imageSize.height;
     for (let i = 0; i < data.length; i += 4) {
-      const luma = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+      const luma = Math.min(255, Math.max(0, Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2])));
       hist[luma]++;
     }
 
@@ -145,14 +160,13 @@ export const ColorInverter: React.FC<ColorInverterProps> = ({
 
     let sumB = 0;
     let wB = 0;
-    let wF = 0;
     let maxVar = 0;
     let threshold = 128;
 
     for (let t = 0; t < 256; t++) {
       wB += hist[t];
       if (wB === 0) continue;
-      wF = total - wB;
+      const wF = total - wB;
       if (wF === 0) break;
 
       sumB += t * hist[t];
@@ -169,31 +183,28 @@ export const ColorInverter: React.FC<ColorInverterProps> = ({
     setBwThreshold(threshold);
   };
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
     setIsProcessing(true);
-    canvas.toBlob(
-      (blob) => {
-        if (!blob) return;
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        const originalName = file?.name.replace(/\.[^/.]+$/, '') || 'inverter-output';
-        const ext = exportFormat === 'image/png' ? 'png' : exportFormat === 'image/webp' ? 'webp' : 'jpg';
-        a.download = `${originalName}-${mode === 'invert' ? 'inverted' : mode === 'bw' ? 'bw' : 'solarized'}-${Date.now()}.${ext}`;
-        a.click();
-        URL.revokeObjectURL(url);
-        setIsProcessing(false);
-      },
-      exportFormat,
-      exportFormat === 'image/jpeg' ? jpegQuality / 100 : undefined
-    );
+    try {
+      const originalName = file ? stripFileExtension(file.name) : 'inverter-output';
+      const ext = exportFormat === 'image/png' ? 'png' : exportFormat === 'image/webp' ? 'webp' : 'jpg';
+      await downloadCanvasSafe(
+        canvas,
+        `${originalName}-${mode === 'invert' ? 'inverted' : mode === 'bw' ? 'bw' : 'solarized'}-${Date.now()}.${ext}`,
+        exportFormat,
+        exportFormat === 'image/jpeg' ? jpegQuality / 100 : undefined
+      );
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   const handleReset = () => {
     if (imageSrc) URL.revokeObjectURL(imageSrc);
+    originalCanvasRef.current = null;
     setFile(null);
     setImageSrc('');
     setImageSize({ width: 0, height: 0 });

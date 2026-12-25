@@ -81,73 +81,99 @@ export const MODES: Record<string, ModePreset> = {
 };
 
 export function useAmbientEngine(initialMode = 'calm', initialSeed?: number) {
+  const safeInitialMode = MODES[initialMode] ? initialMode : 'calm';
+  const initialModePreset = MODES[safeInitialMode];
+
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const engineRef = useRef<PatternEngine | null>(null);
+  const [engine, setEngine] = useState<PatternEngine | null>(null);
 
-  const [settings, setSettingsState] = useState<AmbientSettings>(loadSettings);
-  const [activeMode, setActiveModeState] = useState<string>(initialMode);
-  const [seed, setSeedState] = useState<number>(initialSeed || Math.floor(Math.random() * 89999999) + 10000000);
+  const [settings, setSettingsState] = useState<AmbientSettings>(() => {
+    const saved = loadSettings();
+    return {
+      ...saved,
+      patternId: initialModePreset.patternId,
+      paletteId: initialModePreset.paletteId,
+    };
+  });
+  const [activeMode, setActiveModeState] = useState<string>(safeInitialMode);
+  const activeModeRef = useRef<string>(safeInitialMode);
+  const [seed, setSeedState] = useState<number>(() =>
+    initialSeed && !Number.isNaN(initialSeed)
+      ? initialSeed
+      : Math.floor(Math.random() * 89999999) + 10000000
+  );
   const [isPaused, setIsPaused] = useState(false);
   const [elapsedTime, setElapsedTime] = useState(0);
 
+  const initialConfigRef = useRef({
+    mode: safeInitialMode,
+    paletteId: initialModePreset.paletteId,
+    patternId: initialModePreset.patternId,
+    seed,
+    speedMultiplier: initialModePreset.speedMultiplier * settings.speedMultiplier,
+    intensity: initialModePreset.intensity,
+    reducedMotion: settings.reducedMotion,
+    subtleInteraction: settings.subtleInteraction,
+    sceneDuration: settings.sceneDuration,
+  });
+
   // Initialize engine instance once
   useEffect(() => {
-    const modePreset = MODES[initialMode] || MODES.calm;
+    const initCfg = initialConfigRef.current;
 
     // Detect prefers-reduced-motion OS setting
     const reducedMotionQuery = typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     const isSystemReducedMotion = reducedMotionQuery ? reducedMotionQuery.matches : false;
 
     const engineConfig: Partial<EngineConfig> = {
-      mode: initialMode,
-      paletteId: modePreset.paletteId,
-      patternId: modePreset.patternId,
-      seed: initialSeed || seed,
-      speedMultiplier: modePreset.speedMultiplier * settings.speedMultiplier,
-      intensity: modePreset.intensity,
-      reducedMotion: settings.reducedMotion || isSystemReducedMotion,
-      subtleInteraction: settings.subtleInteraction,
-      sceneDuration: settings.sceneDuration,
+      ...initCfg,
+      reducedMotion: initCfg.reducedMotion || isSystemReducedMotion,
     };
 
-    const engine = new PatternEngine(engineConfig);
-    engineRef.current = engine;
+    const instance = new PatternEngine(engineConfig);
+    engineRef.current = instance;
+    setEngine(instance);
 
-    engine.setOnTick((seconds) => {
-      setElapsedTime(Math.floor(seconds));
+    let lastWholeSecond = -1;
+    instance.setOnTick((seconds) => {
+      const whole = Math.floor(seconds);
+      if (whole !== lastWholeSecond) {
+        lastWholeSecond = whole;
+        setElapsedTime(whole);
+      }
+    });
+
+    instance.setOnPatternChange((patternId) => {
+      setSettingsState((prev) => (prev.patternId === patternId ? prev : { ...prev, patternId }));
     });
 
     if (canvasRef.current) {
-      engine.attachCanvas(canvasRef.current);
+      instance.attachCanvas(canvasRef.current);
     }
 
     const handleResize = () => {
-      engine.resize();
+      instance.resize();
     };
 
     window.addEventListener('resize', handleResize);
 
     return () => {
       window.removeEventListener('resize', handleResize);
-      engine.destroy();
+      instance.destroy();
       engineRef.current = null;
+      setEngine(null);
     };
   }, []);
-
-  // Sync canvas attachment if ref mounts later
-  useEffect(() => {
-    if (canvasRef.current && engineRef.current) {
-      engineRef.current.attachCanvas(canvasRef.current);
-    }
-  }, [canvasRef.current]);
 
   const updateSettings = useCallback((newPartial: Partial<AmbientSettings>) => {
     setSettingsState((prev) => {
       const updated = { ...prev, ...newPartial };
       saveSettings(updated);
       if (engineRef.current) {
+        const modePreset = MODES[activeModeRef.current] || MODES.calm;
         engineRef.current.setConfig({
-          speedMultiplier: updated.speedMultiplier,
+          speedMultiplier: modePreset.speedMultiplier * updated.speedMultiplier,
           paletteId: updated.paletteId,
           patternId: updated.patternId,
           reducedMotion: updated.reducedMotion,
@@ -161,19 +187,26 @@ export function useAmbientEngine(initialMode = 'calm', initialSeed?: number) {
 
   const changeMode = useCallback((modeId: string) => {
     const preset = MODES[modeId] || MODES.calm;
-    setActiveModeState(modeId);
-
-    if (engineRef.current) {
-      engineRef.current.setConfig({
-        mode: modeId,
-        paletteId: preset.paletteId,
+    activeModeRef.current = preset.id;
+    setActiveModeState(preset.id);
+    setSettingsState((prev) => {
+      const updated = {
+        ...prev,
         patternId: preset.patternId,
-        intensity: preset.intensity,
-        speedMultiplier: preset.speedMultiplier * settings.speedMultiplier,
-      });
-      engineRef.current.switchPattern(preset.patternId);
-    }
-  }, [settings.speedMultiplier]);
+        paletteId: preset.paletteId,
+      };
+      if (engineRef.current) {
+        engineRef.current.setConfig({
+          mode: preset.id,
+          paletteId: preset.paletteId,
+          patternId: preset.patternId,
+          intensity: preset.intensity,
+          speedMultiplier: preset.speedMultiplier * updated.speedMultiplier,
+        });
+      }
+      return updated;
+    });
+  }, []);
 
   const changeSeed = useCallback((newSeed: number) => {
     setSeedState(newSeed);
@@ -183,12 +216,14 @@ export function useAmbientEngine(initialMode = 'calm', initialSeed?: number) {
   }, []);
 
   const changePattern = useCallback((patternId: string) => {
+    setSettingsState((prev) => ({ ...prev, patternId }));
     if (engineRef.current) {
       engineRef.current.switchPattern(patternId);
     }
   }, []);
 
   const changePalette = useCallback((paletteId: string) => {
+    setSettingsState((prev) => ({ ...prev, paletteId }));
     if (engineRef.current) {
       engineRef.current.setConfig({ paletteId });
     }
@@ -211,7 +246,7 @@ export function useAmbientEngine(initialMode = 'calm', initialSeed?: number) {
 
   return {
     canvasRef,
-    engine: engineRef.current,
+    engine,
     settings,
     updateSettings,
     activeMode,

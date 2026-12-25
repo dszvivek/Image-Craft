@@ -32,6 +32,11 @@ const loadPdfJS = (): Promise<any> => {
   pdfjsPromise = new Promise((resolve, reject) => {
     const existing = document.querySelector('script[src*="pdf.min.js"]') as HTMLScriptElement;
     if (existing) {
+      if ((window as any).pdfjsLib) {
+        (window as any).pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        resolve((window as any).pdfjsLib);
+        return;
+      }
       existing.addEventListener('load', () => {
         const pdfjsLib = (window as any).pdfjsLib;
         if (pdfjsLib) {
@@ -39,7 +44,10 @@ const loadPdfJS = (): Promise<any> => {
         }
         resolve(pdfjsLib);
       });
-      existing.addEventListener('error', reject);
+      existing.addEventListener('error', (err) => {
+        pdfjsPromise = null;
+        reject(err);
+      });
       return;
     }
     const script = document.createElement('script');
@@ -68,8 +76,15 @@ const loadPdfLib = (): Promise<any> => {
   pdfLibPromise = new Promise((resolve, reject) => {
     const existing = document.querySelector('script[src*="pdf-lib.min.js"]') as HTMLScriptElement;
     if (existing) {
+      if ((window as any).PDFLib) {
+        resolve((window as any).PDFLib);
+        return;
+      }
       existing.addEventListener('load', () => resolve((window as any).PDFLib));
-      existing.addEventListener('error', reject);
+      existing.addEventListener('error', (err) => {
+        pdfLibPromise = null;
+        reject(err);
+      });
       return;
     }
     const script = document.createElement('script');
@@ -88,8 +103,10 @@ interface SignaturePlacement {
   id: string;
   x: number; // percentage from left
   y: number; // percentage from top
-  width: number; // px width
-  height: number; // px height
+  width: number; // base px width at 1.0x zoom
+  height: number; // base px height at 1.0x zoom
+  basePageWidth: number; // rendered 1.0x page width at placement time
+  basePageHeight: number; // rendered 1.0x page height at placement time
   page: number; // 1-indexed page number
   imageSrc: string; // base64 PNG data
 }
@@ -134,6 +151,8 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
   const [canvasSize, setCanvasSize] = useState<{ width: number; height: number }>({ width: 600, height: 800 });
   const isResizingRef = useRef<boolean>(false);
   const resizeStartRef = useRef<{ x: number; y: number; baseWidth: number; baseHeight: number } | null>(null);
+  const renderTaskRef = useRef<{ cancel: () => void } | null>(null);
+  const renderSequenceRef = useRef<number>(0);
 
   // Load Google Fonts for typing signatures
   useEffect(() => {
@@ -160,10 +179,26 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
 
   const renderPage = useCallback(async (pageNumber: number) => {
     if (!pdfBytes) return;
+    const seq = ++renderSequenceRef.current;
+
+    if (renderTaskRef.current) {
+      try {
+        renderTaskRef.current.cancel();
+      } catch {
+        // Ignore cancel errors
+      }
+      renderTaskRef.current = null;
+    }
+
     try {
       const pdfjsLib = await loadPdfJS();
+      if (seq !== renderSequenceRef.current) return;
+
       const pdf = await pdfjsLib.getDocument({ data: pdfBytes.slice(0) }).promise;
+      if (seq !== renderSequenceRef.current) return;
+
       const page = await pdf.getPage(pageNumber);
+      if (seq !== renderSequenceRef.current) return;
       
       const canvas = pdfCanvasRef.current;
       if (!canvas) return;
@@ -171,7 +206,7 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
       const context = canvas.getContext('2d');
       if (!context) return;
 
-      // Fit container viewport width (maximum width of 600px for responsiveness)
+      // Fit container viewport width (maximum base width of 600px)
       const containerWidth = Math.min(workspaceRef.current?.clientWidth || 600, 600);
       const tempViewport = page.getViewport({ scale: 1 });
       const scale = (containerWidth / tempViewport.width) * zoomScale;
@@ -181,12 +216,17 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
       canvas.height = viewport.height;
       setCanvasSize({ width: viewport.width, height: viewport.height });
 
-      const renderContext = {
+      const renderTask = page.render({
         canvasContext: context,
         viewport: viewport
-      };
-      await page.render(renderContext).promise;
+      });
+      renderTaskRef.current = renderTask;
+      await renderTask.promise;
+      if (renderTaskRef.current === renderTask) {
+        renderTaskRef.current = null;
+      }
     } catch (err: any) {
+      if (err?.name === 'RenderingCancelledException') return;
       console.error(err);
       setErrorMessage('Failed to render PDF page: ' + err.message);
     }
@@ -269,6 +309,7 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
   };
 
   const stopDrawing = () => {
+    if (!isDrawingRef.current) return;
     isDrawingRef.current = false;
     lastPointRef.current = null;
     generateBase64FromDrawing();
@@ -337,6 +378,7 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
   // Upload signature handlers
   const handleSignatureUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
 
     const reader = new FileReader();
@@ -365,7 +407,8 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
   // DropZone PDF Loader
   const handleFilesSelected = async (files: File[]) => {
     const file = files[0];
-    if (!file || file.type !== 'application/pdf') {
+    const isPdf = file && (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf'));
+    if (!isPdf) {
       setErrorMessage('Please select a valid PDF document.');
       return;
     }
@@ -394,20 +437,34 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
     }
   };
 
-  // Signature placement controls
+  // Signature placement controls (preserves exact natural aspect ratio of drawn/typed/uploaded signature)
   const placeSignatureOnDocument = () => {
     if (!activeSignature) return;
-    const newPlacement: SignaturePlacement = {
-      id: `sig-${Date.now()}-${Math.random().toString(36).substr(2, 5)}`,
-      x: 35, // default centered
-      y: 40,
-      width: 150,
-      height: 60,
-      page: currentPage,
-      imageSrc: activeSignature
+    const basePageWidth = canvasSize.width / zoomScale;
+    const basePageHeight = canvasSize.height / zoomScale;
+
+    const addWithAspect = (sigW: number, sigH: number) => {
+      const defaultW = 150;
+      const defaultH = sigW > 0 && sigH > 0 ? Math.max(24, Math.min(240, Math.round(defaultW * (sigH / sigW)))) : 60;
+      const newPlacement: SignaturePlacement = {
+        id: `sig-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        x: 35,
+        y: 40,
+        width: defaultW,
+        height: defaultH,
+        basePageWidth,
+        basePageHeight,
+        page: currentPage,
+        imageSrc: activeSignature,
+      };
+      setPlacements((prev) => [...prev, newPlacement]);
+      setSelectedPlacementId(newPlacement.id);
     };
-    setPlacements([...placements, newPlacement]);
-    setSelectedPlacementId(newPlacement.id);
+
+    const probe = new Image();
+    probe.onload = () => addWithAspect(probe.naturalWidth, probe.naturalHeight);
+    probe.onerror = () => addWithAspect(150, 60);
+    probe.src = activeSignature;
   };
 
   const removePlacement = (id: string) => {
@@ -458,13 +515,19 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
     const placement = placements.find(p => p.id === selectedPlacementId);
     if (!placement || placement.page !== currentPage) return;
 
+    const rect = canvas.getBoundingClientRect();
+    const displayW = rect.width || canvas.width;
+    const displayH = rect.height || canvas.height;
+    if (displayW <= 0 || displayH <= 0) return;
+
     const clientX = 'touches' in e ? (e.touches[0]?.clientX ?? 0) : e.clientX;
     const clientY = 'touches' in e ? (e.touches[0]?.clientY ?? 0) : e.clientY;
 
     if (isResizingRef.current && resizeStartRef.current) {
       // Drag-to-Resize Logic
       const deltaX = clientX - resizeStartRef.current.x;
-      const deltaBase = deltaX / zoomScale;
+      const scaleRatio = canvas.width / displayW;
+      const deltaBase = (deltaX * scaleRatio) / zoomScale;
       
       const aspect = resizeStartRef.current.baseHeight / resizeStartRef.current.baseWidth;
       const newWidth = Math.max(50, Math.min((canvas.width * 0.8) / zoomScale, resizeStartRef.current.baseWidth + deltaBase));
@@ -473,8 +536,8 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
       // Boundaries adjustments using scaled values
       const currentW = newWidth * zoomScale;
       const currentH = newHeight * zoomScale;
-      const limitX = 100 - (currentW / canvas.width) * 100;
-      const limitY = 100 - (currentH / canvas.height) * 100;
+      const limitX = Math.max(0, 100 - (currentW / canvas.width) * 100);
+      const limitY = Math.max(0, 100 - (currentH / canvas.height) * 100);
 
       setPlacements(placements.map(p => {
         if (p.id === selectedPlacementId) {
@@ -489,16 +552,15 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
         return p;
       }));
     } else if (dragStartRef.current) {
-      // Dragging Placement Logic
+      // Dragging Placement Logic using rendered display rect
       const deltaX = clientX - dragStartRef.current.x;
       const deltaY = clientY - dragStartRef.current.y;
 
       const currentSigWidth = placement.width * zoomScale;
       const currentSigHeight = placement.height * zoomScale;
 
-      // Convert pixel movements into canvas percentage limits
-      const xChangePercent = (deltaX / canvas.width) * 100;
-      const yChangePercent = (deltaY / canvas.height) * 100;
+      const xChangePercent = (deltaX / displayW) * 100;
+      const yChangePercent = (deltaY / displayH) * 100;
 
       const newX = Math.max(0, Math.min(100 - (currentSigWidth / canvas.width) * 100, placement.x + xChangePercent));
       const newY = Math.max(0, Math.min(100 - (currentSigHeight / canvas.height) * 100, placement.y + yChangePercent));
@@ -573,21 +635,20 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
       setProgress(60);
       setStatusMessage('Injecting electronic signatures...');
       
-      const canvasWidth = canvasSize.width;
-      const canvasHeight = canvasSize.height;
-      
       for (let i = 0; i < placements.length; i++) {
         const item = placements[i];
         const pageIdx = item.page - 1;
-        if (pageIdx >= pages.length) continue;
+        if (pageIdx < 0 || pageIdx >= pages.length) continue;
         
         const page = pages[pageIdx];
         const pdfWidth = page.getWidth();
         const pdfHeight = page.getHeight();
         
-        // Calculate coordinate ratios between render-canvas and native PDF space
-        const scaleX = pdfWidth / canvasWidth;
-        const scaleY = pdfHeight / canvasHeight;
+        // Use the page's own base 1.0x render dimensions captured at placement time (handles mixed page sizes & zoom)
+        const refPageW = item.basePageWidth || (canvasSize.width / zoomScale);
+        const refPageH = item.basePageHeight || (canvasSize.height / zoomScale);
+        const scaleX = pdfWidth / refPageW;
+        const scaleY = pdfHeight / refPageH;
         
         // Decode base64 image data synchronously instead of using fetch on data URIs
         const base64Data = item.imageSrc.split(',')[1] || item.imageSrc;
@@ -600,20 +661,29 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
         
         const signatureImage = await doc.embedPng(signatureBytes);
         
-        // Position conversions (PDF coordinates start at bottom-left)
-        const scaledWidth = item.width * zoomScale;
-        const scaledHeight = item.height * zoomScale;
+        // Position & aspect-preserving contain fit (PDF coordinates start at bottom-left)
+        const boxW = item.width * scaleX;
+        const boxH = item.height * scaleY;
+        const boxX = (item.x / 100) * pdfWidth;
+        const boxTopY = pdfHeight - ((item.y / 100) * pdfHeight);
 
-        const finalW = scaledWidth * scaleX;
-        const finalH = scaledHeight * scaleY;
-        const finalX = (item.x / 100) * canvasWidth * scaleX;
-        const finalY = pdfHeight - ((item.y / 100) * canvasHeight * scaleY) - finalH;
+        const imgAspect = signatureImage.width / (signatureImage.height || 1);
+        const boxAspect = boxW / (boxH || 1);
+        let drawW = boxW;
+        let drawH = boxH;
+        if (imgAspect > boxAspect) {
+          drawH = boxW / imgAspect;
+        } else {
+          drawW = boxH * imgAspect;
+        }
+        const finalX = boxX + (boxW - drawW) / 2;
+        const finalY = boxTopY - boxH + (boxH - drawH) / 2;
         
         page.drawImage(signatureImage, {
           x: finalX,
           y: finalY,
-          width: finalW,
-          height: finalH
+          width: drawW,
+          height: drawH
         });
       }
       
@@ -635,7 +705,7 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
       document.body.appendChild(downloadLink);
       downloadLink.click();
       document.body.removeChild(downloadLink);
-      URL.revokeObjectURL(blobUrl);
+      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
       
       setDownloaded(true);
       setTimeout(() => setDownloaded(false), 3000);
@@ -1005,7 +1075,7 @@ export const PdfSigner: React.FC<PdfSignerProps> = ({ pageTitle, pageSubtitle })
                 {/* PDF Canvas Workspace Overlay wrapper */}
                 <div 
                   ref={workspaceRef}
-                  className="relative select-none border border-slate-200/80 rounded-2xl overflow-hidden shadow-sm bg-slate-200/20 max-w-full flex items-center justify-center p-2.5"
+                  className="relative select-none border border-slate-200/80 rounded-2xl overflow-auto shadow-sm bg-slate-200/20 max-w-full w-full max-h-[75vh] flex items-start justify-center p-2.5"
                   onMouseMove={handleContainerMouseMove}
                   onMouseUp={handleContainerMouseUp}
                   onMouseLeave={handleContainerMouseUp}

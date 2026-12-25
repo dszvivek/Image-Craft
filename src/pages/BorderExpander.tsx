@@ -4,6 +4,7 @@ import { DropZone } from '../components/DropZone';
 import { SEO } from '../components/SEO';
 import { ToolGuide } from '../components/ToolGuide';
 import { DemoPreview } from '../components/DemoPreview';
+import { downloadCanvasSafe, stripFileExtension } from '../utils/canvasExport';
 
 const COLOR_PRESETS = [
   { name: 'White', value: '#FFFFFF' },
@@ -42,6 +43,17 @@ export const BorderExpander: React.FC<BorderExpanderProps> = ({ pageTitle, pageS
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const previewContainerRef = useRef<HTMLDivElement>(null);
+  const imageSrcRef = useRef<string>('');
+
+  useEffect(() => {
+    imageSrcRef.current = imageSrc;
+  }, [imageSrc]);
+
+  useEffect(() => {
+    return () => {
+      if (imageSrcRef.current) URL.revokeObjectURL(imageSrcRef.current);
+    };
+  }, []);
 
   const handleFilesSelected = (files: File[]) => {
     if (files.length > 0) {
@@ -96,7 +108,7 @@ export const BorderExpander: React.FC<BorderExpanderProps> = ({ pageTitle, pageS
         ctx.restore();
       } else if (bgStyle === 'gradient') {
         const grad = ctx.createLinearGradient(0, 0, totalW, totalH);
-        grad.addColorStop(0, borderColor);
+        grad.addColorStop(0, borderColor === 'transparent' ? '#FFFFFF' : borderColor);
         grad.addColorStop(1, gradientEndColor);
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, totalW, totalH);
@@ -120,26 +132,30 @@ export const BorderExpander: React.FC<BorderExpanderProps> = ({ pageTitle, pageS
       }
 
       if (borderRadius > 0) {
-        // Rounded rectangle clip path
-        ctx.beginPath();
-        const r = Math.min(borderRadius, imgW / 2, imgH / 2);
-        ctx.moveTo(imgX + r, imgY);
-        ctx.arcTo(imgX + imgW, imgY, imgX + imgW, imgY + imgH, r);
-        ctx.arcTo(imgX + imgW, imgY + imgH, imgX, imgY + imgH, r);
-        ctx.arcTo(imgX, imgY + imgH, imgX, imgY, r);
-        ctx.arcTo(imgX, imgY, imgX + imgW, imgY, r);
-        ctx.closePath();
-
-        // Fill background behind image for clean shadow
-        if (hasShadow) {
-          ctx.fillStyle = '#000';
-          ctx.fill();
+        // Render rounded-clipped image to an offscreen canvas so shadows follow rounded alpha
+        // cleanly without painting an opaque black fill behind transparent PNG areas
+        const offscreen = document.createElement('canvas');
+        offscreen.width = imgW;
+        offscreen.height = imgH;
+        const offCtx = offscreen.getContext('2d');
+        if (offCtx) {
+          const r = Math.min(borderRadius, imgW / 2, imgH / 2);
+          offCtx.beginPath();
+          offCtx.moveTo(r, 0);
+          offCtx.arcTo(imgW, 0, imgW, imgH, r);
+          offCtx.arcTo(imgW, imgH, 0, imgH, r);
+          offCtx.arcTo(0, imgH, 0, 0, r);
+          offCtx.arcTo(0, 0, imgW, 0, r);
+          offCtx.closePath();
+          offCtx.clip();
+          offCtx.drawImage(img, 0, 0, imgW, imgH);
+          ctx.drawImage(offscreen, imgX, imgY, imgW, imgH);
+        } else {
+          ctx.drawImage(img, imgX, imgY, imgW, imgH);
         }
-
-        ctx.clip();
+      } else {
+        ctx.drawImage(img, imgX, imgY, imgW, imgH);
       }
-
-      ctx.drawImage(img, imgX, imgY, imgW, imgH);
       ctx.restore();
     };
   }, [
@@ -157,29 +173,23 @@ export const BorderExpander: React.FC<BorderExpanderProps> = ({ pageTitle, pageS
     shadowBlur,
   ]);
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
     setIsProcessing(true);
-    canvas.toBlob(
-      (blob) => {
-        if (!blob) return;
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        const originalName = file?.name.replace(/\.[^/.]+$/, '') || 'framed-image';
-        const ext = exportFormat === 'image/jpeg' ? 'jpg' : exportFormat === 'image/webp' ? 'webp' : 'png';
-        a.href = url;
-        a.download = `${originalName}-bordered.${ext}`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        setIsProcessing(false);
-      },
-      exportFormat,
-      exportFormat === 'image/jpeg' ? jpegQuality / 100 : 0.95
-    );
+    try {
+      const originalName = file ? stripFileExtension(file.name) : 'framed-image';
+      const ext = exportFormat === 'image/jpeg' ? 'jpg' : exportFormat === 'image/webp' ? 'webp' : 'png';
+      await downloadCanvasSafe(
+        canvas,
+        `${originalName}-bordered.${ext}`,
+        exportFormat,
+        exportFormat === 'image/jpeg' ? jpegQuality / 100 : 0.95
+      );
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   const handleReset = () => {
@@ -285,7 +295,12 @@ schema={borderSchema}
                     ].map((style) => (
                       <button
                         key={style.id}
-                        onClick={() => setBgStyle(style.id as any)}
+                        onClick={() => {
+                          setBgStyle(style.id as 'solid' | 'blur' | 'gradient');
+                          if (style.id === 'gradient' && borderColor === 'transparent') {
+                            setBorderColor('#FFFFFF');
+                          }
+                        }}
                         className={`py-2 px-1 rounded-xl text-xs font-bold border transition-all cursor-pointer text-center ${
                           bgStyle === style.id
                             ? 'bg-indigo-600 border-indigo-600 text-white shadow-md shadow-indigo-500/10'
@@ -341,14 +356,16 @@ schema={borderSchema}
                   <div className="space-y-2">
                     <div className="flex justify-between items-center text-xs font-bold">
                       <span className="text-[10px] text-slate-400 uppercase tracking-widest">Gradient Colors</span>
-                      <span className="font-mono text-slate-500">{borderColor} → {gradientEndColor}</span>
+                      <span className="font-mono text-slate-500">
+                        {borderColor === 'transparent' ? '#FFFFFF' : borderColor} → {gradientEndColor}
+                      </span>
                     </div>
                     <div className="flex items-center gap-4">
                       <div className="flex items-center gap-2">
                         <span className="text-xs text-slate-500">Start:</span>
                         <input
                           type="color"
-                          value={borderColor}
+                          value={borderColor === 'transparent' ? '#ffffff' : borderColor}
                           onChange={(e) => setBorderColor(e.target.value)}
                           className="w-7 h-7 rounded-full border-0 cursor-pointer p-0 bg-transparent"
                         />

@@ -26,6 +26,7 @@ export const AmbientCanvas: React.FC<AmbientCanvasProps> = ({
     (e: React.PointerEvent<HTMLCanvasElement>) => {
       if (!engine || !canvasRef.current) return;
       const rect = canvasRef.current.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
       const x = (e.clientX - rect.left) / rect.width;
       const y = (e.clientY - rect.top) / rect.height;
       engine.setPointer({ x, y, isHover: true });
@@ -37,6 +38,7 @@ export const AmbientCanvas: React.FC<AmbientCanvasProps> = ({
     (e: React.PointerEvent<HTMLCanvasElement>) => {
       if (!engine || !canvasRef.current) return;
       const rect = canvasRef.current.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
       const x = (e.clientX - rect.left) / rect.width;
       const y = (e.clientY - rect.top) / rect.height;
       engine.setPointer({ x, y, isDown: true, isHover: true });

@@ -108,7 +108,11 @@ export const HeroDropZone: React.FC = () => {
   };
 
   const handleProcessFile = useCallback((file: File) => {
-    if (!file.type.startsWith('image/')) {
+    const lowerName = file.name.toLowerCase();
+    const isImageFile =
+      file.type.startsWith('image/') ||
+      (!file.type && /\.(png|jpe?g|webp|gif|bmp|svg|avif|heic|heif|ico|tiff?)$/.test(lowerName));
+    if (!isImageFile) {
       setErrorMsg('Please select an image file (PNG, JPG, WebP, AVIF, or SVG).');
       return;
     }
@@ -125,6 +129,9 @@ export const HeroDropZone: React.FC = () => {
     img.onload = () => {
       setImageDims({ width: img.naturalWidth, height: img.naturalHeight });
     };
+    img.onerror = () => {
+      setImageDims(null);
+    };
     img.src = url;
   }, [previewUrl]);
 
@@ -134,7 +141,9 @@ export const HeroDropZone: React.FC = () => {
     if (e.type === 'dragenter' || e.type === 'dragover') {
       setIsDragActive(true);
     } else if (e.type === 'dragleave') {
-      setIsDragActive(false);
+      if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+        setIsDragActive(false);
+      }
     }
   };
 
@@ -152,6 +161,7 @@ export const HeroDropZone: React.FC = () => {
     if (e.target.files && e.target.files.length > 0) {
       handleProcessFile(e.target.files[0]);
     }
+    e.target.value = '';
   };
 
   // Clipboard paste listener

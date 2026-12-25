@@ -4,6 +4,7 @@ import { DropZone } from '../components/DropZone';
 import { SEO } from '../components/SEO';
 import { ToolGuide } from '../components/ToolGuide';
 import { DemoPreview } from '../components/DemoPreview';
+import { downloadCanvasSafe, stripFileExtension } from '../utils/canvasExport';
 
 interface GlitchArtStudioProps {
   pageTitle?: string;
@@ -34,6 +35,17 @@ export const GlitchArtStudio: React.FC<GlitchArtStudioProps> = ({
   const [jpegQuality] = useState<number>(92);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const imageUrlRef = useRef<string>('');
+
+  useEffect(() => {
+    imageUrlRef.current = imageUrl;
+  }, [imageUrl]);
+
+  useEffect(() => {
+    return () => {
+      if (imageUrlRef.current) URL.revokeObjectURL(imageUrlRef.current);
+    };
+  }, []);
 
   const handleFilesSelected = (files: File[]) => {
     if (files.length > 0) {
@@ -84,26 +96,26 @@ export const GlitchArtStudio: React.FC<GlitchArtStudioProps> = ({
       srcCtx.drawImage(img, 0, 0, w, h);
 
       // 2. Perform Slice Datamoshing on srcCanvas
-      if (sliceCount > 0 && sliceOffset > 0) {
+      if (sliceCount > 0 && sliceOffset > 0 && h >= 2) {
         for (let i = 0; i < sliceCount; i++) {
-          const sliceH = Math.floor(seededRandom(seed + i * 3) * (h * 0.12)) + 4;
-          const sliceY = Math.floor(seededRandom(seed + i * 7) * (h - sliceH));
-          const offset = (seededRandom(seed + i * 11) - 0.5) * 2 * sliceOffset;
+          const sliceH = Math.max(1, Math.min(h, Math.floor(seededRandom(seed + i * 3) * (h * 0.12)) + 4));
+          const maxSliceY = Math.max(0, h - sliceH);
+          const sliceY = Math.floor(seededRandom(seed + i * 7) * maxSliceY);
+          const offset = Math.round((seededRandom(seed + i * 11) - 0.5) * 2 * sliceOffset);
 
           const sliceData = srcCtx.getImageData(0, sliceY, w, sliceH);
-          srcCtx.putImageData(sliceData, offset, sliceY);
 
-          // Optional Inverted slice band
+          // Optional Inverted slice band — invert in-place before shifting once
           if (colorInvertBand && i === 1) {
-            const invData = srcCtx.getImageData(0, sliceY, w, sliceH);
-            const d = invData.data;
+            const d = sliceData.data;
             for (let p = 0; p < d.length; p += 4) {
               d[p] = 255 - d[p];
               d[p + 1] = 255 - d[p + 1];
               d[p + 2] = 255 - d[p + 2];
             }
-            srcCtx.putImageData(invData, offset, sliceY);
           }
+
+          srcCtx.putImageData(sliceData, offset, sliceY);
         }
       }
 
@@ -177,27 +189,23 @@ export const GlitchArtStudio: React.FC<GlitchArtStudioProps> = ({
     };
   }, [imageUrl, imageSize, rgbShift, sliceCount, sliceOffset, scanlineOpacity, noiseAmount, colorInvertBand, seed]);
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
     setIsProcessing(true);
-    canvas.toBlob(
-      (blob) => {
-        if (!blob) return;
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        const originalName = file?.name.replace(/\.[^/.]+$/, '') || 'glitch-art';
-        const ext = exportFormat === 'image/png' ? 'png' : exportFormat === 'image/webp' ? 'webp' : 'jpg';
-        a.download = `${originalName}-glitch.${ext}`;
-        a.click();
-        URL.revokeObjectURL(url);
-        setIsProcessing(false);
-      },
-      exportFormat,
-      jpegQuality / 100
-    );
+    try {
+      const originalName = file ? stripFileExtension(file.name) : 'glitch-art';
+      const ext = exportFormat === 'image/png' ? 'png' : exportFormat === 'image/webp' ? 'webp' : 'jpg';
+      await downloadCanvasSafe(
+        canvas,
+        `${originalName}-glitch.${ext}`,
+        exportFormat,
+        exportFormat === 'image/jpeg' ? jpegQuality / 100 : undefined
+      );
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   const handleRandomGlitch = () => {

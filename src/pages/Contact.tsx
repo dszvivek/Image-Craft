@@ -4,14 +4,21 @@ import { SEO } from '../components/SEO';
 
 export const Contact: React.FC = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [submitted, setSubmitted] = useState(false);
+  const [submittedDraft, setSubmittedDraft] = useState<{ name: string; email: string; message: string } | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmittedDraft({ ...formData });
     setFormData({ name: '', email: '', message: '' });
-    setTimeout(() => setSubmitted(false), 6000);
   };
+
+  const mailtoHref = submittedDraft
+    ? `mailto:support@imageplumber.com?subject=${encodeURIComponent(
+        `ImagePlumber Support Request from ${submittedDraft.name}`
+      )}&body=${encodeURIComponent(
+        `Name: ${submittedDraft.name}\nReply-To: ${submittedDraft.email}\n\n${submittedDraft.message}`
+      )}`
+    : 'mailto:support@imageplumber.com';
 
   return (
     <div className="w-full max-w-4xl mx-auto py-6">
@@ -84,19 +91,31 @@ export const Contact: React.FC = () => {
           <div className="studio-card p-6 sm:p-8 rounded-2xl w-full relative overflow-hidden">
             <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-sky-500 via-indigo-500 to-violet-500" />
 
-            {submitted ? (
-              <div className="py-12 px-4 text-center flex flex-col items-center gap-4 animate-fade-in">
+            {submittedDraft ? (
+              <div className="py-10 px-4 text-center flex flex-col items-center gap-4 animate-fade-in">
                 <div className="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
                   <CheckCircle2 className="w-7 h-7" />
                 </div>
-                <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">Message Ready</h2>
+                <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">Message Draft Ready</h2>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-sm leading-relaxed font-medium">
-                  Thank you for reaching out! Because ImagePlumber has no backend tracking database, please also email{' '}
-                  <a href="mailto:support@imageplumber.com" className="font-bold text-indigo-600 dark:text-indigo-400 underline">
-                    support@imageplumber.com
-                  </a>{' '}
-                  for guaranteed inbox delivery.
+                  ImagePlumber runs with zero backend servers or tracking databases. Click below to send your pre-filled message directly via your email app.
                 </p>
+                <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                  <a
+                    href={mailtoHref}
+                    className="min-h-[44px] py-2.5 px-5 bg-gradient-to-r from-violet-600 via-indigo-600 to-sky-600 hover:from-violet-500 hover:to-sky-500 text-xs font-bold uppercase tracking-wider text-white rounded-xl shadow-md shadow-indigo-600/25 inline-flex items-center gap-2"
+                  >
+                    <Mail className="w-4 h-4" />
+                    <span>Open in Email App</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setSubmittedDraft(null)}
+                    className="min-h-[44px] py-2.5 px-4 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 rounded-xl transition-colors cursor-pointer"
+                  >
+                    Write Another
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">

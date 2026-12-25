@@ -4,6 +4,7 @@ import { DropZone } from '../components/DropZone';
 import { SEO } from '../components/SEO';
 import { ToolGuide } from '../components/ToolGuide';
 import { DemoPreview } from '../components/DemoPreview';
+import { downloadCanvasSafe, stripFileExtension } from '../utils/canvasExport';
 
 interface FilterPreset {
   id: string;
@@ -70,6 +71,17 @@ export const PhotoFilterStudio: React.FC<PhotoFilterStudioProps> = ({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const originalDataRef = useRef<ImageData | null>(null);
   const previewContainerRef = useRef<HTMLDivElement>(null);
+  const imageSrcRef = useRef<string>('');
+
+  useEffect(() => {
+    imageSrcRef.current = imageSrc;
+  }, [imageSrc]);
+
+  useEffect(() => {
+    return () => {
+      if (imageSrcRef.current) URL.revokeObjectURL(imageSrcRef.current);
+    };
+  }, []);
 
   const handleFilesSelected = (files: File[]) => {
     if (files.length > 0) {
@@ -151,9 +163,9 @@ export const PhotoFilterStudio: React.FC<PhotoFilterStudioProps> = ({
           const b = origData[i + 2];
           const luma = 0.299 * r + 0.587 * g + 0.114 * b;
 
-          let tr = r;
-          let tg = g;
-          let tb = b;
+          let tr: number;
+          let tg: number;
+          let tb: number;
 
           switch (activePreset) {
             case 'vintage1977':
@@ -169,13 +181,14 @@ export const PhotoFilterStudio: React.FC<PhotoFilterStudioProps> = ({
               tb = luma > 128 ? b * 1.35 + 40 : b * 1.4 + 45;
               break;
 
-            case 'filmNoir':
+            case 'filmNoir': {
               // High-contrast S-curve B&W
               const noir = luma < 128 ? Math.pow(luma / 128, 1.4) * 128 : 255 - Math.pow((255 - luma) / 128, 1.4) * 128;
               tr = noir;
               tg = noir;
               tb = noir;
               break;
+            }
 
             case 'goldenHour':
               tr = r * 1.2 + 25;
@@ -213,12 +226,13 @@ export const PhotoFilterStudio: React.FC<PhotoFilterStudioProps> = ({
               tb = (b + 255) / 2 * 1.02;
               break;
 
-            case 'dramaticHdr':
+            case 'dramaticHdr': {
               const contrast = 1.35;
               tr = ((r / 255 - 0.5) * contrast + 0.5) * 255;
               tg = ((g / 255 - 0.5) * contrast + 0.5) * 255;
               tb = ((b / 255 - 0.5) * contrast + 0.5) * 255;
               break;
+            }
 
             case 'sunsetGlow':
               tr = r * 1.3 + 35;
@@ -249,27 +263,24 @@ export const PhotoFilterStudio: React.FC<PhotoFilterStudioProps> = ({
     };
   }, [imageSrc, imageSize, mode, activePreset, intensity, shadowColor, highlightColor]);
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
     setIsProcessing(true);
-    canvas.toBlob(
-      (blob) => {
-        if (!blob) return;
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        const originalName = file?.name.replace(/\.[^/.]+$/, '') || 'filtered-image';
-        const ext = exportFormat === 'image/png' ? 'png' : exportFormat === 'image/webp' ? 'webp' : 'jpg';
-        a.download = `${originalName}-${activePreset || 'duotone'}-${Date.now()}.${ext}`;
-        a.click();
-        URL.revokeObjectURL(url);
-        setIsProcessing(false);
-      },
-      exportFormat,
-      exportFormat === 'image/jpeg' ? jpegQuality / 100 : undefined
-    );
+    try {
+      const originalName = file ? stripFileExtension(file.name) : 'filtered-image';
+      const ext = exportFormat === 'image/png' ? 'png' : exportFormat === 'image/webp' ? 'webp' : 'jpg';
+      const effectTag = mode === 'duotone' ? 'duotone' : activePreset;
+      await downloadCanvasSafe(
+        canvas,
+        `${originalName}-${effectTag}-${Date.now()}.${ext}`,
+        exportFormat,
+        exportFormat === 'image/jpeg' ? jpegQuality / 100 : undefined
+      );
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   const handleReset = () => {
@@ -277,7 +288,8 @@ export const PhotoFilterStudio: React.FC<PhotoFilterStudioProps> = ({
     setFile(null);
     setImageSrc('');
     setImageSize({ width: 0, height: 0 });
-    setActivePreset('vintage1977');
+    setMode(initialMode);
+    setActivePreset(initialPreset);
     setIntensity(100);
   };
 

@@ -337,7 +337,6 @@ export function getLocalizedToolPath(enPath: string, locale: SupportedLocale): s
     'batch-converter': { es: 'convertidor-por-lotes', pt: 'conversor-em-lote', hi: 'batch-converter', fr: 'convertisseur-par-lots', de: 'stapel-konverter' },
     'collage-maker': { es: 'cuadricula-fotos', pt: 'grade-fotos', hi: 'photo-grid-maker', fr: 'grille-photos', de: 'fotogitter-erstellen' },
     'image-compressor': { es: 'comprimir-imagen', pt: 'comprimir-imagem', hi: 'photo-compress-kare', fr: 'compresser-image', de: 'bild-komprimieren' },
-    'instagram-grid-splitter': { es: 'cuadricula-fotos', pt: 'grade-fotos', hi: 'photo-grid-maker', fr: 'grille-photos', de: 'fotogitter-erstellen' },
     'meme-generator': { es: 'generador-memes', pt: 'gerador-memes', hi: 'meme-generator', fr: 'generateur-memes', de: 'meme-generator' },
     'metadata-stripper': { es: 'eliminar-metadatos', pt: 'remover-metadados', hi: 'exif-metadata-hataye', fr: 'supprimer-metadonnees', de: 'metadaten-entfernen' },
     'sign-pdf': { es: 'firmar-pdf', pt: 'assinar-pdf', hi: 'pdf-sign-kare', fr: 'signer-pdf', de: 'pdf-unterschreiben' },
@@ -366,7 +365,7 @@ export function getLocalizedToolPath(enPath: string, locale: SupportedLocale): s
   if (localizedSlug) {
     return `/${locale}/${localizedSlug}`;
   }
-  return `/${locale}`;
+  return enPath;
 }
 
 export const SHORT_TOOL_NAMES: Record<string, Record<SupportedLocale, { name: string; desc: string }>> = {

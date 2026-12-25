@@ -14,7 +14,7 @@ export interface SmartCropResult {
 
 // Solver for 8x8 system of linear equations using Gaussian elimination
 // Used to compute homography matrix for perspective warping
-function solveLinearSystem(A: number[][], B: number[]): number[] {
+function solveLinearSystem(A: number[][], B: number[]): number[] | null {
   const n = B.length;
   for (let i = 0; i < n; i++) {
     // Search for maximum in this column
@@ -25,6 +25,10 @@ function solveLinearSystem(A: number[][], B: number[]): number[] {
         maxEl = Math.abs(A[k][i]);
         maxRow = k;
       }
+    }
+
+    if (maxEl < 1e-12) {
+      return null;
     }
 
     // Swap maximum row with current row
@@ -52,6 +56,7 @@ function solveLinearSystem(A: number[][], B: number[]): number[] {
   // Solve equation Ax=B for an upper triangular matrix A
   const x = new Array(n).fill(0);
   for (let i = n - 1; i >= 0; i--) {
+    if (Math.abs(A[i][i]) < 1e-12) return null;
     x[i] = B[i] / A[i][i];
     for (let k = i - 1; k >= 0; k--) {
       B[k] -= A[k][i] * x[i];
@@ -61,7 +66,7 @@ function solveLinearSystem(A: number[][], B: number[]): number[] {
 }
 
 // Compute 3x3 homography matrix mapping src corners to dest corners
-function getHomographyMatrix(src: Point[], dest: Point[]): number[] {
+function getHomographyMatrix(src: Point[], dest: Point[]): number[] | null {
   const A: number[][] = [];
   const B: number[] = [];
 
@@ -79,6 +84,7 @@ function getHomographyMatrix(src: Point[], dest: Point[]): number[] {
   }
 
   const h = solveLinearSystem(A, B);
+  if (!h) return null;
   return [h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7], 1.0];
 }
 
@@ -89,11 +95,15 @@ function fitCropBoxToAspect(
   imgW: number,
   imgH: number
 ): { x: number; y: number; w: number; h: number } {
+  if (imgW <= 0 || imgH <= 0 || !Number.isFinite(targetAspect) || targetAspect <= 0) {
+    return { x: 0, y: 0, w: 1, h: 1 };
+  }
+
   // Convert target normalized bounds to pixels
   const pxX = box.x * imgW;
   const pxY = box.y * imgH;
-  const pxW = box.w * imgW;
-  const pxH = box.h * imgH;
+  const pxW = Math.max(1, box.w * imgW);
+  const pxH = Math.max(1, box.h * imgH);
 
   // Center coordinate of target
   const cx = pxX + pxW / 2;
@@ -120,15 +130,12 @@ function fitCropBoxToAspect(
     }
   }
 
-  // Re-center box coordinates
-  let left = cx - finalW / 2;
-  let top = cy - finalH / 2;
+  finalW = Math.min(finalW, imgW);
+  finalH = Math.min(finalH, imgH);
 
-  // Clamp boundaries
-  if (left < 0) left = 0;
-  if (top < 0) top = 0;
-  if (left + finalW > imgW) left = imgW - finalW;
-  if (top + finalH > imgH) top = imgH - finalH;
+  // Re-center box coordinates and clamp cleanly within [0, imgW - finalW]
+  const left = Math.max(0, Math.min(imgW - finalW, cx - finalW / 2));
+  const top = Math.max(0, Math.min(imgH - finalH, cy - finalH / 2));
 
   return {
     x: left / imgW,
@@ -358,8 +365,9 @@ export function detectSmartCrop(img: HTMLImageElement, targetAspect: number): Sm
     }
   }
 
-  // Find bounding box enclosing top 75% of saliency energy distribution
-  const threshSal = totalSal * 0.08 / (salW * salH); // Threshold filter
+  // Find bounding box enclosing above-average saliency energy regions
+  const meanSal = totalSal / ((salW - 2) * (salH - 2));
+  const threshSal = meanSal * 1.15;
   let sMinX = salW, sMaxX = 0, sMinY = salH, sMaxY = 0;
   let activeCount = 0;
 
@@ -453,6 +461,10 @@ export function warpPerspective(
   // Get homography matrix coefficients mapping dest coordinates to source pixels (backward mapping)
   // Maps (u, v) -> (x, y) to prevent pixel gaps in destination canvas
   const h = getHomographyMatrix(destCorners, srcCorners);
+  if (!h) {
+    ctx.drawImage(img, 0, 0, destW, destH);
+    return;
+  }
 
   // Allocate destination buffer
   const destImgData = ctx.createImageData(destW, destH);
@@ -462,6 +474,7 @@ export function warpPerspective(
     for (let u = 0; u < destW; u++) {
       // Projection math
       const divisor = h[6] * u + h[7] * v + h[8];
+      if (Math.abs(divisor) < 1e-12) continue;
       const x = Math.round((h[0] * u + h[1] * v + h[2]) / divisor);
       const y = Math.round((h[3] * u + h[4] * v + h[5]) / divisor);
 

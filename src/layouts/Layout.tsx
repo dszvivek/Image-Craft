@@ -1110,7 +1110,7 @@ export const Layout = () => {
             </div>
 
             <div className="flex items-center gap-4 flex-wrap justify-center">
-              <LanguageSelector variant="header" />
+              <LanguageSelector variant="footer" />
               <a
                 href="https://github.com/dszvivek/Image-Craft"
                 target="_blank"

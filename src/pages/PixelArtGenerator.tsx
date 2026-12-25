@@ -4,6 +4,7 @@ import { DropZone } from '../components/DropZone';
 import { SEO } from '../components/SEO';
 import { ToolGuide } from '../components/ToolGuide';
 import { DemoPreview } from '../components/DemoPreview';
+import { downloadCanvasSafe, stripFileExtension, triggerBlobDownload } from '../utils/canvasExport';
 
 interface PaletteOption {
   id: string;
@@ -124,6 +125,25 @@ export const PixelArtGenerator: React.FC<PixelArtGeneratorProps> = ({
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const previewContainerRef = useRef<HTMLDivElement>(null);
+  const imageUrlRef = useRef<string>('');
+  const quantizedGridRef = useRef<{
+    gridW: number;
+    gridH: number;
+    blockSize: number;
+    width: number;
+    height: number;
+    colors: [number, number, number][];
+  } | null>(null);
+
+  useEffect(() => {
+    imageUrlRef.current = imageUrl;
+  }, [imageUrl]);
+
+  useEffect(() => {
+    return () => {
+      if (imageUrlRef.current) URL.revokeObjectURL(imageUrlRef.current);
+    };
+  }, []);
 
   const handleFilesSelected = (files: File[]) => {
     if (files.length > 0) {
@@ -295,6 +315,16 @@ export const PixelArtGenerator: React.FC<PixelArtGeneratorProps> = ({
         }
       }
 
+      // Cache clean ungridded quantized colors for fast, exact SVG export
+      quantizedGridRef.current = {
+        gridW,
+        gridH,
+        blockSize,
+        width: w,
+        height: h,
+        colors: quantized,
+      };
+
       // Step C: Render Blocks Back to Canvas
       for (let gy = 0; gy < gridH; gy++) {
         for (let gx = 0; gx < gridW; gx++) {
@@ -318,67 +348,57 @@ export const PixelArtGenerator: React.FC<PixelArtGeneratorProps> = ({
     };
   }, [imageUrl, imageSize, pixelSize, selectedPaletteId, ditherMode, showGrid, contrastBoost]);
 
-  // Export SVG Vector Grid
+  // Export SVG Vector Grid directly from quantized color grid (no CRT grid artifacts or OOB reads)
   const generateSvgContent = (): string => {
-    if (!imageSize.width || !imageSize.height) return '';
-    const blockSize = Math.max(2, pixelSize);
-    const gridW = Math.ceil(imageSize.width / blockSize);
-    const gridH = Math.ceil(imageSize.height / blockSize);
+    const grid = quantizedGridRef.current;
+    if (!grid || !grid.width || !grid.height) return '';
+    const { gridW, gridH, blockSize, width, height, colors } = grid;
 
-    const canvas = canvasRef.current;
-    if (!canvas) return '';
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return '';
-
-    let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${imageSize.width} ${imageSize.height}" width="${imageSize.width}" height="${imageSize.height}">\n`;
+    const parts: string[] = [
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">`,
+    ];
 
     for (let gy = 0; gy < gridH; gy++) {
       for (let gx = 0; gx < gridW; gx++) {
         const x = gx * blockSize;
         const y = gy * blockSize;
-        const pixelData = ctx.getImageData(x + 1, y + 1, 1, 1).data;
-        const hex = `#${((1 << 24) + (pixelData[0] << 16) + (pixelData[1] << 8) + pixelData[2]).toString(16).slice(1)}`;
-        svg += `  <rect x="${x}" y="${y}" width="${blockSize}" height="${blockSize}" fill="${hex}"/>\n`;
+        const rectW = Math.min(blockSize, width - x);
+        const rectH = Math.min(blockSize, height - y);
+        const [r, g, b] = colors[gy * gridW + gx];
+        const hex = `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+        parts.push(`  <rect x="${x}" y="${y}" width="${rectW}" height="${rectH}" fill="${hex}"/>`);
       }
     }
-    svg += '</svg>';
-    return svg;
+    parts.push('</svg>');
+    return parts.join('\n');
   };
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
     setIsProcessing(true);
-    const originalName = file?.name.replace(/\.[^/.]+$/, '') || 'pixel-art';
+    try {
+      const originalName = file ? stripFileExtension(file.name) : 'pixel-art';
 
-    if (exportFormat === 'svg') {
-      const svgString = generateSvgContent();
-      const blob = new Blob([svgString], { type: 'image/svg+xml' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${originalName}-pixel-art.svg`;
-      a.click();
-      URL.revokeObjectURL(url);
+      if (exportFormat === 'svg') {
+        const svgString = generateSvgContent();
+        if (svgString) {
+          const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+          triggerBlobDownload(blob, `${originalName}-pixel-art.svg`);
+        }
+      } else {
+        const mime = exportFormat === 'webp' ? 'image/webp' : 'image/png';
+        await downloadCanvasSafe(canvas, `${originalName}-pixel-art.${exportFormat}`, mime);
+      }
+    } finally {
       setIsProcessing(false);
-    } else {
-      const mime = exportFormat === 'webp' ? 'image/webp' : 'image/png';
-      canvas.toBlob((blob) => {
-        if (!blob) return;
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${originalName}-pixel-art.${exportFormat}`;
-        a.click();
-        URL.revokeObjectURL(url);
-        setIsProcessing(false);
-      }, mime);
     }
   };
 
   const handleReset = () => {
     if (imageUrl) URL.revokeObjectURL(imageUrl);
+    quantizedGridRef.current = null;
     setFile(null);
     setImageUrl('');
     setImageSize({ width: 0, height: 0 });

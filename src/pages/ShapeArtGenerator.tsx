@@ -4,6 +4,7 @@ import { RefreshCw, Sparkles, Download, Play, Pause, Image as ImageIcon, Check, 
 import { DropZone } from '../components/DropZone';
 import { SEO } from '../components/SEO';
 import { ToolGuide } from '../components/ToolGuide';
+import { downloadCanvasSafe, stripFileExtension } from '../utils/canvasExport';
 
 interface Point {
   x: number;
@@ -64,6 +65,7 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [progress, setProgress] = useState<number>(0);
+  const [imageLoadCount, setImageLoadCount] = useState<number>(0);
 
   // References
   const sourceImageRef = useRef<HTMLImageElement | null>(null);
@@ -72,6 +74,11 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
   const pointsRef = useRef<Point[]>([]);
   const animationFrameRef = useRef<number | null>(null);
   const currentIndexRef = useRef<number>(0);
+  const imageUrlRef = useRef<string>('');
+
+  useEffect(() => {
+    imageUrlRef.current = imageUrl;
+  }, [imageUrl]);
 
   const handleFilesSelected = (files: File[]) => {
     if (files.length > 0) {
@@ -98,18 +105,27 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
     }
   };
 
-  // Generate procedural sky, space, or garden backgrounds
+  // Generate procedural sky, space, or garden backgrounds (respecting custom bgColor overrides)
   const drawThemeBackground = (ctx: CanvasRenderingContext2D, width: number, height: number) => {
     ctx.save();
+    const activeThemeDef = THEMES.find(t => t.id === theme);
+    const hasCustomBg = activeThemeDef && bgColor.toLowerCase() !== activeThemeDef.defaultBg.toLowerCase();
+
+    if (hasCustomBg) {
+      ctx.fillStyle = bgColor;
+      ctx.fillRect(0, 0, width, height);
+    }
 
     if (theme === 'clouds') {
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, height);
-      skyGrad.addColorStop(0, '#0c4a6e');   // deep atmosphere
-      skyGrad.addColorStop(0.35, '#0284c7'); // sky blue
-      skyGrad.addColorStop(0.7, '#38bdf8');  // light sky blue
-      skyGrad.addColorStop(1, '#bae6fd');    // horizon sunlight
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, width, height);
+      if (!hasCustomBg) {
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, height);
+        skyGrad.addColorStop(0, '#0c4a6e');   // deep atmosphere
+        skyGrad.addColorStop(0.35, '#0284c7'); // sky blue
+        skyGrad.addColorStop(0.7, '#38bdf8');  // light sky blue
+        skyGrad.addColorStop(1, '#bae6fd');    // horizon sunlight
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, width, height);
+      }
 
       // Faint natural background clouds near borders
       for (let i = 0; i < 4; i++) {
@@ -119,12 +135,14 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
         drawVolumetricCloud(ctx, cx, cy, r, 255, 255, 255, 0.05);
       }
     } else if (theme === 'stars') {
-      const spaceGrad = ctx.createRadialGradient(width / 2, height / 2, 20, width / 2, height / 2, Math.max(width, height));
-      spaceGrad.addColorStop(0, '#121026');   // indigo center
-      spaceGrad.addColorStop(0.6, '#070814'); // dark space
-      spaceGrad.addColorStop(1, '#020205');   // absolute black
-      ctx.fillStyle = spaceGrad;
-      ctx.fillRect(0, 0, width, height);
+      if (!hasCustomBg) {
+        const spaceGrad = ctx.createRadialGradient(width / 2, height / 2, 20, width / 2, height / 2, Math.max(width, height));
+        spaceGrad.addColorStop(0, '#121026');   // indigo center
+        spaceGrad.addColorStop(0.6, '#070814'); // dark space
+        spaceGrad.addColorStop(1, '#020205');   // absolute black
+        ctx.fillStyle = spaceGrad;
+        ctx.fillRect(0, 0, width, height);
+      }
 
       // Faint nebulae glow
       const nebGrad = ctx.createRadialGradient(width * 0.3, height * 0.35, 10, width * 0.3, height * 0.35, width * 0.45);
@@ -148,12 +166,14 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
         ctx.fill();
       }
     } else if (theme === 'flowers') {
-      const gardenGrad = ctx.createLinearGradient(0, 0, width, height);
-      gardenGrad.addColorStop(0, '#064e3b');   // emerald
-      gardenGrad.addColorStop(0.5, '#022c22'); // deep forest green
-      gardenGrad.addColorStop(1, '#065f46');
-      ctx.fillStyle = gardenGrad;
-      ctx.fillRect(0, 0, width, height);
+      if (!hasCustomBg) {
+        const gardenGrad = ctx.createLinearGradient(0, 0, width, height);
+        gardenGrad.addColorStop(0, '#064e3b');   // emerald
+        gardenGrad.addColorStop(0.5, '#022c22'); // deep forest green
+        gardenGrad.addColorStop(1, '#065f46');
+        ctx.fillStyle = gardenGrad;
+        ctx.fillRect(0, 0, width, height);
+      }
 
       // Out-of-focus background leaves
       ctx.fillStyle = '#047857';
@@ -200,12 +220,14 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
         ctx.fill();
       }
     } else if (theme === 'bubbles') {
-      const spotGrad = ctx.createRadialGradient(width / 2, height / 2, 20, width / 2, height / 2, width * 0.7);
-      spotGrad.addColorStop(0, '#0d1e2d');
-      spotGrad.addColorStop(0.7, '#070b12');
-      spotGrad.addColorStop(1, '#020408');
-      ctx.fillStyle = spotGrad;
-      ctx.fillRect(0, 0, width, height);
+      if (!hasCustomBg) {
+        const spotGrad = ctx.createRadialGradient(width / 2, height / 2, 20, width / 2, height / 2, width * 0.7);
+        spotGrad.addColorStop(0, '#0d1e2d');
+        spotGrad.addColorStop(0.7, '#070b12');
+        spotGrad.addColorStop(1, '#020408');
+        ctx.fillStyle = spotGrad;
+        ctx.fillRect(0, 0, width, height);
+      }
     }
 
     ctx.restore();
@@ -595,7 +617,7 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
       } else {
         ctx.fillStyle = color;
         ctx.globalAlpha = 0.8;
-        if (p.x % 2 === 0) drawStar4(ctx, cx, cy, size * 0.55);
+        if (i % 2 === 0) drawStar4(ctx, cx, cy, size * 0.55);
         else {
           ctx.beginPath();
           ctx.arc(cx, cy, size * 0.2, 0, 2 * Math.PI);
@@ -603,27 +625,29 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
         }
       }
 
-      // Constellation webs between nearby stars
+      // Constellation webs between nearby stars (uses target ctx.canvas so 2x/4x exports align properly)
       if (luma > 135) {
         ctx.save();
         ctx.strokeStyle = 'rgba(186, 230, 253, 0.12)';
-        ctx.lineWidth = 0.4;
-        const canvas = canvasRef.current;
-        if (canvas) {
-          for (let j = Math.max(0, i - 50); j < i; j++) {
-            const prevP = points[j];
-            if (prevP.isBg) continue;
-            const prevLuma = 0.299 * prevP.r + 0.587 * prevP.g + 0.114 * prevP.b;
-            if (prevLuma > 135) {
-              const dx = cx - prevP.x * canvas.width;
-              const dy = cy - prevP.y * canvas.height;
-              const dist = Math.sqrt(dx * dx + dy * dy);
-              if (dist < 32) {
-                ctx.beginPath();
-                ctx.moveTo(cx, cy);
-                ctx.lineTo(prevP.x * canvas.width, prevP.y * canvas.height);
-                ctx.stroke();
-              }
+        const targetCanvas = ctx.canvas;
+        const scaleFactor = Math.max(targetCanvas.width, targetCanvas.height) / 800;
+        ctx.lineWidth = Math.max(0.4, 0.4 * scaleFactor);
+        const maxLinkDist = 32 * scaleFactor;
+        for (let j = Math.max(0, i - 50); j < i; j++) {
+          const prevP = points[j];
+          if (prevP.isBg) continue;
+          const prevLuma = 0.299 * prevP.r + 0.587 * prevP.g + 0.114 * prevP.b;
+          if (prevLuma > 135) {
+            const px = prevP.x * targetCanvas.width;
+            const py = prevP.y * targetCanvas.height;
+            const dx = cx - px;
+            const dy = cy - py;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < maxLinkDist) {
+              ctx.beginPath();
+              ctx.moveTo(cx, cy);
+              ctx.lineTo(px, py);
+              ctx.stroke();
             }
           }
         }
@@ -842,22 +866,30 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
   };
 
   useEffect(() => {
-    if (imageUrl) {
+    if (imageUrl && imageLoadCount > 0) {
       const timer = setTimeout(() => {
         processImage();
-      }, 300);
+      }, 200);
       return () => clearTimeout(timer);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [imageUrl, theme, density, baseSize, edgeSensitivity, colorMode, bgColor, photoOverlay, keyBackground, keyTolerance]);
+  }, [imageUrl, imageLoadCount, theme, density, baseSize, edgeSensitivity, colorMode, bgColor, photoOverlay, keyBackground, keyTolerance]);
 
-  const handleExport = () => {
+  const handleExport = async () => {
     const points = pointsRef.current;
     if (points.length === 0 || !sourceImageRef.current) return;
 
     const img = sourceImageRef.current;
-    const targetWidth = img.naturalWidth * exportScale;
-    const targetHeight = img.naturalHeight * exportScale;
+    const maxExportDim = 4096;
+    let targetWidth = Math.round(img.naturalWidth * exportScale);
+    let targetHeight = Math.round(img.naturalHeight * exportScale);
+    if (targetWidth > maxExportDim || targetHeight > maxExportDim) {
+      const clampRatio = Math.min(maxExportDim / targetWidth, maxExportDim / targetHeight);
+      targetWidth = Math.max(1, Math.round(targetWidth * clampRatio));
+      targetHeight = Math.max(1, Math.round(targetHeight * clampRatio));
+    }
+    const previewRefDim = Math.max(canvasRef.current?.width || 800, canvasRef.current?.height || 800);
+    const effectiveShapeScale = Math.max(targetWidth, targetHeight) / previewRefDim;
 
     const exportCanvas = document.createElement('canvas');
     exportCanvas.width = targetWidth;
@@ -884,7 +916,7 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
       const cx = p.x * targetWidth;
       const cy = p.y * targetHeight;
       const detailFactor = Math.min(1.0, p.edge / 100);
-      const size = Math.max(2 * exportScale, baseSize * exportScale * (1.3 - detailFactor * 0.95));
+      const size = Math.max(2 * effectiveShapeScale, baseSize * effectiveShapeScale * (1.3 - detailFactor * 0.95));
       const luma = 0.299 * p.r + 0.587 * p.g + 0.114 * p.b;
 
       let color = `rgb(${p.r}, ${p.g}, ${p.b})`;
@@ -923,18 +955,8 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
 
     const ext = theme === 'pencil' || theme === 'ink' || theme === 'flowers' ? 'jpg' : 'png';
     const mimeType = ext === 'jpg' ? 'image/jpeg' : 'image/png';
-    let name = 'shape_portrait';
-    if (file) {
-      const lastDot = file.name.lastIndexOf('.');
-      name = lastDot > 0 ? file.name.substring(0, lastDot) : file.name;
-    }
-
-    const link = document.createElement('a');
-    link.download = `${name}_shapes_${theme}_${exportScale}x.${ext}`;
-    link.href = exportCanvas.toDataURL(mimeType, 0.95);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    const name = file ? stripFileExtension(file.name) : 'shape_portrait';
+    await downloadCanvasSafe(exportCanvas, `${name}_shapes_${theme}_${exportScale}x.${ext}`, mimeType, 0.95, bgColor);
   };
 
   const handleReset = () => {
@@ -942,6 +964,7 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
     if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current);
     setFile(null);
     setImageUrl('');
+    setImageLoadCount(0);
     pointsRef.current = [];
     setProgress(0);
     setIsPlaying(false);
@@ -949,10 +972,10 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
 
   useEffect(() => {
     return () => {
-      if (imageUrl) URL.revokeObjectURL(imageUrl);
+      if (imageUrlRef.current) URL.revokeObjectURL(imageUrlRef.current);
       if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current);
     };
-  }, [imageUrl]);
+  }, []);
 
   return (
     <div className="w-full">
@@ -1383,7 +1406,7 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
                     src={imageUrl}
                     alt="Source"
                     className="hidden"
-                    onLoad={processImage}
+                    onLoad={() => setImageLoadCount((c) => c + 1)}
                   />
 
                   {/* Canvas is kept mounted at all times to prevent destroying GPU pixel buffer */}

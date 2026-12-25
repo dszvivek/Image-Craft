@@ -6,6 +6,7 @@ import { ProgressBar } from '../components/ProgressBar';
 import { SEO } from '../components/SEO';
 import { ToolGuide } from '../components/ToolGuide';
 import { DemoPreview } from '../components/DemoPreview';
+import { stripFileExtension, triggerBlobDownload } from '../utils/canvasExport';
 
 interface LangOption {
   code: string;
@@ -123,6 +124,10 @@ const sliceImage = (file: File, numSlices: number = 3): Promise<Blob[]> => {
         canvas.width = img.width;
         canvas.height = sliceHeight;
 
+        // Fill white backdrop before drawing so dark text on transparent PNGs isn't black-on-black in JPEG
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
         ctx.drawImage(
           img,
           0, i * sliceHeight, img.width, sliceHeight, // src coordinates
@@ -194,8 +199,11 @@ export const OcrExtractor: React.FC<OcrExtractorProps> = ({
     { code: 'tha', name: 'Thai (ไทย)' },
   ];
 
+  const ocrRunIdRef = useRef<number>(0);
+
   const handleFilesSelected = (files: File[]) => {
     if (files.length > 0) {
+      if (originalUrl) URL.revokeObjectURL(originalUrl);
       const file = files[0];
       setOriginalFile(file);
       setOriginalUrl(URL.createObjectURL(file));
@@ -204,6 +212,7 @@ export const OcrExtractor: React.FC<OcrExtractorProps> = ({
   };
 
   const performOcr = (file: File, langCode: string) => {
+    const runId = ++ocrRunIdRef.current;
     setIsProcessing(true);
     setProgress(0);
     setDetectedLangInfo(null);
@@ -213,6 +222,7 @@ export const OcrExtractor: React.FC<OcrExtractorProps> = ({
       
       sliceImage(file, 3)
         .then(async (slices) => {
+          if (runId !== ocrRunIdRef.current) return;
           // Perform detection on full image + slices
           const detectionPromises = [
             Tesseract.detect(file).catch(() => null),
@@ -220,6 +230,7 @@ export const OcrExtractor: React.FC<OcrExtractorProps> = ({
           ];
           
           const results = await Promise.all(detectionPromises);
+          if (runId !== ocrRunIdRef.current) return;
           const scriptMap: { [scriptName: string]: number } = {};
           
           results.forEach((res) => {
@@ -242,7 +253,7 @@ export const OcrExtractor: React.FC<OcrExtractorProps> = ({
             
           if (scripts.length === 0) {
             setStatusMessage('No scripts detected. Running OCR in English...');
-            runTesseractRecognize(file, 'eng');
+            runTesseractRecognize(file, 'eng', runId);
             return;
           }
           
@@ -275,12 +286,14 @@ export const OcrExtractor: React.FC<OcrExtractorProps> = ({
           });
           
           setStatusMessage(`Detected scripts: ${detectedScripts.join(', ')}. Starting ${combinedName} OCR...`);
-          runTesseractRecognize(file, combinedCode);
+          runTesseractRecognize(file, combinedCode, runId);
         })
         .catch((err) => {
+          if (runId !== ocrRunIdRef.current) return;
           console.error('Slicing or parallel detection failed, fallback to full image:', err);
           Tesseract.detect(file)
             .then((result: Tesseract.DetectResult) => {
+              if (runId !== ocrRunIdRef.current) return;
               const script = result.data.script || 'Latin';
               const confidence = result.data.script_confidence || 0;
               const mapped = mapScriptToLanguage(script);
@@ -292,25 +305,27 @@ export const OcrExtractor: React.FC<OcrExtractorProps> = ({
               });
               
               setStatusMessage(`Detected ${script} script. Starting ${mapped.name} OCR...`);
-              runTesseractRecognize(file, mapped.code);
+              runTesseractRecognize(file, mapped.code, runId);
             })
             .catch((innerErr: unknown) => {
+              if (runId !== ocrRunIdRef.current) return;
               console.error(innerErr);
               setStatusMessage('Auto-detect failed. Falling back to English...');
-              runTesseractRecognize(file, 'eng');
+              runTesseractRecognize(file, 'eng', runId);
             });
         });
     } else {
-      runTesseractRecognize(file, langCode);
+      runTesseractRecognize(file, langCode, runId);
     }
   };
 
-  const runTesseractRecognize = (file: File, langCode: string) => {
+  const runTesseractRecognize = (file: File, langCode: string, runId: number) => {
     Tesseract.recognize(
       file,
       langCode,
       {
         logger: (m) => {
+          if (runId !== ocrRunIdRef.current) return;
           if (m.status === 'recognizing text') {
             const percent = Math.round(m.progress * 100);
             setProgress(percent);
@@ -324,11 +339,13 @@ export const OcrExtractor: React.FC<OcrExtractorProps> = ({
       }
     )
       .then(({ data: { text } }) => {
+        if (runId !== ocrRunIdRef.current) return;
         setOcrText(text || 'No text could be extracted from this image.');
         setIsProcessing(false);
         setProgress(100);
       })
       .catch((err) => {
+        if (runId !== ocrRunIdRef.current) return;
         console.error(err);
         setOcrText('Error running OCR engine. Please verify the image formatting.');
         setIsProcessing(false);
@@ -343,28 +360,24 @@ export const OcrExtractor: React.FC<OcrExtractorProps> = ({
     }
   };
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(ocrText);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(ocrText);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API unavailable or denied
+    }
   };
 
   const handleDownloadText = () => {
     if (!ocrText || !originalFile) return;
     const blob = new Blob([ocrText], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const lastDot = originalFile.name.lastIndexOf('.');
-    const baseName = lastDot > 0 ? originalFile.name.substring(0, lastDot) : originalFile.name;
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `${baseName}_extracted.txt`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    triggerBlobDownload(blob, `${stripFileExtension(originalFile.name)}_extracted.txt`);
   };
 
   const handleReset = () => {
+    ocrRunIdRef.current++;
     if (originalUrl) URL.revokeObjectURL(originalUrl);
     setOriginalFile(null);
     setOriginalUrl('');
@@ -381,6 +394,7 @@ export const OcrExtractor: React.FC<OcrExtractorProps> = ({
 
   useEffect(() => {
     return () => {
+      ocrRunIdRef.current++;
       if (originalUrlRef.current) URL.revokeObjectURL(originalUrlRef.current);
     };
   }, []);

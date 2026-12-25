@@ -6,6 +6,7 @@ import type { ColorSwatch } from '../types';
 import { SEO } from '../components/SEO';
 import { ToolGuide } from '../components/ToolGuide';
 import { DemoPreview } from '../components/DemoPreview';
+import { stripFileExtension, triggerBlobDownload } from '../utils/canvasExport';
 
 export const PaletteExtractor: React.FC = () => {
   const [originalFile, setOriginalFile] = useState<File | null>(null);
@@ -18,6 +19,7 @@ export const PaletteExtractor: React.FC = () => {
 
   const handleFilesSelected = (files: File[]) => {
     if (files.length > 0) {
+      if (originalUrl) URL.revokeObjectURL(originalUrl);
       const file = files[0];
       setOriginalFile(file);
       setOriginalUrl(URL.createObjectURL(file));
@@ -27,41 +29,44 @@ export const PaletteExtractor: React.FC = () => {
   useEffect(() => {
     if (!originalUrl) return;
 
+    let cancelled = false;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsProcessing(true);
     const img = new Image();
     img.src = originalUrl;
     img.onload = () => {
+      if (cancelled) return;
       const colors = extractDominantColors(img, paletteCount);
       setPalette(colors);
       setIsProcessing(false);
     };
     img.onerror = () => {
-      setIsProcessing(false);
+      if (!cancelled) setIsProcessing(false);
+    };
+
+    return () => {
+      cancelled = true;
     };
   }, [originalUrl, paletteCount]);
 
-  const handleCopyText = (text: string, index: number, type: 'hex' | 'rgb') => {
-    navigator.clipboard.writeText(text);
-    setCopiedIndex(index);
-    setCopiedType(type);
-    setTimeout(() => {
-      setCopiedIndex(null);
-      setCopiedType(null);
-    }, 1500);
+  const handleCopyText = async (text: string, index: number, type: 'hex' | 'rgb') => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedIndex(index);
+      setCopiedType(type);
+      setTimeout(() => {
+        setCopiedIndex(null);
+        setCopiedType(null);
+      }, 1500);
+    } catch {
+      // Clipboard API unavailable or denied
+    }
   };
 
   const downloadJSON = () => {
     if (palette.length === 0 || !originalFile) return;
-    const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(palette, null, 2));
-    const lastDot = originalFile.name.lastIndexOf('.');
-    const baseName = lastDot > 0 ? originalFile.name.substring(0, lastDot) : originalFile.name;
-    const link = document.createElement('a');
-    link.href = dataStr;
-    link.download = `${baseName}_palette.json`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    const blob = new Blob([JSON.stringify(palette, null, 2)], { type: 'application/json;charset=utf-8' });
+    triggerBlobDownload(blob, `${stripFileExtension(originalFile.name)}_palette.json`);
   };
 
   const downloadCSS = () => {
@@ -73,16 +78,7 @@ export const PaletteExtractor: React.FC = () => {
     cssContent += `}\n`;
 
     const blob = new Blob([cssContent], { type: 'text/css;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const lastDot = originalFile.name.lastIndexOf('.');
-    const baseName = lastDot > 0 ? originalFile.name.substring(0, lastDot) : originalFile.name;
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `${baseName}_palette.css`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    triggerBlobDownload(blob, `${stripFileExtension(originalFile.name)}_palette.css`);
   };
 
   const downloadPNGSwatch = () => {
@@ -114,16 +110,7 @@ export const PaletteExtractor: React.FC = () => {
 
     canvas.toBlob((blob) => {
       if (blob) {
-        const url = URL.createObjectURL(blob);
-        const lastDot = originalFile.name.lastIndexOf('.');
-        const baseName = lastDot > 0 ? originalFile.name.substring(0, lastDot) : originalFile.name;
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `${baseName}_palette.png`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
+        triggerBlobDownload(blob, `${stripFileExtension(originalFile.name)}_palette.png`);
       }
     }, 'image/png');
   };

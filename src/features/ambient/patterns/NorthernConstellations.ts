@@ -54,9 +54,15 @@ export class NorthernConstellationsPattern implements PatternGenerator {
       node.y += node.vy * ctx.deltaTime * motionFactor;
       node.pulsePhase += ctx.deltaTime * 2;
 
-      // Bounce off screen edges
-      if (node.x < 0 || node.x > w) node.vx *= -1;
-      if (node.y < 0 || node.y > h) node.vy *= -1;
+      // Bounce off screen edges and clamp cleanly within bounds
+      if (node.x < 0 || node.x > w) {
+        node.vx *= -1;
+        node.x = Math.max(0, Math.min(w, node.x));
+      }
+      if (node.y < 0 || node.y > h) {
+        node.vy *= -1;
+        node.y = Math.max(0, Math.min(h, node.y));
+      }
     }
   }
 

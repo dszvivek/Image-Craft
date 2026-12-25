@@ -34,6 +34,11 @@ const loadPdfJS = (): Promise<any> => {
   pdfjsPromise = new Promise((resolve, reject) => {
     const existing = document.querySelector('script[src*="pdf.min.js"]') as HTMLScriptElement;
     if (existing) {
+      if ((window as any).pdfjsLib) {
+        (window as any).pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        resolve((window as any).pdfjsLib);
+        return;
+      }
       existing.addEventListener('load', () => {
         const pdfjsLib = (window as any).pdfjsLib;
         if (pdfjsLib) {
@@ -41,7 +46,10 @@ const loadPdfJS = (): Promise<any> => {
         }
         resolve(pdfjsLib);
       });
-      existing.addEventListener('error', reject);
+      existing.addEventListener('error', (err) => {
+        pdfjsPromise = null;
+        reject(err);
+      });
       return;
     }
     const script = document.createElement('script');
@@ -70,8 +78,15 @@ const loadSheetJS = (): Promise<any> => {
   sheetjsPromise = new Promise((resolve, reject) => {
     const existing = document.querySelector('script[src*="xlsx.full.min.js"]') as HTMLScriptElement;
     if (existing) {
+      if ((window as any).XLSX) {
+        resolve((window as any).XLSX);
+        return;
+      }
       existing.addEventListener('load', () => resolve((window as any).XLSX));
-      existing.addEventListener('error', reject);
+      existing.addEventListener('error', (err) => {
+        sheetjsPromise = null;
+        reject(err);
+      });
       return;
     }
     const script = document.createElement('script');
@@ -314,7 +329,15 @@ const detectBankName = (text: string): string => {
   return 'Standard Bank Statement';
 };
 
-// Custom parser to split CSV lines properly respecting quotation marks
+// Helper to parse YYYY-MM-DD input strings strictly in local timezone (avoids UTC midnight off-by-one shift)
+const parseLocalDateInput = (dateStr: string, endOfDay = false): Date | null => {
+  const parts = dateStr.split('-').map(Number);
+  if (parts.length !== 3 || parts.some((n) => Number.isNaN(n))) return null;
+  const [y, m, d] = parts;
+  return endOfDay ? new Date(y, m - 1, d, 23, 59, 59, 999) : new Date(y, m - 1, d, 0, 0, 0, 0);
+};
+
+// Custom parser to split CSV lines properly respecting quotation marks and escaped "" quotes
 const parseCSVLine = (line: string): string[] => {
   const result: string[] = [];
   let current = '';
@@ -322,7 +345,12 @@ const parseCSVLine = (line: string): string[] => {
   for (let i = 0; i < line.length; i++) {
     const char = line[i];
     if (char === '"') {
-      inQuotes = !inQuotes;
+      if (inQuotes && line[i + 1] === '"') {
+        current += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
     } else if (char === ',' && !inQuotes) {
       result.push(current.trim());
       current = '';
@@ -647,7 +675,10 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
       throw new Error('No valid transaction records could be extracted from grid structure.');
     }
 
-    // Sort transactions chronologically
+    // Preserve intra-day ledger order when statement is reverse-chronological before sorting oldest-first
+    if (txList.length > 1 && txList[0].date.getTime() > txList[txList.length - 1].date.getTime()) {
+      txList.reverse();
+    }
     txList.sort((a, b) => a.date.getTime() - b.date.getTime());
 
     // Validate balances mathematically
@@ -840,6 +871,9 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
     if (txList.length === 0) {
       throw new Error('Could not identify any transactional structures in PDF. Verify if the PDF is scanned as an image (OCR required) or is password protected.');
     }
+    if (txList.length > 1 && txList[0].date.getTime() > txList[txList.length - 1].date.getTime()) {
+      txList.reverse();
+    }
     txList.sort((a, b) => a.date.getTime() - b.date.getTime());
     reconstructLedgerMath(txList);
     const minDate = txList[0].date;
@@ -892,35 +926,37 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
         }
       });
 
-      for (let p = 1; p <= pdf.numPages; p++) {
-        setStatusMessage(`Rendering page ${p} of ${pdf.numPages} to canvas...`);
-        setProgress(15 + Math.round((p / pdf.numPages) * 20));
+      try {
+        for (let p = 1; p <= pdf.numPages; p++) {
+          setStatusMessage(`Rendering page ${p} of ${pdf.numPages} to canvas...`);
+          setProgress(15 + Math.round((p / pdf.numPages) * 20));
 
-        const page = await pdf.getPage(p);
-        const scale = 2.0; // Higher scale = better details
-        const viewport = page.getViewport({ scale });
-        const canvas = document.createElement('canvas');
-        const context = canvas.getContext('2d');
-        canvas.width = viewport.width;
-        canvas.height = viewport.height;
+          const page = await pdf.getPage(p);
+          const scale = 2.0; // Higher scale = better details
+          const viewport = page.getViewport({ scale });
+          const canvas = document.createElement('canvas');
+          const context = canvas.getContext('2d');
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
 
-        if (context) {
-          await page.render({
-            canvasContext: context,
-            viewport: viewport
-          }).promise;
+          if (context) {
+            await page.render({
+              canvasContext: context,
+              viewport: viewport
+            }).promise;
 
-          setStatusMessage(`OCR scanning page ${p} of ${pdf.numPages}...`);
-          setProgress(35 + Math.round((p / pdf.numPages) * 55));
+            setStatusMessage(`OCR scanning page ${p} of ${pdf.numPages}...`);
+            setProgress(35 + Math.round((p / pdf.numPages) * 55));
 
-          const { data: { text } } = await worker.recognize(canvas);
-          const lines = text.split('\n').map(line => line.trim()).filter(line => line !== '');
-          allLines.push(...lines);
-          cumulativeText += ' ' + text;
+            const { data: { text } } = await worker.recognize(canvas);
+            const lines = text.split('\n').map(line => line.trim()).filter(line => line !== '');
+            allLines.push(...lines);
+            cumulativeText += ' ' + text;
+          }
         }
+      } finally {
+        await worker.terminate();
       }
-
-      await worker.terminate();
 
       // Date format detection scan
       let ddMMVotes = 0;
@@ -955,7 +991,10 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
         throw new Error('OCR completed but failed to recognize any transaction date/amount patterns. Ensure the document is a readable bank statement.');
       }
 
-      // Sort transactions chronologically
+      // Preserve intra-day order for reverse-chronological statements before sorting chronologically
+      if (txList.length > 1 && txList[0].date.getTime() > txList[txList.length - 1].date.getTime()) {
+        txList.reverse();
+      }
       txList.sort((a, b) => a.date.getTime() - b.date.getTime());
 
       // Reconstruct ledger mathematically using balances
@@ -991,28 +1030,28 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
 
   // Reconstruct balances & verify credit/debit using ledger equations
   const reconstructLedgerMath = (txs: Transaction[]) => {
-    // If we have balances, we can solve debit/credit mapping
-    // Eq: Balance_t - Balance_{t-1} = Net_t
-    // If Net_t is positive, it's a Credit. If negative, Debit.
+    // Only adjust debit/credit direction when consecutive running balances match the parsed transaction magnitude
+    // (prevents corrupting valid amounts if an intermediate row was skipped or same-day order differed)
     for (let i = 1; i < txs.length; i++) {
-      const prev = txs[i-1];
+      const prev = txs[i - 1];
       const curr = txs[i];
 
       if (prev.balance !== null && curr.balance !== null) {
-        const diff = curr.balance - prev.balance;
+        const diffRounded = Math.round((curr.balance - prev.balance) * 100) / 100;
+        const parsedMagnitude = Math.abs(curr.amount);
+        const matchesParsedMagnitude =
+          parsedMagnitude === 0 || Math.abs(Math.abs(diffRounded) - parsedMagnitude) <= 0.02;
 
-        // Does it match our debit/credit candidates?
-        // Round to 2 decimal places to avoid floating arithmetic issues
-        const diffRounded = Math.round(diff * 100) / 100;
-        
-        if (diffRounded > 0) {
-          curr.credit = diffRounded;
-          curr.debit = null;
-          curr.amount = diffRounded;
-        } else if (diffRounded < 0) {
-          curr.debit = Math.abs(diffRounded);
-          curr.credit = null;
-          curr.amount = diffRounded;
+        if (matchesParsedMagnitude) {
+          if (diffRounded > 0) {
+            curr.credit = diffRounded;
+            curr.debit = null;
+            curr.amount = diffRounded;
+          } else if (diffRounded < 0) {
+            curr.debit = Math.abs(diffRounded);
+            curr.credit = null;
+            curr.amount = diffRounded;
+          }
         }
       }
     }
@@ -1136,16 +1175,18 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
   const filteredTransactions = useMemo(() => {
     let result = [...transactions];
 
-    // Date range filter
+    // Date range filter (parsed strictly in local time so Americas/UTC- users never lose end-date rows)
     if (startDate) {
-      const start = new Date(startDate);
-      start.setHours(0, 0, 0, 0);
-      result = result.filter(tx => tx.date >= start);
+      const start = parseLocalDateInput(startDate, false);
+      if (start) {
+        result = result.filter(tx => tx.date >= start);
+      }
     }
     if (endDate) {
-      const end = new Date(endDate);
-      end.setHours(23, 59, 59, 999);
-      result = result.filter(tx => tx.date <= end);
+      const end = parseLocalDateInput(endDate, true);
+      if (end) {
+        result = result.filter(tx => tx.date <= end);
+      }
     }
 
     // Search query filter
@@ -1273,10 +1314,10 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
         formatLocalDate(tx.date),
         `"${tx.description.replace(/"/g, '""')}"`,
         `"${tx.category}"`,
-        tx.debit || '',
-        tx.credit || '',
+        tx.debit ?? '',
+        tx.credit ?? '',
         tx.amount,
-        tx.balance || ''
+        tx.balance ?? ''
       ].join(','))
     ].join('\n');
 
@@ -1288,7 +1329,7 @@ export const StatementAnalyzer: React.FC<StatementAnalyzerProps> = ({
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   // Change category of a specific transaction

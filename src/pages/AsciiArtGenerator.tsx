@@ -4,6 +4,7 @@ import { DropZone } from '../components/DropZone';
 import { SEO } from '../components/SEO';
 import { ToolGuide } from '../components/ToolGuide';
 import { DemoPreview } from '../components/DemoPreview';
+import { downloadCanvasSafe, stripFileExtension, triggerBlobDownload } from '../utils/canvasExport';
 
 interface CharSet {
   id: string;
@@ -76,6 +77,17 @@ export const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const preRef = useRef<HTMLPreElement>(null);
   const previewContainerRef = useRef<HTMLDivElement>(null);
+  const imageUrlRef = useRef<string>('');
+
+  useEffect(() => {
+    imageUrlRef.current = imageUrl;
+  }, [imageUrl]);
+
+  useEffect(() => {
+    return () => {
+      if (imageUrlRef.current) URL.revokeObjectURL(imageUrlRef.current);
+    };
+  }, []);
 
   const handleFilesSelected = (files: File[]) => {
     if (files.length > 0) {
@@ -97,16 +109,18 @@ export const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
   useEffect(() => {
     if (!imageUrl || imageSize.width === 0 || imageSize.height === 0) return;
 
+    let cancelled = false;
     const img = new Image();
     img.src = imageUrl;
     img.onload = () => {
+      if (cancelled) return;
       const activeCharSet = CHAR_SETS.find((c) => c.id === charSetId)?.chars || CHAR_SETS[0].chars;
       const charsLen = activeCharSet.length;
 
       // Monospace characters are roughly 2x taller than wide, so height ratio is ~0.55
       const aspectCorrection = 0.55;
       const targetW = columns;
-      const targetH = Math.round((imageSize.height / imageSize.width) * targetW * aspectCorrection);
+      const targetH = Math.max(1, Math.round((imageSize.height / imageSize.width) * targetW * aspectCorrection));
 
       const offscreen = document.createElement('canvas');
       offscreen.width = targetW;
@@ -122,13 +136,19 @@ export const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
       let htmlString = '';
 
       const contrastFactor = (259 * (contrast + 255)) / (255 * (259 - contrast));
+      // CHAR_SETS order dense ink first -> space last.
+      // On dark backgrounds, bright pixels need dense glowing glyphs (invert the ramp);
+      // on light backgrounds, dark pixels need dense ink glyphs.
+      const effectiveInvert = colorTheme === 'light' ? isInverted : !isInverted;
+      const adjustedRgb = new Uint8ClampedArray(targetW * targetH * 3);
 
       for (let y = 0; y < targetH; y++) {
         let lineText = '';
         let lineHtml = '';
 
         for (let x = 0; x < targetW; x++) {
-          const idx = (y * targetW + x) * 4;
+          const cellIndex = y * targetW + x;
+          const idx = cellIndex * 4;
           let r = data[idx];
           let g = data[idx + 1];
           let b = data[idx + 2];
@@ -140,9 +160,13 @@ export const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
             b = Math.max(0, Math.min(255, contrastFactor * (b - 128) + 128));
           }
 
+          adjustedRgb[cellIndex * 3] = Math.round(r);
+          adjustedRgb[cellIndex * 3 + 1] = Math.round(g);
+          adjustedRgb[cellIndex * 3 + 2] = Math.round(b);
+
           // ITU-R BT.601 luminance
           let lum = 0.299 * r + 0.587 * g + 0.114 * b;
-          if (isInverted) lum = 255 - lum;
+          if (effectiveInvert) lum = 255 - lum;
 
           const charIdx = Math.floor((lum / 255) * (charsLen - 1));
           const char = activeCharSet[charIdx] || ' ';
@@ -165,8 +189,8 @@ export const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
       const renderCanvas = canvasRef.current;
       if (renderCanvas) {
         const charPx = 10;
-        const outW = targetW * (charPx * 0.6);
-        const outH = targetH * charPx;
+        const outW = Math.max(1, Math.ceil(targetW * (charPx * 0.6)));
+        const outH = Math.max(1, targetH * charPx);
 
         renderCanvas.width = outW;
         renderCanvas.height = outH;
@@ -186,7 +210,7 @@ export const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
           rCtx.textBaseline = 'top';
 
           const lines = rawText.split('\n');
-          for (let row = 0; row < lines.length; row++) {
+          for (let row = 0; row < targetH && row < lines.length; row++) {
             const rowText = lines[row];
             for (let col = 0; col < rowText.length; col++) {
               const ch = rowText[col];
@@ -196,8 +220,8 @@ export const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
               const posY = row * charPx;
 
               if (colorTheme === 'colored-html') {
-                const pixelIdx = (row * targetW + col) * 4;
-                rCtx.fillStyle = `rgb(${data[pixelIdx]},${data[pixelIdx + 1]},${data[pixelIdx + 2]})`;
+                const rgbIdx = (row * targetW + col) * 3;
+                rCtx.fillStyle = `rgb(${adjustedRgb[rgbIdx]},${adjustedRgb[rgbIdx + 1]},${adjustedRgb[rgbIdx + 2]})`;
               } else if (colorTheme === 'matrix') {
                 rCtx.fillStyle = '#00FF66';
               } else if (colorTheme === 'amber') {
@@ -213,6 +237,10 @@ export const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
           }
         }
       }
+    };
+
+    return () => {
+      cancelled = true;
     };
   }, [imageUrl, imageSize, charSetId, columns, colorTheme, isInverted, contrast]);
 
@@ -232,13 +260,8 @@ export const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
   const handleDownloadTxt = () => {
     if (!plainAscii) return;
     const blob = new Blob([plainAscii], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    const originalName = file?.name.replace(/\.[^/.]+$/, '') || 'ascii-art';
-    a.download = `${originalName}-ascii.txt`;
-    a.click();
-    URL.revokeObjectURL(url);
+    const originalName = file ? stripFileExtension(file.name) : 'ascii-art';
+    triggerBlobDownload(blob, `${originalName}-ascii.txt`);
   };
 
   // Download Standalone .HTML File
@@ -259,32 +282,22 @@ export const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
 </html>`;
 
     const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    const originalName = file?.name.replace(/\.[^/.]+$/, '') || 'ascii-art';
-    a.download = `${originalName}-colored-ascii.html`;
-    a.click();
-    URL.revokeObjectURL(url);
+    const originalName = file ? stripFileExtension(file.name) : 'ascii-art';
+    triggerBlobDownload(blob, `${originalName}-colored-ascii.html`);
   };
 
   // Download Rendered PNG Image
-  const handleDownloadPng = () => {
+  const handleDownloadPng = async () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     setIsProcessing(true);
 
-    canvas.toBlob((blob) => {
-      if (!blob) return;
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      const originalName = file?.name.replace(/\.[^/.]+$/, '') || 'ascii-art';
-      a.download = `${originalName}-ascii.png`;
-      a.click();
-      URL.revokeObjectURL(url);
+    try {
+      const originalName = file ? stripFileExtension(file.name) : 'ascii-art';
+      await downloadCanvasSafe(canvas, `${originalName}-ascii.png`, 'image/png');
+    } finally {
       setIsProcessing(false);
-    }, 'image/png');
+    }
   };
 
   const handleReset = () => {

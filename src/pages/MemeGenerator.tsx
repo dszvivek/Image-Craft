@@ -4,6 +4,7 @@ import { DropZone } from '../components/DropZone';
 import { SEO } from '../components/SEO';
 import { ToolGuide } from '../components/ToolGuide';
 import { DemoPreview } from '../components/DemoPreview';
+import { downloadCanvasSafe, stripFileExtension } from '../utils/canvasExport';
 
 export interface TextLayer {
   id: string;
@@ -86,10 +87,21 @@ export const MemeGenerator: React.FC<MemeGeneratorProps> = ({
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const isDraggingRef = useRef<boolean>(false);
+  const imageSrcRef = useRef<string>('');
+  const [loadError, setLoadError] = useState<string>('');
+
+  useEffect(() => {
+    imageSrcRef.current = imageSrc;
+  }, [imageSrc]);
+
+  const revokeIfBlob = (url: string) => {
+    if (url.startsWith('blob:')) URL.revokeObjectURL(url);
+  };
 
   const handleFilesSelected = (files: File[]) => {
     if (files.length > 0) {
-      if (imageSrc) URL.revokeObjectURL(imageSrc);
+      revokeIfBlob(imageSrc);
+      setLoadError('');
       const f = files[0];
       setFile(f);
       const url = URL.createObjectURL(f);
@@ -101,11 +113,15 @@ export const MemeGenerator: React.FC<MemeGeneratorProps> = ({
         setImageSize({ width: img.naturalWidth, height: img.naturalHeight });
         initDefaultLayers(initialMode);
       };
+      img.onerror = () => {
+        setLoadError('Could not load the selected image file.');
+      };
     }
   };
 
   const loadTemplate = (templateUrl: string) => {
-    if (imageSrc) URL.revokeObjectURL(imageSrc);
+    revokeIfBlob(imageSrc);
+    setLoadError('');
     setFile(null);
     setImageSrc(templateUrl);
 
@@ -115,6 +131,10 @@ export const MemeGenerator: React.FC<MemeGeneratorProps> = ({
     img.onload = () => {
       setImageSize({ width: img.naturalWidth, height: img.naturalHeight });
       initDefaultLayers(initialMode);
+    };
+    img.onerror = () => {
+      setLoadError('Failed to load starter template (network or CORS blocked). Please upload a local photo instead.');
+      setImageSrc('');
     };
   };
 
@@ -243,10 +263,12 @@ export const MemeGenerator: React.FC<MemeGeneratorProps> = ({
   useEffect(() => {
     if (!imageSrc || imageSize.width === 0 || imageSize.height === 0) return;
 
+    let cancelled = false;
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.src = imageSrc;
     img.onload = () => {
+      if (cancelled) return;
       const canvas = canvasRef.current;
       if (!canvas) return;
 
@@ -312,6 +334,10 @@ export const MemeGenerator: React.FC<MemeGeneratorProps> = ({
         ctx.restore();
       });
     };
+
+    return () => {
+      cancelled = true;
+    };
   }, [imageSrc, imageSize, layers]);
 
   // Handle Drag on Canvas
@@ -320,6 +346,7 @@ export const MemeGenerator: React.FC<MemeGeneratorProps> = ({
     if (!canvas || layers.length === 0) return;
 
     const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
     const clickX = ((e.clientX - rect.left) / rect.width) * 100;
     const clickY = ((e.clientY - rect.top) / rect.height) * 100;
 
@@ -338,6 +365,11 @@ export const MemeGenerator: React.FC<MemeGeneratorProps> = ({
     if (closestId) {
       setSelectedLayerId(closestId);
       isDraggingRef.current = true;
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        // Pointer capture unsupported
+      }
     }
   };
 
@@ -347,53 +379,61 @@ export const MemeGenerator: React.FC<MemeGeneratorProps> = ({
     if (!canvas) return;
 
     const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
     const newX = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
     const newY = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
 
     updateLayer(selectedLayerId, { x: Math.round(newX), y: Math.round(newY) });
   };
 
-  const handleCanvasPointerUp = () => {
+  const handleCanvasPointerUp = (e?: React.PointerEvent<HTMLCanvasElement>) => {
     isDraggingRef.current = false;
+    if (e && e.currentTarget.hasPointerCapture(e.pointerId)) {
+      try {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      } catch {
+        // Already released
+      }
+    }
   };
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
     setIsProcessing(true);
-    canvas.toBlob(
-      (blob) => {
-        if (!blob) return;
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        const originalName = file?.name.replace(/\.[^/.]+$/, '') || 'meme';
-        const ext = exportFormat === 'image/png' ? 'png' : exportFormat === 'image/webp' ? 'webp' : 'jpg';
-        a.download = `${originalName}-${Date.now()}.${ext}`;
-        a.click();
-        URL.revokeObjectURL(url);
-        setIsProcessing(false);
-      },
-      exportFormat,
-      exportFormat === 'image/jpeg' ? jpegQuality / 100 : undefined
-    );
+    try {
+      const originalName = file ? stripFileExtension(file.name) : 'meme';
+      const ext = exportFormat === 'image/png' ? 'png' : exportFormat === 'image/webp' ? 'webp' : 'jpg';
+      await downloadCanvasSafe(
+        canvas,
+        `${originalName}-${Date.now()}.${ext}`,
+        exportFormat,
+        exportFormat === 'image/jpeg' ? jpegQuality / 100 : undefined
+      );
+    } catch (err) {
+      console.error('Failed to export meme canvas:', err);
+      setLoadError('Export failed. Try uploading a local image if this remote template blocked export.');
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   const handleReset = () => {
-    if (imageSrc) URL.revokeObjectURL(imageSrc);
+    revokeIfBlob(imageSrc);
     setFile(null);
     setImageSrc('');
     setImageSize({ width: 0, height: 0 });
     setLayers([]);
     setSelectedLayerId(null);
+    setLoadError('');
   };
 
-  React.useEffect(() => {
+  useEffect(() => {
     return () => {
-      if (imageSrc) URL.revokeObjectURL(imageSrc);
+      revokeIfBlob(imageSrcRef.current);
     };
-  }, [imageSrc]);
+  }, []);
 
   const memeSchema = {
     '@context': 'https://schema.org',
@@ -438,6 +478,11 @@ schema={memeSchema}
       </div>
 
       <div className="max-w-5xl mx-auto">
+        {loadError && (
+          <div className="mb-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold text-center">
+            {loadError}
+          </div>
+        )}
         {!imageSrc ? (
           <div className="space-y-8">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
@@ -770,7 +815,9 @@ schema={memeSchema}
                   onPointerDown={handleCanvasPointerDown}
                   onPointerMove={handleCanvasPointerMove}
                   onPointerUp={handleCanvasPointerUp}
-                  className="max-w-full max-h-[600px] object-contain rounded-2xl shadow-xl transition-all cursor-move select-none"
+                  onPointerCancel={handleCanvasPointerUp}
+                  onLostPointerCapture={handleCanvasPointerUp}
+                  className="max-w-full max-h-[600px] object-contain rounded-2xl shadow-xl transition-all cursor-move select-none touch-none"
                 />
               </div>
 

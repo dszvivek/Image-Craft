@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { RefreshCw, FolderArchive, ChevronLeft, ChevronRight, Eye, Maximize2 } from 'lucide-react';
 import { DropZone } from '../components/DropZone';
 import { SEO } from '../components/SEO';
 import { ToolGuide } from '../components/ToolGuide';
 import { DemoPreview } from '../components/DemoPreview';
+import { canvasToBlobSafe, stripFileExtension, triggerBlobDownload } from '../utils/canvasExport';
 import JSZip from 'jszip';
 
 interface AspectOption {
@@ -64,6 +65,33 @@ export const InstagramPanoramaSplitter: React.FC<InstagramPanoramaSplitterProps>
   const [slideThumbnails, setSlideThumbnails] = useState<string[]>([]);
   const [activeSlideIndex, setActiveSlideIndex] = useState<number>(0);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
+  const imageUrlRef = useRef<string>('');
+
+  useEffect(() => {
+    imageUrlRef.current = imageUrl;
+  }, [imageUrl]);
+
+  const computePanoramaCrop = (
+    imgW: number,
+    imgH: number,
+    targetSlideW: number,
+    targetSlideH: number,
+    slides: number,
+    vOffset: number
+  ) => {
+    const totalTargetRatio = (targetSlideW * slides) / targetSlideH;
+    const imgRatio = imgW / imgH;
+
+    if (imgRatio > totalTargetRatio) {
+      const cropH = imgH;
+      const cropW = cropH * totalTargetRatio;
+      return { cropW, cropH, cropX: (imgW - cropW) / 2, cropY: 0 };
+    }
+    const cropW = imgW;
+    const cropH = cropW / totalTargetRatio;
+    const maxOffsetY = imgH - cropH;
+    return { cropW, cropH, cropX: 0, cropY: maxOffsetY * (vOffset / 100) };
+  };
 
   const handleFilesSelected = (files: File[]) => {
     if (files.length > 0) {
@@ -89,41 +117,89 @@ export const InstagramPanoramaSplitter: React.FC<InstagramPanoramaSplitterProps>
   useEffect(() => {
     if (!imageUrl || imageSize.width === 0 || imageSize.height === 0) return;
 
+    let cancelled = false;
     const img = new Image();
     img.src = imageUrl;
     img.onload = () => {
+      if (cancelled) return;
       const activeAspect = ASPECT_OPTIONS.find((a) => a.id === aspectId) || ASPECT_OPTIONS[0];
       const targetSlideW = activeAspect.w;
       const targetSlideH = activeAspect.h;
 
-      // Calculate total panorama crop geometry
-      // The total crop width = targetSlideW * slideCount in target space
-      // Total aspect ratio = (targetSlideW * slideCount) / targetSlideH
-      const totalTargetRatio = (targetSlideW * slideCount) / targetSlideH;
-      const imgRatio = imageSize.width / imageSize.height;
-
-      let cropW = imageSize.width;
-      let cropH = imageSize.height;
-      let cropX = 0;
-      let cropY = 0;
-
-      if (imgRatio > totalTargetRatio) {
-        // Image is wider than total panorama: crop left/right or fit height
-        cropH = imageSize.height;
-        cropW = cropH * totalTargetRatio;
-        cropX = (imageSize.width - cropW) / 2;
-        cropY = 0;
-      } else {
-        // Image is taller: crop top/bottom based on verticalOffset
-        cropW = imageSize.width;
-        cropH = cropW / totalTargetRatio;
-        cropX = 0;
-        const maxOffsetY = imageSize.height - cropH;
-        cropY = maxOffsetY * (verticalOffset / 100);
-      }
+      const { cropW, cropH, cropX, cropY } = computePanoramaCrop(
+        imageSize.width,
+        imageSize.height,
+        targetSlideW,
+        targetSlideH,
+        slideCount,
+        verticalOffset
+      );
 
       const singleSliceSrcW = cropW / slideCount;
       const newThumbs: string[] = [];
+
+      for (let i = 0; i < slideCount; i++) {
+        const sliceCanvas = document.createElement('canvas');
+        sliceCanvas.width = targetSlideW;
+        sliceCanvas.height = targetSlideH;
+        const ctx = sliceCanvas.getContext('2d');
+        if (ctx) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, targetSlideW, targetSlideH);
+          const sliceSrcX = cropX + i * singleSliceSrcW;
+          ctx.drawImage(
+            img,
+            sliceSrcX,
+            cropY,
+            singleSliceSrcW,
+            cropH,
+            0,
+            0,
+            targetSlideW,
+            targetSlideH
+          );
+          newThumbs.push(sliceCanvas.toDataURL('image/jpeg', 0.85));
+        }
+      }
+
+      setSlideThumbnails(newThumbs);
+      setActiveSlideIndex((prev) => (prev >= slideCount ? 0 : prev));
+    };
+
+    return () => {
+      cancelled = true;
+    };
+  }, [imageUrl, imageSize, slideCount, aspectId, verticalOffset]);
+
+  // Export ZIP Package
+  const handleDownloadZip = async () => {
+    if (!imageUrl || imageSize.width === 0 || imageSize.height === 0) return;
+    setIsProcessing(true);
+
+    try {
+      const img = new Image();
+      img.src = imageUrl;
+      await new Promise<void>((resolve, reject) => {
+        img.onload = () => resolve();
+        img.onerror = () => reject(new Error('Failed to load panorama image'));
+      });
+
+      const activeAspect = ASPECT_OPTIONS.find((a) => a.id === aspectId) || ASPECT_OPTIONS[0];
+      const targetSlideW = activeAspect.w;
+      const targetSlideH = activeAspect.h;
+
+      const { cropW, cropH, cropX, cropY } = computePanoramaCrop(
+        imageSize.width,
+        imageSize.height,
+        targetSlideW,
+        targetSlideH,
+        slideCount,
+        verticalOffset
+      );
+
+      const singleSliceSrcW = cropW / slideCount;
+      const zip = new JSZip();
+      const baseName = file ? stripFileExtension(file.name) : 'instagram-panorama';
 
       for (let i = 0; i < slideCount; i++) {
         const sliceCanvas = document.createElement('canvas');
@@ -143,96 +219,23 @@ export const InstagramPanoramaSplitter: React.FC<InstagramPanoramaSplitterProps>
             targetSlideW,
             targetSlideH
           );
-          newThumbs.push(sliceCanvas.toDataURL('image/jpeg', 0.85));
+
+          const blob = await canvasToBlobSafe(sliceCanvas, 'image/jpeg', jpegQuality / 100);
+
+          if (blob) {
+            const slideNum = String(i + 1).padStart(2, '0');
+            zip.file(`${slideNum}_${baseName}_${targetSlideW}x${targetSlideH}.jpg`, blob);
+          }
         }
       }
 
-      setSlideThumbnails(newThumbs);
-      if (activeSlideIndex >= slideCount) {
-        setActiveSlideIndex(0);
-      }
-    };
-  }, [imageUrl, imageSize, slideCount, aspectId, verticalOffset]);
-
-  // Export ZIP Package
-  const handleDownloadZip = async () => {
-    if (!imageUrl || imageSize.width === 0 || imageSize.height === 0) return;
-    setIsProcessing(true);
-
-    const img = new Image();
-    img.src = imageUrl;
-    await new Promise((resolve) => {
-      img.onload = resolve;
-    });
-
-    const activeAspect = ASPECT_OPTIONS.find((a) => a.id === aspectId) || ASPECT_OPTIONS[0];
-    const targetSlideW = activeAspect.w;
-    const targetSlideH = activeAspect.h;
-
-    const totalTargetRatio = (targetSlideW * slideCount) / targetSlideH;
-    const imgRatio = imageSize.width / imageSize.height;
-
-    let cropW = imageSize.width;
-    let cropH = imageSize.height;
-    let cropX = 0;
-    let cropY = 0;
-
-    if (imgRatio > totalTargetRatio) {
-      cropH = imageSize.height;
-      cropW = cropH * totalTargetRatio;
-      cropX = (imageSize.width - cropW) / 2;
-      cropY = 0;
-    } else {
-      cropW = imageSize.width;
-      cropH = cropW / totalTargetRatio;
-      cropX = 0;
-      const maxOffsetY = imageSize.height - cropH;
-      cropY = maxOffsetY * (verticalOffset / 100);
+      const zipBlob = await zip.generateAsync({ type: 'blob' });
+      triggerBlobDownload(zipBlob, `${baseName}-carousel-${slideCount}-slides.zip`);
+    } catch (err) {
+      console.error('Failed to generate panorama ZIP:', err);
+    } finally {
+      setIsProcessing(false);
     }
-
-    const singleSliceSrcW = cropW / slideCount;
-    const zip = new JSZip();
-    const baseName = file?.name.replace(/\.[^/.]+$/, '') || 'instagram-panorama';
-
-    for (let i = 0; i < slideCount; i++) {
-      const sliceCanvas = document.createElement('canvas');
-      sliceCanvas.width = targetSlideW;
-      sliceCanvas.height = targetSlideH;
-      const ctx = sliceCanvas.getContext('2d');
-      if (ctx) {
-        const sliceSrcX = cropX + i * singleSliceSrcW;
-        ctx.drawImage(
-          img,
-          sliceSrcX,
-          cropY,
-          singleSliceSrcW,
-          cropH,
-          0,
-          0,
-          targetSlideW,
-          targetSlideH
-        );
-
-        const blob = await new Promise<Blob | null>((res) =>
-          sliceCanvas.toBlob(res, 'image/jpeg', jpegQuality / 100)
-        );
-
-        if (blob) {
-          const slideNum = String(i + 1).padStart(2, '0');
-          zip.file(`${slideNum}_${baseName}_${targetSlideW}x${targetSlideH}.jpg`, blob);
-        }
-      }
-    }
-
-    const zipBlob = await zip.generateAsync({ type: 'blob' });
-    const zipUrl = URL.createObjectURL(zipBlob);
-    const a = document.createElement('a');
-    a.href = zipUrl;
-    a.download = `${baseName}-carousel-${slideCount}-slides.zip`;
-    a.click();
-    URL.revokeObjectURL(zipUrl);
-
-    setIsProcessing(false);
   };
 
   const handleReset = () => {
@@ -247,9 +250,9 @@ export const InstagramPanoramaSplitter: React.FC<InstagramPanoramaSplitterProps>
 
   useEffect(() => {
     return () => {
-      if (imageUrl) URL.revokeObjectURL(imageUrl);
+      if (imageUrlRef.current) URL.revokeObjectURL(imageUrlRef.current);
     };
-  }, [imageUrl]);
+  }, []);
 
   const panoramaSchema = {
     '@context': 'https://schema.org',
@@ -448,7 +451,15 @@ schema={panoramaSchema}
                 </div>
 
                 {slideThumbnails.length > 0 && (
-                  <div className="relative max-w-[320px] w-full rounded-2xl overflow-hidden shadow-2xl border border-slate-700 bg-black aspect-[4/5] flex items-center justify-center">
+                  <div
+                    className={`relative max-w-[320px] w-full rounded-2xl overflow-hidden shadow-2xl border border-slate-700 bg-black flex items-center justify-center ${
+                      aspectId === 'square'
+                        ? 'aspect-square'
+                        : aspectId === 'story'
+                          ? 'aspect-[9/16]'
+                          : 'aspect-[4/5]'
+                    }`}
+                  >
                     <img
                       src={slideThumbnails[activeSlideIndex]}
                       alt={`Slide ${activeSlideIndex + 1}`}

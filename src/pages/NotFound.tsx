@@ -16,6 +16,7 @@ export const NotFound: React.FC = () => {
   useEffect(() => {
     document.title = 'Page Not Found (404) | ImagePlumber';
     let robots = document.querySelector('meta[name="robots"]');
+    const createdTag = !robots;
     const prevContent = robots?.getAttribute('content') || null;
     if (!robots) {
       robots = document.createElement('meta');
@@ -25,8 +26,12 @@ export const NotFound: React.FC = () => {
     robots.setAttribute('content', 'noindex, follow');
 
     return () => {
-      if (robots && prevContent) {
-        robots.setAttribute('content', prevContent);
+      if (robots) {
+        if (createdTag) {
+          robots.remove();
+        } else if (prevContent) {
+          robots.setAttribute('content', prevContent);
+        }
       }
     };
   }, []);

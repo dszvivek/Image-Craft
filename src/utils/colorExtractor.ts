@@ -39,8 +39,9 @@ export const extractDominantColors = (
   const imgData = ctx.getImageData(0, 0, size, size);
   const data = imgData.data;
 
-  // Map to store frequency of grouped colors
-  const colorMap: Record<string, { rgb: [number, number, number]; count: number }> = {};
+  // Map to store frequency and exact RGB sums of grouped colors
+  const colorMap: Record<string, { sumR: number; sumG: number; sumB: number; count: number }> = {};
+  let opaquePixels = 0;
 
   for (let i = 0; i < data.length; i += 4) {
     const r = data[i];
@@ -50,6 +51,7 @@ export const extractDominantColors = (
 
     // Ignore highly transparent pixels
     if (a < 128) continue;
+    opaquePixels++;
 
     // Quantize color space by rounding RGB values to reduce micro-differences
     // Rounding to nearest 16 yields 4096 possible colors (16^3)
@@ -60,20 +62,32 @@ export const extractDominantColors = (
 
     if (colorMap[key]) {
       colorMap[key].count++;
-      // Keep running average of actual colors in this bucket
-      colorMap[key].rgb[0] = (colorMap[key].rgb[0] + r) / 2;
-      colorMap[key].rgb[1] = (colorMap[key].rgb[1] + g) / 2;
-      colorMap[key].rgb[2] = (colorMap[key].rgb[2] + b) / 2;
+      colorMap[key].sumR += r;
+      colorMap[key].sumG += g;
+      colorMap[key].sumB += b;
     } else {
       colorMap[key] = {
-        rgb: [r, g, b],
+        sumR: r,
+        sumG: g,
+        sumB: b,
         count: 1
       };
     }
   }
 
-  // Convert map to sorted array
-  const sortedColors = Object.values(colorMap).sort((a, b) => b.count - a.count);
+  if (opaquePixels === 0) return [];
+
+  // Convert map to sorted array with exact bucket means
+  const sortedColors = Object.values(colorMap)
+    .sort((a, b) => b.count - a.count)
+    .map((item) => ({
+      rgb: [
+        Math.round(item.sumR / item.count),
+        Math.round(item.sumG / item.count),
+        Math.round(item.sumB / item.count),
+      ] as [number, number, number],
+      count: item.count,
+    }));
 
   const selectedColors: ColorSwatch[] = [];
   const minColorDistance = 60; // Ensure diversity in the palette
@@ -81,11 +95,10 @@ export const extractDominantColors = (
   for (const item of sortedColors) {
     if (selectedColors.length >= count) break;
 
-    const rgbTuple = item.rgb.map(Math.round) as [number, number, number];
+    const rgbTuple = item.rgb;
     
     // Check if this color is sufficiently different from already selected colors
     const isDiverse = selectedColors.every((swatch) => {
-      // Parse HEX back to RGB or store RGB tuple
       const parts = swatch.rgb.replace(/[^\d,]/g, '').split(',').map(Number);
       return colorDistance(rgbTuple, [parts[0], parts[1], parts[2]]) > minColorDistance;
     });
@@ -94,7 +107,7 @@ export const extractDominantColors = (
       selectedColors.push({
         hex: rgbToHex(rgbTuple[0], rgbTuple[1], rgbTuple[2]),
         rgb: `rgb(${rgbTuple[0]}, ${rgbTuple[1]}, ${rgbTuple[2]})`,
-        percentage: Math.round((item.count / (size * size)) * 100)
+        percentage: Math.round((item.count / opaquePixels) * 100)
       });
     }
   }
@@ -103,7 +116,7 @@ export const extractDominantColors = (
   if (selectedColors.length < count && sortedColors.length > selectedColors.length) {
     for (const item of sortedColors) {
       if (selectedColors.length >= count) break;
-      const rgbTuple = item.rgb.map(Math.round) as [number, number, number];
+      const rgbTuple = item.rgb;
       const hex = rgbToHex(rgbTuple[0], rgbTuple[1], rgbTuple[2]);
       
       const alreadyExists = selectedColors.some((swatch) => swatch.hex === hex);
@@ -111,7 +124,7 @@ export const extractDominantColors = (
         selectedColors.push({
           hex,
           rgb: `rgb(${rgbTuple[0]}, ${rgbTuple[1]}, ${rgbTuple[2]})`,
-          percentage: Math.round((item.count / (size * size)) * 100)
+          percentage: Math.round((item.count / opaquePixels) * 100)
         });
       }
     }

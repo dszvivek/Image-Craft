@@ -94,7 +94,20 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
   const [currentSound, setCurrentSound] = useState<SoundType>(ambientAudioSynth.getCurrentSound());
   const [volume, setVolume] = useState(ambientAudioSynth.getVolume());
 
-  const idleTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const dockRef = useRef<HTMLDivElement | null>(null);
+
+  // Close active popover when clicking outside the dock/popover
+  useEffect(() => {
+    if (!activePopover) return;
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (dockRef.current && !dockRef.current.contains(e.target as Node)) {
+        setActivePopover(null);
+      }
+    };
+    window.addEventListener('pointerdown', handleOutsideClick);
+    return () => window.removeEventListener('pointerdown', handleOutsideClick);
+  }, [activePopover]);
 
   const patterns = PatternRegistry.getAllMetadata();
   const currentPattern = patterns.find((p) => p.id === activePatternId) || patterns[0];
@@ -169,7 +182,7 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
   };
 
   const currentModePreset = MODES[activeMode] || MODES.calm;
-  const availableTimers = currentModePreset.timerMinutes || [];
+  const availableTimers = currentModePreset.timerMinutes || [5, 15, 30];
 
   const formatTimer = (seconds: number) => {
     const m = Math.floor(seconds / 60);
@@ -200,6 +213,7 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
 
       {/* Outer Floating Control Container */}
       <div
+        ref={dockRef}
         className={`fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[95vw] transition-all duration-500 transform ${
           isVisible ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-6 pointer-events-none'
         }`}
@@ -393,7 +407,6 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
                 key={mins}
                 onClick={(e) => {
                   e.stopPropagation();
-                  if (isPomodoroActive) onTogglePomodoro();
                   onSelectTimer(mins);
                   setActivePopover(null);
                 }}
@@ -579,9 +592,14 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
             >
               <Clock className="w-4 h-4" />
               {isPomodoroActive ? (
-                <span className="text-[10px] bg-amber-500 text-slate-950 font-black px-1 rounded">POMO</span>
+                <span className="flex items-center gap-1">
+                  <span className="text-[10px] bg-amber-500 text-slate-950 font-black px-1 rounded">POMO</span>
+                  {remainingSeconds !== null && (
+                    <span className="text-[11px] font-mono">{formatTimer(remainingSeconds)}</span>
+                  )}
+                </span>
               ) : remainingSeconds !== null ? (
-                <span className="text-[11px]">{formatTimer(remainingSeconds)}</span>
+                <span className="text-[11px] font-mono">{formatTimer(remainingSeconds)}</span>
               ) : null}
             </button>
 

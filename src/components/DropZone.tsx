@@ -57,11 +57,12 @@ export const DropZone: React.FC<DropZoneProps> = ({
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    const instanceId = instanceIdRef.current;
     activeDropZoneCount++;
-    activeDropZoneId = instanceIdRef.current;
+    activeDropZoneId = instanceId;
     return () => {
       activeDropZoneCount--;
-      if (activeDropZoneId === instanceIdRef.current) {
+      if (activeDropZoneId === instanceId) {
         activeDropZoneId = null;
       }
     };
@@ -73,13 +74,16 @@ export const DropZone: React.FC<DropZoneProps> = ({
     if (e.type === 'dragenter' || e.type === 'dragover') {
       setIsDragActive(true);
     } else if (e.type === 'dragleave') {
-      setIsDragActive(false);
+      if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+        setIsDragActive(false);
+      }
     }
   };
 
   const validateFiles = useCallback((files: File[]): File[] => {
     const validFiles: File[] = [];
     const maxBytes = maxSizeMB * 1024 * 1024;
+    const IMAGE_EXTENSIONS = ['.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp', '.svg', '.avif', '.heic', '.heif', '.ico', '.tif', '.tiff'];
 
     const matchesAccept = (file: File, acceptStr: string): boolean => {
       if (!acceptStr || acceptStr === '*') return true;
@@ -93,9 +97,18 @@ export const DropZone: React.FC<DropZoneProps> = ({
         }
         if (pattern.endsWith('/*')) {
           const baseType = pattern.slice(0, -2);
-          return fileType.startsWith(baseType + '/');
+          if (fileType.startsWith(baseType + '/')) return true;
+          if (!fileType && baseType === 'image') {
+            return IMAGE_EXTENSIONS.some(ext => fileName.endsWith(ext));
+          }
+          return false;
         }
-        return fileType === pattern;
+        if (fileType === pattern) return true;
+        if (!fileType) {
+          if (pattern === 'application/pdf' && fileName.endsWith('.pdf')) return true;
+          if (pattern === 'text/csv' && fileName.endsWith('.csv')) return true;
+        }
+        return false;
       });
     };
 
@@ -152,6 +165,7 @@ export const DropZone: React.FC<DropZoneProps> = ({
         onFilesSelected(validFiles);
       }
     }
+    e.target.value = '';
   };
 
   // Clipboard paste listener (Ctrl+V / Cmd+V)

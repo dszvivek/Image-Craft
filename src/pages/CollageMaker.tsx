@@ -38,6 +38,7 @@ export const CollageMaker: React.FC<CollageMakerProps> = ({
   const [isAssembling, setIsAssembling] = useState<boolean>(false);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const renderSeqRef = useRef<number>(0);
 
   const layouts = [
     { id: '2-cols', name: '2 Columns', maxImages: 2 },
@@ -98,11 +99,13 @@ export const CollageMaker: React.FC<CollageMakerProps> = ({
   };
 
   const drawCollage = useCallback(() => {
+    const seq = ++renderSeqRef.current;
     if (images.length === 0) {
       setCanvasUrl((prev) => {
         if (prev) URL.revokeObjectURL(prev);
         return '';
       });
+      setIsAssembling(false);
       return;
     }
 
@@ -157,10 +160,11 @@ export const CollageMaker: React.FC<CollageMakerProps> = ({
       return slots;
     };
 
-    const renderSlots = (context: CanvasRenderingContext2D, targetSlots: SlotRect[], imgs: HTMLImageElement[]) => {
+    const renderSlots = (context: CanvasRenderingContext2D, targetSlots: SlotRect[], imgs: (HTMLImageElement | null)[]) => {
+      if (seq !== renderSeqRef.current) return;
       targetSlots.forEach((slot, index) => {
         const img = imgs[index];
-        if (!img) return;
+        if (!img || img.width === 0 || img.height === 0) return;
 
         context.save();
         if (borderRadius > 0) {
@@ -185,7 +189,11 @@ export const CollageMaker: React.FC<CollageMakerProps> = ({
       });
 
       canvas.toBlob((blob) => {
-        if (!blob) return;
+        if (seq !== renderSeqRef.current) return;
+        if (!blob) {
+          setIsAssembling(false);
+          return;
+        }
         const url = URL.createObjectURL(blob);
         setCanvasUrl((prev) => {
           if (prev) URL.revokeObjectURL(prev);
@@ -196,19 +204,23 @@ export const CollageMaker: React.FC<CollageMakerProps> = ({
     };
 
     const slots = calculateSlots();
-    const loadedImages: HTMLImageElement[] = [];
-    let loadedCount = 0;
+    const slice = images.slice(0, slots.length);
+    const loadedImages: (HTMLImageElement | null)[] = new Array(slice.length).fill(null);
+    let settledCount = 0;
 
-    images.slice(0, slots.length).forEach((imgObj, idx) => {
+    slice.forEach((imgObj, idx) => {
       const img = new Image();
       img.src = imgObj.url;
-      img.onload = () => {
-        loadedImages[idx] = img;
-        loadedCount++;
-        if (loadedCount === Math.min(images.length, slots.length)) {
+      const finishOne = (loaded: HTMLImageElement | null) => {
+        if (seq !== renderSeqRef.current) return;
+        loadedImages[idx] = loaded;
+        settledCount++;
+        if (settledCount === slice.length) {
           renderSlots(ctx, slots, loadedImages);
         }
       };
+      img.onload = () => finishOne(img);
+      img.onerror = () => finishOne(null);
     });
   }, [images, layoutId, aspectRatio, spacing, borderWidth, borderColor, borderRadius]);
 
@@ -351,6 +363,7 @@ export const CollageMaker: React.FC<CollageMakerProps> = ({
                         multiple
                         onChange={(e) => {
                           if (e.target.files) handleFilesSelected(Array.from(e.target.files));
+                          e.target.value = '';
                         }}
                       />
                     </label>
@@ -476,10 +489,10 @@ export const CollageMaker: React.FC<CollageMakerProps> = ({
                     />
                   </div>
 
-                  {/* Border Color */}
-                  {borderWidth > 0 && (
+                  {/* Background & Border Color */}
+                  {(borderWidth > 0 || spacing > 0 || borderRadius > 0) && (
                     <div className="flex justify-between items-center text-xs font-semibold border-t border-slate-100 dark:border-slate-800 pt-3">
-                      <span className="text-slate-500 dark:text-slate-400">Border Color</span>
+                      <span className="text-slate-500 dark:text-slate-400">Canvas &amp; Border Color</span>
                       <div className="flex items-center gap-2">
                         <input
                           type="color"

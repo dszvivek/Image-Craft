@@ -4,6 +4,7 @@ import { DropZone } from '../components/DropZone';
 import { SEO } from '../components/SEO';
 import { ToolGuide } from '../components/ToolGuide';
 import { DemoPreview } from '../components/DemoPreview';
+import { canvasToBlobSafe, downloadCanvasSafe, makeUniqueFilename, stripFileExtension, triggerBlobDownload } from '../utils/canvasExport';
 import JSZip from 'jszip';
 
 interface WatermarkOverlayProps {
@@ -57,6 +58,23 @@ export const WatermarkOverlay: React.FC<WatermarkOverlayProps> = ({
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const previewContainerRef = useRef<HTMLDivElement>(null);
+  const imageSrcRef = useRef<string>('');
+  const logoSrcRef = useRef<string>('');
+
+  useEffect(() => {
+    imageSrcRef.current = imageSrc;
+  }, [imageSrc]);
+
+  useEffect(() => {
+    logoSrcRef.current = logoSrc;
+  }, [logoSrc]);
+
+  useEffect(() => {
+    return () => {
+      if (imageSrcRef.current) URL.revokeObjectURL(imageSrcRef.current);
+      if (logoSrcRef.current) URL.revokeObjectURL(logoSrcRef.current);
+    };
+  }, []);
 
   const handleFilesSelected = (selectedFiles: File[]) => {
     if (selectedFiles.length > 0) {
@@ -84,6 +102,7 @@ export const WatermarkOverlay: React.FC<WatermarkOverlayProps> = ({
       if (logoSrc) URL.revokeObjectURL(logoSrc);
       setLogoSrc(URL.createObjectURL(f));
     }
+    e.target.value = '';
   };
 
   // Draw Watermark on a Given Context
@@ -194,9 +213,11 @@ export const WatermarkOverlay: React.FC<WatermarkOverlayProps> = ({
   useEffect(() => {
     if (!imageSrc || imageSize.width === 0 || imageSize.height === 0) return;
 
+    let cancelled = false;
     const img = new Image();
     img.src = imageSrc;
     img.onload = () => {
+      if (cancelled) return;
       const canvas = canvasRef.current;
       if (!canvas) return;
 
@@ -216,11 +237,18 @@ export const WatermarkOverlay: React.FC<WatermarkOverlayProps> = ({
         const lImg = new Image();
         lImg.src = logoSrc;
         lImg.onload = () => {
+          if (cancelled) return;
+          ctx.clearRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
           drawWatermarkOnContext(ctx, w, h, lImg);
         };
       } else {
         drawWatermarkOnContext(ctx, w, h, null);
       }
+    };
+
+    return () => {
+      cancelled = true;
     };
   }, [
     imageSrc,
@@ -243,27 +271,25 @@ export const WatermarkOverlay: React.FC<WatermarkOverlayProps> = ({
   ]);
 
   // Download Single Current Image
-  const handleDownloadSingle = () => {
+  const handleDownloadSingle = async () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
     setIsProcessing(true);
-    canvas.toBlob(
-      (blob) => {
-        if (!blob) return;
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        const originalName = files[selectedFileIndex]?.name.replace(/\.[^/.]+$/, '') || 'watermarked';
-        const ext = exportFormat === 'image/png' ? 'png' : exportFormat === 'image/webp' ? 'webp' : 'jpg';
-        a.download = `${originalName}-watermarked.${ext}`;
-        a.click();
-        URL.revokeObjectURL(url);
-        setIsProcessing(false);
-      },
-      exportFormat,
-      exportFormat === 'image/jpeg' ? jpegQuality / 100 : undefined
-    );
+    try {
+      const originalName = files[selectedFileIndex]
+        ? stripFileExtension(files[selectedFileIndex].name)
+        : 'watermarked';
+      const ext = exportFormat === 'image/png' ? 'png' : exportFormat === 'image/webp' ? 'webp' : 'jpg';
+      await downloadCanvasSafe(
+        canvas,
+        `${originalName}-watermarked.${ext}`,
+        exportFormat,
+        exportFormat === 'image/jpeg' ? jpegQuality / 100 : undefined
+      );
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   // Download All as Batch ZIP
@@ -272,70 +298,68 @@ export const WatermarkOverlay: React.FC<WatermarkOverlayProps> = ({
     setIsProcessing(true);
     setBatchProgress({ current: 0, total: files.length });
 
-    const zip = new JSZip();
+    try {
+      const zip = new JSZip();
+      const usedNames = new Set<string>();
 
-    let loadedLogo: HTMLImageElement | null = null;
-    if (watermarkType === 'logo' && logoSrc) {
-      loadedLogo = await new Promise((resolve) => {
-        const l = new Image();
-        l.src = logoSrc;
-        l.onload = () => resolve(l);
-        l.onerror = () => resolve(null);
-      });
-    }
+      let loadedLogo: HTMLImageElement | null = null;
+      if (watermarkType === 'logo' && logoSrc) {
+        loadedLogo = await new Promise((resolve) => {
+          const l = new Image();
+          l.src = logoSrc;
+          l.onload = () => resolve(l);
+          l.onerror = () => resolve(null);
+        });
+      }
 
-    for (let i = 0; i < files.length; i++) {
-      setBatchProgress({ current: i + 1, total: files.length });
-      const currentFile = files[i];
+      for (let i = 0; i < files.length; i++) {
+        setBatchProgress({ current: i + 1, total: files.length });
+        const currentFile = files[i];
 
-      const blob = await new Promise<Blob | null>((resolve) => {
-        const img = new Image();
-        const objUrl = URL.createObjectURL(currentFile);
-        img.src = objUrl;
-        img.onload = () => {
-          const offscreen = document.createElement('canvas');
-          offscreen.width = img.naturalWidth;
-          offscreen.height = img.naturalHeight;
-          const ctx = offscreen.getContext('2d');
-          if (ctx) {
-            ctx.drawImage(img, 0, 0);
-            drawWatermarkOnContext(ctx, img.naturalWidth, img.naturalHeight, loadedLogo);
-            offscreen.toBlob(
-              (resBlob) => {
-                URL.revokeObjectURL(objUrl);
-                resolve(resBlob);
-              },
-              exportFormat,
-              exportFormat === 'image/jpeg' ? jpegQuality / 100 : undefined
-            );
-          } else {
+        const blob = await new Promise<Blob | null>((resolve) => {
+          const img = new Image();
+          const objUrl = URL.createObjectURL(currentFile);
+          img.src = objUrl;
+          img.onload = async () => {
+            const offscreen = document.createElement('canvas');
+            offscreen.width = img.naturalWidth;
+            offscreen.height = img.naturalHeight;
+            const ctx = offscreen.getContext('2d');
+            if (ctx) {
+              ctx.drawImage(img, 0, 0);
+              drawWatermarkOnContext(ctx, img.naturalWidth, img.naturalHeight, loadedLogo);
+              URL.revokeObjectURL(objUrl);
+              const resBlob = await canvasToBlobSafe(
+                offscreen,
+                exportFormat,
+                exportFormat === 'image/jpeg' ? jpegQuality / 100 : undefined
+              );
+              resolve(resBlob);
+            } else {
+              URL.revokeObjectURL(objUrl);
+              resolve(null);
+            }
+          };
+          img.onerror = () => {
             URL.revokeObjectURL(objUrl);
             resolve(null);
-          }
-        };
-        img.onerror = () => {
-          URL.revokeObjectURL(objUrl);
-          resolve(null);
-        };
-      });
+          };
+        });
 
-      if (blob) {
-        const baseName = currentFile.name.replace(/\.[^/.]+$/, '');
-        const ext = exportFormat === 'image/png' ? 'png' : exportFormat === 'image/webp' ? 'webp' : 'jpg';
-        zip.file(`${baseName}-watermarked.${ext}`, blob);
+        if (blob) {
+          const baseName = stripFileExtension(currentFile.name);
+          const ext = exportFormat === 'image/png' ? 'png' : exportFormat === 'image/webp' ? 'webp' : 'jpg';
+          const uniqueName = makeUniqueFilename(`${baseName}-watermarked`, ext, usedNames);
+          zip.file(uniqueName, blob);
+        }
       }
+
+      const zipContent = await zip.generateAsync({ type: 'blob' });
+      triggerBlobDownload(zipContent, `watermarked-photos-${Date.now()}.zip`);
+    } finally {
+      setIsProcessing(false);
+      setBatchProgress(null);
     }
-
-    const zipContent = await zip.generateAsync({ type: 'blob' });
-    const a = document.createElement('a');
-    const zipUrl = URL.createObjectURL(zipContent);
-    a.href = zipUrl;
-    a.download = `watermarked-photos-${Date.now()}.zip`;
-    a.click();
-    URL.revokeObjectURL(zipUrl);
-
-    setIsProcessing(false);
-    setBatchProgress(null);
   };
 
   const handleReset = () => {
@@ -736,8 +760,8 @@ schema={watermarkSchema}
                     </div>
                     <input
                       type="range"
-                      min="2"
-                      max="40"
+                      min={watermarkType === 'text' ? 2 : 5}
+                      max={watermarkType === 'text' ? 40 : 80}
                       value={watermarkType === 'text' ? fontSizeRatio : logoSizeRatio}
                       onChange={(e) => {
                         const val = Number(e.target.value);

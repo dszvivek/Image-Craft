@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { RefreshCw, Fingerprint, ShieldCheck, MapPin, FolderArchive } from 'lucide-react';
 import { DropZone } from '../components/DropZone';
 import { SEO } from '../components/SEO';
 import { ToolGuide } from '../components/ToolGuide';
 import { DemoPreview } from '../components/DemoPreview';
+import { canvasToBlobSafe, makeUniqueFilename, stripFileExtension, triggerBlobDownload } from '../utils/canvasExport';
 import exifr from 'exifr';
 import JSZip from 'jszip';
 
@@ -36,6 +37,30 @@ export const MetadataStripper: React.FC<MetadataStripperProps> = ({
   const [exportFormat, setExportFormat] = useState<'image/jpeg' | 'image/png' | 'image/webp'>('image/jpeg');
   const [jpegQuality, setJpegQuality] = useState<number>(95);
 
+  const imageUrlRef = useRef<string>('');
+  const inspectSeqRef = useRef<number>(0);
+
+  useEffect(() => {
+    imageUrlRef.current = imageUrl;
+  }, [imageUrl]);
+
+  useEffect(() => {
+    return () => {
+      if (imageUrlRef.current) URL.revokeObjectURL(imageUrlRef.current);
+    };
+  }, []);
+
+  const formatExifDate = (raw: unknown): string => {
+    if (raw instanceof Date) {
+      return Number.isNaN(raw.getTime()) ? String(raw) : raw.toLocaleString();
+    }
+    const str = String(raw).trim();
+    // EXIF timestamps commonly use "YYYY:MM:DD HH:MM:SS" which JS Date rejects as Invalid Date
+    const normalized = str.replace(/^(\d{4}):(\d{2}):(\d{2})/, '$1-$2-$3');
+    const parsed = new Date(normalized);
+    return Number.isNaN(parsed.getTime()) ? str : parsed.toLocaleString();
+  };
+
   const handleFilesSelected = (selectedFiles: File[]) => {
     if (selectedFiles.length > 0) {
       setFiles(selectedFiles);
@@ -45,8 +70,10 @@ export const MetadataStripper: React.FC<MetadataStripperProps> = ({
   };
 
   const inspectFile = async (file: File) => {
-    if (imageUrl) URL.revokeObjectURL(imageUrl);
+    const seq = ++inspectSeqRef.current;
+    if (imageUrlRef.current) URL.revokeObjectURL(imageUrlRef.current);
     const url = URL.createObjectURL(file);
+    imageUrlRef.current = url;
     setImageUrl(url);
     setIsProcessing(true);
     setMetadata([]);
@@ -55,11 +82,14 @@ export const MetadataStripper: React.FC<MetadataStripperProps> = ({
     const img = new Image();
     img.src = url;
     img.onload = () => {
-      setImageSize({ width: img.naturalWidth, height: img.naturalHeight });
+      if (seq === inspectSeqRef.current) {
+        setImageSize({ width: img.naturalWidth, height: img.naturalHeight });
+      }
     };
 
     try {
       const allTags = await exifr.parse(file, { tiff: true, xmp: true, gps: true, exif: true });
+      if (seq !== inspectSeqRef.current) return;
       const tempTags: ExifTag[] = [];
 
       // File Details
@@ -89,7 +119,7 @@ export const MetadataStripper: React.FC<MetadataStripperProps> = ({
         // Timestamp
         if (allTags.DateTimeOriginal || allTags.CreateDate) {
           const d = allTags.DateTimeOriginal || allTags.CreateDate;
-          tempTags.push({ label: 'Date Taken', value: new Date(d).toLocaleString(), category: 'file' });
+          tempTags.push({ label: 'Date Taken', value: formatExifDate(d), category: 'file' });
         }
 
         // GPS Location
@@ -107,7 +137,9 @@ export const MetadataStripper: React.FC<MetadataStripperProps> = ({
     } catch (err) {
       console.warn('Could not parse EXIF metadata', err);
     } finally {
-      setIsProcessing(false);
+      if (seq === inspectSeqRef.current) {
+        setIsProcessing(false);
+      }
     }
   };
 
@@ -117,21 +149,20 @@ export const MetadataStripper: React.FC<MetadataStripperProps> = ({
       const img = new Image();
       const objUrl = URL.createObjectURL(file);
       img.src = objUrl;
-      img.onload = () => {
+      img.onload = async () => {
         const canvas = document.createElement('canvas');
         canvas.width = img.naturalWidth;
         canvas.height = img.naturalHeight;
         const ctx = canvas.getContext('2d');
         if (ctx) {
           ctx.drawImage(img, 0, 0);
-          canvas.toBlob(
-            (blob) => {
-              URL.revokeObjectURL(objUrl);
-              resolve(blob);
-            },
+          URL.revokeObjectURL(objUrl);
+          const blob = await canvasToBlobSafe(
+            canvas,
             exportFormat,
             exportFormat === 'image/jpeg' ? jpegQuality / 100 : undefined
           );
+          resolve(blob);
         } else {
           URL.revokeObjectURL(objUrl);
           resolve(null);
@@ -149,19 +180,17 @@ export const MetadataStripper: React.FC<MetadataStripperProps> = ({
     if (files.length === 0) return;
     setIsProcessing(true);
 
-    const currentFile = files[selectedIndex];
-    const blob = await stripFileMetadata(currentFile);
-    if (blob) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      const baseName = currentFile.name.replace(/\.[^/.]+$/, '');
-      const ext = exportFormat === 'image/png' ? 'png' : exportFormat === 'image/webp' ? 'webp' : 'jpg';
-      a.download = `${baseName}-sanitized.${ext}`;
-      a.click();
-      URL.revokeObjectURL(url);
+    try {
+      const currentFile = files[selectedIndex];
+      const blob = await stripFileMetadata(currentFile);
+      if (blob) {
+        const baseName = stripFileExtension(currentFile.name);
+        const ext = exportFormat === 'image/png' ? 'png' : exportFormat === 'image/webp' ? 'webp' : 'jpg';
+        triggerBlobDownload(blob, `${baseName}-sanitized.${ext}`);
+      }
+    } finally {
+      setIsProcessing(false);
     }
-    setIsProcessing(false);
   };
 
   // Download All as Batch Sanitized ZIP
@@ -170,34 +199,37 @@ export const MetadataStripper: React.FC<MetadataStripperProps> = ({
     setIsProcessing(true);
     setBatchProgress({ current: 0, total: files.length });
 
-    const zip = new JSZip();
+    try {
+      const zip = new JSZip();
+      const usedNames = new Set<string>();
 
-    for (let i = 0; i < files.length; i++) {
-      setBatchProgress({ current: i + 1, total: files.length });
-      const currentFile = files[i];
-      const blob = await stripFileMetadata(currentFile);
+      for (let i = 0; i < files.length; i++) {
+        setBatchProgress({ current: i + 1, total: files.length });
+        const currentFile = files[i];
+        const blob = await stripFileMetadata(currentFile);
 
-      if (blob) {
-        const baseName = currentFile.name.replace(/\.[^/.]+$/, '');
-        const ext = exportFormat === 'image/png' ? 'png' : exportFormat === 'image/webp' ? 'webp' : 'jpg';
-        zip.file(`${baseName}-sanitized.${ext}`, blob);
+        if (blob) {
+          const baseName = stripFileExtension(currentFile.name);
+          const ext = exportFormat === 'image/png' ? 'png' : exportFormat === 'image/webp' ? 'webp' : 'jpg';
+          const uniqueName = makeUniqueFilename(`${baseName}-sanitized`, ext, usedNames);
+          zip.file(uniqueName, blob);
+        }
       }
+
+      const zipContent = await zip.generateAsync({ type: 'blob' });
+      triggerBlobDownload(zipContent, `sanitized-photos-${Date.now()}.zip`);
+    } finally {
+      setIsProcessing(false);
+      setBatchProgress(null);
     }
-
-    const zipContent = await zip.generateAsync({ type: 'blob' });
-    const a = document.createElement('a');
-    const zipUrl = URL.createObjectURL(zipContent);
-    a.href = zipUrl;
-    a.download = `sanitized-photos-${Date.now()}.zip`;
-    a.click();
-    URL.revokeObjectURL(zipUrl);
-
-    setIsProcessing(false);
-    setBatchProgress(null);
   };
 
   const handleReset = () => {
-    if (imageUrl) URL.revokeObjectURL(imageUrl);
+    inspectSeqRef.current++;
+    if (imageUrlRef.current) {
+      URL.revokeObjectURL(imageUrlRef.current);
+      imageUrlRef.current = '';
+    }
     setFiles([]);
     setSelectedIndex(0);
     setImageUrl('');

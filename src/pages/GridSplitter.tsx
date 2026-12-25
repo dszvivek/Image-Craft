@@ -6,6 +6,7 @@ import { ProgressBar } from '../components/ProgressBar';
 import { SEO } from '../components/SEO';
 import { ToolGuide } from '../components/ToolGuide';
 import { DemoPreview } from '../components/DemoPreview';
+import { stripFileExtension, triggerBlobDownload } from '../utils/canvasExport';
 
 export const GridSplitter: React.FC = () => {
   const [originalFile, setOriginalFile] = useState<File | null>(null);
@@ -18,6 +19,7 @@ export const GridSplitter: React.FC = () => {
 
   const handleFilesSelected = (files: File[]) => {
     if (files.length > 0) {
+      if (originalUrl) URL.revokeObjectURL(originalUrl);
       const file = files[0];
       setOriginalFile(file);
       setOriginalUrl(URL.createObjectURL(file));
@@ -27,15 +29,15 @@ export const GridSplitter: React.FC = () => {
   useEffect(() => {
     if (!originalUrl) return;
 
+    let cancelled = false;
+
     const generatePreviewTiles = () => {
       setIsProcessing(true);
       const img = new Image();
       img.src = originalUrl;
       img.onload = () => {
-        // Clear previous tiles
-        tiles.forEach((t) => URL.revokeObjectURL(t));
+        if (cancelled) return;
 
-        // For Instagram grid splitting, we crop to a center square first, or split full image
         // Center square split is standard for Instagram, since tiles must be square.
         const size = Math.min(img.naturalWidth, img.naturalHeight);
         const startX = (img.naturalWidth - size) / 2;
@@ -82,6 +84,10 @@ export const GridSplitter: React.FC = () => {
 
         Promise.all(promises).then((urls) => {
           const validUrls = urls.filter((url) => url !== '');
+          if (cancelled) {
+            validUrls.forEach((u) => URL.revokeObjectURL(u));
+            return;
+          }
           setTiles((prev) => {
             prev.forEach((t) => URL.revokeObjectURL(t));
             return validUrls;
@@ -89,9 +95,16 @@ export const GridSplitter: React.FC = () => {
           setIsProcessing(false);
         });
       };
+      img.onerror = () => {
+        if (!cancelled) setIsProcessing(false);
+      };
     };
 
     generatePreviewTiles();
+
+    return () => {
+      cancelled = true;
+    };
   }, [originalUrl, gridSize]);
 
   const handleDownloadAll = async () => {
@@ -101,84 +114,80 @@ export const GridSplitter: React.FC = () => {
 
     const img = new Image();
     img.src = originalUrl;
+    img.onerror = () => {
+      setIsZipping(false);
+    };
     img.onload = async () => {
-      const zip = new JSZip();
-      
-      const size = Math.min(img.naturalWidth, img.naturalHeight);
-      const startX = (img.naturalWidth - size) / 2;
-      const startY = (img.naturalHeight - size) / 2;
-      const tileSize = size / gridSize;
+      try {
+        const zip = new JSZip();
+        
+        const size = Math.min(img.naturalWidth, img.naturalHeight);
+        const startX = (img.naturalWidth - size) / 2;
+        const startY = (img.naturalHeight - size) / 2;
+        const tileSize = size / gridSize;
+        const outTileSize = Math.max(1, Math.round(tileSize));
 
-      const blobPromises: Promise<{ name: string; blob: Blob }>[] = [];
+        const blobPromises: Promise<{ name: string; blob: Blob | null }>[] = [];
 
-      let count = 0;
-      const totalTiles = gridSize * gridSize;
+        let count = 0;
+        const totalTiles = gridSize * gridSize;
 
-      for (let row = 0; row < gridSize; row++) {
-        for (let col = 0; col < gridSize; col++) {
-          const canvas = document.createElement('canvas');
-          canvas.width = tileSize;
-          canvas.height = tileSize;
-          const ctx = canvas.getContext('2d');
+        for (let row = 0; row < gridSize; row++) {
+          for (let col = 0; col < gridSize; col++) {
+            const canvas = document.createElement('canvas');
+            canvas.width = outTileSize;
+            canvas.height = outTileSize;
+            const ctx = canvas.getContext('2d');
 
-          if (ctx) {
-            ctx.drawImage(
-              img,
-              startX + col * tileSize,
-              startY + row * tileSize,
-              tileSize,
-              tileSize,
-              0,
-              0,
-              tileSize,
-              tileSize
-            );
+            if (ctx) {
+              ctx.drawImage(
+                img,
+                startX + col * tileSize,
+                startY + row * tileSize,
+                tileSize,
+                tileSize,
+                0,
+                0,
+                outTileSize,
+                outTileSize
+              );
 
-            // Calculate grid number based on Instagram upload order (bottom-right goes first)
-            // Or normal grid layout index: row1 (1,2,3), row2 (4,5,6), row3 (7,8,9)
-            // Instagram grids are posted from bottom to top, left to right.
-            // Let's name them chronologically by tile index.
-            const tileIndex = row * gridSize + col + 1;
-            
-            blobPromises.push(
-              new Promise((resolve) => {
-                canvas.toBlob((blob) => {
-                  count++;
-                  setZippingProgress(Math.round(20 + (count / totalTiles) * 50));
-                  resolve({
-                    name: `grid_tile_${tileIndex}.png`,
-                    blob: blob as Blob
-                  });
-                }, 'image/png');
-              })
-            );
+              const tileIndex = row * gridSize + col + 1;
+              
+              blobPromises.push(
+                new Promise((resolve) => {
+                  canvas.toBlob((blob) => {
+                    count++;
+                    setZippingProgress(Math.round(20 + (count / totalTiles) * 50));
+                    resolve({
+                      name: `grid_tile_${tileIndex}.png`,
+                      blob
+                    });
+                  }, 'image/png');
+                })
+              );
+            }
           }
         }
+
+        const results = await Promise.all(blobPromises);
+        results.forEach((item) => {
+          if (item.blob) {
+            zip.file(item.name, item.blob);
+          }
+        });
+
+        setZippingProgress(80);
+        const content = await zip.generateAsync({ type: 'blob' }, (metadata) => {
+          setZippingProgress(Math.round(80 + metadata.percent * 0.2));
+        });
+
+        const baseName = stripFileExtension(originalFile.name);
+        triggerBlobDownload(content, `${baseName}_${gridSize}x${gridSize}_grid.zip`);
+        setZippingProgress(100);
+      } finally {
+        setIsZipping(false);
       }
-
-      const results = await Promise.all(blobPromises);
-      results.forEach((item) => {
-        zip.file(item.name, item.blob);
-      });
-
-      setZippingProgress(80);
-      const content = await zip.generateAsync({ type: 'blob' }, (metadata) => {
-        setZippingProgress(Math.round(80 + metadata.percent * 0.2));
-      });
-
-      const url = URL.createObjectURL(content);
-      const lastDot = originalFile.name.lastIndexOf('.');
-      const baseName = lastDot > 0 ? originalFile.name.substring(0, lastDot) : originalFile.name;
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `${baseName}_${gridSize}x${gridSize}_grid.zip`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-      
-      setIsZipping(false);
-      setZippingProgress(100);
     };
   };
 

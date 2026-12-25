@@ -4,6 +4,7 @@ import { DropZone } from '../components/DropZone';
 import { SEO } from '../components/SEO';
 import { ToolGuide } from '../components/ToolGuide';
 import { DemoPreview } from '../components/DemoPreview';
+import { downloadCanvasSafe, stripFileExtension } from '../utils/canvasExport';
 
 interface RedactAction {
   type: 'solid' | 'pixelate' | 'blur' | 'stamp';
@@ -55,6 +56,17 @@ export const ImageRedactor: React.FC<ImageRedactorProps> = ({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const baseImageRef = useRef<HTMLImageElement | null>(null);
   const previewContainerRef = useRef<HTMLDivElement>(null);
+  const imageUrlRef = useRef<string>('');
+
+  useEffect(() => {
+    imageUrlRef.current = imageUrl;
+  }, [imageUrl]);
+
+  useEffect(() => {
+    return () => {
+      if (imageUrlRef.current) URL.revokeObjectURL(imageUrlRef.current);
+    };
+  }, []);
 
   const handleFilesSelected = (files: File[]) => {
     if (files.length > 0) {
@@ -92,10 +104,10 @@ export const ImageRedactor: React.FC<ImageRedactorProps> = ({
 
     // 2. Apply all historical redaction actions directly into pixel buffer
     const applyAction = (action: RedactAction) => {
-      const rx = Math.max(0, Math.min(action.x, imageSize.width));
-      const ry = Math.max(0, Math.min(action.y, imageSize.height));
-      const rw = Math.max(1, Math.min(action.w, imageSize.width - rx));
-      const rh = Math.max(1, Math.min(action.h, imageSize.height - ry));
+      const rx = Math.max(0, Math.min(Math.round(action.x), imageSize.width - 1));
+      const ry = Math.max(0, Math.min(Math.round(action.y), imageSize.height - 1));
+      const rw = Math.max(1, Math.min(Math.round(action.w), imageSize.width - rx));
+      const rh = Math.max(1, Math.min(Math.round(action.h), imageSize.height - ry));
 
       if (action.type === 'solid') {
         ctx.fillStyle = action.color || '#000000';
@@ -139,19 +151,37 @@ export const ImageRedactor: React.FC<ImageRedactorProps> = ({
         }
         ctx.putImageData(imgData, rx, ry);
       } else if (action.type === 'blur') {
-        // Multi-pass box blur simulation on target region
+        // Two-buffer padded blur (avoids self-draw bugs on Safari/Firefox and edge darkening)
         const radius = action.intensity || 20;
-        const tempCanvas = document.createElement('canvas');
-        tempCanvas.width = rw;
-        tempCanvas.height = rh;
-        const tempCtx = tempCanvas.getContext('2d');
-        if (tempCtx) {
-          tempCtx.filter = `blur(${Math.max(2, Math.round(radius * 0.5))}px)`;
-          tempCtx.drawImage(canvas, rx, ry, rw, rh, 0, 0, rw, rh);
-          // Apply twice for deep frosted obfuscation
-          tempCtx.filter = `blur(${Math.max(2, Math.round(radius * 0.5))}px)`;
-          tempCtx.drawImage(tempCanvas, 0, 0);
-          ctx.drawImage(tempCanvas, rx, ry);
+        const pad = Math.min(Math.max(radius * 2, 16), 80);
+        const sx = Math.max(0, rx - pad);
+        const sy = Math.max(0, ry - pad);
+        const sw = Math.min(imageSize.width - sx, rw + (rx - sx) + pad);
+        const sh = Math.min(imageSize.height - sy, rh + (ry - sy) + pad);
+
+        const srcTemp = document.createElement('canvas');
+        srcTemp.width = sw;
+        srcTemp.height = sh;
+        const srcCtx = srcTemp.getContext('2d');
+
+        const blurTemp = document.createElement('canvas');
+        blurTemp.width = sw;
+        blurTemp.height = sh;
+        const blurCtx = blurTemp.getContext('2d');
+
+        if (srcCtx && blurCtx) {
+          const blurPx = Math.max(2, Math.round(radius * 0.6));
+          srcCtx.drawImage(canvas, sx, sy, sw, sh, 0, 0, sw, sh);
+          // Pass 1: srcTemp -> blurTemp
+          blurCtx.filter = `blur(${blurPx}px)`;
+          blurCtx.drawImage(srcTemp, 0, 0);
+          // Pass 2: blurTemp -> srcTemp for stronger frosted obfuscation
+          srcCtx.clearRect(0, 0, sw, sh);
+          srcCtx.filter = `blur(${blurPx}px)`;
+          srcCtx.drawImage(blurTemp, 0, 0);
+          srcCtx.filter = 'none';
+          // Copy strictly the target box back onto the main canvas
+          ctx.drawImage(srcTemp, rx - sx, ry - sy, rw, rh, rx, ry, rw, rh);
         }
       } else if (action.type === 'stamp') {
         ctx.save();
@@ -213,6 +243,7 @@ export const ImageRedactor: React.FC<ImageRedactorProps> = ({
     const canvas = canvasRef.current;
     if (!canvas) return null;
     const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return null;
     const scaleX = canvas.width / rect.width;
     const scaleY = canvas.height / rect.height;
 
@@ -220,6 +251,50 @@ export const ImageRedactor: React.FC<ImageRedactorProps> = ({
     const y = Math.round((clientY - rect.top) * scaleY);
     return { x: Math.max(0, Math.min(x, canvas.width)), y: Math.max(0, Math.min(y, canvas.height)) };
   };
+
+  // Track mouse drags across window boundaries so drags near edges complete cleanly
+  useEffect(() => {
+    if (!isDrawing) return;
+
+    const onWindowMouseMove = (e: MouseEvent) => {
+      const pos = getCanvasCoords(e.clientX, e.clientY);
+      if (pos) setCurrentPos(pos);
+    };
+
+    const onWindowMouseUp = () => {
+      setIsDrawing(false);
+      if (startPos && currentPos) {
+        const x = Math.min(startPos.x, currentPos.x);
+        const y = Math.min(startPos.y, currentPos.y);
+        const w = Math.abs(currentPos.x - startPos.x);
+        const h = Math.abs(currentPos.y - startPos.y);
+
+        if (w > 4 && h > 4) {
+          const newAction: RedactAction = {
+            type: redactionMode,
+            x,
+            y,
+            w,
+            h,
+            color: solidColor,
+            intensity: redactionMode === 'pixelate' ? pixelSize : blurRadius,
+            stampText,
+          };
+          setHistory((prev) => [...prev, newAction]);
+          setRedoStack([]);
+        }
+      }
+      setStartPos(null);
+      setCurrentPos(null);
+    };
+
+    window.addEventListener('mousemove', onWindowMouseMove);
+    window.addEventListener('mouseup', onWindowMouseUp);
+    return () => {
+      window.removeEventListener('mousemove', onWindowMouseMove);
+      window.removeEventListener('mouseup', onWindowMouseUp);
+    };
+  }, [isDrawing, startPos, currentPos, redactionMode, solidColor, pixelSize, blurRadius, stampText]);
 
   const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const pos = getCanvasCoords(e.clientX, e.clientY);
@@ -304,27 +379,23 @@ export const ImageRedactor: React.FC<ImageRedactorProps> = ({
     setRedoStack([]);
   };
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
     setIsProcessing(true);
-    canvas.toBlob(
-      (blob) => {
-        if (!blob) return;
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        const baseName = file?.name.replace(/\.[^/.]+$/, '') || 'photo';
-        const ext = exportFormat === 'image/png' ? 'png' : exportFormat === 'image/webp' ? 'webp' : 'jpg';
-        a.download = `${baseName}-redacted.${ext}`;
-        a.click();
-        URL.revokeObjectURL(url);
-        setIsProcessing(false);
-      },
-      exportFormat,
-      exportFormat === 'image/jpeg' ? jpegQuality / 100 : undefined
-    );
+    try {
+      const baseName = file ? stripFileExtension(file.name) : 'photo';
+      const ext = exportFormat === 'image/png' ? 'png' : exportFormat === 'image/webp' ? 'webp' : 'jpg';
+      await downloadCanvasSafe(
+        canvas,
+        `${baseName}-redacted.${ext}`,
+        exportFormat,
+        exportFormat === 'image/jpeg' ? jpegQuality / 100 : undefined
+      );
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   const handleReset = () => {
@@ -727,8 +798,6 @@ schema={redactorSchema}
                     ref={canvasRef}
                     onMouseDown={handleMouseDown}
                     onMouseMove={handleMouseMove}
-                    onMouseUp={handleMouseUp}
-                    onMouseLeave={handleMouseUp}
                     onTouchStart={handleTouchStart}
                     onTouchMove={handleTouchMove}
                     onTouchEnd={handleMouseUp}

@@ -4,6 +4,7 @@ import { DropZone } from '../components/DropZone';
 import { SEO } from '../components/SEO';
 import { ToolGuide } from '../components/ToolGuide';
 import { DemoPreview } from '../components/DemoPreview';
+import { downloadCanvasSafe, stripFileExtension } from '../utils/canvasExport';
 
 interface ImageRotatorProps {
   pageTitle?: string;
@@ -28,6 +29,11 @@ export const ImageRotator: React.FC<ImageRotatorProps> = ({ pageTitle, pageSubti
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const imageSrcRef = useRef<string>('');
+
+  useEffect(() => {
+    imageSrcRef.current = imageSrc;
+  }, [imageSrc]);
 
   const handleFilesSelected = (files: File[]) => {
     if (files.length > 0) {
@@ -55,9 +61,11 @@ export const ImageRotator: React.FC<ImageRotatorProps> = ({ pageTitle, pageSubti
   useEffect(() => {
     if (!imageSrc || imageSize.width === 0 || imageSize.height === 0) return;
 
+    let cancelled = false;
     const img = new Image();
     img.src = imageSrc;
     img.onload = () => {
+      if (cancelled) return;
       const canvas = canvasRef.current;
       if (!canvas) return;
 
@@ -68,16 +76,41 @@ export const ImageRotator: React.FC<ImageRotatorProps> = ({ pageTitle, pageSubti
       const origW = imageSize.width;
       const origH = imageSize.height;
 
-      let targetW = origW;
-      let targetH = origH;
+      let targetW: number;
+      let targetH: number;
 
       if (fitMode === 'expand') {
-        targetW = Math.round(origW * cos + origH * sin);
-        targetH = Math.round(origW * sin + origH * cos);
+        targetW = Math.max(1, Math.round(origW * cos + origH * sin));
+        targetH = Math.max(1, Math.round(origW * sin + origH * cos));
       } else {
-        // Crop mode (calculate inner maximal rectangle)
-        targetW = origW;
-        targetH = origH;
+        // Largest inscribed axis-aligned rectangle inside rotated origW x origH
+        const isQuarterTurn = Math.abs(rotationSteps) % 180 === 90;
+        const baseW = isQuarterTurn ? origH : origW;
+        const baseH = isQuarterTurn ? origW : origH;
+        const alpha = Math.abs((fineAngle * Math.PI) / 180);
+        const sinA = Math.abs(Math.sin(alpha));
+        const cosA = Math.abs(Math.cos(alpha));
+        const widthIsLonger = baseW >= baseH;
+        const sideLong = widthIsLonger ? baseW : baseH;
+        const sideShort = widthIsLonger ? baseH : baseW;
+
+        let wr: number;
+        let hr: number;
+        if (sinA < 1e-6) {
+          wr = baseW;
+          hr = baseH;
+        } else if (sideShort <= 2 * sinA * cosA * sideLong) {
+          const halfShort = 0.5 * sideShort;
+          wr = widthIsLonger ? halfShort / sinA : halfShort / cosA;
+          hr = widthIsLonger ? halfShort / cosA : halfShort / sinA;
+        } else {
+          const cos2A = cosA * cosA - sinA * sinA;
+          wr = (baseW * cosA - baseH * sinA) / cos2A;
+          hr = (baseH * cosA - baseW * sinA) / cos2A;
+        }
+
+        targetW = Math.max(1, Math.floor(wr));
+        targetH = Math.max(1, Math.floor(hr));
       }
 
       canvas.width = targetW;
@@ -98,31 +131,29 @@ export const ImageRotator: React.FC<ImageRotatorProps> = ({ pageTitle, pageSubti
       ctx.drawImage(img, -origW / 2, -origH / 2);
       ctx.restore();
     };
-  }, [imageSrc, imageSize, totalAngle, flipH, flipV, fitMode]);
 
-  const handleDownload = () => {
+    return () => {
+      cancelled = true;
+    };
+  }, [imageSrc, imageSize, totalAngle, rotationSteps, fineAngle, flipH, flipV, fitMode]);
+
+  const handleDownload = async () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
     setIsProcessing(true);
-    canvas.toBlob(
-      (blob) => {
-        if (!blob) return;
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        const originalName = file?.name.replace(/\.[^/.]+$/, '') || 'rotated-image';
-        const ext = exportFormat === 'image/jpeg' ? 'jpg' : exportFormat === 'image/webp' ? 'webp' : 'png';
-        a.href = url;
-        a.download = `${originalName}-rotated.${ext}`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        setIsProcessing(false);
-      },
-      exportFormat,
-      exportFormat === 'image/jpeg' ? jpegQuality / 100 : 0.95
-    );
+    try {
+      const originalName = file ? stripFileExtension(file.name) : 'rotated-image';
+      const ext = exportFormat === 'image/jpeg' ? 'jpg' : exportFormat === 'image/webp' ? 'webp' : 'png';
+      await downloadCanvasSafe(
+        canvas,
+        `${originalName}-rotated.${ext}`,
+        exportFormat,
+        exportFormat === 'image/jpeg' ? jpegQuality / 100 : 0.95
+      );
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   const handleReset = () => {
@@ -138,9 +169,9 @@ export const ImageRotator: React.FC<ImageRotatorProps> = ({ pageTitle, pageSubti
 
   useEffect(() => {
     return () => {
-      if (imageSrc) URL.revokeObjectURL(imageSrc);
+      if (imageSrcRef.current) URL.revokeObjectURL(imageSrcRef.current);
     };
-  }, [imageSrc]);
+  }, []);
 
   const rotatorSchema = {
     '@context': 'https://schema.org',

@@ -87,6 +87,12 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
   const workerRef = useRef<Worker | null>(null);
   const sourceImgRef = useRef<HTMLImageElement | null>(null);
   const maskRef = useRef<{ width: number; height: number; data: Uint8Array } | null>(null);
+  const runIdRef = useRef<number>(0);
+  const settingsRef = useRef({ bgMode, bgColor, edgeFeather, exportFormat });
+
+  useEffect(() => {
+    settingsRef.current = { bgMode, bgColor, edgeFeather, exportFormat };
+  }, [bgMode, bgColor, edgeFeather, exportFormat]);
 
   // High-performance canvas and cutout caches for instant (<2ms) swatch switching
   const cachedMaskCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -229,6 +235,7 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
   };
 
   const processImage = async (file: File, engineToUse: AIEngine) => {
+    const currentRunId = ++runIdRef.current;
     setLoadingState('loading-model');
     setProgress(0);
     const engineLabel = engineToUse === 'fast' ? 'Turbo Fast Engine (6.6MB • Sub-Second)' : 'Studio HD Engine (42MB • 1024px)';
@@ -242,6 +249,7 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
     const worker = getOrCreateWorker();
 
     worker.onmessage = (event: MessageEvent<WorkerProgress>) => {
+      if (currentRunId !== runIdRef.current) return;
       const data = event.data;
 
       if (data.status === 'progress') {
@@ -269,7 +277,7 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
         setStatusMessage('Compositing studio cutout...');
         setProgress(95);
         maskRef.current = data.mask;
-        renderMaskOntoImage(file, data.mask);
+        renderMaskOntoImage(file, data.mask, currentRunId);
       } else if (data.status === 'error') {
         setLoadingState('error');
         setErrorMsg(data.error || 'Failed to remove background.');
@@ -277,6 +285,7 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
     };
 
     worker.onerror = (err) => {
+      if (currentRunId !== runIdRef.current) return;
       console.error('Background worker error:', err);
       if (workerRef.current) {
         workerRef.current.terminate();
@@ -293,8 +302,10 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
     try {
       setStatusMessage('Optimizing image for neural network...');
       const { buffer, mimeType } = await prepareInferenceBuffer(file, engineToUse);
+      if (currentRunId !== runIdRef.current) return;
       worker.postMessage({ buffer, mimeType, engine: engineToUse }, [buffer]);
-    } catch (err: any) {
+    } catch {
+      if (currentRunId !== runIdRef.current) return;
       setLoadingState('error');
       setErrorMsg('Failed to process image buffer.');
     }
@@ -321,7 +332,8 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
         /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
         window.innerWidth < 768
       );
-      const maxSafeDim = forceFullRes ? 4096 : (isMobile ? 1200 : 1600);
+      const previewMaxDim = isMobile ? 1200 : 1600;
+      const maxSafeDim = forceFullRes ? 4096 : previewMaxDim;
 
       let w = origW;
       let h = origH;
@@ -334,6 +346,12 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
           h = maxSafeDim;
         }
       }
+
+      const maxOrig = Math.max(origW, origH, 1);
+      const previewScale = Math.min(1, previewMaxDim / maxOrig);
+      const currentScale = Math.min(1, maxSafeDim / maxOrig);
+      const resolutionScale = forceFullRes && previewScale > 0 ? currentScale / previewScale : 1;
+      const effectiveFeather = feather * resolutionScale;
 
       // 1. Render or reuse cached alpha mask canvas (avoids 1,000,000 array iteration loop on every color click)
       let maskCanvas = cachedMaskCanvasRef.current;
@@ -381,8 +399,8 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
         cutCtx.drawImage(img, 0, 0, w, h);
         cutCtx.globalCompositeOperation = 'destination-in';
         
-        if (feather > 0) {
-          cutCtx.filter = `blur(${feather}px)`;
+        if (effectiveFeather > 0) {
+          cutCtx.filter = `blur(${effectiveFeather}px)`;
         }
         cutCtx.drawImage(maskCanvas, 0, 0, w, h);
         cutCtx.filter = 'none';
@@ -409,8 +427,10 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
         finalCtx.fillRect(0, 0, w, h);
         finalCtx.drawImage(cutoutCanvas, 0, 0);
       } else if (mode === 'blur') {
-        finalCtx.filter = 'blur(30px) brightness(0.92)';
-        finalCtx.drawImage(img, -20, -20, w + 40, h + 40);
+        const bgBlur = 30 * resolutionScale;
+        const overscan = Math.round(20 * resolutionScale);
+        finalCtx.filter = `blur(${bgBlur}px) brightness(0.92)`;
+        finalCtx.drawImage(img, -overscan, -overscan, w + overscan * 2, h + overscan * 2);
         finalCtx.filter = 'none';
         finalCtx.drawImage(cutoutCanvas, 0, 0);
       }
@@ -421,17 +441,22 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
     });
   }, []);
 
-  const renderMaskOntoImage = async (file: File, mask: { width: number; height: number; data: Uint8Array }) => {
+  const renderMaskOntoImage = async (file: File, mask: { width: number; height: number; data: Uint8Array }, runId: number) => {
     let img = sourceImgRef.current;
     if (!img || !img.complete || img.naturalWidth === 0) {
       img = new Image();
-      img.src = URL.createObjectURL(file);
+      const tempUrl = originalUrlRef.current ? '' : URL.createObjectURL(file);
+      img.src = originalUrlRef.current || tempUrl;
       await new Promise<void>((res, rej) => {
         img!.onload = () => res();
         img!.onerror = () => rej();
       }).catch(() => null);
+      if (tempUrl) URL.revokeObjectURL(tempUrl);
+      if (runId !== runIdRef.current) return;
       sourceImgRef.current = img;
     }
+
+    if (runId !== runIdRef.current) return;
 
     if (!img || img.naturalWidth === 0) {
       setLoadingState('error');
@@ -439,7 +464,17 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
       return;
     }
 
-    const blob = await compositeAndGenerateBlob(img, mask, bgMode, bgColor, edgeFeather, exportFormat, false);
+    const latest = settingsRef.current;
+    const blob = await compositeAndGenerateBlob(
+      img,
+      mask,
+      latest.bgMode,
+      latest.bgColor,
+      latest.edgeFeather,
+      latest.exportFormat,
+      false
+    );
+    if (runId !== runIdRef.current) return;
     if (blob) {
       updateProcessedUrl(URL.createObjectURL(blob));
       setLoadingState('completed');
@@ -580,18 +615,23 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
           const img = new Image();
           const tempUrl = URL.createObjectURL(blob);
           img.src = tempUrl;
-          await new Promise((res) => { img.onload = res; });
+          await new Promise<void>((res, rej) => {
+            img.onload = () => res();
+            img.onerror = () => rej(new Error('Failed to decode image for clipboard copy'));
+          });
           const canvas = document.createElement('canvas');
           canvas.width = img.naturalWidth;
           canvas.height = img.naturalHeight;
-          const ctx = canvas.getContext('2d')!;
-          ctx.drawImage(img, 0, 0);
+          const ctx = canvas.getContext('2d');
           URL.revokeObjectURL(tempUrl);
-          const pngBlob = await new Promise<Blob | null>((res) => canvas.toBlob(res, 'image/png'));
-          if (pngBlob) {
-            await navigator.clipboard.write([
-              new ClipboardItem({ 'image/png': pngBlob })
-            ]);
+          if (ctx) {
+            ctx.drawImage(img, 0, 0);
+            const pngBlob = await new Promise<Blob | null>((res) => canvas.toBlob(res, 'image/png'));
+            if (pngBlob) {
+              await navigator.clipboard.write([
+                new ClipboardItem({ 'image/png': pngBlob })
+              ]);
+            }
           }
         }
         setCopied(true);
@@ -659,6 +699,7 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
   };
 
   const handleReset = () => {
+    runIdRef.current++;
     if (originalUrlRef.current) {
       URL.revokeObjectURL(originalUrlRef.current);
       originalUrlRef.current = '';
@@ -682,6 +723,7 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
   };
 
   const handleCancel = () => {
+    runIdRef.current++;
     if (workerRef.current) {
       workerRef.current.terminate();
       workerRef.current = null;

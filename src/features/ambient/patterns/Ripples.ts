@@ -25,6 +25,7 @@ export class RipplesPattern implements PatternGenerator {
   private ripples: Ripple[] = [];
   private spawnTimer = 0;
   private spawnInterval = 1.2;
+  private pointerSpawnCooldown = 0;
 
   public init(ctx: RenderContext): void {
     this.ripples = [];
@@ -61,8 +62,15 @@ export class RipplesPattern implements PatternGenerator {
       }
     }
 
-    // Pointer click/hover interaction spawn
-    if (ctx.subtleInteraction && ctx.pointer.isDown) {
+    // Pointer click/hover interaction spawn (throttled & capped to maintain 60 FPS)
+    this.pointerSpawnCooldown = Math.max(0, this.pointerSpawnCooldown - ctx.deltaTime);
+    if (
+      ctx.subtleInteraction &&
+      ctx.pointer.isDown &&
+      this.pointerSpawnCooldown <= 0 &&
+      this.ripples.length < 40
+    ) {
+      this.pointerSpawnCooldown = 0.15;
       this.ripples.push(
         this.createRipple(ctx, ctx.pointer.x * ctx.width, ctx.pointer.y * ctx.height)
       );

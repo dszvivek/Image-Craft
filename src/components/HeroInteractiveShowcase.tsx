@@ -1,4 +1,4 @@
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { Cpu, ImageIcon, ShieldAlert, SlidersHorizontal, ArrowLeftRight } from 'lucide-react';
 
 interface ShowcasePreset {
@@ -52,12 +52,28 @@ export const HeroInteractiveShowcase: React.FC = () => {
   const handlePointerMove = useCallback((clientX: number) => {
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
+    if (rect.width <= 0) return;
     const x = clientX - rect.left;
     const percent = Math.max(5, Math.min(95, (x / rect.width) * 100));
     setSliderPosition(percent);
   }, []);
 
-  const handleMouseDown = () => setIsDragging(true);
+  useEffect(() => {
+    if (!isDragging) return;
+    const onWinMove = (e: MouseEvent) => handlePointerMove(e.clientX);
+    const onWinUp = () => setIsDragging(false);
+    window.addEventListener('mousemove', onWinMove);
+    window.addEventListener('mouseup', onWinUp);
+    return () => {
+      window.removeEventListener('mousemove', onWinMove);
+      window.removeEventListener('mouseup', onWinUp);
+    };
+  }, [isDragging, handlePointerMove]);
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    setIsDragging(true);
+    handlePointerMove(e.clientX);
+  };
   const handleMouseUp = () => setIsDragging(false);
 
   const handleMouseMove = (e: React.MouseEvent) => {
@@ -180,13 +196,10 @@ export const HeroInteractiveShowcase: React.FC = () => {
 
         {/* LEFT LAYER (Original Image clipped by slider position) */}
         <div
-          className="absolute inset-0 h-full overflow-hidden z-10"
-          style={{ width: `${sliderPosition}%` }}
+          className="absolute inset-0 w-full h-full overflow-hidden z-10"
+          style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
         >
-          <div 
-            className="w-full h-full flex items-center justify-center relative overflow-hidden"
-            style={{ width: containerRef.current ? `${containerRef.current.clientWidth}px` : '100%' }}
-          >
+          <div className="w-full h-full flex items-center justify-center relative overflow-hidden">
             {activePreset === 'cutout' && (
               // Original with messy solid backdrop
               <div className="w-full h-full bg-gradient-to-tr from-amber-700 via-emerald-800 to-teal-900 flex flex-col items-center justify-center">

@@ -4,6 +4,7 @@ import { DropZone } from '../components/DropZone';
 import { SEO } from '../components/SEO';
 import { ToolGuide } from '../components/ToolGuide';
 import { DemoPreview } from '../components/DemoPreview';
+import { downloadCanvasSafe, stripFileExtension } from '../utils/canvasExport';
 
 interface AspectPreset {
   id: string;
@@ -55,12 +56,23 @@ export const ImageCropper: React.FC<ImageCropperProps> = ({
 
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
+  const imageSrcRef = useRef<string>('');
   const [displayRect, setDisplayRect] = useState<{ width: number; height: number; left: number; top: number }>({
     width: 0,
     height: 0,
     left: 0,
     top: 0,
   });
+
+  useEffect(() => {
+    imageSrcRef.current = imageSrc;
+  }, [imageSrc]);
+
+  useEffect(() => {
+    return () => {
+      if (imageSrcRef.current) URL.revokeObjectURL(imageSrcRef.current);
+    };
+  }, []);
 
   const [dragAction, setDragAction] = useState<{
     type: 'move' | 'nw' | 'ne' | 'se' | 'sw' | 'n' | 'e' | 's' | 'w';
@@ -100,8 +112,8 @@ export const ImageCropper: React.FC<ImageCropperProps> = ({
     const imageRatio = naturalW / naturalH;
     const targetRatio = preset.ratio;
 
-    let newW = 0.8;
-    let newH = 0.8;
+    let newW: number;
+    let newH: number;
 
     if (targetRatio > imageRatio) {
       newW = 0.9;
@@ -111,9 +123,17 @@ export const ImageCropper: React.FC<ImageCropperProps> = ({
       newW = (newH * naturalH * targetRatio) / naturalW;
     }
 
-    // Clamp inside [0..1]
-    newW = Math.min(Math.max(newW, 0.1), 0.98);
-    newH = Math.min(Math.max(newH, 0.1), 0.98);
+    // Scale uniformly if clamping is needed so exact aspect ratio is preserved
+    if (newW > 0.98) {
+      const scale = 0.98 / newW;
+      newW *= scale;
+      newH *= scale;
+    }
+    if (newH > 0.98) {
+      const scale = 0.98 / newH;
+      newW *= scale;
+      newH *= scale;
+    }
 
     const newX = (1 - newW) / 2;
     const newY = (1 - newH) / 2;
@@ -139,8 +159,17 @@ export const ImageCropper: React.FC<ImageCropperProps> = ({
 
   useEffect(() => {
     window.addEventListener('resize', updateDisplayRect);
-    return () => window.removeEventListener('resize', updateDisplayRect);
-  }, []);
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(updateDisplayRect);
+      if (containerRef.current) observer.observe(containerRef.current);
+      if (imageRef.current) observer.observe(imageRef.current);
+    }
+    return () => {
+      window.removeEventListener('resize', updateDisplayRect);
+      observer?.disconnect();
+    };
+  }, [imageSrc]);
 
   const handleMouseDown = (
     e: React.MouseEvent,
@@ -191,37 +220,117 @@ export const ImageCropper: React.FC<ImageCropperProps> = ({
       if (type === 'move') {
         nextX = Math.max(0, Math.min(1 - startCrop.w, startCrop.x + dx));
         nextY = Math.max(0, Math.min(1 - startCrop.h, startCrop.y + dy));
-      } else {
-        if (type.includes('e')) {
-          nextW = Math.max(minSize, Math.min(1 - startCrop.x, startCrop.w + dx));
-        }
-        if (type.includes('s')) {
-          nextH = Math.max(minSize, Math.min(1 - startCrop.y, startCrop.h + dy));
-        }
-        if (type.includes('w')) {
-          const maxDx = startCrop.w - minSize;
-          const clampedDx = Math.max(-startCrop.x, Math.min(maxDx, dx));
-          nextX = startCrop.x + clampedDx;
-          nextW = startCrop.w - clampedDx;
-        }
-        if (type.includes('n')) {
-          const maxDy = startCrop.h - minSize;
-          const clampedDy = Math.max(-startCrop.y, Math.min(maxDy, dy));
-          nextY = startCrop.y + clampedDy;
-          nextH = startCrop.h - clampedDy;
+        setCropBox({ x: nextX, y: nextY, w: startCrop.w, h: startCrop.h });
+        return;
+      }
+
+      if (ratio && imageSize.width > 0 && imageSize.height > 0) {
+        // Anchor-preserving, boundary-safe locked aspect ratio math in pixel space
+        const W = imageSize.width;
+        const H = imageSize.height;
+        const sx = startCrop.x * W;
+        const sy = startCrop.y * H;
+        const sw = startCrop.w * W;
+        const sh = startCrop.h * H;
+        const right = sx + sw;
+        const bottom = sy + sh;
+        const cx = sx + sw / 2;
+        const cy = sy + sh / 2;
+        const dpx = dx * W;
+        const dpy = dy * H;
+
+        const minPxW = Math.max(10, W * minSize);
+        const minPxH = Math.max(10, H * minSize);
+        const baseMinW = Math.max(minPxW, minPxH * ratio);
+
+        let pxX = sx;
+        let pxY = sy;
+        let pxW = sw;
+        let pxH = sh;
+
+        if (type === 'se') {
+          const maxW = Math.min(W - sx, (H - sy) * ratio);
+          const rawW = Math.abs(dpx) >= Math.abs(dpy * ratio) ? sw + dpx : (sh + dpy) * ratio;
+          pxW = Math.max(Math.min(baseMinW, maxW), Math.min(maxW, rawW));
+          pxH = pxW / ratio;
+          pxX = sx;
+          pxY = sy;
+        } else if (type === 'sw') {
+          const maxW = Math.min(right, (H - sy) * ratio);
+          const rawW = Math.abs(dpx) >= Math.abs(dpy * ratio) ? sw - dpx : (sh + dpy) * ratio;
+          pxW = Math.max(Math.min(baseMinW, maxW), Math.min(maxW, rawW));
+          pxH = pxW / ratio;
+          pxX = right - pxW;
+          pxY = sy;
+        } else if (type === 'ne') {
+          const maxW = Math.min(W - sx, bottom * ratio);
+          const rawW = Math.abs(dpx) >= Math.abs(dpy * ratio) ? sw + dpx : (sh - dpy) * ratio;
+          pxW = Math.max(Math.min(baseMinW, maxW), Math.min(maxW, rawW));
+          pxH = pxW / ratio;
+          pxX = sx;
+          pxY = bottom - pxH;
+        } else if (type === 'nw') {
+          const maxW = Math.min(right, bottom * ratio);
+          const rawW = Math.abs(dpx) >= Math.abs(dpy * ratio) ? sw - dpx : (sh - dpy) * ratio;
+          pxW = Math.max(Math.min(baseMinW, maxW), Math.min(maxW, rawW));
+          pxH = pxW / ratio;
+          pxX = right - pxW;
+          pxY = bottom - pxH;
+        } else if (type === 'e') {
+          const maxW = Math.min(W - sx, H * ratio);
+          pxW = Math.max(Math.min(baseMinW, maxW), Math.min(maxW, sw + dpx));
+          pxH = pxW / ratio;
+          pxX = sx;
+          pxY = Math.max(0, Math.min(H - pxH, cy - pxH / 2));
+        } else if (type === 'w') {
+          const maxW = Math.min(right, H * ratio);
+          pxW = Math.max(Math.min(baseMinW, maxW), Math.min(maxW, sw - dpx));
+          pxH = pxW / ratio;
+          pxX = right - pxW;
+          pxY = Math.max(0, Math.min(H - pxH, cy - pxH / 2));
+        } else if (type === 's') {
+          const maxH = Math.min(H - sy, W / ratio);
+          const baseMinH = baseMinW / ratio;
+          pxH = Math.max(Math.min(baseMinH, maxH), Math.min(maxH, sh + dpy));
+          pxW = pxH * ratio;
+          pxY = sy;
+          pxX = Math.max(0, Math.min(W - pxW, cx - pxW / 2));
+        } else if (type === 'n') {
+          const maxH = Math.min(bottom, W / ratio);
+          const baseMinH = baseMinW / ratio;
+          pxH = Math.max(Math.min(baseMinH, maxH), Math.min(maxH, sh - dpy));
+          pxW = pxH * ratio;
+          pxY = bottom - pxH;
+          pxX = Math.max(0, Math.min(W - pxW, cx - pxW / 2));
         }
 
-        // Apply locked aspect ratio if preset selected
-        if (ratio && imageSize.width > 0 && imageSize.height > 0) {
-          const currentPixelW = nextW * imageSize.width;
-          const currentPixelH = nextH * imageSize.height;
+        setCropBox({
+          x: Math.max(0, pxX / W),
+          y: Math.max(0, pxY / H),
+          w: Math.min(1, pxW / W),
+          h: Math.min(1, pxH / H),
+        });
+        return;
+      }
 
-          if (type.includes('e') || type.includes('w')) {
-            nextH = currentPixelW / (ratio * imageSize.height);
-          } else {
-            nextW = (currentPixelH * ratio) / imageSize.width;
-          }
-        }
+      // Freeform unconstrained resize
+      if (type.includes('e')) {
+        nextW = Math.max(minSize, Math.min(1 - startCrop.x, startCrop.w + dx));
+      }
+      if (type.includes('s')) {
+        nextH = Math.max(minSize, Math.min(1 - startCrop.y, startCrop.h + dy));
+      }
+      if (type.includes('w')) {
+        const maxDx = startCrop.w - minSize;
+        const clampedDx = Math.max(-startCrop.x, Math.min(maxDx, dx));
+        nextX = startCrop.x + clampedDx;
+        nextW = startCrop.w - clampedDx;
+      }
+      if (type.includes('n')) {
+        const maxDy = startCrop.h - minSize;
+        const clampedDy = Math.max(-startCrop.y, Math.min(maxDy, dy));
+        nextY = startCrop.y + clampedDy;
+        nextH = startCrop.h - clampedDy;
       }
 
       setCropBox({
@@ -273,14 +382,17 @@ export const ImageCropper: React.FC<ImageCropperProps> = ({
     try {
       const img = new Image();
       img.crossOrigin = 'anonymous';
-      img.src = imageSrc;
-      await new Promise((res) => { img.onload = res; });
+      await new Promise<void>((resolve, reject) => {
+        img.onload = () => resolve();
+        img.onerror = () => reject(new Error('Failed to load image for crop export'));
+        img.src = imageSrc;
+      });
 
       const canvas = document.createElement('canvas');
-      const sx = cropBox.x * imageSize.width;
-      const sy = cropBox.y * imageSize.height;
-      const sw = cropBox.w * imageSize.width;
-      const sh = cropBox.h * imageSize.height;
+      const sx = Math.round(cropBox.x * imageSize.width);
+      const sy = Math.round(cropBox.y * imageSize.height);
+      const sw = Math.max(1, Math.min(imageSize.width - sx, Math.round(cropBox.w * imageSize.width)));
+      const sh = Math.max(1, Math.min(imageSize.height - sy, Math.round(cropBox.h * imageSize.height)));
 
       canvas.width = sw;
       canvas.height = sh;
@@ -291,26 +403,17 @@ export const ImageCropper: React.FC<ImageCropperProps> = ({
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
 
-      canvas.toBlob(
-        (blob) => {
-          if (!blob) return;
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          const originalName = file?.name.replace(/\.[^/.]+$/, '') || 'cropped-image';
-          const ext = exportFormat === 'image/jpeg' ? 'jpg' : exportFormat === 'image/webp' ? 'webp' : 'png';
-          a.href = url;
-          a.download = `${originalName}-cropped.${ext}`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-          setIsProcessing(false);
-        },
+      const originalName = file ? stripFileExtension(file.name) : 'cropped-image';
+      const ext = exportFormat === 'image/jpeg' ? 'jpg' : exportFormat === 'image/webp' ? 'webp' : 'png';
+      await downloadCanvasSafe(
+        canvas,
+        `${originalName}-cropped.${ext}`,
         exportFormat,
         exportFormat === 'image/jpeg' ? jpegQuality / 100 : 0.95
       );
     } catch (err) {
       console.error('Crop export failed', err);
+    } finally {
       setIsProcessing(false);
     }
   };
@@ -322,12 +425,6 @@ export const ImageCropper: React.FC<ImageCropperProps> = ({
     setImageSize({ width: 0, height: 0 });
     setCropBox({ x: 0.1, y: 0.1, w: 0.8, h: 0.8 });
   };
-
-  useEffect(() => {
-    return () => {
-      if (imageSrc) URL.revokeObjectURL(imageSrc);
-    };
-  }, [imageSrc]);
 
   const cropSchema = {
     '@context': 'https://schema.org',
