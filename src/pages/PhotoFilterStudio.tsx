@@ -347,9 +347,8 @@ schema={filterSchema}
             </div>
             <div className="md:col-span-5 flex">
               <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
-                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-violet-500 to-purple-500" />
                 <div className="space-y-2.5">
-                  <div className="text-[10px] font-extrabold text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-500/15 border border-violet-200 dark:border-violet-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
+                  <div className="text-[11px] font-extrabold text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-500/15 border border-violet-200 dark:border-violet-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
                     Grading Studio
                   </div>
                   <h2 className="text-base font-extrabold text-slate-950 dark:text-white">12 Aesthetic Film Presets</h2>
@@ -452,7 +451,7 @@ schema={filterSchema}
 
                     <div className="grid grid-cols-2 gap-3 pt-2">
                       <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 space-y-2">
-                        <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Shadows (Dark)</span>
+                        <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Shadows (Dark)</span>
                         <div className="flex items-center gap-2">
                           <input
                             type="color"
@@ -465,7 +464,7 @@ schema={filterSchema}
                       </div>
 
                       <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 space-y-2">
-                        <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Highlights (Light)</span>
+                        <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Highlights (Light)</span>
                         <div className="flex items-center gap-2">
                           <input
                             type="color"
@@ -483,7 +482,7 @@ schema={filterSchema}
                 {/* Intensity Slider with Steppers */}
                 <div className="space-y-2">
                   <div className="flex justify-between items-center text-xs font-bold">
-                    <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-widest flex items-center gap-1">
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-widest flex items-center gap-1">
                       <Sliders className="w-3 h-3 text-purple-500" />
                       Filter Intensity
                     </span>
@@ -494,7 +493,7 @@ schema={filterSchema}
                       >
                         <Minus className="w-3 h-3" />
                       </button>
-                      <span className="font-mono text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/60 px-2 py-0.5 rounded border border-purple-100 dark:border-purple-900/50 min-w-[36px] text-center text-[10px] font-bold">
+                      <span className="font-mono text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/60 px-2 py-0.5 rounded border border-purple-100 dark:border-purple-900/50 min-w-[36px] text-center text-[11px] font-bold">
                         {intensity}%
                       </span>
                       <button 
@@ -519,7 +518,7 @@ schema={filterSchema}
                 {/* Export Format & Quality */}
                 <div className="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+                    <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
                       Output Format
                     </label>
                     <div className="flex gap-1.5">
@@ -569,7 +568,7 @@ schema={filterSchema}
                   <button
                     onClick={handleDownload}
                     disabled={isProcessing}
-                    className="flex-2 py-3 px-4 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold text-xs shadow-lg shadow-purple-500/20 transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 active:scale-95"
+                    className="flex-2 py-3 px-4 rounded-2xl bg-[#b83b14] hover:bg-[#9e310f] dark:bg-[#d94f22] dark:hover:bg-[#e05a2b] text-white font-bold text-xs shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 active:scale-95"
                   >
                     <Download className="w-4 h-4" />
                     <span>{isProcessing ? 'Processing...' : 'Download Image'}</span>
@@ -598,7 +597,7 @@ schema={filterSchema}
                       alt="Original"
                       className="max-w-full max-h-[600px] object-contain rounded-2xl shadow-xl select-none"
                     />
-                    <span className="absolute top-7 left-7 bg-black/80 backdrop-blur-md text-amber-300 border border-amber-500/40 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg">
+                    <span className="absolute top-7 left-7 bg-black/80 backdrop-blur-md text-amber-300 border border-amber-500/40 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg">
                       Original Photo
                     </span>
                   </div>
@@ -613,7 +612,7 @@ schema={filterSchema}
                   onTouchEnd={(e) => { e.preventDefault(); setIsComparing(false); }}
                   onTouchCancel={() => setIsComparing(false)}
                   onContextMenu={(e) => e.preventDefault()}
-                  className={`absolute top-4 right-4 px-2.5 py-1 rounded-xl text-[10px] font-bold border transition flex items-center gap-1 cursor-pointer select-none backdrop-blur-md shadow-sm active:scale-95 z-20 ${
+                  className={`absolute top-4 right-4 px-2.5 py-1 rounded-xl text-[11px] font-bold border transition flex items-center gap-1 cursor-pointer select-none backdrop-blur-md shadow-sm active:scale-95 z-20 ${
                     isComparing 
                       ? 'bg-amber-500 text-white border-amber-600 ring-2 ring-amber-400/40' 
                       : 'bg-white/90 dark:bg-slate-900/90 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
@@ -649,7 +648,7 @@ schema={filterSchema}
             <button
               onClick={handleDownload}
               disabled={isProcessing}
-              className="py-2 px-4 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 text-white rounded-xl text-xs font-bold shadow-md flex items-center gap-1.5 cursor-pointer active:scale-95 transition"
+              className="py-2 px-4 bg-[#b83b14] hover:bg-[#9e310f] dark:bg-[#d94f22] dark:hover:bg-[#e05a2b] text-white rounded-xl text-xs font-bold shadow-md flex items-center gap-1.5 cursor-pointer active:scale-95 transition"
             >
               <Download className="w-4 h-4" />
               <span>Export Image</span>

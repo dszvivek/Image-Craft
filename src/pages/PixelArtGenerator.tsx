@@ -461,9 +461,8 @@ schema={pixelSchema}
             </div>
             <div className="md:col-span-5 flex">
               <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
-                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-fuchsia-500 to-pink-500" />
                 <div className="space-y-2.5">
-                  <div className="text-[10px] font-extrabold text-fuchsia-700 dark:text-fuchsia-300 bg-fuchsia-50 dark:bg-fuchsia-500/15 border border-fuchsia-200 dark:border-fuchsia-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
+                  <div className="text-[11px] font-extrabold text-fuchsia-700 dark:text-fuchsia-300 bg-fuchsia-50 dark:bg-fuchsia-500/15 border border-fuchsia-200 dark:border-fuchsia-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
                     Retro Dither Lab
                   </div>
                   <h2 className="text-base font-extrabold text-slate-950 dark:text-white">Vintage Console Emulation</h2>
@@ -484,7 +483,7 @@ schema={pixelSchema}
                 
                 {/* 1-Tap Presets Bar */}
                 <div className="space-y-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                     Quick Style Presets
                   </span>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -500,7 +499,7 @@ schema={pixelSchema}
                           setSelectedPaletteId(preset.pal);
                           setDitherMode(preset.dither as any);
                         }}
-                        className="py-2 px-1.5 rounded-xl text-[10px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-fuchsia-50 dark:hover:bg-fuchsia-950/40 text-slate-700 dark:text-slate-300 hover:text-fuchsia-600 border border-slate-200/60 dark:border-slate-700/60 transition cursor-pointer active:scale-95 text-center truncate"
+                        className="py-2 px-1.5 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-fuchsia-50 dark:hover:bg-fuchsia-950/40 text-slate-700 dark:text-slate-300 hover:text-fuchsia-600 border border-slate-200/60 dark:border-slate-700/60 transition cursor-pointer active:scale-95 text-center truncate"
                       >
                         {preset.label}
                       </button>
@@ -542,7 +541,7 @@ schema={pixelSchema}
                     onChange={(e) => setPixelSize(Number(e.target.value))}
                     className="range-styled w-full accent-fuchsia-600"
                   />
-                  <div className="flex justify-between text-[10px] text-slate-400 font-medium">
+                  <div className="flex justify-between text-[11px] text-slate-400 font-medium">
                     <span>Fine Detail (2px)</span>
                     <span>Blocky Retro (48px)</span>
                   </div>
@@ -550,7 +549,7 @@ schema={pixelSchema}
 
                 {/* Hardware Palette Selector */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                     Console Palette
                   </label>
                   <div className="space-y-1.5">
@@ -568,7 +567,7 @@ schema={pixelSchema}
                           <span className="text-xs font-bold text-slate-800 dark:text-slate-200 block">
                             {pal.name}
                           </span>
-                          <span className="text-[10px] text-slate-500 dark:text-slate-400 block truncate max-w-[200px]">
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400 block truncate max-w-[200px]">
                             {pal.description}
                           </span>
                         </div>
@@ -590,7 +589,7 @@ schema={pixelSchema}
 
                 {/* Dithering Mode */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                     Dithering Algorithm
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -668,7 +667,7 @@ schema={pixelSchema}
                 {/* Export Options */}
                 <div className="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800">
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
                       Export Format
                     </label>
                     <div className="flex gap-1.5">
@@ -701,7 +700,7 @@ schema={pixelSchema}
                   <button
                     onClick={handleDownload}
                     disabled={isProcessing}
-                    className="flex-2 py-3 px-4 rounded-2xl bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:from-fuchsia-700 hover:to-pink-700 text-white font-bold text-xs shadow-lg shadow-fuchsia-500/20 transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 active:scale-95"
+                    className="flex-2 py-3 px-4 rounded-2xl bg-[#b83b14] hover:bg-[#9e310f] dark:bg-[#d94f22] dark:hover:bg-[#e05a2b] text-white font-bold text-xs shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 active:scale-95"
                   >
                     <Download className="w-4 h-4" />
                     <span>Download {exportFormat.toUpperCase()}</span>
@@ -731,7 +730,7 @@ schema={pixelSchema}
                       alt="Original"
                       className="max-w-full max-h-[600px] object-contain rounded-2xl shadow-xl select-none"
                     />
-                    <span className="absolute top-7 left-7 bg-black/80 backdrop-blur-md text-amber-300 border border-amber-500/40 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg">
+                    <span className="absolute top-7 left-7 bg-black/80 backdrop-blur-md text-amber-300 border border-amber-500/40 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg">
                       Original Photo
                     </span>
                   </div>
@@ -746,7 +745,7 @@ schema={pixelSchema}
                   onTouchEnd={(e) => { e.preventDefault(); setIsComparing(false); }}
                   onTouchCancel={() => setIsComparing(false)}
                   onContextMenu={(e) => e.preventDefault()}
-                  className={`absolute top-4 right-4 px-2.5 py-1 rounded-xl text-[10px] font-bold border transition flex items-center gap-1 cursor-pointer select-none backdrop-blur-md shadow-sm active:scale-95 z-20 ${
+                  className={`absolute top-4 right-4 px-2.5 py-1 rounded-xl text-[11px] font-bold border transition flex items-center gap-1 cursor-pointer select-none backdrop-blur-md shadow-sm active:scale-95 z-20 ${
                     isComparing 
                       ? 'bg-amber-500 text-white border-amber-600 ring-2 ring-amber-400/40' 
                       : 'bg-white/90 dark:bg-slate-900/90 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
@@ -782,7 +781,7 @@ schema={pixelSchema}
             <button
               onClick={handleDownload}
               disabled={isProcessing}
-              className="py-2 px-4 bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:from-fuchsia-700 text-white rounded-xl text-xs font-bold shadow-md flex items-center gap-1.5 cursor-pointer active:scale-95 transition"
+              className="py-2 px-4 bg-[#b83b14] hover:bg-[#9e310f] dark:bg-[#d94f22] dark:hover:bg-[#e05a2b] text-white rounded-xl text-xs font-bold shadow-md flex items-center gap-1.5 cursor-pointer active:scale-95 transition"
             >
               <Download className="w-4 h-4" />
               <span>Export {exportFormat.toUpperCase()}</span>

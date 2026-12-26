@@ -629,10 +629,6 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8 px-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-fuchsia-50 dark:bg-fuchsia-500/15 border border-fuchsia-200 dark:border-fuchsia-400/30 rounded-full text-xs font-bold text-fuchsia-700 dark:text-fuchsia-300 shadow-2xs mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-fuchsia-500 animate-pulse" />
-            <span>Creative Art &amp; FX · Local Vector Studio</span>
-          </div>
           <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white mt-1 mb-2 tracking-tight">
             {pageTitle || 'SVG Path Vectorizer'}
           </h1>
@@ -652,11 +648,7 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
             </div>
             <div className="md:col-span-5 flex">
               <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
-                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-fuchsia-500 to-pink-500" />
                 <div className="space-y-2.5">
-                  <div className="text-[10px] font-extrabold text-fuchsia-700 dark:text-fuchsia-300 bg-fuchsia-50 dark:bg-fuchsia-500/15 border border-fuchsia-200 dark:border-fuchsia-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
-                    Demo Preview
-                  </div>
                   <h2 className="text-base font-extrabold text-slate-950 dark:text-white">How SVG Vectorizer Works</h2>
                   <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                     Upload a raster image, set color count and smoothing tolerance, then trace paths using K-Means clustering and Moore-Neighbor contour algorithms — all offline.
@@ -681,7 +673,7 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
 
                 {/* 1-Tap Vector Presets */}
                 <div className="space-y-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
+                  <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     Vector Style Presets
                   </span>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -701,7 +693,7 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
                             minArea: preset.minArea,
                           }));
                         }}
-                        className="py-2 px-1 rounded-xl text-[10px] font-bold bg-white/80 dark:bg-slate-800/80 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-slate-700 dark:text-slate-300 hover:text-indigo-600 border border-slate-200 dark:border-slate-700 transition cursor-pointer active:scale-95 text-center truncate"
+                        className="py-2 px-1 rounded-xl text-[11px] font-bold bg-white/80 dark:bg-slate-800/80 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-slate-700 dark:text-slate-300 hover:text-indigo-600 border border-slate-200 dark:border-slate-700 transition cursor-pointer active:scale-95 text-center truncate"
                       >
                         {preset.label}
                       </button>
@@ -711,7 +703,7 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
 
                 {/* Mode Selector */}
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Tracing Mode</label>
+                  <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Tracing Mode</label>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       onClick={() => updateSetting('mode', 'color')}
@@ -740,7 +732,7 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
                 {settings.mode === 'color' ? (
                   <div className="space-y-3">
                     <div className="flex justify-between items-center">
-                      <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Color Layers</label>
+                      <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Color Layers</label>
                       <div className="flex items-center gap-1.5 font-mono">
                         <button 
                           onClick={() => updateSetting('colors', Math.max(2, settings.colors - 2))}
@@ -748,7 +740,7 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
                         >
                           <Minus className="w-3 h-3" />
                         </button>
-                        <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 px-2 py-0.5 rounded border border-indigo-100 dark:border-indigo-900 min-w-[36px] text-center">
+                        <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 px-2 py-0.5 rounded border border-indigo-100 dark:border-indigo-900 min-w-[36px] text-center">
                           {settings.colors}
                         </span>
                         <button 
@@ -783,7 +775,7 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
                 ) : (
                   <div className="space-y-3">
                     <div className="flex justify-between items-center">
-                      <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Brightness Threshold</label>
+                      <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Brightness Threshold</label>
                       <div className="flex items-center gap-1.5 font-mono">
                         <button 
                           onClick={() => updateSetting('threshold', Math.max(10, settings.threshold - 10))}
@@ -791,7 +783,7 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
                         >
                           <Minus className="w-3 h-3" />
                         </button>
-                        <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 px-2 py-0.5 rounded border border-indigo-100 dark:border-indigo-900 min-w-[36px] text-center">
+                        <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 px-2 py-0.5 rounded border border-indigo-100 dark:border-indigo-900 min-w-[36px] text-center">
                           {settings.threshold}
                         </span>
                         <button 
@@ -817,7 +809,7 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
                 {/* Path Smoothing Slider */}
                 <div className="space-y-3 border-t border-slate-100 dark:border-slate-800 pt-3">
                   <div className="flex justify-between items-center">
-                    <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Path Smoothing</label>
+                    <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Path Smoothing</label>
                     <div className="flex items-center gap-1.5 font-mono">
                       <button 
                         onClick={() => updateSetting('epsilon', Math.max(0.1, Number((settings.epsilon - 0.2).toFixed(1))))}
@@ -825,7 +817,7 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
                       >
                         <Minus className="w-3 h-3" />
                       </button>
-                      <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 px-2 py-0.5 rounded border border-indigo-100 dark:border-indigo-900 min-w-[36px] text-center">
+                      <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 px-2 py-0.5 rounded border border-indigo-100 dark:border-indigo-900 min-w-[36px] text-center">
                         {settings.epsilon.toFixed(1)}px
                       </span>
                       <button 
@@ -850,7 +842,7 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
                 {/* Minimum Speckle Area Noise Filter */}
                 <div className="space-y-3 border-t border-slate-100 dark:border-slate-800 pt-3">
                   <div className="flex justify-between items-center">
-                    <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Speckle Noise Filter</label>
+                    <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Speckle Noise Filter</label>
                     <div className="flex items-center gap-1.5 font-mono">
                       <button 
                         onClick={() => updateSetting('minArea', Math.max(0, settings.minArea - 5))}
@@ -858,7 +850,7 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
                       >
                         <Minus className="w-3 h-3" />
                       </button>
-                      <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 px-2 py-0.5 rounded border border-indigo-100 dark:border-indigo-900 min-w-[36px] text-center">
+                      <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 px-2 py-0.5 rounded border border-indigo-100 dark:border-indigo-900 min-w-[36px] text-center">
                         {settings.minArea}px²
                       </span>
                       <button 
@@ -891,7 +883,7 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
                 <div className="grid grid-cols-2 gap-3">
                   {/* Processing resolution */}
                   <div className="space-y-1">
-                    <label className="text-[9px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Trace Grid Size</label>
+                    <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Trace Grid Size</label>
                     <select
                       aria-label="Trace grid size"
                       value={settings.resolution}
@@ -906,7 +898,7 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
 
                   {/* Output Scaler */}
                   <div className="space-y-1">
-                    <label className="text-[9px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Download Scale</label>
+                    <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Download Scale</label>
                     <select
                       aria-label="Download scale"
                       value={settings.scale}
@@ -927,7 +919,7 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
                 <button
                   onClick={handleDownload}
                   disabled={isProcessing || !vectorUrl}
-                  className="w-full py-3 bg-gradient-to-r from-indigo-600 to-purple-700 hover:from-indigo-600 hover:to-purple-600 disabled:opacity-50 text-[11px] font-bold uppercase tracking-wider text-white rounded-xl shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3 bg-[#b83b14] hover:bg-[#9e310f] dark:bg-[#d94f22] dark:hover:bg-[#e05a2b] disabled:opacity-50 text-[11px] font-bold uppercase tracking-wider text-white rounded-xl shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   Download Scalable SVG
@@ -981,7 +973,7 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
                     <Eye className="w-3.5 h-3.5" /> SVG XML Code
                   </button>
                 </div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 hidden sm:inline">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 hidden sm:inline">
                   Client-side Image Quantization
                 </span>
               </div>
@@ -1004,7 +996,7 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
                           alt="Vectorized SVG"
                           className="max-w-full max-h-[600px] object-contain rounded-2xl shadow-2xl border border-slate-200/50 dark:border-slate-800 bg-white relative z-10 animate-float-subtle"
                         />
-                        <span className="mt-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2 py-0.5 rounded shadow-xs relative z-15">
+                        <span className="mt-3 text-[11px] font-bold text-slate-400 uppercase tracking-widest bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2 py-0.5 rounded shadow-xs relative z-15">
                           SVG Vector (Scale Independent)
                         </span>
                       </div>
@@ -1017,7 +1009,7 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
                           alt="Original Source"
                           className="max-w-full max-h-[600px] object-contain rounded-2xl shadow-2xl border border-slate-200/50 dark:border-slate-800 bg-white relative z-10"
                         />
-                        <span className="mt-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2 py-0.5 rounded shadow-xs relative z-15">
+                        <span className="mt-3 text-[11px] font-bold text-slate-400 uppercase tracking-widest bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2 py-0.5 rounded shadow-xs relative z-15">
                           Source Raster Image
                         </span>
                       </div>
@@ -1032,7 +1024,7 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
                             title="Copy Code"
                           >
                             {copied ? <Check className="w-3.5 h-3.5 text-green-400" /> : <Copy className="w-3.5 h-3.5" />}
-                            <span className="text-[9px] font-bold uppercase tracking-wider">{copied ? 'Copied' : 'Copy'}</span>
+                            <span className="text-[11px] font-bold uppercase tracking-wider">{copied ? 'Copied' : 'Copy'}</span>
                           </button>
                         </div>
                         <pre className="whitespace-pre-wrap break-all leading-normal pt-4 pr-16">{svgContent}</pre>
@@ -1043,7 +1035,7 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
               </div>
 
               {/* Information / Guideline Card */}
-              <div className="p-3.5 bg-indigo-50/50 dark:bg-indigo-950/40 border border-indigo-100/60 dark:border-indigo-900/50 rounded-2xl flex items-start gap-2.5 text-[10px] text-slate-600 dark:text-slate-400 leading-normal font-medium animate-fade-in">
+              <div className="p-3.5 bg-indigo-50/50 dark:bg-indigo-950/40 border border-indigo-100/60 dark:border-indigo-900/50 rounded-2xl flex items-start gap-2.5 text-[11px] text-slate-600 dark:text-slate-400 leading-normal font-medium animate-fade-in">
                 <Info className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
                 <div className="space-y-1">
                   <span className="font-bold text-slate-700 dark:text-slate-300">
@@ -1078,7 +1070,7 @@ export const SvgVectorizer: React.FC<SvgVectorizerProps> = ({
             <button
               onClick={handleDownload}
               disabled={isProcessing}
-              className="py-2 px-4 bg-gradient-to-r from-indigo-600 to-purple-700 hover:from-indigo-600 text-white rounded-xl text-xs font-bold shadow-md flex items-center gap-1.5 cursor-pointer active:scale-95 transition disabled:opacity-40"
+              className="py-2 px-4 bg-[#b83b14] hover:bg-[#9e310f] dark:bg-[#d94f22] dark:hover:bg-[#e05a2b] text-white rounded-xl text-xs font-bold shadow-md flex items-center gap-1.5 cursor-pointer active:scale-95 transition disabled:opacity-40"
             >
               <Download className="w-4 h-4" />
               <span>Export SVG</span>

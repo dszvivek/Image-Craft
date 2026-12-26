@@ -131,7 +131,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                           </span>
                           {isSelected && <Check className="w-3.5 h-3.5 text-indigo-400" />}
                         </div>
-                        <p className="text-[10px] text-slate-400 line-clamp-2 leading-relaxed">
+                        <p className="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">
                           {pat.description}
                         </p>
                       </button>

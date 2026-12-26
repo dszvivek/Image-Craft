@@ -233,10 +233,6 @@ schema={borderSchema}
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 rounded-full text-xs font-bold text-sky-800 dark:text-sky-300 shadow-2xs mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
-            <span>Layout &amp; Formats · Framing &amp; Padding Studio</span>
-          </div>
           <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white mt-1 mb-2 tracking-tight">
             {pageTitle || 'Canvas Border & Padding Expander'}
           </h1>
@@ -256,11 +252,7 @@ schema={borderSchema}
             </div>
             <div className="md:col-span-5 flex">
               <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
-                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-sky-500 to-cyan-500" />
                 <div className="space-y-2.5">
-                  <div className="text-[10px] font-extrabold text-sky-800 dark:text-sky-300 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
-                    Demo Preview
-                  </div>
                   <h2 className="text-base font-extrabold text-slate-950 dark:text-white">Social Media Framing</h2>
                   <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                     Add clean white frames, frosted glass blurred backgrounds, and rounded corners for Instagram and X posts.
@@ -284,7 +276,7 @@ schema={borderSchema}
 
                 {/* Border Style Options */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                     Background Style
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -303,7 +295,7 @@ schema={borderSchema}
                         }}
                         className={`py-2 px-1 rounded-xl text-xs font-bold border transition-all cursor-pointer text-center ${
                           bgStyle === style.id
-                            ? 'bg-indigo-600 border-indigo-600 text-white shadow-md shadow-indigo-500/10'
+                            ? 'bg-indigo-600 border-indigo-600 text-white shadow-md'
                             : 'bg-slate-50 dark:bg-slate-800/80 border-slate-200/60 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 hover:bg-slate-100'
                         }`}
                       >
@@ -317,7 +309,7 @@ schema={borderSchema}
                 {bgStyle === 'solid' && (
                   <div className="space-y-2">
                     <div className="flex justify-between items-center text-xs font-bold">
-                      <span className="text-[10px] text-slate-400 uppercase tracking-widest">Border Color</span>
+                      <span className="text-[11px] text-slate-400 uppercase tracking-widest">Border Color</span>
                       <span className="font-mono text-slate-500">{borderColor}</span>
                     </div>
                     <div className="flex flex-wrap gap-2 items-center">
@@ -355,7 +347,7 @@ schema={borderSchema}
                 {bgStyle === 'gradient' && (
                   <div className="space-y-2">
                     <div className="flex justify-between items-center text-xs font-bold">
-                      <span className="text-[10px] text-slate-400 uppercase tracking-widest">Gradient Colors</span>
+                      <span className="text-[11px] text-slate-400 uppercase tracking-widest">Gradient Colors</span>
                       <span className="font-mono text-slate-500">
                         {borderColor === 'transparent' ? '#FFFFFF' : borderColor} → {gradientEndColor}
                       </span>
@@ -385,7 +377,7 @@ schema={borderSchema}
 
                 {/* 1-Tap Framing Style Presets */}
                 <div className="space-y-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
+                  <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     Border Presets
                   </span>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -404,7 +396,7 @@ schema={borderSchema}
                           setBorderRadius(preset.rad);
                           setHasShadow(preset.sh);
                         }}
-                        className="py-2 px-1 rounded-xl text-[10px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-slate-700 dark:text-slate-300 hover:text-indigo-600 border border-slate-200/60 dark:border-slate-700/60 transition cursor-pointer active:scale-95 text-center truncate"
+                        className="py-2 px-1 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-slate-700 dark:text-slate-300 hover:text-indigo-600 border border-slate-200/60 dark:border-slate-700/60 transition cursor-pointer active:scale-95 text-center truncate"
                       >
                         {preset.label}
                       </button>
@@ -415,7 +407,7 @@ schema={borderSchema}
                 {/* Padding / Border Thickness Slider with Steppers */}
                 <div className="space-y-2">
                   <div className="flex justify-between items-center text-xs font-bold">
-                    <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-widest">Border Thickness</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-widest">Border Thickness</span>
                     <div className="flex items-center gap-1.5 font-mono">
                       <button 
                         onClick={() => setUniformPadding(Math.max(0, uniformPadding - 5))}
@@ -423,7 +415,7 @@ schema={borderSchema}
                       >
                         <Minus className="w-3 h-3" />
                       </button>
-                      <span className="font-mono text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded border border-indigo-100 dark:border-indigo-900/50 min-w-[36px] text-center text-[10px] font-bold">
+                      <span className="font-mono text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded border border-indigo-100 dark:border-indigo-900/50 min-w-[36px] text-center text-[11px] font-bold">
                         {uniformPadding} px
                       </span>
                       <button 
@@ -448,7 +440,7 @@ schema={borderSchema}
                 {/* Corner Radius Slider with Steppers */}
                 <div className="space-y-2">
                   <div className="flex justify-between items-center text-xs font-bold">
-                    <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-widest">Rounded Corners</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-widest">Rounded Corners</span>
                     <div className="flex items-center gap-1.5 font-mono">
                       <button 
                         onClick={() => setBorderRadius(Math.max(0, borderRadius - 2))}
@@ -456,7 +448,7 @@ schema={borderSchema}
                       >
                         <Minus className="w-3 h-3" />
                       </button>
-                      <span className="font-mono text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded border border-indigo-100 dark:border-indigo-900/50 min-w-[36px] text-center text-[10px] font-bold">
+                      <span className="font-mono text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded border border-indigo-100 dark:border-indigo-900/50 min-w-[36px] text-center text-[11px] font-bold">
                         {borderRadius} px
                       </span>
                       <button 
@@ -481,12 +473,12 @@ schema={borderSchema}
                 {/* Drop Shadow Toggle & Blur */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+                    <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
                       Soft Drop Shadow
                     </label>
                     <button
                       onClick={() => setHasShadow((prev) => !prev)}
-                      className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold transition-all cursor-pointer active:scale-95 ${
+                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold transition-all cursor-pointer active:scale-95 ${
                         hasShadow ? 'bg-indigo-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400'
                       }`}
                     >
@@ -507,7 +499,7 @@ schema={borderSchema}
 
                 {/* Export Format */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
+                  <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     Export Format
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -521,7 +513,7 @@ schema={borderSchema}
                         onClick={() => setExportFormat(fmt.id as any)}
                         className={`py-2 px-1 rounded-xl text-[11px] font-bold border transition-all cursor-pointer text-center active:scale-95 ${
                           exportFormat === fmt.id
-                            ? 'bg-indigo-600 border-indigo-600 text-white shadow-md shadow-indigo-500/10'
+                            ? 'bg-indigo-600 border-indigo-600 text-white shadow-md'
                             : 'bg-slate-50 dark:bg-slate-800/80 border-slate-200/60 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
                         }`}
                       >
@@ -535,7 +527,7 @@ schema={borderSchema}
                 {exportFormat === 'image/jpeg' && (
                   <div className="space-y-2">
                     <div className="flex justify-between items-center text-xs font-bold">
-                      <span className="text-slate-500 uppercase tracking-wider text-[10px]">JPEG Quality</span>
+                      <span className="text-slate-500 uppercase tracking-wider text-[11px]">JPEG Quality</span>
                       <span className="text-indigo-600 dark:text-indigo-400">{jpegQuality}%</span>
                     </div>
                     <input
@@ -554,7 +546,7 @@ schema={borderSchema}
                   <button
                     onClick={handleDownload}
                     disabled={isProcessing}
-                    className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-2xl shadow-lg shadow-indigo-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95 disabled:opacity-50"
+                    className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95 disabled:opacity-50"
                   >
                     <Download className="w-4 h-4" />
                     <span>{isProcessing ? 'Rendering...' : 'Download Framed Image'}</span>
@@ -591,7 +583,7 @@ schema={borderSchema}
                       alt="Original"
                       className="max-h-[520px] max-w-full object-contain rounded-lg shadow-2xl select-none"
                     />
-                    <span className="absolute top-10 left-10 bg-black/80 backdrop-blur-md text-amber-300 border border-amber-500/40 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg">
+                    <span className="absolute top-10 left-10 bg-black/80 backdrop-blur-md text-amber-300 border border-amber-500/40 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg">
                       Original Photo
                     </span>
                   </div>
@@ -606,7 +598,7 @@ schema={borderSchema}
                   onTouchEnd={(e) => { e.preventDefault(); setIsComparing(false); }}
                   onTouchCancel={() => setIsComparing(false)}
                   onContextMenu={(e) => e.preventDefault()}
-                  className={`absolute top-4 right-4 px-2.5 py-1 rounded-xl text-[10px] font-bold border transition flex items-center gap-1 cursor-pointer select-none backdrop-blur-md shadow-sm active:scale-95 z-20 ${
+                  className={`absolute top-4 right-4 px-2.5 py-1 rounded-xl text-[11px] font-bold border transition flex items-center gap-1 cursor-pointer select-none backdrop-blur-md shadow-sm active:scale-95 z-20 ${
                     isComparing 
                       ? 'bg-amber-500 text-white border-amber-600 ring-2 ring-amber-400/40' 
                       : 'bg-white/90 dark:bg-slate-900/90 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'

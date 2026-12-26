@@ -147,7 +147,7 @@ export const Home: React.FC = () => {
             </span>
           </div>
 
-          <h3 className="font-semibold text-[15px] text-[#161513] dark:text-[#f3f1ec] tracking-tight mb-1.5 group-hover:text-[#b83b14] dark:group-hover:text-[#f59471] transition-colors">
+          <h3 className="font-semibold text-base text-[#161513] dark:text-[#f3f1ec] tracking-tight mb-1.5 group-hover:text-[#b83b14] dark:group-hover:text-[#f59471] transition-colors">
             {shortMeta.name}
           </h3>
           <p className="text-xs text-[#47443d] dark:text-[#b7b3a8] leading-relaxed line-clamp-2">
@@ -801,16 +801,18 @@ export const Home: React.FC = () => {
                 >
                   <span className="pr-4">{faq.q}</span>
                   <ChevronRight
-                    className={`w-4 h-4 text-[#787369] transition-transform duration-150 shrink-0 ${
+                    className={`w-4 h-4 text-[#787369] transition-transform duration-200 shrink-0 ${
                       isOpen ? 'rotate-90 text-[#b83b14] dark:text-[#f59471]' : ''
                     }`}
                   />
                 </button>
-                {isOpen && (
-                  <div className="px-5 pb-4 text-xs sm:text-sm text-[#47443d] dark:text-[#b7b3a8] leading-relaxed max-w-[70ch] animate-fade-in">
-                    {faq.a}
+                <div className="accordion-panel" data-open={isOpen}>
+                  <div className="accordion-inner">
+                    <div className="px-5 pb-4 text-xs sm:text-sm text-[#47443d] dark:text-[#b7b3a8] leading-relaxed max-w-[70ch]">
+                      {faq.a}
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

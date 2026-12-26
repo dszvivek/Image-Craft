@@ -25,7 +25,6 @@ export const Privacy: React.FC = () => {
       </div>
 
       <div className="studio-card p-6 sm:p-8 rounded-2xl space-y-8 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed relative overflow-hidden">
-        <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500" />
 
         <section className="space-y-3">
           <h2 className="text-lg font-extrabold text-slate-950 dark:text-white flex items-center gap-2">

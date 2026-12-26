@@ -243,7 +243,7 @@ export const DropZone: React.FC<DropZoneProps> = ({
 
         {/* Icon Capsule */}
         <div className={`w-14 h-14 rounded-xl flex items-center justify-center border transition-transform duration-150 ${catTheme.iconBox} ${
-          isDragActive ? 'scale-105' : ''
+          isDragActive ? '-translate-y-0.5 scale-[1.04]' : ''
         }`}>
           <IconComponent className="w-6 h-6" />
         </div>
@@ -269,7 +269,7 @@ export const DropZone: React.FC<DropZoneProps> = ({
               onButtonClick();
             }}
             onFocus={() => { activeDropZoneId = instanceIdRef.current; }}
-            className={`px-5 py-2.5 min-h-[44px] ${catTheme.ctaGradient} text-white text-xs sm:text-sm font-semibold rounded-lg active:scale-[0.98] transition-colors inline-flex items-center gap-2 cursor-pointer`}
+            className={`px-5 py-2.5 min-h-[44px] ${catTheme.ctaGradient} text-white text-xs sm:text-sm font-semibold rounded-lg active:scale-[0.97] transition-[background-color,transform] duration-150 inline-flex items-center gap-2 cursor-pointer`}
           >
             <Upload className="w-4 h-4 shrink-0" />
             <span>{resolvedCta}</span>

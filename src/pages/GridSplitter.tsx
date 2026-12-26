@@ -252,10 +252,6 @@ schema={gridSchema}
         
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 rounded-full text-xs font-bold text-sky-800 dark:text-sky-300 shadow-2xs mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
-            <span>Layout &amp; Formats · 3×3 / 4×4 / 5×5 Slicer</span>
-          </div>
           <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white mt-1 mb-2 tracking-tight">
             Instagram Grid Splitter
           </h1>
@@ -275,11 +271,7 @@ schema={gridSchema}
             </div>
             <div className="md:col-span-5 flex">
               <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
-                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-sky-500 to-cyan-500" />
                 <div className="space-y-2.5">
-                  <div className="text-[10px] font-extrabold text-sky-800 dark:text-sky-300 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
-                    Demo Preview
-                  </div>
                   <h2 className="text-base font-extrabold text-slate-950 dark:text-white">How Grid Splitter Works</h2>
                   <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                     Segment large photos into 3×3, 4×4, or 5×5 Instagram feeds. Preview every tile, then download all lossless slices inside a single ZIP archive.
@@ -379,7 +371,7 @@ schema={gridSchema}
                 <span className="text-xs font-bold text-slate-900 dark:text-white">
                   Cropped Grid Layout Preview
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Center-square crop matches feed dimensions
                 </span>
               </div>
@@ -408,7 +400,7 @@ schema={gridSchema}
                         alt={`Tile ${i + 1}`}
                         className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200"
                       />
-                      <div className="absolute bottom-1 right-1 bg-slate-950/85 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded text-white">
+                      <div className="absolute bottom-1 right-1 bg-slate-950/85 text-[11px] font-mono font-bold px-1.5 py-0.5 rounded text-white">
                         #{i + 1}
                       </div>
                     </div>

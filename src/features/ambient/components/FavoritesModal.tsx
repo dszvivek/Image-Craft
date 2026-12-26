@@ -96,7 +96,7 @@ export const FavoritesModal: React.FC<FavoritesModalProps> = ({
                       <p className="text-xs font-bold text-white group-hover:text-indigo-300 transition">
                         {fav.name}
                       </p>
-                      <p className="text-[10px] text-slate-400">
+                      <p className="text-[11px] text-slate-400">
                         Mode: <span className="capitalize">{fav.mode}</span> | Seed: #{fav.seed}
                       </p>
                     </div>

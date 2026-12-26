@@ -58,7 +58,7 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
             <div className="w-full h-0.5 bg-rose-500/20 relative overflow-hidden rounded my-auto">
               <div className="absolute inset-y-0 w-1/3 bg-rose-500 shadow-[0_0_10px_#f43f5e] animate-wipe-x" />
             </div>
-            <div className="flex items-center justify-between border-t border-slate-200 dark:border-slate-800 pt-2.5 text-[10px]">
+            <div className="flex items-center justify-between border-t border-slate-200 dark:border-slate-800 pt-2.5 text-[11px]">
               <span className="font-mono text-slate-700 dark:text-slate-300 font-semibold">Zero Pixel Recovery</span>
               <span className="font-extrabold text-rose-700 dark:text-rose-300 bg-rose-50/90 dark:bg-rose-950/90 border border-rose-500/40 px-2 py-0.5 rounded tracking-wider">
                 IRREVERSIBLE
@@ -72,27 +72,27 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
       case 'background-remover':
       case 'cutout':
         return (
-          <div className="w-full h-full relative flex items-center justify-center bg-slate-50 dark:bg-[#090d16]">
+          <div className="w-full h-full relative flex items-center justify-center bg-[#f6f4ef] dark:bg-[#111110]">
             <div
-              className="absolute inset-0 opacity-45"
+              className="absolute inset-0 opacity-50"
               style={{
                 backgroundImage:
-                  'linear-gradient(45deg, var(--demo-checker, #1e293b) 25%, transparent 25%), linear-gradient(-45deg, var(--demo-checker, #1e293b) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, var(--demo-checker, #1e293b) 75%), linear-gradient(-45deg, transparent 75%, var(--demo-checker, #1e293b) 75%)',
+                  'linear-gradient(45deg, var(--demo-checker) 25%, transparent 25%), linear-gradient(-45deg, var(--demo-checker) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, var(--demo-checker) 75%), linear-gradient(-45deg, transparent 75%, var(--demo-checker) 75%)',
                 backgroundSize: '16px 16px',
                 backgroundPosition: '0 0, 0 8px, 8px -8px, -8px 0px',
               }}
             />
-            <div className="absolute inset-y-0 left-0 w-1/2 bg-emerald-50/75 dark:bg-emerald-950/75 border-r border-emerald-400/30">
-              <span className="text-[9px] font-black text-emerald-700 dark:text-emerald-300 uppercase tracking-widest absolute top-2.5 left-3">Original</span>
+            <div className="absolute inset-y-0 left-0 w-1/2 bg-[#eef7f4]/80 dark:bg-[#142621]/80 border-r border-[#0f5e4b]/25">
+              <span className="text-[11px] font-semibold text-[#0f5e4b] dark:text-[#63c7ad] absolute top-2.5 left-3">Original</span>
             </div>
-            <span className="text-[9px] font-black text-violet-700 dark:text-violet-300 uppercase tracking-widest absolute top-2.5 right-3">Cutout</span>
+            <span className="text-[11px] font-semibold text-[#a83512] dark:text-[#f59471] absolute top-2.5 right-3">Cutout</span>
             <div className="relative z-10 flex flex-col items-center">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-b from-violet-400 to-indigo-500 flex items-center justify-center text-white shadow-xl shadow-violet-500/40 border-2 border-white/30 animate-pulse">
+              <div className="w-12 h-12 rounded-full bg-[#b83b14] dark:bg-[#d94f22] flex items-center justify-center text-white border-2 border-white/40">
                 <Cpu className="w-6 h-6" />
               </div>
-              <div className="w-20 h-5 rounded-t-2xl bg-violet-500/40 mt-1 border-t border-violet-400/50" />
+              <div className="w-20 h-5 rounded-t-xl bg-[#b83b14]/25 mt-1 border-t border-[#b83b14]/40" />
             </div>
-            <div className="absolute inset-y-0 w-1 bg-gradient-to-b from-violet-400 via-white to-violet-400 shadow-[0_0_16px_#a855f7] animate-wipe-x z-20" />
+            <div className="absolute inset-y-0 w-0.5 bg-[#b83b14] dark:bg-[#f47a4f] animate-wipe-x z-20" />
           </div>
         );
 
@@ -101,26 +101,25 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
       case 'crop-image':
       case 'resizer':
         return (
-          <div className="w-full h-full relative flex items-center justify-center bg-slate-50 dark:bg-[#090d16]">
-            <div className="absolute inset-0 bg-gradient-to-tr from-violet-100/70 dark:from-violet-950/70 via-slate-100 dark:via-slate-900 to-slate-200 dark:to-slate-950 opacity-70" />
-            <div className="w-40 h-28 border border-slate-300 dark:border-slate-700 grid grid-cols-3 grid-rows-3 opacity-35">
+          <div className="w-full h-full relative flex items-center justify-center bg-[#f6f4ef] dark:bg-[#111110]">
+            <div className="w-40 h-28 border border-[#161513]/14 dark:border-[#f3f1ec]/14 grid grid-cols-3 grid-rows-3 opacity-50">
               {Array.from({ length: 9 }).map((_, i) => (
-                <div key={i} className="border border-slate-300 dark:border-slate-700" />
+                <div key={i} className="border border-[#161513]/10 dark:border-[#f3f1ec]/10" />
               ))}
             </div>
-            <div className="absolute border-2 border-violet-400 bg-violet-500/15 shadow-[0_0_20px_rgba(139,92,246,0.45)] animate-crop-box flex items-center justify-center">
-              <div className="w-full h-full grid grid-cols-3 grid-rows-3 opacity-50">
+            <div className="absolute border-2 border-[#b83b14] dark:border-[#e05a2b] bg-[#b83b14]/10 animate-crop-box flex items-center justify-center">
+              <div className="w-full h-full grid grid-cols-3 grid-rows-3 opacity-45">
                 {Array.from({ length: 9 }).map((_, i) => (
-                  <div key={i} className="border border-violet-300/40" />
+                  <div key={i} className="border border-[#b83b14]/35 dark:border-[#e05a2b]/35" />
                 ))}
               </div>
-              <div className="absolute -top-1.5 -left-1.5 w-3 h-3 bg-white border border-violet-600 rounded-xs" />
-              <div className="absolute -top-1.5 -right-1.5 w-3 h-3 bg-white border border-violet-600 rounded-xs" />
-              <div className="absolute -bottom-1.5 -left-1.5 w-3 h-3 bg-white border border-violet-600 rounded-xs" />
-              <div className="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-white border border-violet-600 rounded-xs" />
+              <div className="absolute -top-1.5 -left-1.5 w-2.5 h-2.5 bg-white border border-[#b83b14] rounded-xs" />
+              <div className="absolute -top-1.5 -right-1.5 w-2.5 h-2.5 bg-white border border-[#b83b14] rounded-xs" />
+              <div className="absolute -bottom-1.5 -left-1.5 w-2.5 h-2.5 bg-white border border-[#b83b14] rounded-xs" />
+              <div className="absolute -bottom-1.5 -right-1.5 w-2.5 h-2.5 bg-white border border-[#b83b14] rounded-xs" />
             </div>
-            <div className="absolute bottom-2.5 right-3 bg-white/95 dark:bg-slate-900/95 border border-violet-400/40 px-2.5 py-1 rounded-md text-[9px] font-black text-violet-800 dark:text-violet-200 uppercase tracking-widest z-20">
-              1:1 • 4:5 • 16:9 • 2×2
+            <div className="absolute bottom-2.5 right-3 bg-white dark:bg-[#1c1c1a] border border-[#161513]/14 dark:border-[#f3f1ec]/14 px-2.5 py-0.5 rounded-md text-[11px] font-mono font-medium text-[#161513] dark:text-[#f3f1ec] z-20">
+              1:1 · 4:5 · 16:9 · 2×2
             </div>
           </div>
         );
@@ -129,18 +128,18 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
       case 'rotate':
       case 'rotate-image':
         return (
-          <div className="w-full h-full relative flex items-center justify-center bg-slate-50 dark:bg-[#090d16]">
-            <div className="w-28 h-28 rounded-full border-2 border-dashed border-violet-400/35 flex items-center justify-center relative">
-              <span className="absolute -top-3 text-[9px] font-bold text-violet-700 dark:text-violet-300">0°</span>
-              <span className="absolute -right-4 text-[9px] font-bold text-violet-700 dark:text-violet-300">90°</span>
-              <span className="absolute -bottom-3 text-[9px] font-bold text-violet-700 dark:text-violet-300">180°</span>
-              <span className="absolute -left-5 text-[9px] font-bold text-violet-700 dark:text-violet-300">270°</span>
-              <div className="w-16 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 border border-white/40 shadow-xl shadow-violet-500/30 flex items-center justify-center text-white animate-rotate-dial">
-                <RotateCw className="w-6 h-6 text-white" />
+          <div className="w-full h-full relative flex items-center justify-center bg-[#f6f4ef] dark:bg-[#111110]">
+            <div className="w-28 h-28 rounded-full border-2 border-dashed border-[#b83b14]/35 flex items-center justify-center relative">
+              <span className="absolute -top-3 text-[11px] font-mono text-[#635f56] dark:text-[#969288]">0°</span>
+              <span className="absolute -right-5 text-[11px] font-mono text-[#635f56] dark:text-[#969288]">90°</span>
+              <span className="absolute -bottom-3 text-[11px] font-mono text-[#635f56] dark:text-[#969288]">180°</span>
+              <span className="absolute -left-6 text-[11px] font-mono text-[#635f56] dark:text-[#969288]">270°</span>
+              <div className="w-16 h-12 rounded-lg bg-[#b83b14] dark:bg-[#d94f22] border border-white/30 flex items-center justify-center text-white animate-rotate-dial">
+                <RotateCw className="w-5 h-5 text-white" />
               </div>
             </div>
-            <div className="absolute bottom-2.5 left-3 bg-white/95 dark:bg-slate-900/95 border border-slate-300 dark:border-slate-700 px-2.5 py-1 rounded-md text-[9px] font-bold text-violet-700 dark:text-violet-300">
-              Horizon Level: 0.0°
+            <div className="absolute bottom-2.5 left-3 bg-white dark:bg-[#1c1c1a] border border-[#161513]/14 dark:border-[#f3f1ec]/14 px-2.5 py-0.5 rounded-md text-[11px] font-mono text-[#47443d] dark:text-[#c4c0b6]">
+              Level 0.0°
             </div>
           </div>
         );
@@ -150,20 +149,20 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
       case 'photo-filters':
       case 'editor':
         return (
-          <div className="w-full h-full relative flex flex-col justify-center bg-slate-50 dark:bg-[#090d16]">
+          <div className="w-full h-full relative flex flex-col justify-center bg-[#f6f4ef] dark:bg-[#111110]">
             <div className="w-full h-full grid grid-cols-3">
-              <div className="bg-gradient-to-b from-amber-700/80 to-amber-950 border-r border-slate-800 flex flex-col items-center justify-center">
-                <span className="text-[9px] font-black text-amber-200 uppercase tracking-wider">Sepia</span>
+              <div className="bg-[#8a5008] border-r border-black/20 flex flex-col items-center justify-center">
+                <span className="text-[11px] font-semibold text-[#fdf6e8]">Sepia</span>
               </div>
-              <div className="bg-gradient-to-b from-fuchsia-600/85 to-cyan-700 border-r border-slate-800 flex flex-col items-center justify-center">
-                <span className="text-[9px] font-black text-white uppercase tracking-wider">Duotone</span>
+              <div className="bg-[#0f5e4b] border-r border-black/20 flex flex-col items-center justify-center">
+                <span className="text-[11px] font-semibold text-[#eef7f4]">Duotone</span>
               </div>
-              <div className="bg-gradient-to-b from-slate-700 to-slate-950 flex flex-col items-center justify-center">
-                <span className="text-[9px] font-black text-slate-200 uppercase tracking-wider">Noir B&W</span>
+              <div className="bg-[#161513] flex flex-col items-center justify-center">
+                <span className="text-[11px] font-semibold text-[#f3f1ec]">Noir B&amp;W</span>
               </div>
             </div>
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div className="w-10 h-10 rounded-full bg-violet-600 border-2 border-white/50 flex items-center justify-center text-white shadow-2xl shadow-violet-500/50 animate-pulse">
+              <div className="w-10 h-10 rounded-full bg-[#b83b14] border-2 border-white/60 flex items-center justify-center text-white">
                 <Wand2 className="w-5 h-5" />
               </div>
             </div>
@@ -174,16 +173,16 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
       case 'invert':
       case 'invert-colors':
         return (
-          <div className="w-full h-full relative flex items-center justify-center bg-slate-50 dark:bg-[#090d16]">
+          <div className="w-full h-full relative flex items-center justify-center bg-[#f6f4ef] dark:bg-[#111110]">
             <div className="w-full h-full flex">
-              <div className="w-1/2 bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center text-white text-[10px] font-black">
-                RGB Color
+              <div className="w-1/2 bg-[#b83b14] flex items-center justify-center text-white text-xs font-semibold">
+                Positive
               </div>
-              <div className="w-1/2 bg-slate-950 flex items-center justify-center text-slate-100 text-[10px] font-mono font-black border-l-2 border-white/60">
-                Film Negative
+              <div className="w-1/2 bg-[#161513] flex items-center justify-center text-[#f3f1ec] text-xs font-mono font-semibold border-l border-white/40">
+                Negative
               </div>
             </div>
-            <div className="absolute inset-y-0 w-1 bg-white shadow-[0_0_14px_white] animate-wipe-x" />
+            <div className="absolute inset-y-0 w-0.5 bg-white animate-wipe-x" />
           </div>
         );
 
@@ -191,18 +190,18 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
       case 'adjust':
       case 'adjust-image':
         return (
-          <div className="w-full h-full relative flex items-center justify-center bg-slate-50 dark:bg-[#090d16]">
+          <div className="w-full h-full relative flex items-center justify-center bg-[#f6f4ef] dark:bg-[#111110]">
             <div className="w-full h-full flex">
-              <div className="w-1/2 bg-slate-300 dark:bg-slate-900 flex flex-col items-center justify-center">
-                <span className="text-[10px] font-bold text-slate-600 dark:text-slate-400">Dim Raw</span>
+              <div className="w-1/2 bg-[#ece8df] dark:bg-[#181816] flex flex-col items-center justify-center">
+                <span className="text-xs font-medium text-[#635f56] dark:text-[#969288]">Raw</span>
               </div>
-              <div className="w-1/2 bg-gradient-to-tr from-violet-600 via-indigo-500 to-sky-400 flex flex-col items-center justify-center">
-                <span className="text-[10px] font-black text-white">HDR Enhance</span>
+              <div className="w-1/2 bg-[#1b4d7a] flex flex-col items-center justify-center">
+                <span className="text-xs font-semibold text-white">Balanced</span>
               </div>
             </div>
-            <div className="absolute inset-y-0 w-1 bg-sky-300 shadow-[0_0_14px_#38bdf8] animate-wipe-x z-10" />
-            <div className="absolute bottom-2.5 right-3 bg-white/95 dark:bg-slate-900/95 border border-slate-300 dark:border-slate-700 px-2 py-0.5 rounded text-[9px] font-black text-sky-700 dark:text-sky-300 uppercase tracking-wider z-20">
-              Auto Color Grading
+            <div className="absolute inset-y-0 w-0.5 bg-white animate-wipe-x z-10" />
+            <div className="absolute bottom-2.5 right-3 bg-white dark:bg-[#1c1c1a] border border-[#161513]/14 dark:border-[#f3f1ec]/14 px-2 py-0.5 rounded-md text-[11px] font-medium text-[#1b4d7a] dark:text-[#80b4e0] z-20">
+              Exposure &amp; Tone
             </div>
           </div>
         );
@@ -216,12 +215,12 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
           <div className="w-full h-full relative flex items-center justify-center gap-3 p-4 bg-slate-50 dark:bg-[#090d16]">
             <div className="w-24 h-24 rounded-2xl bg-sky-500/15 border-2 border-sky-400/50 p-2 flex flex-col items-center justify-center relative shadow-lg">
               <Square className="w-5 h-5 text-sky-700 dark:text-sky-300 z-10 mb-1" />
-              <span className="text-[9px] font-black text-sky-800 dark:text-sky-200 z-10">1:1 Square</span>
-              <span className="text-[8px] font-mono text-slate-700 dark:text-slate-300 z-10">Blur Pad</span>
+              <span className="text-[11px] font-black text-sky-800 dark:text-sky-200 z-10">1:1 Square</span>
+              <span className="text-[11px] font-mono text-slate-700 dark:text-slate-300 z-10">Blur Pad</span>
             </div>
             <div className="w-28 h-20 rounded-xl bg-violet-500/15 border border-violet-400/40 flex flex-col items-center justify-center shadow-md">
-              <span className="text-[9px] font-black text-violet-800 dark:text-violet-200">16:9 Feed</span>
-              <span className="text-[8px] text-slate-700 dark:text-slate-300">Zero Distortion</span>
+              <span className="text-[11px] font-black text-violet-800 dark:text-violet-200">16:9 Feed</span>
+              <span className="text-[11px] text-slate-700 dark:text-slate-300">Zero Distortion</span>
             </div>
           </div>
         );
@@ -232,7 +231,7 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
       case 'image-steganography':
         return (
           <div className="w-full h-full p-4 flex flex-col justify-between relative bg-emerald-50 dark:bg-[#071112]">
-            <div className="font-mono text-[9px] text-emerald-400/75 leading-tight tracking-wider truncate">
+            <div className="font-mono text-[11px] text-emerald-400/75 leading-tight tracking-wider truncate">
               01010011 01000101 01000011 01010010 01000101 01010100
             </div>
             <div className="flex items-center justify-center gap-3 my-auto">
@@ -241,10 +240,10 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
               </div>
               <div>
                 <div className="text-[11px] font-mono font-bold text-emerald-700 dark:text-emerald-300">Secret Embedded</div>
-                <div className="text-[9px] font-mono text-slate-600 dark:text-slate-400">Invisible LSB Stream</div>
+                <div className="text-[11px] font-mono text-slate-600 dark:text-slate-400">Invisible LSB Stream</div>
               </div>
             </div>
-            <div className="flex items-center justify-between text-[9px] font-mono text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 pt-2">
+            <div className="flex items-center justify-between text-[11px] font-mono text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 pt-2">
               <span>LSB Encoding</span>
               <span className="text-emerald-700 dark:text-emerald-300 font-bold">AES-256 GCM</span>
             </div>
@@ -258,18 +257,18 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
         return (
           <div className="w-full h-full p-4 flex flex-col justify-between relative bg-slate-50 dark:bg-[#090d16]">
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-[9px] font-mono text-slate-700 dark:text-slate-300">
+              <div className="flex items-center justify-between text-[11px] font-mono text-slate-700 dark:text-slate-300">
                 <span>GPS: 37.7749° N, 122.41° W</span>
                 <span className="text-rose-700 dark:text-rose-300 font-black bg-rose-50/80 dark:bg-rose-950/80 border border-rose-500/50 px-1.5 py-0.5 rounded">PURGED</span>
               </div>
-              <div className="text-[9px] font-mono text-slate-600 dark:text-slate-400">Sony A7R IV • 85mm f/1.4 GM</div>
+              <div className="text-[11px] font-mono text-slate-600 dark:text-slate-400">Sony A7R IV • 85mm f/1.4 GM</div>
             </div>
             <div className="w-full h-1 bg-rose-500/20 relative overflow-hidden rounded my-auto">
               <div className="absolute inset-y-0 w-1/3 bg-rose-500 animate-wipe-x" />
             </div>
             <div className="flex items-center justify-between border-t border-slate-200 dark:border-slate-800 pt-2">
-              <span className="text-[9px] font-bold text-slate-600 dark:text-slate-400">EXIF Sanitization</span>
-              <span className="text-[9px] font-black text-emerald-700 dark:text-emerald-300 flex items-center gap-1">
+              <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400">EXIF Sanitization</span>
+              <span className="text-[11px] font-black text-emerald-700 dark:text-emerald-300 flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5" /> 100% CLEAN
               </span>
             </div>
@@ -282,10 +281,10 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
         return (
           <div className="w-full h-full relative flex items-center justify-center bg-slate-50 dark:bg-[#090d16] overflow-hidden">
             <div className="absolute inset-0 flex flex-col justify-center gap-3 -rotate-12 scale-110 opacity-25">
-              <div className="text-[9px] text-slate-900 dark:text-white font-bold tracking-widest whitespace-nowrap">COPYRIGHT © CONFIDENTIAL • PROTECTED</div>
-              <div className="text-[9px] text-slate-900 dark:text-white font-bold tracking-widest whitespace-nowrap translate-x-4">COPYRIGHT © CONFIDENTIAL • PROTECTED</div>
+              <div className="text-[11px] text-slate-900 dark:text-white font-bold tracking-widest whitespace-nowrap">COPYRIGHT © CONFIDENTIAL • PROTECTED</div>
+              <div className="text-[11px] text-slate-900 dark:text-white font-bold tracking-widest whitespace-nowrap translate-x-4">COPYRIGHT © CONFIDENTIAL • PROTECTED</div>
             </div>
-            <div className="px-3.5 py-1.5 rounded-xl bg-emerald-50/90 dark:bg-emerald-950/90 border border-emerald-400/50 text-[10px] font-black text-emerald-800 dark:text-emerald-200 uppercase tracking-widest z-10 shadow-lg">
+            <div className="px-3.5 py-1.5 rounded-xl bg-emerald-50/90 dark:bg-emerald-950/90 border border-emerald-400/50 text-[11px] font-black text-emerald-800 dark:text-emerald-200 uppercase tracking-widest z-10 shadow-lg">
               Batch Copyright Stamp
             </div>
           </div>
@@ -300,9 +299,9 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
               <div className="flex items-center gap-2">
                 <FileText className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                <span className="text-[10px] font-bold text-slate-800 dark:text-slate-200">contract_agreement.pdf</span>
+                <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200">contract_agreement.pdf</span>
               </div>
-              <span className="text-[9px] font-mono text-emerald-700 dark:text-emerald-300 font-bold">Page 1/1</span>
+              <span className="text-[11px] font-mono text-emerald-700 dark:text-emerald-300 font-bold">Page 1/1</span>
             </div>
             <div className="my-auto space-y-2 py-2">
               <div className="h-1.5 w-5/6 bg-slate-300/80 dark:bg-slate-700/80 rounded" />
@@ -315,7 +314,7 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
                 <PenTool className="w-4 h-4 text-emerald-600 dark:text-emerald-400 ml-1.5 -rotate-12 animate-pulse" />
               </div>
             </div>
-            <div className="flex items-center justify-between text-[9px] text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 pt-2">
+            <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 pt-2">
               <span>Vector PDF Stamp</span>
               <span className="text-emerald-700 dark:text-emerald-300 font-bold">100% Offline</span>
             </div>
@@ -329,26 +328,26 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
         return (
           <div className="w-full h-full p-4 flex flex-col justify-between relative bg-slate-50 dark:bg-[#090d16]">
             <div className="space-y-2">
-              <div className="grid grid-cols-12 gap-1 text-[9px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 pb-1.5">
+              <div className="grid grid-cols-12 gap-1 text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 pb-1.5">
                 <span className="col-span-2">Date</span>
                 <span className="col-span-5">Merchant</span>
                 <span className="col-span-3 text-right">Credit</span>
                 <span className="col-span-2 text-right">Debit</span>
               </div>
               <div className="space-y-2 pt-0.5">
-                <div className="grid grid-cols-12 gap-1 text-[10px] font-semibold text-slate-800 dark:text-slate-200 items-center">
+                <div className="grid grid-cols-12 gap-1 text-[11px] font-semibold text-slate-800 dark:text-slate-200 items-center">
                   <span className="col-span-2 text-slate-600 dark:text-slate-400 font-mono">24 Jun</span>
                   <span className="col-span-5 truncate">Stripe Payout</span>
                   <span className="col-span-3 text-right font-mono text-emerald-700 dark:text-emerald-300">+$2,450</span>
                   <span className="col-span-2 text-right text-slate-500">—</span>
                 </div>
-                <div className="grid grid-cols-12 gap-1 text-[10px] font-semibold text-slate-800 dark:text-slate-200 items-center">
+                <div className="grid grid-cols-12 gap-1 text-[11px] font-semibold text-slate-800 dark:text-slate-200 items-center">
                   <span className="col-span-2 text-slate-600 dark:text-slate-400 font-mono">25 Jun</span>
                   <span className="col-span-5 truncate">Cloud Hosting</span>
                   <span className="col-span-3 text-right text-slate-500">—</span>
                   <span className="col-span-2 text-right font-mono text-rose-700 dark:text-rose-300">-$85</span>
                 </div>
-                <div className="grid grid-cols-12 gap-1 text-[10px] font-semibold text-slate-800 dark:text-slate-200 items-center">
+                <div className="grid grid-cols-12 gap-1 text-[11px] font-semibold text-slate-800 dark:text-slate-200 items-center">
                   <span className="col-span-2 text-slate-600 dark:text-slate-400 font-mono">26 Jun</span>
                   <span className="col-span-5 truncate">Client Retainer</span>
                   <span className="col-span-3 text-right font-mono text-emerald-700 dark:text-emerald-300">+$1,200</span>
@@ -356,7 +355,7 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
                 </div>
               </div>
             </div>
-            <div className="flex items-center justify-between border-t border-slate-200 dark:border-slate-800 pt-2 text-[9px]">
+            <div className="flex items-center justify-between border-t border-slate-200 dark:border-slate-800 pt-2 text-[11px]">
               <span className="text-slate-600 dark:text-slate-400 font-medium">Instant Excel &amp; CSV Export</span>
               <span className="text-emerald-700 dark:text-emerald-300 font-bold font-mono">Local Ledger Parser</span>
             </div>
@@ -374,7 +373,7 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
             </div>
             <div className="w-5/6 h-2.5 bg-slate-300/80 dark:bg-slate-700/80 rounded" />
             <div className="w-1/2 h-2.5 bg-slate-300/80 dark:bg-slate-700/80 rounded" />
-            <div className="absolute bottom-2.5 right-3 bg-emerald-50/95 dark:bg-emerald-950/95 border border-emerald-400/50 px-2.5 py-0.5 rounded text-[9px] font-black text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">
+            <div className="absolute bottom-2.5 right-3 bg-emerald-50/95 dark:bg-emerald-950/95 border border-emerald-400/50 px-2.5 py-0.5 rounded text-[11px] font-black text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">
               Tesseract WASM OCR
             </div>
           </div>
@@ -396,7 +395,7 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
                 return <div key={i} className={`rounded-none ${dither}`} />;
               })}
             </div>
-            <div className="absolute bottom-2.5 right-3 bg-white/95 dark:bg-slate-950/95 border border-fuchsia-400/50 px-2.5 py-1 rounded-md text-[9px] font-black text-fuchsia-700 dark:text-fuchsia-300 uppercase tracking-widest font-mono">
+            <div className="absolute bottom-2.5 right-3 bg-white/95 dark:bg-slate-950/95 border border-fuchsia-400/50 px-2.5 py-1 rounded-md text-[11px] font-black text-fuchsia-700 dark:text-fuchsia-300 uppercase tracking-widest font-mono">
               8-BIT DITHERING
             </div>
           </div>
@@ -407,7 +406,7 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
       case 'ascii-art-generator':
         return (
           <div className="w-full h-full p-3.5 flex flex-col justify-center relative bg-black font-mono overflow-hidden">
-            <div className="text-[8px] text-emerald-400 leading-[10px] tracking-tight opacity-90 select-none">
+            <div className="text-[11px] text-emerald-400 leading-[10px] tracking-tight opacity-90 select-none">
               @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@<br />
               @@@@@@@@@@%##**+======+*#%@@@@@@@@@@@@<br />
               @@@@@@@#*+=--:..........:-=+*#@@@@@@@@<br />
@@ -417,7 +416,7 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
               @@@@@@@#*+=--:..........:-=+*#@@@@@@@@<br />
               @@@@@@@@@@%##**+======+*#%@@@@@@@@@@@@
             </div>
-            <div className="absolute bottom-2 right-3 bg-emerald-950/95 border border-emerald-400/50 px-2 py-0.5 rounded text-[8px] font-black text-emerald-300 uppercase tracking-wider">
+            <div className="absolute bottom-2 right-3 bg-emerald-950/95 border border-emerald-400/50 px-2 py-0.5 rounded text-[11px] font-black text-emerald-300 uppercase tracking-wider">
               ANSI MATRIX GREEN
             </div>
           </div>
@@ -429,10 +428,10 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
         return (
           <div className="w-full h-full relative flex items-center justify-center bg-slate-50 dark:bg-[#090d16] overflow-hidden">
             <div
-              className="absolute inset-0 z-20 pointer-events-none opacity-40"
+              className="absolute inset-0 z-20 pointer-events-none opacity-30"
               style={{
                 backgroundImage:
-                  'repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.45) 0px, rgba(0, 0, 0, 0.45) 1px, transparent 1px, transparent 2px)',
+                  'repeating-linear-gradient(0deg, var(--border-strong) 0px, var(--border-strong) 1px, transparent 1px, transparent 2px)',
               }}
             />
             <div className="relative font-black text-3xl tracking-widest animate-glitch-fx z-10 select-none text-white">
@@ -440,7 +439,7 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
               <span className="text-fuchsia-600 dark:text-fuchsia-400">IT</span>
               <span className="text-amber-700 dark:text-amber-300">CH</span>
             </div>
-            <div className="absolute bottom-2.5 left-3 bg-fuchsia-50/90 dark:bg-fuchsia-950/90 border border-fuchsia-400/50 px-2.5 py-1 rounded-md text-[9px] font-black text-fuchsia-800 dark:text-fuchsia-200 uppercase tracking-widest z-30">
+            <div className="absolute bottom-2.5 left-3 bg-fuchsia-50/90 dark:bg-fuchsia-950/90 border border-fuchsia-400/50 px-2.5 py-1 rounded-md text-[11px] font-black text-fuchsia-800 dark:text-fuchsia-200 uppercase tracking-widest z-30">
               CRT Scanlines &amp; RGB Split
             </div>
           </div>
@@ -467,7 +466,7 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
                 </svg>
               </div>
             </div>
-            <div className="absolute bottom-2.5 right-3 bg-white/95 dark:bg-slate-900/95 border border-fuchsia-400/40 px-2.5 py-0.5 rounded text-[9px] font-black text-fuchsia-800 dark:text-fuchsia-200 uppercase tracking-wider">
+            <div className="absolute bottom-2.5 right-3 bg-white/95 dark:bg-slate-900/95 border border-fuchsia-400/40 px-2.5 py-0.5 rounded text-[11px] font-black text-fuchsia-800 dark:text-fuchsia-200 uppercase tracking-wider">
               Raster → Smooth SVG
             </div>
           </div>
@@ -498,7 +497,7 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
               <div className="w-12 h-12 rounded-full bg-violet-500/25 border border-violet-400/50 flex items-center justify-center text-base z-10 shadow-lg animate-pulse">🌸</div>
               <div className="w-12 h-12 rounded-full bg-sky-500/20 border border-sky-400/50 flex items-center justify-center text-base rotate-12 z-20 shadow-lg">☁️</div>
             </div>
-            <div className="absolute bottom-2.5 right-3 bg-white/95 dark:bg-slate-900/95 border border-fuchsia-400/40 px-2.5 py-0.5 rounded text-[9px] font-black text-fuchsia-700 dark:text-fuchsia-300 uppercase tracking-wider">
+            <div className="absolute bottom-2.5 right-3 bg-white/95 dark:bg-slate-900/95 border border-fuchsia-400/40 px-2.5 py-0.5 rounded text-[11px] font-black text-fuchsia-700 dark:text-fuchsia-300 uppercase tracking-wider">
               Particle Constellation
             </div>
           </div>
@@ -510,19 +509,19 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
         return (
           <div className="w-full h-full p-3 relative flex items-center justify-center bg-slate-50 dark:bg-[#090d16]">
             <div className="flex gap-2.5 items-center">
-              <div className="w-20 h-28 rounded-xl bg-white dark:bg-slate-900 border border-sky-400/50 p-1.5 flex flex-col justify-between relative overflow-hidden shadow-lg">
-                <div className="text-[8px] font-bold text-sky-700 dark:text-sky-300">Slide 1 (4:5)</div>
-                <div className="w-full h-14 bg-gradient-to-r from-sky-500/35 to-indigo-500/35 rounded" />
-                <div className="text-[8px] text-slate-600 dark:text-slate-400">1 of 2</div>
+              <div className="w-20 h-28 rounded-xl bg-white dark:bg-[#1c1c1a] border border-[#1b4d7a]/40 p-1.5 flex flex-col justify-between relative overflow-hidden">
+                <div className="text-[11px] font-semibold text-[#1b4d7a] dark:text-[#80b4e0]">Slide 1</div>
+                <div className="w-full h-14 bg-[#eff5fa] dark:bg-[#15222e] border border-[#c2d7ea] dark:border-[#2a455e] rounded" />
+                <div className="text-[11px] font-mono text-[#635f56] dark:text-[#969288]">1 of 2</div>
               </div>
-              <div className="text-sky-600 dark:text-sky-400 font-black text-sm">→</div>
-              <div className="w-20 h-28 rounded-xl bg-white dark:bg-slate-900 border border-sky-400/50 p-1.5 flex flex-col justify-between relative overflow-hidden shadow-lg">
-                <div className="text-[8px] font-bold text-sky-700 dark:text-sky-300">Slide 2 (4:5)</div>
-                <div className="w-full h-14 bg-gradient-to-r from-indigo-500/35 to-cyan-500/35 rounded" />
-                <div className="text-[8px] text-slate-600 dark:text-slate-400">2 of 2</div>
+              <div className="text-[#1b4d7a] dark:text-[#80b4e0] font-bold text-sm">→</div>
+              <div className="w-20 h-28 rounded-xl bg-white dark:bg-[#1c1c1a] border border-[#1b4d7a]/40 p-1.5 flex flex-col justify-between relative overflow-hidden">
+                <div className="text-[11px] font-semibold text-[#1b4d7a] dark:text-[#80b4e0]">Slide 2</div>
+                <div className="w-full h-14 bg-[#eff5fa] dark:bg-[#15222e] border border-[#c2d7ea] dark:border-[#2a455e] rounded" />
+                <div className="text-[11px] font-mono text-[#635f56] dark:text-[#969288]">2 of 2</div>
               </div>
             </div>
-            <div className="absolute bottom-2 right-3 bg-sky-50/95 dark:bg-sky-950/95 border border-sky-400/50 px-2 py-0.5 rounded text-[9px] font-black text-sky-800 dark:text-sky-200 uppercase tracking-wider">
+            <div className="absolute bottom-2 right-3 bg-sky-50/95 dark:bg-sky-950/95 border border-sky-400/50 px-2 py-0.5 rounded text-[11px] font-black text-sky-800 dark:text-sky-200 uppercase tracking-wider">
               Seamless 4:5 Swipe
             </div>
           </div>
@@ -535,12 +534,12 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
           <div className="w-full h-full p-3 relative flex items-center justify-center bg-slate-50 dark:bg-[#090d16]">
             <div className="w-full h-full rounded-xl overflow-hidden flex border border-slate-300 dark:border-slate-700 shadow-lg">
               <div className="w-1/2 bg-gradient-to-br from-slate-200 to-slate-300 dark:from-slate-800 dark:to-slate-900 relative flex items-center justify-center">
-                <span className="text-[9px] font-black text-white bg-black/75 px-2 py-0.5 rounded absolute top-2.5 left-2.5">BEFORE</span>
+                <span className="text-[11px] font-black text-white bg-black/75 px-2 py-0.5 rounded absolute top-2.5 left-2.5">BEFORE</span>
                 <ImageIcon className="w-8 h-8 text-slate-500 dark:text-slate-400" />
               </div>
               <div className="w-1 bg-sky-400 shadow-[0_0_12px_#38bdf8] z-10" />
               <div className="w-1/2 bg-gradient-to-br from-sky-600 to-indigo-600 relative flex items-center justify-center">
-                <span className="text-[9px] font-black text-white bg-sky-950/85 px-2 py-0.5 rounded absolute top-2.5 right-2.5">AFTER</span>
+                <span className="text-[11px] font-black text-white bg-sky-950/85 px-2 py-0.5 rounded absolute top-2.5 right-2.5">AFTER</span>
                 <Sparkles className="w-8 h-8 text-white" />
               </div>
             </div>
@@ -568,7 +567,7 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
           <div className="w-full h-full p-3 flex items-center justify-center bg-slate-50 dark:bg-[#090d16]">
             <div className="w-28 h-28 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 grid grid-cols-3 grid-rows-3 gap-1 p-1 shadow-md rounded-xl">
               {Array.from({ length: 9 }).map((_, i) => (
-                <div key={i} className="bg-sky-500/20 border border-sky-400/35 rounded-sm flex items-center justify-center text-[9px] text-sky-700 dark:text-sky-300 font-black">
+                <div key={i} className="bg-sky-500/20 border border-sky-400/35 rounded-sm flex items-center justify-center text-[11px] text-sky-700 dark:text-sky-300 font-black">
                   {i + 1}
                 </div>
               ))}
@@ -582,12 +581,12 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
         return (
           <div className="w-full h-full flex items-center justify-center gap-3.5 bg-slate-50 dark:bg-[#090d16] px-4">
             <div className="px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-center flex flex-col">
-              <span className="text-[9px] text-slate-600 dark:text-slate-400 font-bold uppercase">Original</span>
+              <span className="text-[11px] text-slate-600 dark:text-slate-400 font-bold uppercase">Original</span>
               <span className="text-sm text-slate-900 dark:text-slate-100 font-extrabold font-mono tabular-nums">4.8 MB</span>
             </div>
             <ArrowRight className="w-5 h-5 text-sky-600 dark:text-sky-400 shrink-0" />
             <div className="px-3.5 py-2.5 bg-sky-50/80 dark:bg-sky-950/80 border border-sky-400/50 rounded-xl text-center flex flex-col shadow-lg shadow-sky-500/20">
-              <span className="text-[9px] text-emerald-700 dark:text-emerald-300 font-bold uppercase">-91% Saved</span>
+              <span className="text-[11px] text-emerald-700 dark:text-emerald-300 font-bold uppercase">-91% Saved</span>
               <span className="text-sm text-sky-800 dark:text-sky-200 font-extrabold font-mono tabular-nums">420 KB</span>
             </div>
           </div>
@@ -599,8 +598,8 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
         return (
           <div className="w-full h-full relative flex items-center justify-center bg-slate-50 dark:bg-[#090d16]">
             <div className="flex -space-x-3 relative">
-              <div className="w-12 h-16 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-md flex items-center justify-center text-[9px] font-bold text-rose-700 dark:text-rose-300 -rotate-6">PNG</div>
-              <div className="w-12 h-16 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-lg flex items-center justify-center text-[9px] font-bold text-sky-700 dark:text-sky-300 rotate-3 z-10">WEBP</div>
+              <div className="w-12 h-16 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-md flex items-center justify-center text-[11px] font-bold text-rose-700 dark:text-rose-300 -rotate-6">PNG</div>
+              <div className="w-12 h-16 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-lg flex items-center justify-center text-[11px] font-bold text-sky-700 dark:text-sky-300 rotate-3 z-10">WEBP</div>
               <div className="w-12 h-16 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-xl flex flex-col items-center justify-center text-xs font-black rotate-12 z-20">
                 <span>PDF</span>
               </div>
@@ -633,7 +632,7 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
               <div className="flex-1 bg-[#10b981]" />
               <div className="flex-1 bg-[#ec4899]" />
             </div>
-            <div className="flex justify-between font-mono text-[8.5px] text-slate-700 dark:text-slate-300 px-0.5">
+            <div className="flex justify-between font-mono text-[11px] text-slate-700 dark:text-slate-300 px-0.5">
               <span>#1E293B</span>
               <span>#7C3AED</span>
               <span>#0EA5E9</span>
@@ -655,20 +654,15 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
 
   return (
     <div
-      className={`mt-4 rounded-2xl overflow-hidden border border-slate-200/80 dark:border-slate-700/80 shadow-md select-none bg-slate-50 dark:bg-[#090d16] transition-all duration-300 group hover:shadow-xl ${className}`}
+      className={`mt-4 rounded-xl overflow-hidden border border-[#161513]/12 dark:border-[#f3f1ec]/12 select-none bg-[#f6f4ef] dark:bg-[#111110] group ${className}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* Dedicated Top Monitor Chrome Bar — eliminates overlapping badges on canvas */}
-      <div className="px-3 py-2 bg-white dark:bg-[#0e1526] border-b border-slate-200 dark:border-white/10 flex items-center justify-between gap-3 text-[10px] font-mono">
-        <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
-          <span className="w-2 h-2 rounded-full bg-rose-500/80" />
-          <span className="w-2 h-2 rounded-full bg-amber-400/80" />
-          <span className="w-2 h-2 rounded-full bg-emerald-400/80" />
-        </div>
-        <span className="inline-flex items-center gap-1.5 font-bold text-emerald-700 dark:text-emerald-300 tracking-wide whitespace-nowrap shrink-0">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          Live Preview
+      {/* Clean Workbench Preview Bar */}
+      <div className="px-3 py-1.5 bg-[#ece8df]/70 dark:bg-[#181816] border-b border-[#161513]/10 dark:border-[#f3f1ec]/10 flex items-center justify-between gap-3 text-[11px] font-mono text-[#635f56] dark:text-[#969288]">
+        <span className="truncate">{alt}</span>
+        <span className="text-[#0f5e4b] dark:text-[#63c7ad] font-medium whitespace-nowrap shrink-0">
+          Sample
         </span>
       </div>
 
@@ -679,7 +673,7 @@ export const DemoPreview: React.FC<DemoPreviewProps> = ({
             src={effectiveMediaSrc}
             alt={alt}
             onError={() => setImgError(true)}
-            className={`w-full h-full object-cover transition-all duration-500 ${isHovered ? 'scale-105 brightness-105' : ''}`}
+            className={`w-full h-full object-cover transition-transform duration-200 ${isHovered ? 'scale-[1.03]' : ''}`}
             loading="lazy"
           />
         ) : (

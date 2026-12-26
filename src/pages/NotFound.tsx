@@ -52,7 +52,7 @@ export const NotFound: React.FC = () => {
       <div className="mb-10">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] rounded-xl bg-gradient-to-r from-violet-600 via-indigo-600 to-sky-600 hover:from-violet-500 hover:to-sky-500 text-white text-sm font-bold shadow-md shadow-indigo-600/25 transition-all"
+          className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] rounded-xl bg-[#b83b14] hover:bg-[#9e310f] dark:bg-[#d94f22] dark:hover:bg-[#e05a2b] text-white text-sm font-bold shadow-md transition-all"
         >
           <Home className="w-4 h-4" />
           <span>Back to ImagePlumber Home</span>

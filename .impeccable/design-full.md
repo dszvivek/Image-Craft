@@ -36,6 +36,12 @@ typography:
     fontWeight: 600
     lineHeight: 1.35
     letterSpacing: "-0.015em"
+  subhead:
+    fontFamily: "Instrument Sans, system-ui, -apple-system, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 700
+    lineHeight: 1.3
+    letterSpacing: "-0.02em"
   body:
     fontFamily: "Instrument Sans, system-ui, -apple-system, sans-serif"
     fontSize: "0.875rem"
@@ -47,6 +53,12 @@ typography:
     fontWeight: 500
     lineHeight: 1.4
     fontFeature: "'tnum' 1"
+  micro:
+    fontFamily: "Instrument Sans, system-ui, -apple-system, sans-serif"
+    fontSize: "0.6875rem"
+    fontWeight: 600
+    lineHeight: 1.35
+    letterSpacing: "0.02em"
 rounded:
   sm: "6px"
   md: "8px"
@@ -147,6 +159,7 @@ Restrained warm neutrals carry 90% of every surface, leaving Signal Vermilion an
 - **Title** (`600`, `0.9375rem`–`1rem`, `1.35` line-height): Tool cards, accordion buttons, and control panels.
 - **Body** (`400`–`500`, `0.875rem`, `1.6` line-height, `60–70ch` max measure): Descriptions, guides, and FAQ answers (`text-wrap: pretty`).
 - **Mono Data** (`500`, `0.75rem`, `tabular-nums`): Dimensions (`1200 × 800 px`), file sizes, format strings, and `⌘K` keycaps.
+- **Micro** (`600`, `0.6875rem` / `11px`, `1.35` line-height): Compact keycaps, tool control badges, and preview annotations (hard legibility floor — never below `11px`).
 
 ## Layout
 

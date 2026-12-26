@@ -273,7 +273,7 @@ export const AsciiArtGenerator: React.FC<AsciiArtGeneratorProps> = ({
   <meta charset="utf-8">
   <title>ASCII Art - ImagePlumber</title>
   <style>
-    body { background-color: #0d1117; color: #58a6ff; font-family: monospace; font-size: 8px; line-height: 8px; margin: 20px; white-space: pre; }
+    body { background-color: #0d1117; color: #58a6ff; font-family: monospace; font-size: 11px; line-height: 8px; margin: 20px; white-space: pre; }
   </style>
 </head>
 <body>
@@ -364,9 +364,8 @@ schema={asciiSchema}
             </div>
             <div className="md:col-span-5 flex">
               <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
-                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-fuchsia-500 to-pink-500" />
                 <div className="space-y-2.5">
-                  <div className="text-[10px] font-extrabold text-fuchsia-700 dark:text-fuchsia-300 bg-fuchsia-50 dark:bg-fuchsia-500/15 border border-fuchsia-200 dark:border-fuchsia-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
+                  <div className="text-[11px] font-extrabold text-fuchsia-700 dark:text-fuchsia-300 bg-fuchsia-50 dark:bg-fuchsia-500/15 border border-fuchsia-200 dark:border-fuchsia-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
                     Terminal Typographer
                   </div>
                   <h2 className="text-base font-extrabold text-slate-950 dark:text-white">Luminance Character Mapping</h2>
@@ -387,7 +386,7 @@ schema={asciiSchema}
                 
                 {/* 1-Tap Quick Style Presets */}
                 <div className="space-y-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
+                  <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     ASCII Art Presets
                   </span>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -403,7 +402,7 @@ schema={asciiSchema}
                           setColorTheme(preset.theme as any);
                           setCharSetId(preset.set);
                         }}
-                        className="py-2 px-1 rounded-xl text-[10px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-slate-700 dark:text-slate-300 hover:text-emerald-600 border border-slate-200/60 dark:border-slate-700/60 transition cursor-pointer active:scale-95 text-center truncate"
+                        className="py-2 px-1 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-slate-700 dark:text-slate-300 hover:text-emerald-600 border border-slate-200/60 dark:border-slate-700/60 transition cursor-pointer active:scale-95 text-center truncate"
                       >
                         {preset.label}
                       </button>
@@ -440,7 +439,7 @@ schema={asciiSchema}
                     onChange={(e) => setColumns(Number(e.target.value))}
                     className="range-styled w-full accent-emerald-600"
                   />
-                  <div className="flex justify-between text-[10px] text-slate-400 font-medium">
+                  <div className="flex justify-between text-[11px] text-slate-400 font-medium">
                     <span>Compact (40)</span>
                     <span>High-Definition (180)</span>
                   </div>
@@ -448,7 +447,7 @@ schema={asciiSchema}
 
                 {/* Character Set Selector */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
+                  <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     Character Set
                   </label>
                   <div className="space-y-1.5">
@@ -466,7 +465,7 @@ schema={asciiSchema}
                           <span className="text-xs font-bold text-slate-800 dark:text-slate-200 block">
                             {cs.name}
                           </span>
-                          <span className="text-[10px] text-slate-500 dark:text-slate-400 block truncate max-w-[200px]">
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400 block truncate max-w-[200px]">
                             {cs.description}
                           </span>
                         </div>
@@ -480,7 +479,7 @@ schema={asciiSchema}
 
                 {/* Color Theme Selector */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
+                  <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     Display & Color Theme
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -611,7 +610,7 @@ schema={asciiSchema}
             {/* Stage Preview (7 cols) */}
             <div ref={previewContainerRef} className="lg:col-span-7 space-y-4 order-1 lg:order-2">
               <div
-                className={`relative rounded-3xl border border-slate-200/80 dark:border-slate-800 p-4 min-h-[420px] max-h-[650px] overflow-auto select-all shadow-inner font-mono text-[6px] sm:text-[7px] md:text-[8px] leading-[6px] sm:leading-[7px] md:leading-[8px] whitespace-pre transition-all ${
+                className={`relative rounded-3xl border border-slate-200/80 dark:border-slate-800 p-4 min-h-[420px] max-h-[650px] overflow-auto select-all shadow-inner font-mono text-[11px] sm:text-[11px] md:text-[11px] leading-[6px] sm:leading-[7px] md:leading-[8px] whitespace-pre transition-all ${
                   isComparing
                     ? 'bg-black text-white flex items-center justify-center'
                     : colorTheme === 'light'
@@ -646,7 +645,7 @@ schema={asciiSchema}
                       alt="Original"
                       className="max-w-full max-h-[500px] object-contain rounded-2xl shadow-xl select-none"
                     />
-                    <span className="absolute top-7 left-7 bg-black/80 backdrop-blur-md text-amber-300 border border-amber-500/40 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg">
+                    <span className="absolute top-7 left-7 bg-black/80 backdrop-blur-md text-amber-300 border border-amber-500/40 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg">
                       Original Photo
                     </span>
                   </div>
@@ -661,7 +660,7 @@ schema={asciiSchema}
                   onTouchEnd={(e) => { e.preventDefault(); setIsComparing(false); }}
                   onTouchCancel={() => setIsComparing(false)}
                   onContextMenu={(e) => e.preventDefault()}
-                  className={`absolute top-4 right-4 px-2.5 py-1 rounded-xl text-[10px] font-bold border transition flex items-center gap-1 cursor-pointer select-none backdrop-blur-md shadow-sm active:scale-95 z-20 ${
+                  className={`absolute top-4 right-4 px-2.5 py-1 rounded-xl text-[11px] font-bold border transition flex items-center gap-1 cursor-pointer select-none backdrop-blur-md shadow-sm active:scale-95 z-20 ${
                     isComparing 
                       ? 'bg-amber-500 text-white border-amber-600 ring-2 ring-amber-400/40' 
                       : 'bg-white/90 dark:bg-slate-900/90 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'

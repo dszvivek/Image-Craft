@@ -506,7 +506,7 @@ schema={cropSchema}
 
                 {/* Aspect Ratio Presets Grid */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                     Aspect Ratio
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -531,7 +531,7 @@ schema={cropSchema}
 
                 {/* Grid Overlay Toggle */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                     Composition Grid
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -557,7 +557,7 @@ schema={cropSchema}
 
                 {/* Export Format */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                     Export Format
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -585,7 +585,7 @@ schema={cropSchema}
                 {exportFormat === 'image/jpeg' && (
                   <div className="space-y-2">
                     <div className="flex justify-between items-center text-xs font-bold">
-                      <span className="text-slate-500 uppercase tracking-wider text-[10px]">JPEG Quality</span>
+                      <span className="text-slate-500 uppercase tracking-wider text-[11px]">JPEG Quality</span>
                       <span className="text-indigo-600 dark:text-indigo-400">{jpegQuality}%</span>
                     </div>
                     <input
@@ -724,7 +724,7 @@ schema={cropSchema}
                       />
 
                       {/* Floating Dimension Tag */}
-                      <div className="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] font-mono px-2 py-0.5 rounded shadow pointer-events-none">
+                      <div className="absolute bottom-2 right-2 bg-black/80 text-white text-[11px] font-mono px-2 py-0.5 rounded shadow pointer-events-none">
                         {cropPixelWidth} × {cropPixelHeight}
                       </div>
                     </div>

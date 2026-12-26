@@ -270,9 +270,8 @@ schema={inverterSchema}
             </div>
             <div className="md:col-span-5 flex">
               <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
-                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-violet-500 to-indigo-500" />
                 <div className="space-y-2.5">
-                  <div className="text-[10px] font-extrabold text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-500/15 border border-violet-200 dark:border-violet-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
+                  <div className="text-[11px] font-extrabold text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-500/15 border border-violet-200 dark:border-violet-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
                     Inverter Studio
                   </div>
                   <h2 className="text-base font-extrabold text-slate-950 dark:text-white">Negative &amp; Otsu Binarization</h2>
@@ -399,14 +398,14 @@ schema={inverterSchema}
                     {!isGrayscaleMode && (
                       <div className="space-y-3">
                         <div className="flex justify-between items-center text-xs font-bold">
-                          <span className="text-[10px] text-slate-400 uppercase tracking-widest">Binarization Threshold</span>
+                          <span className="text-[11px] text-slate-400 uppercase tracking-widest">Binarization Threshold</span>
                           <div className="flex items-center gap-2">
                             <span className="font-mono text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded">
                               {bwThreshold} / 255
                             </span>
                             <button
                               onClick={applyAutoOtsu}
-                              className="text-[10px] bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 text-indigo-600 dark:text-indigo-300 font-bold px-2 py-1 rounded border border-indigo-200/50 cursor-pointer"
+                              className="text-[11px] bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 text-indigo-600 dark:text-indigo-300 font-bold px-2 py-1 rounded border border-indigo-200/50 cursor-pointer"
                               title="Calculate Otsu's optimal threshold"
                             >
                               Auto-Otsu
@@ -430,7 +429,7 @@ schema={inverterSchema}
                 {mode === 'solarize' && (
                   <div className="space-y-3">
                     <div className="flex justify-between items-center text-xs font-bold">
-                      <span className="text-[10px] text-slate-400 uppercase tracking-widest">Solarization Cutoff</span>
+                      <span className="text-[11px] text-slate-400 uppercase tracking-widest">Solarization Cutoff</span>
                       <span className="font-mono text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded">
                         {solarizeThreshold} / 255
                       </span>
@@ -452,7 +451,7 @@ schema={inverterSchema}
                 {/* Export Format & Quality */}
                 <div className="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
                       Output Format
                     </label>
                     <div className="flex gap-1.5">
@@ -502,7 +501,7 @@ schema={inverterSchema}
                   <button
                     onClick={handleDownload}
                     disabled={isProcessing}
-                    className="flex-2 py-3 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-sm shadow-lg shadow-indigo-500/20 transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="flex-2 py-3 px-4 rounded-2xl bg-[#b83b14] hover:bg-[#9e310f] dark:bg-[#d94f22] dark:hover:bg-[#e05a2b] text-white font-bold text-sm shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     <Download className="w-4 h-4" />
                     <span>{isProcessing ? 'Processing...' : 'Download Image'}</span>

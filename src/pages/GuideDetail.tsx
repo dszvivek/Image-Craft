@@ -56,26 +56,26 @@ export const GuideDetail: React.FC<GuideDetailProps> = ({ slug }) => {
       {/* Header */}
       <header className="mb-8">
         <div className="flex flex-wrap items-center gap-2.5 mb-3">
-          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-900">
+          <span className="text-xs font-medium px-2.5 py-0.5 rounded-md bg-[#ece8df] dark:bg-[#232320] text-[#47443d] dark:text-[#c4c0b6] border border-[#161513]/10 dark:border-[#f3f1ec]/10">
             {guide.category}
           </span>
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+          <span className="inline-flex items-center gap-1 text-xs text-[#635f56] dark:text-[#969288]">
             <Clock className="w-3.5 h-3.5" /> {guide.readTime}
           </span>
-          <span className="text-xs text-slate-400">Updated {guide.dateModified}</span>
+          <span className="text-xs text-[#635f56] dark:text-[#969288]">Updated {guide.dateModified}</span>
         </div>
 
-        <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-50 tracking-tight leading-tight mb-4">
+        <h1 className="text-2xl sm:text-4xl font-bold text-[#161513] dark:text-[#f3f1ec] tracking-tight leading-tight mb-4">
           {guide.title}
         </h1>
 
-        {/* Direct-Answer GEO Lead */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/30 border-l-4 border-indigo-600 text-sm text-slate-700 dark:text-slate-200 leading-relaxed mb-5">
-          <strong className="text-slate-900 dark:text-white">Quick Answer: </strong>
+        {/* Direct-Answer GEO Lead (full hairline border, no side-tab stripe) */}
+        <div className="p-4 sm:p-5 rounded-xl bg-[#fdf2ee]/70 dark:bg-[#2b1b15]/60 border border-[#f0cec2] dark:border-[#593527] text-sm text-[#161513] dark:text-[#f3f1ec] leading-relaxed mb-5">
+          <strong className="font-semibold text-[#a83512] dark:text-[#f59471]">Quick Answer: </strong>
           {guide.directAnswer}
         </div>
 
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+        <p className="text-sm sm:text-base text-[#47443d] dark:text-[#b7b3a8] leading-relaxed">
           {guide.intro}
         </p>
       </header>
@@ -225,7 +225,7 @@ export const GuideDetail: React.FC<GuideDetailProps> = ({ slug }) => {
               to={`/guides/${rg.slug}`}
               className="p-4 rounded-xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 transition-all"
             >
-              <div className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">
                 {rg.category}
               </div>
               <div className="text-xs font-bold text-slate-800 dark:text-slate-200 leading-snug">

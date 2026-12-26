@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, MessageSquare, ShieldCheck, CheckCircle2, Send } from 'lucide-react';
+import { Mail, ShieldCheck, CheckCircle2, Send } from 'lucide-react';
 import { SEO } from '../components/SEO';
 
 export const Contact: React.FC = () => {
@@ -28,55 +28,49 @@ export const Contact: React.FC = () => {
         keywords="ImagePlumber contact, image tool support, report bug, feature request, contact support"
       />
 
-      <div className="text-center mb-10">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-400/30 rounded-full text-xs font-bold text-indigo-700 dark:text-indigo-300 mb-3.5 tracking-wide">
-          <MessageSquare className="w-3.5 h-3.5" />
-          <span>Get In Touch</span>
-        </span>
-        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white mb-3 tracking-tight">
+      <div className="mb-10 max-w-2xl">
+        <h1 className="text-3xl md:text-4xl font-bold text-[#161513] dark:text-[#f3f1ec] mb-3 tracking-tight">
           Contact Support
         </h1>
-        <p className="text-sm md:text-base text-slate-600 dark:text-slate-300 max-w-xl mx-auto leading-relaxed font-medium">
-          Have questions, bug reports, or tool requests? Drop us a message and our team will respond promptly.
+        <p className="text-sm md:text-base text-[#47443d] dark:text-[#b7b3a8] leading-relaxed">
+          Have questions, bug reports, or tool requests? Send us a message directly.
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
         {/* Contact Info Column */}
         <div className="md:col-span-5 flex flex-col gap-5">
-          <div className="studio-card p-6 rounded-2xl flex-1 flex flex-col justify-between gap-4 relative overflow-hidden">
-            <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-violet-500 to-indigo-500" />
+          <div className="studio-card p-6 rounded-xl flex-1 flex flex-col justify-between gap-4">
             <div className="space-y-2.5">
-              <h2 className="font-extrabold text-slate-900 dark:text-white text-base flex items-center gap-2">
-                <Mail className="w-4.5 h-4.5 text-indigo-600 dark:text-indigo-400" />
-                <span>General Inquiries</span>
+              <h2 className="font-semibold text-[#161513] dark:text-[#f3f1ec] text-base flex items-center gap-2">
+                <Mail className="w-4.5 h-4.5 text-[#b83b14] dark:text-[#f59471]" />
+                <span>General inquiries</span>
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-                Email us directly for partnerships, enterprise privacy questions, or technical support requests.
+              <p className="text-xs sm:text-sm text-[#47443d] dark:text-[#b7b3a8] leading-relaxed">
+                Email us directly for partnerships, privacy questions, or technical support.
               </p>
             </div>
             <a
               href="mailto:support@imageplumber.com"
-              className="inline-flex items-center text-xs sm:text-sm font-mono font-bold text-indigo-700 dark:text-indigo-300 hover:underline py-1"
+              className="inline-flex items-center text-xs sm:text-sm font-mono font-semibold text-[#b83b14] dark:text-[#f59471] hover:underline py-1"
             >
               support@imageplumber.com
             </a>
           </div>
 
-          <div className="studio-card p-6 rounded-2xl flex-1 flex flex-col justify-between gap-4 relative overflow-hidden">
-            <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-emerald-500 to-teal-500" />
+          <div className="studio-card p-6 rounded-xl flex-1 flex flex-col justify-between gap-4">
             <div className="space-y-2.5">
-              <h2 className="font-extrabold text-slate-900 dark:text-white text-base flex items-center gap-2">
-                <ShieldCheck className="w-4.5 h-4.5 text-emerald-600 dark:text-emerald-400" />
-                <span>Open-Source Verification</span>
+              <h2 className="font-semibold text-[#161513] dark:text-[#f3f1ec] text-base flex items-center gap-2">
+                <ShieldCheck className="w-4.5 h-4.5 text-[#0f5e4b] dark:text-[#63c7ad]" />
+                <span>Open-source verification</span>
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-                Every tool runs 100% locally inside browser memory. You can audit the full source code or open an issue directly on our{' '}
+              <p className="text-xs sm:text-sm text-[#47443d] dark:text-[#b7b3a8] leading-relaxed">
+                Every tool runs locally in browser memory. Inspect the source code or open an issue on our{' '}
                 <a
                   href="https://github.com/dszvivek/Image-Craft"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-indigo-700 dark:text-indigo-300 hover:underline font-bold"
+                  className="text-[#b83b14] dark:text-[#f59471] hover:underline font-semibold"
                 >
                   GitHub repository
                 </a>
@@ -89,7 +83,6 @@ export const Contact: React.FC = () => {
         {/* Contact Form Column */}
         <div className="md:col-span-7 flex">
           <div className="studio-card p-6 sm:p-8 rounded-2xl w-full relative overflow-hidden">
-            <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-sky-500 via-indigo-500 to-violet-500" />
 
             {submittedDraft ? (
               <div className="py-10 px-4 text-center flex flex-col items-center gap-4 animate-fade-in">
@@ -103,7 +96,7 @@ export const Contact: React.FC = () => {
                 <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
                   <a
                     href={mailtoHref}
-                    className="min-h-[44px] py-2.5 px-5 bg-gradient-to-r from-violet-600 via-indigo-600 to-sky-600 hover:from-violet-500 hover:to-sky-500 text-xs font-bold uppercase tracking-wider text-white rounded-xl shadow-md shadow-indigo-600/25 inline-flex items-center gap-2"
+                    className="min-h-[44px] py-2.5 px-5 bg-[#b83b14] hover:bg-[#9e310f] dark:bg-[#d94f22] dark:hover:bg-[#e05a2b] text-xs font-bold uppercase tracking-wider text-white rounded-xl shadow-md inline-flex items-center gap-2"
                   >
                     <Mail className="w-4 h-4" />
                     <span>Open in Email App</span>
@@ -184,7 +177,7 @@ export const Contact: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="w-full min-h-[48px] py-3 px-5 bg-gradient-to-r from-violet-600 via-indigo-600 to-sky-600 hover:from-violet-500 hover:to-sky-500 text-xs sm:text-sm font-bold uppercase tracking-wider text-white rounded-xl shadow-md shadow-indigo-600/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full min-h-[48px] py-3 px-5 bg-[#b83b14] hover:bg-[#9e310f] dark:bg-[#d94f22] dark:hover:bg-[#e05a2b] text-xs sm:text-sm font-bold uppercase tracking-wider text-white rounded-xl shadow-md active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
                   <span>Send Support Request</span>

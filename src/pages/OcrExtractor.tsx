@@ -432,10 +432,6 @@ export const OcrExtractor: React.FC<OcrExtractorProps> = ({
         
         {/* Header */}
         <div className="text-center mb-8 px-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 rounded-full text-xs font-bold text-emerald-800 dark:text-emerald-300 shadow-2xs mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Privacy &amp; Docs · Local Tesseract OCR</span>
-          </div>
           <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white mt-1 mb-2 tracking-tight">
             {pageTitle || 'OCR Text Extractor'}
           </h1>
@@ -446,7 +442,6 @@ export const OcrExtractor: React.FC<OcrExtractorProps> = ({
 
         {/* Setup configuration language selector (Full Dark Mode + Accessible Label) */}
         <div className="studio-card p-4 sm:p-5 rounded-2xl mb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 relative overflow-hidden">
-          <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500" />
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-11 h-11 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 rounded-xl text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
               <Globe className="w-5 h-5" />
@@ -490,11 +485,7 @@ export const OcrExtractor: React.FC<OcrExtractorProps> = ({
             </div>
             <div className="md:col-span-5 flex">
               <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
-                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-emerald-500 to-teal-500" />
                 <div className="space-y-2.5">
-                  <div className="text-[10px] font-extrabold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
-                    Demo Preview
-                  </div>
                   <h2 className="text-base font-extrabold text-slate-950 dark:text-white">How OCR Text Extractor Works</h2>
                   <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                     Run high-accuracy optical character recognition locally. Extract multi-language text from receipts, books, and screenshots without cloud uploads.

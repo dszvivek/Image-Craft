@@ -465,9 +465,8 @@ schema={stegoSchema}
                 </div>
                 <div className="md:col-span-5 flex">
                   <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
-                    <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-emerald-500 to-teal-500" />
                     <div className="space-y-2.5">
-                      <div className="text-[10px] font-extrabold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
+                      <div className="text-[11px] font-extrabold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
                         Invisible Bit Storage
                       </div>
                       <h2 className="text-base font-extrabold text-slate-950 dark:text-white">Zero Visual Distortion</h2>
@@ -510,7 +509,7 @@ schema={stegoSchema}
 
                     {/* Optional Passcode */}
                     <div className="space-y-2 pt-1 border-t border-slate-100 dark:border-slate-800">
-                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block flex items-center gap-1.5">
+                      <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block flex items-center gap-1.5">
                         <Key className="w-3.5 h-3.5 text-emerald-500" />
                         <span>Optional Encryption Password</span>
                       </label>
@@ -521,7 +520,7 @@ schema={stegoSchema}
                         placeholder="Leave blank for unencrypted LSB"
                         className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold"
                       />
-                      <p className="text-[10px] text-slate-400 leading-normal">
+                      <p className="text-[11px] text-slate-400 leading-normal">
                         If password is set, the recipient must provide the exact same password to decode the hidden text.
                       </p>
                     </div>
@@ -600,7 +599,7 @@ schema={stegoSchema}
                 <div className="md:col-span-5 flex">
                   <div className="premium-bento rounded-3xl p-6 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 flex flex-col justify-between w-full shadow-sm">
                     <div className="space-y-4">
-                      <div className="text-[10px] font-bold text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/50 border border-teal-100 dark:border-teal-900 px-2 py-0.5 rounded uppercase tracking-wider inline-block">
+                      <div className="text-[11px] font-bold text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/50 border border-teal-100 dark:border-teal-900 px-2 py-0.5 rounded uppercase tracking-wider inline-block">
                         Payload Extraction
                       </div>
                       <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">Extract Secret Payloads</h2>
@@ -619,7 +618,7 @@ schema={stegoSchema}
                   <div className="premium-bento p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 space-y-5 shadow-xl shadow-slate-200/20 dark:shadow-none">
                     
                     <div className="space-y-2">
-                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block flex items-center gap-1.5">
+                      <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block flex items-center gap-1.5">
                         <Key className="w-3.5 h-3.5 text-teal-500" />
                         <span>Decryption Password (If applicable)</span>
                       </label>
@@ -646,7 +645,7 @@ schema={stegoSchema}
                             <Check className="w-3.5 h-3.5" />
                             <span>Hidden Message Revealed</span>
                           </span>
-                          <span className="font-mono text-[10px] text-slate-400">
+                          <span className="font-mono text-[11px] text-slate-400">
                             {extractedMessage.length} characters
                           </span>
                         </div>

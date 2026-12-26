@@ -312,7 +312,7 @@ export const AmbientVisuals: React.FC<AmbientVisualsProps> = ({
                   setIsSessionComplete(false);
                   setActiveTimerMinutes(null);
                 }}
-                className="flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold transition shadow-lg shadow-indigo-600/30 cursor-pointer"
+                className="flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold transition shadow-lg cursor-pointer"
               >
                 Stay Here
               </button>
@@ -323,7 +323,7 @@ export const AmbientVisuals: React.FC<AmbientVisualsProps> = ({
 
       {/* Toast Notification Alert */}
       {toastMessage && (
-        <div className="absolute top-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-indigo-600 text-white text-xs font-bold shadow-xl border border-indigo-400/30 animate-bounce">
+        <div className="popover-enter absolute top-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#161513] text-[#f3f1ec] text-xs font-semibold shadow-lg border border-white/15">
           {toastMessage}
         </div>
       )}
@@ -358,7 +358,7 @@ export const AmbientVisuals: React.FC<AmbientVisualsProps> = ({
                   }}
                   className={`p-5 rounded-2xl border text-left transition-all duration-300 group cursor-pointer ${
                     isActive
-                      ? 'bg-indigo-600/40 border-indigo-400/60 shadow-xl shadow-indigo-500/10'
+                      ? 'bg-indigo-600/40 border-indigo-400/60 shadow-xl'
                       : 'bg-slate-900/60 border-white/10 hover:bg-slate-900/90 hover:border-white/25'
                   }`}
                 >
@@ -378,7 +378,7 @@ export const AmbientVisuals: React.FC<AmbientVisualsProps> = ({
 
           {/* Quick Preset Worlds */}
           <div className="space-y-3">
-            <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 block text-center">
+            <span className="text-[11px] font-extrabold uppercase tracking-widest text-slate-400 block text-center">
               Featured Preset Worlds
             </span>
             <div className="flex flex-wrap items-center justify-center gap-2">
@@ -410,7 +410,7 @@ export const AmbientVisuals: React.FC<AmbientVisualsProps> = ({
             <button
               type="button"
               onClick={() => setIsImmersive(true)}
-              className="px-7 py-3.5 min-h-[48px] bg-gradient-to-r from-fuchsia-600 via-violet-600 to-indigo-600 hover:from-fuchsia-500 hover:to-indigo-500 text-white font-bold rounded-full shadow-2xl shadow-violet-600/40 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer uppercase text-xs tracking-wider inline-flex items-center gap-2"
+              className="px-7 py-3.5 min-h-[48px] bg-[#b83b14] hover:bg-[#9e310f] dark:bg-[#d94f22] dark:hover:bg-[#e05a2b] text-white font-bold rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer uppercase text-xs tracking-wider inline-flex items-center gap-2"
             >
               <Eye className="w-4 h-4" />
               <span>Enter Full Experience</span>

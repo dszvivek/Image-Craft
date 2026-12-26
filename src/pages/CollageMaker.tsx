@@ -304,10 +304,6 @@ export const CollageMaker: React.FC<CollageMakerProps> = ({
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 rounded-full text-xs font-bold text-sky-800 dark:text-sky-300 shadow-2xs mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
-            <span>Layout &amp; Formats · Multi-Photo Grid Studio</span>
-          </div>
           <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white tracking-tight leading-tight mt-1 mb-2">
             {pageTitle || 'Photo Collage & Grid Maker'}
           </h1>
@@ -329,11 +325,7 @@ export const CollageMaker: React.FC<CollageMakerProps> = ({
             </div>
             <div className="md:col-span-5 flex">
               <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
-                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-sky-500 to-cyan-500" />
                 <div className="space-y-2.5">
-                  <div className="text-[10px] font-extrabold text-sky-800 dark:text-sky-300 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
-                    Demo Preview
-                  </div>
                   <h2 className="text-base font-extrabold text-slate-950 dark:text-white">How Collage Maker Works</h2>
                   <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                     Upload up to 4 images and arrange them dynamically. Customize spacing, border thickness, border colors, and corner roundness client-side.
@@ -354,7 +346,7 @@ export const CollageMaker: React.FC<CollageMakerProps> = ({
                 <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest flex justify-between items-center">
                   <span>Selected Photos ({images.length}/4)</span>
                   {images.length < 4 && (
-                    <label className="text-[10px] text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 font-bold flex items-center gap-1 cursor-pointer">
+                    <label className="text-[11px] text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 font-bold flex items-center gap-1 cursor-pointer">
                       <Plus className="w-3.5 h-3.5" /> Add
                       <input
                         type="file"
@@ -396,7 +388,7 @@ export const CollageMaker: React.FC<CollageMakerProps> = ({
 
                 {/* Templates */}
                 <div className="space-y-2.5">
-                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                     Grid Template
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -406,7 +398,7 @@ export const CollageMaker: React.FC<CollageMakerProps> = ({
                         onClick={() => setLayoutId(lay.id)}
                         className={`py-2.5 px-3 rounded-xl text-[11px] font-bold border transition-all text-center cursor-pointer active:scale-95 ${
                           layoutId === lay.id
-                            ? 'bg-indigo-600 border-indigo-500 text-white shadow-md shadow-indigo-500/10'
+                            ? 'bg-indigo-600 border-indigo-500 text-white shadow-md'
                             : 'bg-white/80 dark:bg-slate-800 border-slate-200/70 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 hover:bg-slate-50/50'
                         }`}
                       >
@@ -418,7 +410,7 @@ export const CollageMaker: React.FC<CollageMakerProps> = ({
 
                 {/* Aspect Ratio */}
                 <div className="space-y-2.5">
-                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
+                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
                     <Crop className="w-3.5 h-3.5 text-slate-400" /> Aspect Ratio
                   </label>
                   <div className="grid grid-cols-3 gap-2">
@@ -428,7 +420,7 @@ export const CollageMaker: React.FC<CollageMakerProps> = ({
                         onClick={() => setAspectRatio(ratio.value)}
                         className={`py-2 px-2.5 rounded-xl text-[11px] font-bold border transition-all text-center cursor-pointer active:scale-95 ${
                           aspectRatio === ratio.value
-                            ? 'bg-indigo-600 border-indigo-500 text-white shadow-md shadow-indigo-500/10'
+                            ? 'bg-indigo-600 border-indigo-500 text-white shadow-md'
                             : 'bg-white/80 dark:bg-slate-800 border-slate-200/70 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 hover:bg-slate-50/50'
                         }`}
                       >
@@ -512,7 +504,7 @@ export const CollageMaker: React.FC<CollageMakerProps> = ({
                   <button
                     onClick={handleDownload}
                     disabled={isAssembling || !canvasUrl}
-                    className="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 disabled:opacity-50 text-xs font-bold text-white rounded-xl shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3.5 bg-[#b83b14] hover:bg-[#9e310f] dark:bg-[#d94f22] dark:hover:bg-[#e05a2b] disabled:opacity-50 text-xs font-bold text-white rounded-xl shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Download className="w-4 h-4" />
                     Download Collage
@@ -537,7 +529,7 @@ export const CollageMaker: React.FC<CollageMakerProps> = ({
                 <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
                   Collage Compilation Output
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                   High-res canvas is compiled client-side
                 </span>
               </div>

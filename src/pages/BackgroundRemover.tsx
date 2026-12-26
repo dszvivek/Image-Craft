@@ -75,6 +75,7 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
   const [bgColor, setBgColor] = useState<string>('#FFFFFF');
   const [viewMode, setViewMode] = useState<ViewMode>('split');
   const [sliderPos, setSliderPos] = useState<number>(50);
+  const [isSliderDragging, setIsSliderDragging] = useState<boolean>(false);
   const [edgeFeather, setEdgeFeather] = useState<number>(0);
   const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
   const [exportFormat, setExportFormat] = useState<ExportFormat>('png');
@@ -539,47 +540,35 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
     }
   };
 
-  // Interactive split-slider drag handling with touch support
+  // Interactive split-slider drag handling with pointer capture (1:1 tracking)
   const handleSplitMove = useCallback((clientX: number) => {
     if (!splitContainerRef.current) return;
     const rect = splitContainerRef.current.getBoundingClientRect();
+    if (rect.width <= 0) return;
     const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
     setSliderPos((x / rect.width) * 100);
   }, []);
 
-  const handleMouseDown = (e: React.MouseEvent) => {
+  const handleSplitPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
     isDraggingRef.current = true;
+    setIsSliderDragging(true);
     handleSplitMove(e.clientX);
   };
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    if (e.touches.length > 0) {
-      handleSplitMove(e.touches[0].clientX);
+  const handleSplitPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (isDraggingRef.current) {
+      handleSplitMove(e.clientX);
     }
   };
 
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (e.touches.length > 0) {
-      handleSplitMove(e.touches[0].clientX);
+  const handleSplitPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
     }
+    isDraggingRef.current = false;
+    setIsSliderDragging(false);
   };
-
-  useEffect(() => {
-    const handleGlobalMouseUp = () => {
-      isDraggingRef.current = false;
-    };
-    const handleGlobalMouseMove = (e: MouseEvent) => {
-      if (isDraggingRef.current) {
-        handleSplitMove(e.clientX);
-      }
-    };
-    window.addEventListener('mouseup', handleGlobalMouseUp);
-    window.addEventListener('mousemove', handleGlobalMouseMove);
-    return () => {
-      window.removeEventListener('mouseup', handleGlobalMouseUp);
-      window.removeEventListener('mousemove', handleGlobalMouseMove);
-    };
-  }, [handleSplitMove]);
 
   // 1-Click Copy to Clipboard with Full Native Resolution
   const handleCopyToClipboard = async () => {
@@ -800,7 +789,7 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
               <Zap className={`w-4 h-4 shrink-0 ${aiEngine === 'fast' ? 'text-[#f47a4f] dark:text-[#b83b14]' : 'text-[#b83b14] dark:text-[#f59471]'}`} />
               <span>Turbo Fast</span>
               <span
-                className={`text-[10px] px-2 py-0.5 rounded font-medium shrink-0 ${
+                className={`text-[11px] px-2 py-0.5 rounded font-medium shrink-0 ${
                   aiEngine === 'fast'
                     ? 'bg-white/15 dark:bg-black/15 text-white dark:text-[#141413]'
                     : 'bg-[#eef7f4] dark:bg-[#142621] text-[#0f5e4b] dark:text-[#63c7ad]'
@@ -989,20 +978,21 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
             {viewMode === 'split' ? (
               <div 
                 ref={splitContainerRef}
-                onMouseDown={handleMouseDown}
-                onTouchStart={handleTouchStart}
-                onTouchMove={handleTouchMove}
+                onPointerDown={handleSplitPointerDown}
+                onPointerMove={handleSplitPointerMove}
+                onPointerUp={handleSplitPointerUp}
+                onPointerCancel={handleSplitPointerUp}
                 style={{ touchAction: 'none' }}
-                className="relative w-full h-[380px] md:h-[480px] rounded-3xl overflow-hidden border-2 border-slate-200/80 dark:border-slate-800 select-none cursor-ew-resize shadow-md bg-slate-950 touch-none"
+                className="relative w-full h-[380px] md:h-[480px] rounded-2xl overflow-hidden border border-[#161513]/14 dark:border-[#f3f1ec]/14 select-none cursor-ew-resize bg-[#111110] touch-none"
               >
                 {/* Bottom Layer: Original Image */}
-                <div className="absolute inset-0 flex items-center justify-center p-4 bg-slate-900">
+                <div className="absolute inset-0 flex items-center justify-center p-4 bg-[#181816]">
                   <img 
                     src={originalUrl} 
                     alt="Original" 
                     className="max-w-full max-h-full object-contain pointer-events-none" 
                   />
-                  <span className="absolute top-4 right-4 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-900/80 text-white backdrop-blur-md border border-white/10 shadow-sm">
+                  <span className="absolute top-3.5 right-3.5 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#161513]/85 text-[#f3f1ec] border border-white/15">
                     Original
                   </span>
                 </div>
@@ -1011,39 +1001,43 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
                 <div 
                   className="absolute inset-0 flex items-center justify-center p-4"
                   style={{
-                    clipPath: `polygon(0 0, ${sliderPos}% 0, ${sliderPos}% 100%, 0 100%)`,
+                    clipPath: `inset(0 ${100 - sliderPos}% 0 0)`,
+                    transition: isSliderDragging ? 'none' : 'clip-path 180ms var(--ease-out)',
                     backgroundImage: bgMode === 'transparent' 
-                      ? 'radial-gradient(#475569 20%, transparent 20%), radial-gradient(#475569 20%, transparent 20%)'
+                      ? 'radial-gradient(var(--demo-checker) 20%, transparent 20%), radial-gradient(var(--demo-checker) 20%, transparent 20%)'
                       : undefined,
                     backgroundPosition: '0 0, 8px 8px',
                     backgroundSize: '16px 16px',
-                    backgroundColor: bgMode === 'transparent' ? '#0F172A' : undefined
+                    backgroundColor: bgMode === 'transparent' ? '#111110' : undefined
                   }}
                 >
                   <img 
                     src={processedUrl} 
                     alt="AI Cutout" 
-                    className="max-w-full max-h-full object-contain pointer-events-none drop-shadow-xl" 
+                    className="max-w-full max-h-full object-contain pointer-events-none" 
                   />
-                  <span className="absolute top-4 left-4 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-indigo-600/90 text-white backdrop-blur-md border border-indigo-400/30 shadow-sm">
-                    AI Cutout
+                  <span className="absolute top-3.5 left-3.5 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#b83b14] text-white">
+                    Cutout
                   </span>
                 </div>
 
                 {/* Draggable Divider Handle */}
                 <div 
-                  className="absolute top-0 bottom-0 w-0.5 bg-white shadow-2xl pointer-events-none z-20 flex items-center justify-center"
-                  style={{ left: `${sliderPos}%` }}
+                  className="compare-slider"
+                  style={{
+                    left: `${sliderPos}%`,
+                    transition: isSliderDragging ? 'none' : 'left 180ms var(--ease-out)',
+                  }}
                 >
-                  <div className="w-10 h-10 rounded-full bg-white dark:bg-slate-800 text-slate-800 dark:text-white shadow-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center text-xs font-bold pointer-events-auto cursor-ew-resize active:scale-95 transition-transform">
-                    <ArrowLeftRight className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                  <div className="compare-handle">
+                    <ArrowLeftRight className="w-4 h-4 text-[#b83b14]" />
                   </div>
                 </div>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
                 <div className="space-y-2">
-                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
+                  <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     Original Image
                   </span>
                   <div className="w-full h-[360px] bg-slate-50/50 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800 rounded-3xl overflow-hidden flex items-center justify-center p-3">
@@ -1052,18 +1046,18 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
                 </div>
 
                 <div className="space-y-2">
-                  <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded border border-indigo-100 dark:border-indigo-900/50 uppercase tracking-widest inline-block">
+                  <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded border border-indigo-100 dark:border-indigo-900/50 uppercase tracking-widest inline-block">
                     Cutout Preview
                   </span>
                   <div 
-                    className="w-full h-[360px] border border-indigo-500/20 dark:border-indigo-500/30 rounded-3xl overflow-hidden flex items-center justify-center p-3 relative"
+                    className="w-full h-[360px] border border-[#161513]/14 dark:border-[#f3f1ec]/14 rounded-2xl overflow-hidden flex items-center justify-center p-3 relative"
                     style={{ 
                       backgroundImage: bgMode === 'transparent'
-                        ? 'radial-gradient(#475569 20%, transparent 20%), radial-gradient(#475569 20%, transparent 20%)'
+                        ? 'radial-gradient(var(--demo-checker) 20%, transparent 20%), radial-gradient(var(--demo-checker) 20%, transparent 20%)'
                         : undefined,
                       backgroundPosition: '0 0, 8px 8px',
                       backgroundSize: '16px 16px',
-                      backgroundColor: bgMode === 'transparent' ? '#0F172A' : undefined
+                      backgroundColor: bgMode === 'transparent' ? '#111110' : undefined
                     }}
                   >
                     <img src={processedUrl} alt="AI Cutout" className="max-w-full max-h-full object-contain rounded-xl drop-shadow-xl" />
@@ -1175,7 +1169,7 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
                     <SlidersHorizontal className="w-3.5 h-3.5" />
                     <span>Edge Softness & Feathering</span>
                     {edgeFeather > 0 && (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 font-mono">
+                      <span className="px-2 py-0.5 rounded-full text-[11px] bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 font-mono">
                         {edgeFeather}px
                       </span>
                     )}
@@ -1198,7 +1192,7 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
                       onChange={(e) => setFeatherAndRecomposite(Number(e.target.value))}
                       className="w-full accent-indigo-600 cursor-pointer"
                     />
-                    <div className="flex justify-between text-[10px] text-slate-500 dark:text-slate-400">
+                    <div className="flex justify-between text-[11px] text-slate-500 dark:text-slate-400">
                       <span>Sharp AI Edge (0px)</span>
                       <span>Soft Blend (5px)</span>
                     </div>
@@ -1259,13 +1253,13 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
                 <button
                   onClick={handleCopyToClipboard}
                   disabled={isExporting}
-                  className="py-3 px-4 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer shadow-2xs active:scale-95 min-h-[48px] disabled:opacity-60"
+                  className="py-2.5 px-4 bg-[#f6f4ef] dark:bg-[#232320] hover:bg-[#ece8df] dark:hover:bg-[#2c2c28] text-[#161513] dark:text-[#f3f1ec] border border-[#161513]/14 dark:border-[#f3f1ec]/14 rounded-lg text-xs font-semibold transition-[background-color,border-color,transform] duration-150 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.97] min-h-[44px] min-w-[104px] disabled:opacity-60"
                   title="Copy cutout image directly to clipboard"
                 >
                   {copied ? (
-                    <><Check className="w-4 h-4 text-emerald-500 animate-check-pop" /> Copied!</>
+                    <><Check className="w-4 h-4 text-[#0f5e4b] dark:text-[#63c7ad] animate-check-confirm" /> Copied</>
                   ) : isExporting ? (
-                    <><RefreshCw className="w-4 h-4 animate-spin text-indigo-500" /> Copying...</>
+                    <><RefreshCw className="w-4 h-4 animate-spin text-[#b83b14]" /> Copying...</>
                   ) : (
                     <><Copy className="w-4 h-4" /> Copy</>
                   )}
@@ -1275,18 +1269,18 @@ export const BackgroundRemover: React.FC<BackgroundRemoverProps> = ({ pageTitle,
                 <button
                   onClick={handleDownload}
                   disabled={isExporting}
-                  className={`flex-1 sm:flex-initial px-6 py-3 text-xs font-bold uppercase tracking-wider text-white rounded-xl shadow-sm hover:shadow-md active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[48px] ${
+                  className={`flex-1 sm:flex-initial px-6 py-2.5 text-xs font-semibold text-white rounded-lg active:scale-[0.97] transition-[background-color,transform] duration-150 flex items-center justify-center gap-2 cursor-pointer min-h-[44px] min-w-[168px] ${
                     downloaded
-                      ? 'bg-emerald-600 shadow-emerald-600/20'
+                      ? 'bg-[#0f5e4b]'
                       : isExporting
-                      ? 'bg-indigo-700 opacity-90 cursor-wait'
-                      : 'bg-indigo-600 hover:bg-indigo-700'
+                      ? 'bg-[#9e310f] opacity-90 cursor-wait'
+                      : 'bg-[#b83b14] hover:bg-[#9e310f] dark:bg-[#d94f22] dark:hover:bg-[#e05a2b]'
                   }`}
                 >
                   {downloaded ? (
-                    <><Check className="w-4 h-4 animate-check-pop" /> Saved!</>
+                    <><Check className="w-4 h-4 animate-check-confirm" /> Saved</>
                   ) : isExporting ? (
-                    <><RefreshCw className="w-4 h-4 animate-spin" /> Rendering Full HD...</>
+                    <><RefreshCw className="w-4 h-4 animate-spin" /> Exporting...</>
                   ) : (
                     <><Download className="w-4 h-4" /> Download {bgMode === 'transparent' ? 'PNG' : exportFormat.toUpperCase()}</>
                   )}

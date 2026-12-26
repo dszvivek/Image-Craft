@@ -331,9 +331,8 @@ schema={adjusterSchema}
             </div>
             <div className="md:col-span-5 flex">
               <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
-                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-violet-500 to-indigo-500" />
                 <div className="space-y-2.5">
-                  <div className="text-[10px] font-extrabold text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-500/15 border border-violet-200 dark:border-violet-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
+                  <div className="text-[11px] font-extrabold text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-500/15 border border-violet-200 dark:border-violet-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
                     Tuner Studio
                   </div>
                   <h2 className="text-base font-extrabold text-slate-950 dark:text-white">Live Split Comparison</h2>
@@ -354,7 +353,7 @@ schema={adjusterSchema}
                 
                 {/* 1-Tap Color Tuning Presets */}
                 <div className="space-y-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
+                  <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     1-Tap Look Presets
                   </span>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -374,7 +373,7 @@ schema={adjusterSchema}
                           setSharpness(preset.sharp);
                           setVignette(preset.vig);
                         }}
-                        className="py-2 px-1 rounded-xl text-[10px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-slate-700 dark:text-slate-300 hover:text-blue-600 border border-slate-200/60 dark:border-slate-700/60 transition cursor-pointer active:scale-95 text-center truncate"
+                        className="py-2 px-1 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-slate-700 dark:text-slate-300 hover:text-blue-600 border border-slate-200/60 dark:border-slate-700/60 transition cursor-pointer active:scale-95 text-center truncate"
                       >
                         {preset.label}
                       </button>
@@ -616,7 +615,7 @@ schema={adjusterSchema}
                 {/* Export Format & Quality */}
                 <div className="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+                    <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
                       Output Format
                     </label>
                     <div className="flex gap-1.5">
@@ -723,7 +722,7 @@ schema={adjusterSchema}
 
                 {showSplitView && (
                   <div className="flex items-center gap-2 flex-1 max-w-[200px] ml-4">
-                    <span className="text-[10px] font-bold text-slate-400">Split:</span>
+                    <span className="text-[11px] font-bold text-slate-400">Split:</span>
                     <input
                       type="range"
                       min="0"
@@ -770,7 +769,7 @@ schema={adjusterSchema}
                       alt="Original"
                       className="max-w-full max-h-[600px] object-contain rounded-2xl shadow-xl select-none"
                     />
-                    <span className="absolute top-7 left-7 bg-black/80 backdrop-blur-md text-amber-300 border border-amber-500/40 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg">
+                    <span className="absolute top-7 left-7 bg-black/80 backdrop-blur-md text-amber-300 border border-amber-500/40 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg">
                       Original Photo
                     </span>
                   </div>

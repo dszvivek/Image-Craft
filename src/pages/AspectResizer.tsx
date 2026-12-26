@@ -697,7 +697,6 @@ schema={aspectSchema}
             </div>
             <div className="md:col-span-5 flex">
               <div className="studio-card relative overflow-hidden rounded-3xl p-6 flex flex-col justify-between w-full">
-                <div className="h-[3px] w-full bg-gradient-to-r from-violet-500 via-indigo-500 to-purple-500 absolute top-0 left-0 right-0" />
                 <div className="space-y-3">
                   <div className="text-[11px] font-bold text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-500/15 border border-violet-200 dark:border-violet-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
                     Demo Preview
@@ -756,7 +755,7 @@ schema={aspectSchema}
                 {presetId === 'custom' && (
                   <div className="grid grid-cols-2 gap-3 bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 p-3 rounded-2xl animate-fade-in">
                     <div className="space-y-1">
-                      <label htmlFor="custom-width-input" className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
+                      <label htmlFor="custom-width-input" className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
                         Custom Width (px)
                       </label>
                       <input
@@ -774,7 +773,7 @@ schema={aspectSchema}
                       />
                     </div>
                     <div className="space-y-1">
-                      <label htmlFor="custom-height-input" className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
+                      <label htmlFor="custom-height-input" className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
                         Custom Height (px)
                       </label>
                       <input
@@ -806,7 +805,7 @@ schema={aspectSchema}
                       disabled={presetId === 'free'}
                       className={`min-h-[40px] py-2 px-1 text-[11px] font-bold border rounded-xl transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
                         fitStyle === 'contain'
-                          ? 'bg-violet-600 border-violet-500 text-white shadow-md shadow-violet-500/20'
+                          ? 'bg-violet-600 border-violet-500 text-white shadow-md'
                           : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
                       }`}
                     >
@@ -818,7 +817,7 @@ schema={aspectSchema}
                       disabled={presetId === 'free'}
                       className={`min-h-[40px] py-2 px-1 text-[11px] font-bold border rounded-xl transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
                         fitStyle === 'cover'
-                          ? 'bg-violet-600 border-violet-500 text-white shadow-md shadow-violet-500/20'
+                          ? 'bg-violet-600 border-violet-500 text-white shadow-md'
                           : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
                       }`}
                     >
@@ -829,7 +828,7 @@ schema={aspectSchema}
                       onClick={() => setFitStyle('crop')}
                       className={`min-h-[40px] py-2 px-1 text-[11px] font-bold border rounded-xl transition-all cursor-pointer ${
                         fitStyle === 'crop'
-                          ? 'bg-violet-600 border-violet-500 text-white shadow-md shadow-violet-500/20'
+                          ? 'bg-violet-600 border-violet-500 text-white shadow-md'
                           : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
                       }`}
                     >
@@ -848,11 +847,11 @@ schema={aspectSchema}
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <span className="text-slate-600 dark:text-slate-400 font-medium">Detection Focus:</span>
                       {isDetecting ? (
-                        <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 animate-pulse uppercase tracking-wider">
+                        <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 animate-pulse uppercase tracking-wider">
                           Analyzing...
                         </span>
                       ) : (
-                        <span className="font-bold text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-500/15 border border-violet-200 dark:border-violet-400/30 px-2 py-0.5 rounded uppercase tracking-wider text-[10px]">
+                        <span className="font-bold text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-500/15 border border-violet-200 dark:border-violet-400/30 px-2 py-0.5 rounded uppercase tracking-wider text-[11px]">
                           {smartCropInfo.type === 'document' && 'Document Bounding'}
                           {smartCropInfo.type === 'face' && 'Human Face(s)'}
                           {smartCropInfo.type === 'saliency' && 'Salient Subject'}
@@ -881,7 +880,7 @@ schema={aspectSchema}
                 {/* Live Crop Preview (only for crop style) */}
                 {fitStyle === 'crop' && previewUrl && (
                   <div className="space-y-2 bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-2xl p-3">
-                    <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
+                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                       Live Cropped Result Preview
                     </span>
                     <div className="w-full aspect-[16/9] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-950 flex items-center justify-center relative">
@@ -932,7 +931,7 @@ schema={aspectSchema}
                     type="button"
                     onClick={handleDownload}
                     disabled={isAssembling || !previewUrl}
-                    className="w-full min-h-[44px] py-3 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 disabled:opacity-50 text-xs font-bold uppercase tracking-wider text-white rounded-xl shadow-lg shadow-violet-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full min-h-[44px] py-3 bg-[#b83b14] hover:bg-[#9e310f] dark:bg-[#d94f22] dark:hover:bg-[#e05a2b] disabled:opacity-50 text-xs font-bold uppercase tracking-wider text-white rounded-xl shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Download className="w-4 h-4" />
                     Download Resized Image

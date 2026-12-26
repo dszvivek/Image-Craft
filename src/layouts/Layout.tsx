@@ -276,7 +276,7 @@ export const Layout = () => {
                   <circle cx="17.5" cy="7.5" r="2.2" fill="#d94f22" stroke="none" />
                 </svg>
               </div>
-              <span className="text-[17px] font-bold tracking-tight text-[#161513] dark:text-[#f3f1ec] leading-none">
+              <span className="text-lg font-bold tracking-tight text-[#161513] dark:text-[#f3f1ec] leading-none">
                 ImagePlumber
               </span>
             </Link>
@@ -328,7 +328,7 @@ export const Layout = () => {
               </button>
 
               {isMegaMenuOpen && (
-                <div className="fixed left-1/2 -translate-x-1/2 top-[64px] w-[1120px] max-w-[calc(100vw-32px)] bg-white dark:bg-[#181816] border border-[#161513]/12 dark:border-[#f3f1ec]/14 p-5 rounded-2xl shadow-[0_20px_48px_-14px_rgba(22,21,19,0.2)] dark:shadow-[0_24px_56px_-14px_rgba(0,0,0,0.75)] z-50 animate-fade-in">
+                <div className="popover-enter fixed left-1/2 -translate-x-1/2 top-[64px] w-[1120px] max-w-[calc(100vw-32px)] bg-white dark:bg-[#181816] border border-[#161513]/12 dark:border-[#f3f1ec]/14 p-5 rounded-2xl shadow-[0_20px_48px_-14px_rgba(22,21,19,0.2)] dark:shadow-[0_24px_56px_-14px_rgba(0,0,0,0.75)] z-50">
                   <div className="grid grid-cols-4 gap-4">
                     {CATEGORY_ORDER.map((catId) => {
                       const cat = CATEGORY_THEMES[catId];
@@ -483,7 +483,7 @@ export const Layout = () => {
             >
               <Search className="w-3.5 h-3.5 text-[#635f56] dark:text-[#969288]" />
               <span className="hidden xl:inline">Search</span>
-              <kbd className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#f6f4ef] dark:bg-[#111110] border border-[#161513]/12 dark:border-[#f3f1ec]/14 text-[#47443d] dark:text-[#c4c0b6] font-medium">
+              <kbd className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-[#f6f4ef] dark:bg-[#111110] border border-[#161513]/12 dark:border-[#f3f1ec]/14 text-[#47443d] dark:text-[#c4c0b6] font-medium">
                 ⌘K
               </kbd>
             </button>
@@ -518,7 +518,7 @@ export const Layout = () => {
             >
               <Search className="w-4 h-4 shrink-0" />
               <span className="hidden sm:inline text-xs font-semibold">Search</span>
-              <kbd className="hidden sm:inline text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#f6f4ef] dark:bg-[#111110] border border-[#161513]/12 dark:border-[#f3f1ec]/14 text-[#635f56] dark:text-[#969288]">
+              <kbd className="hidden sm:inline text-[11px] font-mono px-1.5 py-0.5 rounded bg-[#f6f4ef] dark:bg-[#111110] border border-[#161513]/12 dark:border-[#f3f1ec]/14 text-[#635f56] dark:text-[#969288]">
                 ⌘K
               </kbd>
             </button>
@@ -561,7 +561,7 @@ export const Layout = () => {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation menu"
-          className="fixed inset-x-3 sm:left-auto sm:right-5 sm:w-[400px] top-[72px] z-50 lg:hidden bg-white dark:bg-[#1c1c1a] rounded-2xl border border-[#161513]/14 dark:border-[#f3f1ec]/15 shadow-2xl flex flex-col max-h-[calc(100dvh-5.5rem)] overflow-hidden animate-fade-in"
+          className="drawer-enter fixed inset-x-3 sm:left-auto sm:right-5 sm:w-[400px] top-[72px] z-50 lg:hidden bg-white dark:bg-[#1c1c1a] rounded-2xl border border-[#161513]/14 dark:border-[#f3f1ec]/15 shadow-2xl flex flex-col max-h-[calc(100dvh-5.5rem)] overflow-hidden"
         >
           <div className="px-4 py-3 border-b border-[#161513]/10 dark:border-[#f3f1ec]/10 flex items-center justify-between bg-[#f6f4ef] dark:bg-[#181816]">
             <span className="text-xs font-semibold text-[#47443d] dark:text-[#c4c0b6]">
@@ -769,13 +769,13 @@ export const Layout = () => {
                 >
                   <Search className="w-3 h-3" />
                   <span>Switch tool</span>
-                  <kbd className="text-[10px] font-mono text-[#635f56] dark:text-[#969288] ml-0.5">⌘K</kbd>
+                  <kbd className="text-[11px] font-mono text-[#635f56] dark:text-[#969288] ml-0.5">⌘K</kbd>
                 </button>
               )}
             </div>
           )}
 
-          <div key={location.pathname} className="animate-fade-in">
+          <div key={location.pathname}>
             <ErrorBoundary fallbackTitle="Image Tool Error">
               <Outlet />
             </ErrorBoundary>
@@ -912,30 +912,32 @@ export const Layout = () => {
                         {catTools.length}
                       </span>
                       <ChevronDown
-                        className={`w-4 h-4 text-[#787369] transition-transform duration-150 ${
+                        className={`w-4 h-4 text-[#787369] transition-transform duration-200 ${
                           isOpen ? 'rotate-180' : ''
                         }`}
                       />
                     </div>
                   </button>
 
-                  {isOpen && (
-                    <div className="px-3.5 pb-3.5 pt-2 border-t border-[#161513]/10 dark:border-[#f3f1ec]/10 grid grid-cols-1 gap-1.5 bg-white dark:bg-[#111110]">
-                      {catTools.map((tool) => {
-                        const shortMeta = getShortToolMeta(tool.path, locale);
-                        return (
-                          <Link
-                            key={tool.path}
-                            to={getLocalizedToolPath(tool.path, locale)}
-                            className="px-3 py-2.5 min-h-[44px] rounded-lg bg-[#f6f4ef] dark:bg-[#1c1c1a] text-xs font-medium text-[#161513] dark:text-[#f3f1ec] border border-[#161513]/8 dark:border-[#f3f1ec]/8 flex items-center justify-between"
-                          >
-                            <span className="truncate">{shortMeta.name}</span>
-                            <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-[#787369]" />
-                          </Link>
-                        );
-                      })}
+                  <div className="accordion-panel" data-open={isOpen}>
+                    <div className="accordion-inner">
+                      <div className="px-3.5 pb-3.5 pt-2 border-t border-[#161513]/10 dark:border-[#f3f1ec]/10 grid grid-cols-1 gap-1.5 bg-white dark:bg-[#111110]">
+                        {catTools.map((tool) => {
+                          const shortMeta = getShortToolMeta(tool.path, locale);
+                          return (
+                            <Link
+                              key={tool.path}
+                              to={getLocalizedToolPath(tool.path, locale)}
+                              className="px-3 py-2.5 min-h-[44px] rounded-lg bg-[#f6f4ef] dark:bg-[#1c1c1a] text-xs font-medium text-[#161513] dark:text-[#f3f1ec] border border-[#161513]/8 dark:border-[#f3f1ec]/8 flex items-center justify-between"
+                            >
+                              <span className="truncate">{shortMeta.name}</span>
+                              <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-[#787369]" />
+                            </Link>
+                          );
+                        })}
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}
@@ -959,32 +961,34 @@ export const Layout = () => {
                   </div>
                 </div>
                 <ChevronDown
-                  className={`w-4 h-4 text-[#787369] transition-transform duration-150 ${
+                  className={`w-4 h-4 text-[#787369] transition-transform duration-200 ${
                     openFooterCategories.company ? 'rotate-180' : ''
                   }`}
                 />
               </button>
 
-              {openFooterCategories.company && (
-                <div className="px-3.5 pb-3.5 pt-2 border-t border-[#161513]/10 dark:border-[#f3f1ec]/10 grid grid-cols-2 gap-1.5 bg-white dark:bg-[#111110]">
-                  {[
-                    { to: '/guides', label: 'Guides & Tutorials' },
-                    { to: '/about', label: 'About Us' },
-                    { to: '/faq', label: 'FAQ' },
-                    { to: '/privacy', label: 'Privacy Policy' },
-                    { to: '/contact', label: 'Contact' },
-                  ].map((item) => (
-                    <Link
-                      key={item.to}
-                      to={item.to}
-                      className="px-3 py-2.5 min-h-[44px] rounded-lg bg-[#f6f4ef] dark:bg-[#1c1c1a] text-xs font-medium text-[#161513] dark:text-[#f3f1ec] border border-[#161513]/8 dark:border-[#f3f1ec]/8 flex items-center justify-between"
-                    >
-                      <span className="truncate">{item.label}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#787369] shrink-0" />
-                    </Link>
-                  ))}
+              <div className="accordion-panel" data-open={!!openFooterCategories.company}>
+                <div className="accordion-inner">
+                  <div className="px-3.5 pb-3.5 pt-2 border-t border-[#161513]/10 dark:border-[#f3f1ec]/10 grid grid-cols-2 gap-1.5 bg-white dark:bg-[#111110]">
+                    {[
+                      { to: '/guides', label: 'Guides & Tutorials' },
+                      { to: '/about', label: 'About Us' },
+                      { to: '/faq', label: 'FAQ' },
+                      { to: '/privacy', label: 'Privacy Policy' },
+                      { to: '/contact', label: 'Contact' },
+                    ].map((item) => (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        className="px-3 py-2.5 min-h-[44px] rounded-lg bg-[#f6f4ef] dark:bg-[#1c1c1a] text-xs font-medium text-[#161513] dark:text-[#f3f1ec] border border-[#161513]/8 dark:border-[#f3f1ec]/8 flex items-center justify-between"
+                      >
+                        <span className="truncate">{item.label}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#787369] shrink-0" />
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-              )}
+              </div>
             </div>
           </div>
 

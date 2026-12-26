@@ -46,6 +46,7 @@ export const Compressor: React.FC<CompressorProps> = ({
   }, [targetSizeKb]);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const [sliderPosition, setSliderPosition] = useState<number>(50);
+  const [isSliderDragging, setIsSliderDragging] = useState<boolean>(false);
   const [dimensions, setDimensions] = useState<{ width: number; height: number }>({ width: 0, height: 0 });
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -219,13 +220,32 @@ export const Compressor: React.FC<CompressorProps> = ({
     };
   }, [originalUrl, originalFile, quality, format, activeTargetKb]);
 
-  const handleSliderMove = (e: React.MouseEvent | React.TouchEvent) => {
+  const updateSliderFromClientX = (clientX: number) => {
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
-    const clientX = 'touches' in e ? (e.touches[0]?.clientX ?? 0) : e.clientX;
+    if (rect.width <= 0) return;
     const relativeX = clientX - rect.left;
     const percentage = Math.max(0, Math.min(100, (relativeX / rect.width) * 100));
     setSliderPosition(percentage);
+  };
+
+  const handleSliderPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setIsSliderDragging(true);
+    updateSliderFromClientX(e.clientX);
+  };
+
+  const handleSliderPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (isSliderDragging) {
+      updateSliderFromClientX(e.clientX);
+    }
+  };
+
+  const handleSliderPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    setIsSliderDragging(false);
   };
 
   const handleDownload = () => {
@@ -302,10 +322,6 @@ schema={compressorSchema}
         
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 rounded-full text-xs font-bold text-sky-800 dark:text-sky-300 shadow-2xs mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
-            <span>Layout &amp; Formats · 100% Local RAM Compression</span>
-          </div>
           <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white mt-1 mb-2 tracking-tight">
             {pageTitle || 'Smart Image Compressor'}
           </h1>
@@ -356,11 +372,7 @@ schema={compressorSchema}
             </div>
             <div className="md:col-span-5 flex">
               <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
-                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-sky-500 to-cyan-500" />
                 <div className="space-y-2.5">
-                  <div className="text-[10px] font-extrabold text-sky-800 dark:text-sky-300 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
-                    Demo Preview
-                  </div>
                   <h2 className="text-base font-extrabold text-slate-950 dark:text-white">How Compressor Works</h2>
                   <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                     Run local, sandboxed file compression inside browser memory. Hit exact 20KB/50KB/100KB targets or tune quality live with a Before/After slider.
@@ -384,14 +396,14 @@ schema={compressorSchema}
                 {/* Exact Target File Size (KB) Selector */}
                 <div className="space-y-2 pb-2 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+                    <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
                       Target File Size (KB)
                     </label>
                     {activeTargetKb && (
                       <button
                         type="button"
                         onClick={() => setActiveTargetKb(null)}
-                        className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                        className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
                       >
                         Switch to Manual
                       </button>
@@ -408,7 +420,7 @@ schema={compressorSchema}
                         key={opt.label}
                         type="button"
                         onClick={() => setActiveTargetKb(opt.kb)}
-                        className={`py-2 px-1.5 rounded-xl text-[10px] font-bold border transition cursor-pointer active:scale-95 text-center ${
+                        className={`py-2 px-1.5 rounded-xl text-[11px] font-bold border transition cursor-pointer active:scale-95 text-center ${
                           activeTargetKb === opt.kb
                             ? 'bg-emerald-600 border-emerald-500 text-white shadow-xs'
                             : 'bg-white/80 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'
@@ -434,7 +446,7 @@ schema={compressorSchema}
                 {/* 1-Tap Compression Quality Presets (Manual Mode) */}
                 {!activeTargetKb && format !== 'image/png' && (
                   <div className="space-y-2 pb-2">
-                    <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
+                    <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                       Target Quality Preset
                     </label>
                     <div className="grid grid-cols-3 gap-1.5">
@@ -446,7 +458,7 @@ schema={compressorSchema}
                         <button
                           key={idx}
                           onClick={() => setQuality(preset.q)}
-                          className={`py-2 px-1.5 rounded-xl text-[10px] font-bold border transition cursor-pointer active:scale-95 text-center truncate ${
+                          className={`py-2 px-1.5 rounded-xl text-[11px] font-bold border transition cursor-pointer active:scale-95 text-center truncate ${
                             quality === preset.q
                               ? 'bg-indigo-600 border-indigo-500 text-white shadow-xs'
                               : 'bg-white/80 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'
@@ -461,7 +473,7 @@ schema={compressorSchema}
 
                 {/* Output Format */}
                 <div className="space-y-2.5">
-                  <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
+                  <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     Output Format
                   </label>
                   <div className="grid grid-cols-3 gap-2">
@@ -471,7 +483,7 @@ schema={compressorSchema}
                         onClick={() => setFormat(f)}
                         className={`py-2.5 px-3 rounded-xl text-[11px] font-bold border transition-all cursor-pointer active:scale-95 ${
                           format === f
-                            ? 'bg-indigo-600 border-indigo-500 text-white shadow-md shadow-indigo-500/10'
+                            ? 'bg-indigo-600 border-indigo-500 text-white shadow-md'
                             : 'bg-white/80 dark:bg-slate-800/80 border-slate-200/70 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50/50 dark:hover:bg-slate-700'
                         }`}
                       >
@@ -485,7 +497,7 @@ schema={compressorSchema}
                 {format !== 'image/png' ? (
                   <div className="space-y-3">
                     <div className="flex justify-between items-center">
-                      <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+                      <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
                         Quality
                       </label>
                       <div className="flex items-center gap-1.5 font-mono">
@@ -498,7 +510,7 @@ schema={compressorSchema}
                         >
                           <Minus className="w-3 h-3" />
                         </button>
-                        <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900 px-2 py-0.5 rounded shadow-xs min-w-[36px] text-center">
+                        <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900 px-2 py-0.5 rounded shadow-xs min-w-[36px] text-center">
                           {quality}%
                         </span>
                         <button 
@@ -525,7 +537,7 @@ schema={compressorSchema}
                       className="range-styled w-full accent-indigo-600"
                       style={{ '--slider-pct': `${((quality - 5) / 95) * 100}%` } as React.CSSProperties}
                     />
-                    <div className="flex justify-between text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                    <div className="flex justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400">
                       <span>Size Saver</span>
                       <span>High Fidelity</span>
                     </div>
@@ -609,7 +621,7 @@ schema={compressorSchema}
                 <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
                   Interactive Preview Slider (Before / After)
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 flex items-center gap-1">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 flex items-center gap-1">
                   Drag divider to compare
                 </span>
               </div>
@@ -617,16 +629,18 @@ schema={compressorSchema}
               {/* Before/After Comparison Container */}
               <div 
                 ref={containerRef}
-                onMouseMove={handleSliderMove}
-                onTouchMove={handleSliderMove}
-                className="compare-container w-full h-[320px] sm:h-[400px] md:h-[500px] border border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50/30 dark:bg-slate-950/40 flex items-center justify-center relative cursor-ew-resize select-none overflow-hidden"
+                onPointerDown={handleSliderPointerDown}
+                onPointerMove={handleSliderPointerMove}
+                onPointerUp={handleSliderPointerUp}
+                onPointerCancel={handleSliderPointerUp}
+                className="compare-container w-full h-[320px] sm:h-[400px] md:h-[500px] border border-[#161513]/12 dark:border-[#f3f1ec]/12 rounded-xl bg-[#f6f4ef]/50 dark:bg-[#181816] flex items-center justify-center relative cursor-ew-resize select-none overflow-hidden touch-none"
               >
                 {/* Loader status */}
                 {isProcessing && (
-                  <div className="absolute inset-0 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xs flex items-center justify-center z-20">
+                  <div className="absolute inset-0 bg-white/70 dark:bg-[#111110]/70 backdrop-blur-xs flex items-center justify-center z-20">
                     <div className="flex flex-col items-center gap-2.5">
-                      <RefreshCw className="w-8 h-8 text-indigo-600 dark:text-indigo-400 animate-spin" />
-                      <span className="text-xs font-bold text-slate-700 dark:text-slate-200">Compressing...</span>
+                      <RefreshCw className="w-7 h-7 text-[#b83b14] dark:text-[#f59471] animate-spin" />
+                      <span className="text-xs font-semibold text-[#161513] dark:text-[#f3f1ec]">Compressing...</span>
                     </div>
                   </div>
                 )}
@@ -640,7 +654,7 @@ schema={compressorSchema}
                       alt="Before compression" 
                       className="absolute inset-0 w-full h-full object-contain pointer-events-none" 
                     />
-                    <div className="absolute top-4 left-4 bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-700 text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded text-slate-600 dark:text-slate-300 shadow-md">
+                    <div className="absolute top-3.5 left-3.5 bg-white/95 dark:bg-[#1c1c1a]/95 border border-[#161513]/14 dark:border-[#f3f1ec]/14 text-xs font-semibold px-2.5 py-0.5 rounded-md text-[#161513] dark:text-[#f3f1ec]">
                       Original
                     </div>
 
@@ -648,14 +662,17 @@ schema={compressorSchema}
                     {compressedUrl && (
                       <div 
                         className="compare-overlay absolute inset-0 w-full h-full pointer-events-none"
-                        style={{ clipPath: `polygon(${sliderPosition}% 0, 100% 0, 100% 100%, ${sliderPosition}% 100%)` }}
+                        style={{
+                          clipPath: `inset(0 0 0 ${sliderPosition}%)`,
+                          transition: isSliderDragging ? 'none' : 'clip-path 180ms var(--ease-out)',
+                        }}
                       >
                         <img 
                           src={compressedUrl} 
                           alt="After compression" 
                           className="absolute inset-0 w-full h-full object-contain pointer-events-none" 
                         />
-                        <div className="absolute top-4 right-4 bg-indigo-50/95 dark:bg-indigo-950/95 border border-indigo-200 dark:border-indigo-800 text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded text-indigo-700 dark:text-indigo-300 shadow-md">
+                        <div className="absolute top-3.5 right-3.5 bg-[#fdf2ee] dark:bg-[#2b1b15] border border-[#f0cec2] dark:border-[#593527] text-xs font-semibold px-2.5 py-0.5 rounded-md text-[#a83512] dark:text-[#f59471]">
                           Compressed
                         </div>
                       </div>
@@ -664,7 +681,10 @@ schema={compressorSchema}
                     {/* Slider Line */}
                     <div 
                       className="compare-slider"
-                      style={{ left: `${sliderPosition}%` }}
+                      style={{
+                        left: `${sliderPosition}%`,
+                        transition: isSliderDragging ? 'none' : 'left 180ms var(--ease-out)',
+                      }}
                     >
                       <div className="compare-handle">
                         <ArrowRight className="w-4 h-4 scale-x-110" />

@@ -428,9 +428,8 @@ schema={watermarkSchema}
             </div>
             <div className="md:col-span-5 flex">
               <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
-                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-emerald-500 to-teal-500" />
                 <div className="space-y-2.5">
-                  <div className="text-[10px] font-extrabold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
+                  <div className="text-[11px] font-extrabold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
                     Brand Studio
                   </div>
                   <h2 className="text-base font-extrabold text-slate-950 dark:text-white">Batch Photo Protection</h2>
@@ -452,7 +451,7 @@ schema={watermarkSchema}
                 {/* Batch File Selector Carousel */}
                 {files.length > 1 && (
                   <div className="space-y-2">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                       Active Batch Preview ({selectedFileIndex + 1} of {files.length})
                     </label>
                     <div className="flex gap-2 overflow-x-auto pb-2">
@@ -478,7 +477,7 @@ schema={watermarkSchema}
 
                 {/* 1-Tap Quick Style Presets */}
                 <div className="space-y-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
+                  <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     Watermark Presets
                   </span>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -492,7 +491,7 @@ schema={watermarkSchema}
                         setMargin(30);
                         setRotation(0);
                       }}
-                      className="py-2 px-1 rounded-xl text-[10px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950/40 text-slate-700 dark:text-slate-300 hover:text-cyan-600 border border-slate-200/60 dark:border-slate-700/60 transition cursor-pointer active:scale-95 text-center truncate"
+                      className="py-2 px-1 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950/40 text-slate-700 dark:text-slate-300 hover:text-cyan-600 border border-slate-200/60 dark:border-slate-700/60 transition cursor-pointer active:scale-95 text-center truncate"
                     >
                       ⚡ Corner Mark
                     </button>
@@ -504,7 +503,7 @@ schema={watermarkSchema}
                         setFontSizeRatio(4);
                         setTileSpacing(160);
                       }}
-                      className="py-2 px-1 rounded-xl text-[10px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950/40 text-slate-700 dark:text-slate-300 hover:text-cyan-600 border border-slate-200/60 dark:border-slate-700/60 transition cursor-pointer active:scale-95 text-center truncate"
+                      className="py-2 px-1 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950/40 text-slate-700 dark:text-slate-300 hover:text-cyan-600 border border-slate-200/60 dark:border-slate-700/60 transition cursor-pointer active:scale-95 text-center truncate"
                     >
                       ✨ Tiled Shield
                     </button>
@@ -517,7 +516,7 @@ schema={watermarkSchema}
                         setLogoSizeRatio(20);
                         setMargin(30);
                       }}
-                      className="py-2 px-1 rounded-xl text-[10px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950/40 text-slate-700 dark:text-slate-300 hover:text-cyan-600 border border-slate-200/60 dark:border-slate-700/60 transition cursor-pointer active:scale-95 text-center truncate"
+                      className="py-2 px-1 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950/40 text-slate-700 dark:text-slate-300 hover:text-cyan-600 border border-slate-200/60 dark:border-slate-700/60 transition cursor-pointer active:scale-95 text-center truncate"
                     >
                       🎨 Brand Logo
                     </button>
@@ -552,7 +551,7 @@ schema={watermarkSchema}
 
                 {/* Mode: 9-Point vs Tiled Pattern */}
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                     Placement Style
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -585,7 +584,7 @@ schema={watermarkSchema}
                 {watermarkType === 'text' && (
                   <div className="space-y-4">
                     <div className="space-y-1.5">
-                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                      <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                         Watermark Text
                       </label>
                       <input
@@ -599,7 +598,7 @@ schema={watermarkSchema}
 
                     <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1.5">
-                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                        <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                           Font
                         </label>
                         <select
@@ -617,7 +616,7 @@ schema={watermarkSchema}
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                        <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                           Text & Stroke Color
                         </label>
                         <div className="flex items-center gap-2">
@@ -639,7 +638,7 @@ schema={watermarkSchema}
                           )}
                           <button
                             onClick={() => setHasStroke(!hasStroke)}
-                            className={`px-2 py-1 rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
+                            className={`px-2 py-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
                               hasStroke ? 'bg-cyan-50 dark:bg-cyan-950/40 border-cyan-300 text-cyan-700 dark:text-cyan-300' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 text-slate-400'
                             }`}
                           >
@@ -654,7 +653,7 @@ schema={watermarkSchema}
                 {/* Logo Watermark Controls */}
                 {watermarkType === 'logo' && (
                   <div className="space-y-3">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                       Upload Logo (PNG with transparency recommended)
                     </label>
                     <input
@@ -669,7 +668,7 @@ schema={watermarkSchema}
                 {/* 9-Point Matrix Picker (when in grid mode) */}
                 {placementMode === 'grid' && (
                   <div className="space-y-2">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                       Position Anchor
                     </label>
                     <div className="grid grid-cols-3 gap-1.5 max-w-[180px]">
@@ -683,7 +682,7 @@ schema={watermarkSchema}
                         <button
                           key={pos}
                           onClick={() => setAnchorPosition(pos)}
-                          className={`h-8 rounded-lg text-[10px] font-bold transition-all cursor-pointer border ${
+                          className={`h-8 rounded-lg text-[11px] font-bold transition-all cursor-pointer border ${
                             anchorPosition === pos
                               ? 'bg-cyan-600 text-white border-cyan-600 shadow-sm'
                               : 'bg-slate-50 dark:bg-slate-800 text-slate-500 border-slate-200 dark:border-slate-700 hover:bg-slate-100'
@@ -709,7 +708,7 @@ schema={watermarkSchema}
                         >
                           <Minus className="w-3 h-3" />
                         </button>
-                        <span className="text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-100 dark:border-cyan-900/50 px-1.5 py-0.5 rounded text-[10px] min-w-[36px] text-center">
+                        <span className="text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-100 dark:border-cyan-900/50 px-1.5 py-0.5 rounded text-[11px] min-w-[36px] text-center">
                           {opacity}%
                         </span>
                         <button 
@@ -744,7 +743,7 @@ schema={watermarkSchema}
                         >
                           <Minus className="w-3 h-3" />
                         </button>
-                        <span className="text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-100 dark:border-cyan-900/50 px-1.5 py-0.5 rounded text-[10px] min-w-[48px] text-center">
+                        <span className="text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-100 dark:border-cyan-900/50 px-1.5 py-0.5 rounded text-[11px] min-w-[48px] text-center">
                           {watermarkType === 'text' ? `${fontSizeRatio}%` : `${logoSizeRatio}%`}
                         </span>
                         <button 
@@ -784,7 +783,7 @@ schema={watermarkSchema}
                             >
                               <Minus className="w-3 h-3" />
                             </button>
-                            <span className="text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-100 dark:border-cyan-900/50 px-1.5 py-0.5 rounded text-[10px] min-w-[36px] text-center">
+                            <span className="text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-100 dark:border-cyan-900/50 px-1.5 py-0.5 rounded text-[11px] min-w-[36px] text-center">
                               {margin}px
                             </span>
                             <button 
@@ -814,7 +813,7 @@ schema={watermarkSchema}
                             >
                               <Minus className="w-3 h-3" />
                             </button>
-                            <span className="text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-100 dark:border-cyan-900/50 px-1.5 py-0.5 rounded text-[10px] min-w-[36px] text-center">
+                            <span className="text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-100 dark:border-cyan-900/50 px-1.5 py-0.5 rounded text-[11px] min-w-[36px] text-center">
                               {rotation}°
                             </span>
                             <button 
@@ -846,7 +845,7 @@ schema={watermarkSchema}
                           >
                             <Minus className="w-3 h-3" />
                           </button>
-                          <span className="text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-100 dark:border-cyan-900/50 px-1.5 py-0.5 rounded text-[10px] min-w-[42px] text-center">
+                          <span className="text-cyan-600 dark:text-cyan-400 bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-100 dark:border-cyan-900/50 px-1.5 py-0.5 rounded text-[11px] min-w-[42px] text-center">
                             {tileSpacing}px
                           </span>
                           <button 
@@ -872,7 +871,7 @@ schema={watermarkSchema}
                 {/* Export Options */}
                 <div className="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800">
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
                       Export Format
                     </label>
                     <div className="flex gap-1.5">
@@ -934,7 +933,7 @@ schema={watermarkSchema}
                     <button
                       onClick={handleDownloadBatch}
                       disabled={isProcessing}
-                      className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-sm shadow-lg shadow-indigo-500/20 transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 active:scale-95"
+                      className="w-full py-3 px-4 rounded-2xl bg-[#b83b14] hover:bg-[#9e310f] dark:bg-[#d94f22] dark:hover:bg-[#e05a2b] text-white font-bold text-sm shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 active:scale-95"
                     >
                       <FolderArchive className="w-4 h-4" />
                       <span>
@@ -968,7 +967,7 @@ schema={watermarkSchema}
                       alt="Original Unwatermarked"
                       className="max-w-full max-h-[600px] object-contain rounded-2xl shadow-xl select-none"
                     />
-                    <span className="absolute top-7 left-7 bg-black/80 backdrop-blur-md text-amber-300 border border-amber-500/40 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg">
+                    <span className="absolute top-7 left-7 bg-black/80 backdrop-blur-md text-amber-300 border border-amber-500/40 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg">
                       Original Unwatermarked Photo
                     </span>
                   </div>
@@ -983,7 +982,7 @@ schema={watermarkSchema}
                   onTouchEnd={(e) => { e.preventDefault(); setIsComparing(false); }}
                   onTouchCancel={() => setIsComparing(false)}
                   onContextMenu={(e) => e.preventDefault()}
-                  className={`absolute top-4 right-4 px-2.5 py-1 rounded-xl text-[10px] font-bold border transition flex items-center gap-1 cursor-pointer select-none backdrop-blur-md shadow-sm active:scale-95 z-20 ${
+                  className={`absolute top-4 right-4 px-2.5 py-1 rounded-xl text-[11px] font-bold border transition flex items-center gap-1 cursor-pointer select-none backdrop-blur-md shadow-sm active:scale-95 z-20 ${
                     isComparing 
                       ? 'bg-amber-500 text-white border-amber-600 ring-2 ring-amber-400/40' 
                       : 'bg-white/90 dark:bg-slate-900/90 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'

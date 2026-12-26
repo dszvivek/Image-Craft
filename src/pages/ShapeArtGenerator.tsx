@@ -1019,7 +1019,7 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
             <div className="md:col-span-5 flex">
               <div className="premium-bento rounded-3xl p-5 sm:p-6 flex flex-col justify-between w-full shadow-sm hover:border-indigo-300 transition-all duration-300">
                 <div className="space-y-4">
-                  <div className="text-[10px] font-bold text-indigo-700 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900 px-2 py-0.5 rounded uppercase tracking-wider inline-block">Computational Art</div>
+                  <div className="text-[11px] font-bold text-indigo-700 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900 px-2 py-0.5 rounded uppercase tracking-wider inline-block">Computational Art</div>
                   <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">How Shape Art Works</h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                     Our local Sobel edge-filter traces the detailed contours of your face (eyes, lips) and pose outline. The engine then draws tiny, high-density shapes along these lines and larger shapes in background areas to create an artistic, recognizable portrait.
@@ -1045,7 +1045,7 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
                     <Sparkles className="w-4.5 h-4.5 text-indigo-500" />
                     Choose Shape Style
                   </h2>
-                  <span className="text-[10px] font-extrabold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 px-2.5 py-0.5 rounded-full border border-indigo-100 dark:border-indigo-900/60">
+                  <span className="text-[11px] font-extrabold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 px-2.5 py-0.5 rounded-full border border-indigo-100 dark:border-indigo-900/60">
                     {THEMES.find(t => t.id === theme)?.name}
                   </span>
                 </div>
@@ -1060,7 +1060,7 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
                         onClick={() => handleThemeChange(t.id)}
                         className={`flex-shrink-0 w-36 sm:w-40 snap-start p-3 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between relative group ${
                           isSelected
-                            ? 'border-indigo-600 bg-gradient-to-b from-indigo-500/10 to-indigo-500/5 dark:from-indigo-500/20 dark:to-indigo-500/10 shadow-md ring-2 ring-indigo-500/30'
+                            ? 'border-[#b83b14] dark:border-[#e05a2b] bg-[#fdf2ee] dark:bg-[#2b1b15] ring-1 ring-[#b83b14]/30'
                             : 'border-slate-200/70 dark:border-slate-800 bg-white/70 dark:bg-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50/50'
                         }`}
                       >
@@ -1070,7 +1070,7 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
                         <div className="text-2xl mb-1.5 transform group-hover:scale-110 transition-transform">{t.icon}</div>
                         <div>
                           <div className="text-xs font-black text-slate-900 dark:text-slate-100 leading-tight">{t.name}</div>
-                          <div className="text-[9.5px] text-slate-500 dark:text-slate-400 mt-1 leading-tight line-clamp-2 font-medium">{t.description}</div>
+                          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-tight line-clamp-2 font-medium">{t.description}</div>
                         </div>
                       </button>
                     );
@@ -1085,12 +1085,12 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
                     <h2 className="font-bold text-slate-800 dark:text-slate-200 text-sm flex items-center gap-1.5">
                       <span>Rendering Parameters</span>
                     </h2>
-                    {isProcessing && <span className="text-[10px] text-indigo-500 animate-pulse font-bold">Scanning...</span>}
+                    {isProcessing && <span className="text-[11px] text-indigo-500 animate-pulse font-bold">Scanning...</span>}
                   </div>
 
                   {/* Quality Presets Chips */}
                   <div className="flex items-center gap-1.5 pt-1">
-                    <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider shrink-0 mr-0.5">Preset:</span>
+                    <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider shrink-0 mr-0.5">Preset:</span>
                     {[
                       { id: 'draft', label: '⚡ Draft', density: 1500, size: 14, edge: 25 },
                       { id: 'balanced', label: '✨ Balanced', density: 4500, size: 10, edge: 35 },
@@ -1104,7 +1104,7 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
                           setEdgeSensitivity(p.edge);
                           setQualityPreset(p.id as any);
                         }}
-                        className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
                           qualityPreset === p.id
                             ? 'bg-indigo-600 text-white shadow-xs'
                             : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
@@ -1119,7 +1119,7 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
                 <div className="space-y-4">
                   {/* Density (with touch steppers) */}
                   <div className="space-y-1.5">
-                    <div className="flex justify-between items-center text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+                    <div className="flex justify-between items-center text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
                       <span>Density (Shape Count)</span>
                       <div className="flex items-center gap-1.5 font-mono text-slate-800 dark:text-slate-200">
                         <button 
@@ -1152,7 +1152,7 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
 
                   {/* Base Size (with touch steppers) */}
                   <div className="space-y-1.5">
-                    <div className="flex justify-between items-center text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+                    <div className="flex justify-between items-center text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
                       <span>Base Shape Size</span>
                       <div className="flex items-center gap-1.5 font-mono text-slate-800 dark:text-slate-200">
                         <button 
@@ -1185,7 +1185,7 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
 
                   {/* Contour Sensitivity (with touch steppers) */}
                   <div className="space-y-1.5">
-                    <div className="flex justify-between items-center text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+                    <div className="flex justify-between items-center text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
                       <span>Contour Sensitivity</span>
                       <div className="flex items-center gap-1.5 font-mono text-slate-800 dark:text-slate-200">
                         <button 
@@ -1218,7 +1218,7 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
 
                   {/* Underlay Photo Overlay Opacity */}
                   <div className="space-y-1.5">
-                    <div className="flex justify-between items-center text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+                    <div className="flex justify-between items-center text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
                       <span>Original Photo Overlay</span>
                       <div className="flex items-center gap-1.5 font-mono text-slate-800 dark:text-slate-200">
                         <button 
@@ -1251,7 +1251,7 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
                   <div className="p-3.5 bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 rounded-2xl space-y-3">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[10px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Key Out Studio Background</span>
+                        <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Key Out Studio Background</span>
                         <span title="Automatically ignores solid studio background colors using the averaged corner pixels.">
                           <Info className="w-3.5 h-3.5 text-slate-400 cursor-help" />
                         </span>
@@ -1269,7 +1269,7 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
 
                     {keyBackground && (
                       <div className="space-y-1.5 animate-fade-in">
-                        <div className="flex justify-between items-center text-[9px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+                        <div className="flex justify-between items-center text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
                           <span>Chroma Tolerance</span>
                           <span className="font-mono text-slate-700 dark:text-slate-300">{keyTolerance}</span>
                         </div>
@@ -1285,14 +1285,14 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
                       </div>
                     )}
 
-                    <p className="text-[9px] text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
                       Tip: For busy backgrounds, use our <Link to="/background-remover" className="text-indigo-600 dark:text-indigo-400 hover:underline font-bold">AI Background Remover</Link> first to get a transparent cutout!
                     </p>
                   </div>
 
                   {/* Color Mode */}
                   <div className="space-y-1.5 pt-1">
-                    <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">Color Mode</span>
+                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">Color Mode</span>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                       {[
                         { id: 'original', name: 'Full Color' },
@@ -1303,7 +1303,7 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
                         <button
                           key={mode.id}
                           onClick={() => setColorMode(mode.id as any)}
-                          className={`py-2 px-1 text-[9px] font-bold border rounded-xl transition cursor-pointer text-center ${
+                          className={`py-2 px-1 text-[11px] font-bold border rounded-xl transition cursor-pointer text-center ${
                             colorMode === mode.id
                               ? 'bg-indigo-600 border-indigo-600 text-white shadow-xs'
                               : 'bg-white/80 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'
@@ -1317,7 +1317,7 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
 
                   {/* Background Color Picker with Rainbow Custom Dot */}
                   <div className="space-y-1.5 pt-1">
-                    <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">Canvas Background Color</span>
+                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">Canvas Background Color</span>
                     <div className="flex flex-wrap items-center gap-2">
                       {['#0284c7', '#05070f', '#022c22', '#f5f4ee', '#FAF9F3', '#040712', '#ffffff'].map((color) => (
                         <button
@@ -1370,7 +1370,7 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
                     <ImageIcon className="w-4 h-4 text-indigo-500" />
                     Interactive Art Preview
                     {progress < 100 && (
-                      <span className="text-[10px] font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100/50 dark:border-indigo-900/50 px-2 py-0.5 rounded shadow-xs ml-1">
+                      <span className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100/50 dark:border-indigo-900/50 px-2 py-0.5 rounded shadow-xs ml-1">
                         {progress}%
                       </span>
                     )}
@@ -1385,7 +1385,7 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
                     onTouchEnd={(e) => { e.preventDefault(); setIsComparing(false); }}
                     onTouchCancel={() => setIsComparing(false)}
                     onContextMenu={(e) => e.preventDefault()}
-                    className={`px-2.5 py-1 rounded-lg text-[10px] font-bold border transition flex items-center gap-1 cursor-pointer select-none active:scale-95 ${
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition flex items-center gap-1 cursor-pointer select-none active:scale-95 ${
                       isComparing 
                         ? 'bg-amber-500 text-white border-amber-600 shadow-sm ring-2 ring-amber-400/40' 
                         : 'bg-white/90 dark:bg-slate-800/90 border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
@@ -1425,7 +1425,7 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
                         alt="Original"
                         className="max-w-full max-h-[460px] object-contain rounded-lg shadow-2xl"
                       />
-                      <span className="absolute top-4 left-4 bg-black/80 backdrop-blur-md text-amber-300 border border-amber-500/40 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg">
+                      <span className="absolute top-4 left-4 bg-black/80 backdrop-blur-md text-amber-300 border border-amber-500/40 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg">
                         Original Photo
                       </span>
                     </div>
@@ -1461,7 +1461,7 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
                   {/* Export Resolution Picker & Download */}
                   <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto bg-slate-50/80 dark:bg-slate-800/60 sm:bg-transparent p-1.5 sm:p-0 rounded-xl sm:rounded-none border sm:border-0 border-slate-200/60 dark:border-slate-700/60">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider shrink-0">Scale:</span>
+                      <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider shrink-0">Scale:</span>
                       <select
                         aria-label="Export resolution scale"
                         value={exportScale}
@@ -1516,7 +1516,7 @@ export const ShapeArtGenerator: React.FC<ShapeArtGeneratorProps> = ({
               <button
                 onClick={handleExport}
                 disabled={progress < 1}
-                className="py-2 px-3.5 bg-gradient-to-r from-indigo-500 to-indigo-600 hover:from-indigo-600 hover:to-indigo-700 text-white rounded-xl text-xs font-bold shadow-md flex items-center gap-1.5 cursor-pointer active:scale-95 transition disabled:opacity-40 disabled:pointer-events-none"
+                className="py-2 px-3.5 bg-[#b83b14] hover:bg-[#9e310f] dark:bg-[#d94f22] dark:hover:bg-[#e05a2b] text-white rounded-xl text-xs font-bold shadow-md flex items-center gap-1.5 cursor-pointer active:scale-95 transition disabled:opacity-40 disabled:pointer-events-none"
               >
                 <Download className="w-4 h-4" />
                 <span>Export {exportScale}x</span>

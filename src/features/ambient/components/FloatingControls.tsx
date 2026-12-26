@@ -262,7 +262,7 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
                   >
                     <div className="flex flex-col pr-2">
                       <span className="text-xs font-bold leading-snug">{pat.name}</span>
-                      <span className="text-[10px] text-slate-400 font-normal line-clamp-1 leading-normal">
+                      <span className="text-[11px] text-slate-400 font-normal line-clamp-1 leading-normal">
                         {pat.description}
                       </span>
                     </div>
@@ -274,7 +274,7 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
 
             {/* Atmosphere Presets Section */}
             <div className="space-y-1.5 pt-2 border-t border-white/10">
-              <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 block px-1">
+              <span className="text-[11px] font-extrabold uppercase tracking-widest text-slate-400 block px-1">
                 Atmosphere Presets
               </span>
               <div className="grid grid-cols-2 gap-1.5">
@@ -341,7 +341,7 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
             ))}
             {currentSound !== 'off' && (
               <div className="pt-2 border-t border-white/10 space-y-1">
-                <span className="text-[9px] uppercase text-slate-400 font-bold block">Volume</span>
+                <span className="text-[11px] uppercase text-slate-400 font-bold block">Volume</span>
                 <input
                   type="range"
                   min="0"
@@ -593,7 +593,7 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
               <Clock className="w-4 h-4" />
               {isPomodoroActive ? (
                 <span className="flex items-center gap-1">
-                  <span className="text-[10px] bg-amber-500 text-slate-950 font-black px-1 rounded">POMO</span>
+                  <span className="text-[11px] bg-amber-500 text-slate-950 font-black px-1 rounded">POMO</span>
                   {remainingSeconds !== null && (
                     <span className="text-[11px] font-mono">{formatTimer(remainingSeconds)}</span>
                   )}

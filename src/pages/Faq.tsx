@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { SEO } from '../components/SEO';
 
 interface FAQItem {
@@ -84,20 +84,22 @@ export const Faq: React.FC = () => {
                     className="w-full min-h-[52px] py-2.5 flex items-center justify-between text-left text-sm sm:text-base font-semibold text-[#161513] dark:text-[#f3f1ec] hover:text-[#b83b14] dark:hover:text-[#f59471] cursor-pointer transition-colors"
                   >
                     <span className="pr-4">{faq.q}</span>
-                    {isOpen ? (
-                      <ChevronUp className="w-5 h-5 text-[#b83b14] dark:text-[#f59471] shrink-0" />
-                    ) : (
-                      <ChevronDown className="w-5 h-5 text-[#787369] shrink-0" />
-                    )}
+                    <ChevronDown
+                      className={`w-5 h-5 shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-[#b83b14] dark:text-[#f59471]' : 'text-[#787369]'
+                      }`}
+                    />
                   </button>
 
-                  {isOpen && (
-                    <div className="pt-1 pb-3.5 animate-fade-in">
-                      <p className="text-xs sm:text-sm text-[#47443d] dark:text-[#b7b3a8] leading-relaxed max-w-[70ch]">
-                        {faq.a}
-                      </p>
+                  <div className="accordion-panel" data-open={isOpen}>
+                    <div className="accordion-inner">
+                      <div className="pt-1 pb-3.5">
+                        <p className="text-xs sm:text-sm text-[#47443d] dark:text-[#b7b3a8] leading-relaxed max-w-[70ch]">
+                          {faq.a}
+                        </p>
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}

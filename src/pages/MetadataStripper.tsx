@@ -293,9 +293,8 @@ schema={stripperSchema}
             </div>
             <div className="md:col-span-5 flex">
               <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
-                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-emerald-500 to-teal-500" />
                 <div className="space-y-2.5">
-                  <div className="text-[10px] font-extrabold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
+                  <div className="text-[11px] font-extrabold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
                     Privacy Guardian
                   </div>
                   <h2 className="text-base font-extrabold text-slate-950 dark:text-white">Zero-Trace Sanitizer</h2>
@@ -317,7 +316,7 @@ schema={stripperSchema}
                 {/* Batch File Selector */}
                 {files.length > 1 && (
                   <div className="space-y-2">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                       Active Batch Preview ({selectedIndex + 1} of {files.length})
                     </label>
                     <div className="flex gap-2 overflow-x-auto pb-2">
@@ -375,7 +374,7 @@ schema={stripperSchema}
                 {/* Export Format */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
                       Sanitized Output Format
                     </label>
                     <div className="flex gap-1.5">
@@ -437,7 +436,7 @@ schema={stripperSchema}
                     <button
                       onClick={handleDownloadBatchZip}
                       disabled={isProcessing}
-                      className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-sm shadow-lg shadow-indigo-500/20 transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+                      className="w-full py-3 px-4 rounded-2xl bg-[#b83b14] hover:bg-[#9e310f] dark:bg-[#d94f22] dark:hover:bg-[#e05a2b] text-white font-bold text-sm shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
                     >
                       <FolderArchive className="w-4 h-4" />
                       <span>
@@ -486,7 +485,7 @@ schema={stripperSchema}
                         key={idx}
                         className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 space-y-0.5"
                       >
-                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block truncate">
+                        <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block truncate">
                           {tag.label}
                         </span>
                         <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 break-words block">

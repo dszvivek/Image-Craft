@@ -55,7 +55,7 @@ export const DeskClockOverlay: React.FC<DeskClockOverlayProps> = ({
         <span className="text-2xl md:text-3xl font-black tracking-tight font-mono text-white/90">
           {timeStr}
         </span>
-        <span className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-slate-300">
+        <span className="text-[11px] md:text-xs font-bold uppercase tracking-widest text-slate-300">
           {dateStr}
         </span>
       </div>

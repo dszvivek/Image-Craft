@@ -495,9 +495,8 @@ schema={memeSchema}
               </div>
               <div className="md:col-span-5 flex">
                 <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
-                  <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-fuchsia-500 to-pink-500" />
                   <div className="space-y-2.5">
-                    <div className="text-[10px] font-extrabold text-fuchsia-700 dark:text-fuchsia-300 bg-fuchsia-50 dark:bg-fuchsia-500/15 border border-fuchsia-200 dark:border-fuchsia-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
+                    <div className="text-[11px] font-extrabold text-fuchsia-700 dark:text-fuchsia-300 bg-fuchsia-50 dark:bg-fuchsia-500/15 border border-fuchsia-200 dark:border-fuchsia-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
                       Typography Studio
                     </div>
                     <h2 className="text-base font-extrabold text-slate-950 dark:text-white">Multi-Layer Captions</h2>
@@ -579,7 +578,7 @@ schema={memeSchema}
                     
                     {/* Caption Input */}
                     <div className="space-y-1.5">
-                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                      <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                         Caption Text
                       </label>
                       <input
@@ -594,7 +593,7 @@ schema={memeSchema}
                     {/* Font & Alignment */}
                     <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1.5">
-                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                        <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                           Font Family
                         </label>
                         <select
@@ -610,7 +609,7 @@ schema={memeSchema}
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                        <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                           Alignment
                         </label>
                         <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
@@ -747,7 +746,7 @@ schema={memeSchema}
                 {/* Export Options */}
                 <div className="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800">
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
                       Export Format
                     </label>
                     <div className="flex gap-1.5">

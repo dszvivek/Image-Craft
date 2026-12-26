@@ -448,7 +448,6 @@ schema={compareSchema}
             </div>
 
             <div className="studio-card relative overflow-hidden rounded-3xl p-6 flex flex-col md:flex-row items-center justify-between gap-6">
-              <div className="h-[3px] w-full bg-gradient-to-r from-sky-500 via-cyan-400 to-blue-500 absolute top-0 left-0 right-0" />
               <div className="space-y-2.5 max-w-md">
                 <div className="text-[11px] font-bold text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
                   Dual Image Stitcher
@@ -507,7 +506,7 @@ schema={compareSchema}
 
                 {/* Alignment Mode */}
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                     Height / Width Alignment
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -557,7 +556,7 @@ schema={compareSchema}
                     <div className="space-y-2.5 pt-1">
                       <div className="grid grid-cols-2 gap-2">
                         <div>
-                          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-1">
+                          <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block mb-1">
                             Label 1
                           </label>
                           <input
@@ -568,7 +567,7 @@ schema={compareSchema}
                           />
                         </div>
                         <div>
-                          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-1">
+                          <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block mb-1">
                             Label 2
                           </label>
                           <input
@@ -583,7 +582,7 @@ schema={compareSchema}
                       {/* Badge Style & Position */}
                       <div className="grid grid-cols-2 gap-2 items-center">
                         <div>
-                          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-1">
+                          <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block mb-1">
                             Position
                           </label>
                           <select
@@ -599,7 +598,7 @@ schema={compareSchema}
                           </select>
                         </div>
                         <div className="space-y-1">
-                          <div className="flex justify-between text-[10px] font-bold text-slate-400">
+                          <div className="flex justify-between text-[11px] font-bold text-slate-400">
                             <span>Badge Opacity</span>
                             <span className="font-mono text-blue-600">{badgeOpacity}%</span>
                           </div>
@@ -616,7 +615,7 @@ schema={compareSchema}
                       {/* Badge Colors */}
                       <div className="grid grid-cols-2 gap-2">
                         <div>
-                          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-1">
+                          <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block mb-1">
                             Badge Background
                           </label>
                           <input
@@ -627,7 +626,7 @@ schema={compareSchema}
                           />
                         </div>
                         <div>
-                          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-1">
+                          <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block mb-1">
                             Badge Text Color
                           </label>
                           <input
@@ -677,7 +676,7 @@ schema={compareSchema}
 
                   <div className="grid grid-cols-2 gap-2">
                     <div className="space-y-1">
-                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                      <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                         Divider Color
                       </label>
                       <input
@@ -688,7 +687,7 @@ schema={compareSchema}
                       />
                     </div>
                     <div className="space-y-1">
-                      <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                      <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                         Canvas Background
                       </label>
                       <input
@@ -719,7 +718,7 @@ schema={compareSchema}
                 {/* Export Options */}
                 <div className="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800">
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
                       Export Format
                     </label>
                     <div className="flex gap-1.5">

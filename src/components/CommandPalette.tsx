@@ -210,7 +210,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Search all 30 ImagePlumber tools and actions"
-      className="fixed inset-0 z-50 flex items-start justify-center pt-12 sm:pt-20 px-3 sm:px-4 bg-[#161513]/60 backdrop-blur-[3px] animate-fade-in"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-12 sm:pt-20 px-3 sm:px-4 bg-[#161513]/60 backdrop-blur-[3px]"
     >
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
@@ -243,7 +243,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close search dialog"
-            className="hidden sm:inline-flex items-center px-2 py-1 text-[10px] font-mono font-semibold text-[#635f56] dark:text-[#969288] bg-white dark:bg-[#232320] border border-[#161513]/14 dark:border-[#f3f1ec]/15 rounded-md hover:border-[#161513]/30 cursor-pointer"
+            className="hidden sm:inline-flex items-center px-2 py-1 text-[11px] font-mono font-semibold text-[#635f56] dark:text-[#969288] bg-white dark:bg-[#232320] border border-[#161513]/14 dark:border-[#f3f1ec]/15 rounded-md hover:border-[#161513]/30 cursor-pointer"
           >
             ESC
           </button>
@@ -296,7 +296,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                               {item.name}
                             </span>
                             {item.badge && (
-                              <span className="shrink-0 text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#f6f4ef] dark:bg-[#232320] text-[#47443d] dark:text-[#c4c0b6] border border-[#161513]/10 dark:border-[#f3f1ec]/10">
+                              <span className="shrink-0 text-[11px] font-medium px-1.5 py-0.5 rounded bg-[#f6f4ef] dark:bg-[#232320] text-[#47443d] dark:text-[#c4c0b6] border border-[#161513]/10 dark:border-[#f3f1ec]/10">
                                 {item.badge}
                               </span>
                             )}
@@ -325,12 +325,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         <div className="px-4 py-2.5 border-t border-[#161513]/10 dark:border-[#f3f1ec]/10 bg-[#f6f4ef]/80 dark:bg-[#181816] flex items-center justify-between text-xs text-[#635f56] dark:text-[#969288]">
           <div className="hidden sm:flex items-center gap-4">
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-[#232320] border border-[#161513]/14 dark:border-[#f3f1ec]/14 font-mono text-[10px]">↑</kbd>
-              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-[#232320] border border-[#161513]/14 dark:border-[#f3f1ec]/14 font-mono text-[10px]">↓</kbd>
+              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-[#232320] border border-[#161513]/14 dark:border-[#f3f1ec]/14 font-mono text-[11px]">↑</kbd>
+              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-[#232320] border border-[#161513]/14 dark:border-[#f3f1ec]/14 font-mono text-[11px]">↓</kbd>
               <span>Navigate</span>
             </span>
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-[#232320] border border-[#161513]/14 dark:border-[#f3f1ec]/14 font-mono text-[10px]">↵</kbd>
+              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-[#232320] border border-[#161513]/14 dark:border-[#f3f1ec]/14 font-mono text-[11px]">↵</kbd>
               <span>Open</span>
             </span>
           </div>

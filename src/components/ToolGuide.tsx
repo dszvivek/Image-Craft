@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { HelpCircle, ChevronDown, ChevronUp, CheckCircle } from 'lucide-react';
+import { HelpCircle, ChevronDown, CheckCircle } from 'lucide-react';
 import { GUIDE_UI_COPY, getLocalizedToolFaqs, useLocalizedRouteMeta } from '../utils/localeLoader';
 import { getCategoryThemeForPathname } from '../data/toolsCatalog';
 import { getLocalizedToolPath } from '../utils/i18n';
@@ -149,19 +149,21 @@ export const ToolGuide: React.FC<ToolGuideProps> = ({
                     className="w-full min-h-[44px] flex items-center justify-between text-left text-sm font-semibold text-[#161513] dark:text-[#f3f1ec] hover:text-[#b83b14] dark:hover:text-[#f59471] cursor-pointer transition-colors duration-150 py-2"
                   >
                     <span className="pr-4">{item.q}</span>
-                    {isOpen ? (
-                      <ChevronUp className="w-4 h-4 text-[#b83b14] dark:text-[#f59471] shrink-0" />
-                    ) : (
-                      <ChevronDown className="w-4 h-4 text-[#787369] shrink-0" />
-                    )}
+                    <ChevronDown
+                      className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-[#b83b14] dark:text-[#f59471]' : 'text-[#787369]'
+                      }`}
+                    />
                   </button>
-                  {isOpen && (
-                    <div className="pb-3 pt-1 animate-fade-in">
-                      <p className="text-xs sm:text-sm text-[#47443d] dark:text-[#b7b3a8] leading-relaxed max-w-[70ch]">
-                        {item.a}
-                      </p>
+                  <div className="accordion-panel" data-open={isOpen}>
+                    <div className="accordion-inner">
+                      <div className="pb-3 pt-1">
+                        <p className="text-xs sm:text-sm text-[#47443d] dark:text-[#b7b3a8] leading-relaxed max-w-[70ch]">
+                          {item.a}
+                        </p>
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}

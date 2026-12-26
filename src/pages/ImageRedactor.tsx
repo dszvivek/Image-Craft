@@ -462,9 +462,8 @@ schema={redactorSchema}
             </div>
             <div className="md:col-span-5 flex">
               <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
-                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-rose-500 via-emerald-500 to-teal-500" />
                 <div className="space-y-2.5">
-                  <div className="text-[10px] font-extrabold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
+                  <div className="text-[11px] font-extrabold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
                     Irreversible Sanitization
                   </div>
                   <h2 className="text-base font-extrabold text-slate-950 dark:text-white">Permanent Pixel Obliteration</h2>
@@ -485,7 +484,7 @@ schema={redactorSchema}
                 
                 {/* 1-Tap Quick Censor Presets */}
                 <div className="space-y-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
+                  <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                     Censor Presets
                   </span>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -494,7 +493,7 @@ schema={redactorSchema}
                         setRedactionMode('solid');
                         setSolidColor('#000000');
                       }}
-                      className="py-2 px-1 rounded-xl text-[10px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-950/40 text-slate-700 dark:text-slate-300 hover:text-red-600 border border-slate-200/60 dark:border-slate-700/60 transition cursor-pointer active:scale-95 text-center truncate"
+                      className="py-2 px-1 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-950/40 text-slate-700 dark:text-slate-300 hover:text-red-600 border border-slate-200/60 dark:border-slate-700/60 transition cursor-pointer active:scale-95 text-center truncate"
                     >
                       ⚡ Blackout
                     </button>
@@ -503,7 +502,7 @@ schema={redactorSchema}
                         setRedactionMode('blur');
                         setBlurRadius(28);
                       }}
-                      className="py-2 px-1 rounded-xl text-[10px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-950/40 text-slate-700 dark:text-slate-300 hover:text-red-600 border border-slate-200/60 dark:border-slate-700/60 transition cursor-pointer active:scale-95 text-center truncate"
+                      className="py-2 px-1 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-950/40 text-slate-700 dark:text-slate-300 hover:text-red-600 border border-slate-200/60 dark:border-slate-700/60 transition cursor-pointer active:scale-95 text-center truncate"
                     >
                       ✨ Heavy Blur
                     </button>
@@ -512,7 +511,7 @@ schema={redactorSchema}
                         setRedactionMode('pixelate');
                         setPixelSize(20);
                       }}
-                      className="py-2 px-1 rounded-xl text-[10px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-950/40 text-slate-700 dark:text-slate-300 hover:text-red-600 border border-slate-200/60 dark:border-slate-700/60 transition cursor-pointer active:scale-95 text-center truncate"
+                      className="py-2 px-1 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-950/40 text-slate-700 dark:text-slate-300 hover:text-red-600 border border-slate-200/60 dark:border-slate-700/60 transition cursor-pointer active:scale-95 text-center truncate"
                     >
                       🧱 Pixelate
                     </button>
@@ -521,7 +520,7 @@ schema={redactorSchema}
 
                 {/* Redaction Mode Selection */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                     Censor Tool Mode
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -536,7 +535,7 @@ schema={redactorSchema}
                       <Square className="w-4 h-4 text-slate-900 dark:text-white fill-current" />
                       <div>
                         <span className="text-xs font-bold text-slate-800 dark:text-slate-200 block">Solid Black Bar</span>
-                        <span className="text-[10px] text-slate-500 block">Blackout text/IDs</span>
+                        <span className="text-[11px] text-slate-500 block">Blackout text/IDs</span>
                       </div>
                     </button>
 
@@ -551,7 +550,7 @@ schema={redactorSchema}
                       <EyeOff className="w-4 h-4 text-purple-600" />
                       <div>
                         <span className="text-xs font-bold text-slate-800 dark:text-slate-200 block">Pixelate Mosaic</span>
-                        <span className="text-[10px] text-slate-500 block">Blocky pixel censor</span>
+                        <span className="text-[11px] text-slate-500 block">Blocky pixel censor</span>
                       </div>
                     </button>
 
@@ -566,7 +565,7 @@ schema={redactorSchema}
                       <Sparkles className="w-4 h-4 text-blue-600" />
                       <div>
                         <span className="text-xs font-bold text-slate-800 dark:text-slate-200 block">Gaussian Blur</span>
-                        <span className="text-[10px] text-slate-500 block">Smooth face blur</span>
+                        <span className="text-[11px] text-slate-500 block">Smooth face blur</span>
                       </div>
                     </button>
 
@@ -581,7 +580,7 @@ schema={redactorSchema}
                       <Stamp className="w-4 h-4 text-red-600" />
                       <div>
                         <span className="text-xs font-bold text-slate-800 dark:text-slate-200 block">Classified Stamp</span>
-                        <span className="text-[10px] text-slate-500 block">Red watermark stamp</span>
+                        <span className="text-[11px] text-slate-500 block">Red watermark stamp</span>
                       </div>
                     </button>
                   </div>
@@ -590,7 +589,7 @@ schema={redactorSchema}
                 {/* Sub-options based on mode */}
                 {redactionMode === 'solid' && (
                   <div className="space-y-2 pt-1 border-t border-slate-100 dark:border-slate-800">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                       Block Color
                     </label>
                     <div className="flex items-center gap-3">
@@ -625,7 +624,7 @@ schema={redactorSchema}
                         >
                           <Minus className="w-3 h-3" />
                         </button>
-                        <span className="text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/60 border border-red-100 dark:border-red-900/50 px-1.5 py-0.5 rounded text-[10px] min-w-[36px] text-center">
+                        <span className="text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/60 border border-red-100 dark:border-red-900/50 px-1.5 py-0.5 rounded text-[11px] min-w-[36px] text-center">
                           {pixelSize}px
                         </span>
                         <button 
@@ -658,7 +657,7 @@ schema={redactorSchema}
                         >
                           <Minus className="w-3 h-3" />
                         </button>
-                        <span className="text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/60 border border-red-100 dark:border-red-900/50 px-1.5 py-0.5 rounded text-[10px] min-w-[36px] text-center">
+                        <span className="text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/60 border border-red-100 dark:border-red-900/50 px-1.5 py-0.5 rounded text-[11px] min-w-[36px] text-center">
                           {blurRadius}px
                         </span>
                         <button 
@@ -682,7 +681,7 @@ schema={redactorSchema}
 
                 {redactionMode === 'stamp' && (
                   <div className="space-y-2 pt-1 border-t border-slate-100 dark:border-slate-800">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                       Stamp Label Text
                     </label>
                     <input
@@ -725,7 +724,7 @@ schema={redactorSchema}
                 {/* Export Options */}
                 <div className="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
                       Export Format
                     </label>
                     <div className="flex gap-1.5">
@@ -788,7 +787,7 @@ schema={redactorSchema}
             {/* Stage Preview with Drag-to-Censor (7 cols) */}
             <div ref={previewContainerRef} className="lg:col-span-7 space-y-4">
               <div className="relative rounded-3xl bg-slate-950/5 dark:bg-slate-950/50 border border-slate-200/80 dark:border-slate-800 p-4 min-h-[420px] flex flex-col items-center justify-center overflow-hidden">
-                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-1.5">
+                <div className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-3 flex items-center gap-1.5">
                   <span>Click & Drag to Draw Redaction Box on Canvas</span>
                 </div>
 
@@ -815,7 +814,7 @@ schema={redactorSchema}
                         alt="Original Unredacted"
                         className="max-w-full max-h-[600px] object-contain select-none pointer-events-none"
                       />
-                      <span className="absolute top-3 left-3 bg-black/80 backdrop-blur-md text-amber-300 border border-amber-500/40 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg">
+                      <span className="absolute top-3 left-3 bg-black/80 backdrop-blur-md text-amber-300 border border-amber-500/40 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg">
                         Original Unredacted Document
                       </span>
                     </div>
@@ -830,7 +829,7 @@ schema={redactorSchema}
                     onTouchEnd={(e) => { e.preventDefault(); setIsComparing(false); }}
                     onTouchCancel={() => setIsComparing(false)}
                     onContextMenu={(e) => e.preventDefault()}
-                    className={`absolute top-4 right-4 px-2.5 py-1 rounded-xl text-[10px] font-bold border transition flex items-center gap-1 cursor-pointer select-none backdrop-blur-md shadow-sm active:scale-95 z-20 ${
+                    className={`absolute top-4 right-4 px-2.5 py-1 rounded-xl text-[11px] font-bold border transition flex items-center gap-1 cursor-pointer select-none backdrop-blur-md shadow-sm active:scale-95 z-20 ${
                       isComparing 
                         ? 'bg-amber-500 text-white border-amber-600 ring-2 ring-amber-400/40' 
                         : 'bg-white/90 dark:bg-slate-900/90 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'

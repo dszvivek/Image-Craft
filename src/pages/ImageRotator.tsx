@@ -205,10 +205,6 @@ schema={rotatorSchema}
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-violet-50 dark:bg-violet-500/15 border border-violet-200 dark:border-violet-400/30 rounded-full text-xs font-bold text-violet-700 dark:text-violet-300 shadow-2xs mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-violet-500 animate-pulse" />
-            <span>Photo &amp; AI Studio · Precision Geometry Engine</span>
-          </div>
           <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white mt-1 mb-2 tracking-tight">
             {pageTitle || 'Image Rotator & Straightener'}
           </h1>
@@ -228,11 +224,7 @@ schema={rotatorSchema}
             </div>
             <div className="md:col-span-5 flex">
               <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
-                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-violet-500 to-indigo-500" />
                 <div className="space-y-2.5">
-                  <div className="text-[10px] font-extrabold text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-500/15 border border-violet-200 dark:border-violet-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
-                    Demo Preview
-                  </div>
                   <h2 className="text-base font-extrabold text-slate-950 dark:text-white">Horizon Straightening</h2>
                   <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                     Correct tilted photography using the fine-angle slider with interactive alignment grid overlay.
@@ -256,7 +248,7 @@ schema={rotatorSchema}
 
                 {/* Quick 90° & Flip Buttons */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                     Quick Rotation & Flip
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -305,7 +297,7 @@ schema={rotatorSchema}
                 {/* Fine Angle Slider */}
                 <div className="space-y-2">
                   <div className="flex justify-between items-center text-xs font-bold">
-                    <span className="text-[10px] text-slate-400 uppercase tracking-widest">Angle Straightener</span>
+                    <span className="text-[11px] text-slate-400 uppercase tracking-widest">Angle Straightener</span>
                     <span className="font-mono text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded">
                       {fineAngle > 0 ? `+${fineAngle.toFixed(1)}°` : `${fineAngle.toFixed(1)}°`}
                     </span>
@@ -319,7 +311,7 @@ schema={rotatorSchema}
                     onChange={(e) => setFineAngle(Number(e.target.value))}
                     className="range-styled w-full"
                   />
-                  <div className="flex justify-between text-[9px] text-slate-400 font-mono">
+                  <div className="flex justify-between text-[11px] text-slate-400 font-mono">
                     <span>-45°</span>
                     <button
                       onClick={() => setFineAngle(0)}
@@ -333,7 +325,7 @@ schema={rotatorSchema}
 
                 {/* Grid & Canvas Settings */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                     Alignment & Fill
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -360,7 +352,7 @@ schema={rotatorSchema}
 
                 {/* Export Format */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest block">
                     Export Format
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -374,7 +366,7 @@ schema={rotatorSchema}
                         onClick={() => setExportFormat(fmt.id as any)}
                         className={`py-2 px-1 rounded-xl text-[11px] font-bold border transition-all cursor-pointer text-center ${
                           exportFormat === fmt.id
-                            ? 'bg-indigo-600 border-indigo-600 text-white shadow-md shadow-indigo-500/10'
+                            ? 'bg-indigo-600 border-indigo-600 text-white shadow-md'
                             : 'bg-slate-50 dark:bg-slate-800/80 border-slate-200/60 dark:border-slate-700/60 text-slate-600 dark:text-slate-300 hover:bg-slate-100'
                         }`}
                       >
@@ -388,7 +380,7 @@ schema={rotatorSchema}
                 {exportFormat === 'image/jpeg' && (
                   <div className="space-y-2">
                     <div className="flex justify-between items-center text-xs font-bold">
-                      <span className="text-slate-500 uppercase tracking-wider text-[10px]">JPEG Quality</span>
+                      <span className="text-slate-500 uppercase tracking-wider text-[11px]">JPEG Quality</span>
                       <span className="text-indigo-600 dark:text-indigo-400">{jpegQuality}%</span>
                     </div>
                     <input
@@ -407,7 +399,7 @@ schema={rotatorSchema}
                   <button
                     onClick={handleDownload}
                     disabled={isProcessing}
-                    className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-2xl shadow-lg shadow-indigo-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] disabled:opacity-50"
+                    className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] disabled:opacity-50"
                   >
                     <Download className="w-4 h-4" />
                     <span>{isProcessing ? 'Rendering...' : 'Download Rotated Image'}</span>

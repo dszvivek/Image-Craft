@@ -18,12 +18,12 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   const clampedProgress = Math.min(100, Math.max(0, Math.round(progress)));
 
   return (
-    <div className={`w-full max-w-md mx-auto ${className} animate-fade-in`}>
-      <div className="flex justify-between items-center mb-2.5">
-        <span className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+    <div className={`w-full max-w-md mx-auto ${className}`}>
+      <div className="flex justify-between items-center mb-2">
+        <span className="text-sm font-semibold text-[#161513] dark:text-[#f3f1ec]">
           {label || 'Processing...'}
         </span>
-        <span className="text-sm font-extrabold font-mono tabular-nums text-indigo-600 dark:text-indigo-400">
+        <span className="text-sm font-semibold font-mono tabular-nums text-[#b83b14] dark:text-[#f59471]">
           {clampedProgress}%
         </span>
       </div>
@@ -34,16 +34,19 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-label={label || 'Processing progress'}
-        className="w-full bg-slate-200/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700/80 rounded-full h-3.5 overflow-hidden p-0.5"
+        className="w-full bg-[#ece8df] dark:bg-[#232320] border border-[#161513]/10 dark:border-[#f3f1ec]/10 rounded-full h-2.5 overflow-hidden"
       >
         <div
-          className="bg-gradient-to-r from-violet-600 via-indigo-500 to-cyan-500 h-full rounded-full transition-all duration-300 ease-out shadow-xs"
-          style={{ width: `${clampedProgress}%` }}
+          className="bg-[#b83b14] dark:bg-[#e05a2b] h-full w-full rounded-full origin-left"
+          style={{
+            transform: `scaleX(${clampedProgress / 100})`,
+            transition: 'transform 220ms var(--ease-out)',
+          }}
         />
       </div>
 
       {subLabel && (
-        <p className="text-xs text-slate-600 dark:text-slate-400 mt-2 text-center font-medium">
+        <p className="text-xs text-[#635f56] dark:text-[#969288] mt-2 text-center">
           {subLabel}
         </p>
       )}
@@ -53,9 +56,9 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
           <button
             type="button"
             onClick={onCancel}
-            className="px-4 py-2 min-h-[40px] bg-white dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/50 border border-slate-200 dark:border-slate-700 hover:border-rose-300 dark:hover:border-rose-800 text-slate-700 dark:text-slate-200 hover:text-rose-600 dark:hover:text-rose-400 text-xs font-bold rounded-full transition-all shadow-xs cursor-pointer"
+            className="px-4 py-2 min-h-[40px] bg-white dark:bg-[#1c1c1a] hover:bg-[#fdf2ee] dark:hover:bg-[#2b1b15] border border-[#161513]/14 dark:border-[#f3f1ec]/14 hover:border-[#f0cec2] dark:hover:border-[#593527] text-[#47443d] dark:text-[#c4c0b6] hover:text-[#a83512] dark:hover:text-[#f59471] text-xs font-semibold rounded-lg active:scale-[0.97] transition-[background-color,border-color,color,transform] duration-150 cursor-pointer"
           >
-            Cancel Process
+            Cancel
           </button>
         </div>
       )}

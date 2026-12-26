@@ -5,5 +5,65 @@
       "maxFindings": 5,
       "maxChars": 8000
     }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "src/pages/PdfSigner.tsx"
+        ],
+        "createdAt": "2026-12-26T02:04:51.169Z",
+        "reason": "Tool data: user-selectable handwritten cursive fonts for signing PDFs"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "src/pages/MemeGenerator.tsx"
+        ],
+        "createdAt": "2026-12-26T02:04:51.305Z",
+        "reason": "Tool data: user-selectable Impact and display fonts for meme captions"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          "src/pages/BackgroundRemover.tsx"
+        ],
+        "createdAt": "2026-12-26T02:04:51.436Z",
+        "reason": "Tool data: user-selectable photo backdrop color swatches"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          "src/pages/BorderExpander.tsx"
+        ],
+        "createdAt": "2026-12-26T02:04:51.533Z",
+        "reason": "Tool data: user-selectable photo frame border presets"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          "src/pages/AsciiArtGenerator.tsx"
+        ],
+        "createdAt": "2026-12-26T02:04:51.622Z",
+        "reason": "Tool data: user-selectable ASCII terminal theme palette"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          "src/features/ambient/engine/PaletteManager.ts"
+        ],
+        "createdAt": "2026-12-26T02:04:51.726Z",
+        "reason": "Tool data: generative ambient art canvas color palettes"
+      }
+    ]
   }
 }

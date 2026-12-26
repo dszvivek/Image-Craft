@@ -290,7 +290,11 @@ export const HeroDropZone: React.FC = () => {
         >
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left min-w-0">
-              <div className="w-12 h-12 rounded-xl bg-[#fdf2ee] dark:bg-[#2b1b15] border border-[#f0cec2] dark:border-[#593527] text-[#b83b14] dark:text-[#f59471] flex items-center justify-center shrink-0">
+              <div
+                className={`w-12 h-12 rounded-xl bg-[#fdf2ee] dark:bg-[#2b1b15] border border-[#f0cec2] dark:border-[#593527] text-[#b83b14] dark:text-[#f59471] flex items-center justify-center shrink-0 transition-transform duration-150 ${
+                  isDragActive ? '-translate-y-0.5 scale-[1.04]' : ''
+                }`}
+              >
                 <Upload className="w-5 h-5" />
               </div>
 
@@ -315,7 +319,7 @@ export const HeroDropZone: React.FC = () => {
                   e.stopPropagation();
                   handleLoadSampleImage();
                 }}
-                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-lg bg-[#f6f4ef] hover:bg-[#ece8df] dark:bg-[#232320] dark:hover:bg-[#2c2c28] text-[#161513] dark:text-[#f3f1ec] border border-[#161513]/14 dark:border-[#f3f1ec]/15 text-xs font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-lg bg-[#f6f4ef] hover:bg-[#ece8df] dark:bg-[#232320] dark:hover:bg-[#2c2c28] text-[#161513] dark:text-[#f3f1ec] border border-[#161513]/14 dark:border-[#f3f1ec]/15 text-xs font-semibold active:scale-[0.97] transition-[background-color,border-color,transform] duration-150 cursor-pointer"
               >
                 <span>Load sample</span>
               </button>
@@ -325,7 +329,7 @@ export const HeroDropZone: React.FC = () => {
                   e.stopPropagation();
                   fileInputRef.current?.click();
                 }}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-[#b83b14] hover:bg-[#9e310f] dark:bg-[#d94f22] dark:hover:bg-[#e05a2b] active:scale-[0.98] text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-[#b83b14] hover:bg-[#9e310f] dark:bg-[#d94f22] dark:hover:bg-[#e05a2b] active:scale-[0.97] text-white text-xs font-semibold rounded-lg transition-[background-color,transform] duration-150 cursor-pointer"
               >
                 <Upload className="w-4 h-4 shrink-0" />
                 <span>Choose image</span>
@@ -340,7 +344,7 @@ export const HeroDropZone: React.FC = () => {
           )}
         </div>
       ) : (
-        <div className="rounded-2xl p-5 sm:p-6 bg-white dark:bg-[#1c1c1a] border border-[#161513]/14 dark:border-[#f3f1ec]/14 animate-fade-in">
+        <div className="dock-ready-enter rounded-2xl p-5 sm:p-6 bg-white dark:bg-[#1c1c1a] border border-[#161513]/14 dark:border-[#f3f1ec]/14">
           {/* File Summary Bar */}
           <div className="flex items-center justify-between gap-4 pb-4 mb-4 border-b border-[#161513]/10 dark:border-[#f3f1ec]/10">
             <div className="flex items-center gap-3.5 min-w-0">

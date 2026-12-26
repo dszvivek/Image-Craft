@@ -521,7 +521,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
         <div
           role="listbox"
           aria-label="Available languages"
-          className={`absolute right-0 w-48 rounded-xl bg-white dark:bg-[#1c1c1a] border border-[#161513]/14 dark:border-[#f3f1ec]/15 shadow-xl py-1.5 z-50 animate-fade-in ${
+          className={`popover-enter popover-enter-right absolute right-0 w-48 rounded-xl bg-white dark:bg-[#1c1c1a] border border-[#161513]/14 dark:border-[#f3f1ec]/15 shadow-xl py-1.5 z-50 ${
             variant === 'footer' ? 'bottom-full mb-2' : 'mt-2'
           }`}
         >
