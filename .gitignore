@@ -29,6 +29,8 @@ scratch
 .gemini
 .temp
 .cache
+.impeccable/config.local.json
+.impeccable/hook.cache.json
 
 # Editor & OS Artifacts
 .vscode/*

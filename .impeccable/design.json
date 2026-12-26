@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T00:50:00Z",
+  "title": "Design System: ImagePlumber Studio Workbench",
+  "extensions": {
+    "colorMeta": {
+      "signal-vermilion": {
+        "role": "primary",
+        "displayName": "Signal Vermilion",
+        "canonical": "#b83b14",
+        "tonalRamp": [
+          "#381005",
+          "#66230f",
+          "#7f280e",
+          "#9e310f",
+          "#b83b14",
+          "#d94f22",
+          "#eb9f82",
+          "#fdf4f0"
+        ]
+      },
+      "signal-vermilion-deep": {
+        "role": "primary",
+        "displayName": "Signal Vermilion Deep",
+        "canonical": "#9e310f",
+        "tonalRamp": [
+          "#381005",
+          "#66230f",
+          "#7f280e",
+          "#9e310f",
+          "#b83b14",
+          "#d94f22",
+          "#eb9f82",
+          "#fdf4f0"
+        ]
+      },
+      "safelight-orange": {
+        "role": "primary",
+        "displayName": "Safelight Orange",
+        "canonical": "#e05a2b",
+        "tonalRamp": [
+          "#381005",
+          "#593527",
+          "#8f4c34",
+          "#b83b14",
+          "#e05a2b",
+          "#f47a4f",
+          "#f59471",
+          "#fdf2ee"
+        ]
+      },
+      "archival-pine": {
+        "role": "secondary",
+        "displayName": "Archival Pine",
+        "canonical": "#0f5e4b",
+        "tonalRamp": [
+          "#0a2921",
+          "#142621",
+          "#0c4d3d",
+          "#0f5e4b",
+          "#197861",
+          "#49b399",
+          "#bdded4",
+          "#eef7f4"
+        ]
+      },
+      "ochre-brass": {
+        "role": "secondary",
+        "displayName": "Ochre Brass",
+        "canonical": "#8a5008",
+        "tonalRamp": [
+          "#282012",
+          "#52401e",
+          "#6e4006",
+          "#8a5008",
+          "#b45309",
+          "#d99b38",
+          "#ecd5a9",
+          "#fdf6e8"
+        ]
+      },
+      "blueprint-slate": {
+        "role": "secondary",
+        "displayName": "Blueprint Slate",
+        "canonical": "#1b4d7a",
+        "tonalRamp": [
+          "#15222e",
+          "#2a455e",
+          "#153e63",
+          "#1b4d7a",
+          "#23649e",
+          "#6ba3d4",
+          "#c2d7ea",
+          "#eff5fa"
+        ]
+      },
+      "paper-canvas": {
+        "role": "neutral",
+        "displayName": "Paper Canvas",
+        "canonical": "#f6f4ef",
+        "tonalRamp": [
+          "#161513",
+          "#47443d",
+          "#635f56",
+          "#969288",
+          "#c4c0b6",
+          "#dcd7cc",
+          "#ece8df",
+          "#f6f4ef"
+        ]
+      },
+      "paper-tray": {
+        "role": "neutral",
+        "displayName": "Paper Tray",
+        "canonical": "#ece8df",
+        "tonalRamp": [
+          "#161513",
+          "#47443d",
+          "#635f56",
+          "#969288",
+          "#c4c0b6",
+          "#dcd7cc",
+          "#ece8df",
+          "#f6f4ef"
+        ]
+      },
+      "paper-surface": {
+        "role": "neutral",
+        "displayName": "Paper Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#161513",
+          "#47443d",
+          "#635f56",
+          "#969288",
+          "#c4c0b6",
+          "#ece8df",
+          "#faf9f6",
+          "#ffffff"
+        ]
+      },
+      "carbon-ink": {
+        "role": "neutral",
+        "displayName": "Carbon Ink",
+        "canonical": "#161513",
+        "tonalRamp": [
+          "#111110",
+          "#161513",
+          "#2b2925",
+          "#47443d",
+          "#635f56",
+          "#969288",
+          "#c4c0b6",
+          "#f3f1ec"
+        ]
+      },
+      "charcoal-secondary": {
+        "role": "neutral",
+        "displayName": "Charcoal Secondary",
+        "canonical": "#47443d",
+        "tonalRamp": [
+          "#111110",
+          "#161513",
+          "#2b2925",
+          "#47443d",
+          "#635f56",
+          "#969288",
+          "#c4c0b6",
+          "#f3f1ec"
+        ]
+      },
+      "graphite-muted": {
+        "role": "neutral",
+        "displayName": "Graphite Muted",
+        "canonical": "#635f56",
+        "tonalRamp": [
+          "#111110",
+          "#161513",
+          "#2b2925",
+          "#47443d",
+          "#635f56",
+          "#969288",
+          "#c4c0b6",
+          "#f3f1ec"
+        ]
+      },
+      "darkroom-canvas": {
+        "role": "neutral",
+        "displayName": "Darkroom Canvas",
+        "canonical": "#111110",
+        "tonalRamp": [
+          "#111110",
+          "#181816",
+          "#1c1c1a",
+          "#252522",
+          "#3a3a35",
+          "#635f56",
+          "#969288",
+          "#f3f1ec"
+        ]
+      },
+      "darkroom-surface": {
+        "role": "neutral",
+        "displayName": "Darkroom Surface",
+        "canonical": "#1c1c1a",
+        "tonalRamp": [
+          "#111110",
+          "#181816",
+          "#1c1c1a",
+          "#252522",
+          "#3a3a35",
+          "#635f56",
+          "#969288",
+          "#f3f1ec"
+        ]
+      },
+      "ivory-ink": {
+        "role": "neutral",
+        "displayName": "Ivory Ink",
+        "canonical": "#f3f1ec",
+        "tonalRamp": [
+          "#111110",
+          "#1c1c1a",
+          "#47443d",
+          "#635f56",
+          "#969288",
+          "#c4c0b6",
+          "#ece8df",
+          "#f3f1ec"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headers and individual tool titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Tool cards, panels, and accordion controls."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions, playbooks, and FAQ copy (60-70ch measure)."
+      },
+      "mono": {
+        "displayName": "Mono Data",
+        "purpose": "Pixel dimensions, byte sizes, format tags, and keyboard shortcuts."
+      }
+    },
+    "shadows": [
+      {
+        "name": "hover-sm",
+        "value": "0 2px 8px -2px rgba(22, 21, 19, 0.08)",
+        "purpose": "Pointer-hover lift on interactive tool cards."
+      },
+      {
+        "name": "overlay-lg",
+        "value": "0 20px 44px -12px rgba(22, 21, 19, 0.16)",
+        "purpose": "Floating Command Palette and Mega Menu overlays."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "160-220ms interactive hover, press, and settle transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary file selection and export CTA in Signal Vermilion.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Choose image</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px; border: 0; border-radius: 8px; background: #b83b14; color: #ffffff; font: 600 13px/1 'Instrument Sans', system-ui, sans-serif; cursor: pointer; transition: background-color 160ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary:hover { background: #9e310f; } .ds-btn-primary:active { transform: scale(0.98); } .ds-btn-primary:focus-visible { outline: 2px solid #b83b14; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quiet action for loading samples, clearing filters, and secondary tasks.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\">Load sample</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; border: 1px solid rgba(22, 21, 19, 0.16); border-radius: 8px; background: #f6f4ef; color: #161513; font: 600 13px/1 'Instrument Sans', system-ui, sans-serif; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease; } .ds-btn-secondary:hover { background: #ece8df; border-color: rgba(22, 21, 19, 0.28); } .ds-btn-secondary:focus-visible { outline: 2px solid #b83b14; outline-offset: 2px; }"
+    },
+    {
+      "name": "Studio Tool Card",
+      "kind": "card",
+      "refersTo": "tool-card",
+      "description": "Border-first workbench card for each tool in the 30-tool directory.",
+      "html": "<div class=\"ds-tool-card\"><div class=\"ds-tool-top\"><span class=\"ds-tool-icon\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/></svg></span><span class=\"ds-tool-badge\">On-Device AI</span></div><h3 class=\"ds-tool-title\">AI Background Remover</h3><p class=\"ds-tool-desc\">Isolate subjects locally with WebAssembly.</p><div class=\"ds-tool-foot\"><span class=\"ds-tool-fmt\">PNG · WEBGPU</span><span class=\"ds-tool-open\">Open</span></div></div>",
+      "css": ".ds-tool-card { max-width: 300px; background: #ffffff; border: 1px solid rgba(22, 21, 19, 0.1); border-radius: 14px; padding: 20px; font-family: 'Instrument Sans', system-ui, sans-serif; transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease; } .ds-tool-card:hover { transform: translateY(-2px); border-color: #d98a6c; box-shadow: 0 2px 8px -2px rgba(22, 21, 19, 0.08); } .ds-tool-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; } .ds-tool-icon { width: 40px; height: 40px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: #fdf2ee; color: #a83512; border: 1px solid #f0cec2; } .ds-tool-badge { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 6px; background: #fdf2ee; color: #a83512; border: 1px solid #f0cec2; } .ds-tool-title { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: #161513; } .ds-tool-desc { margin: 0; font-size: 12px; color: #47443d; line-height: 1.5; } .ds-tool-foot { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(22, 21, 19, 0.08); display: flex; justify-content: space-between; font-size: 11px; } .ds-tool-fmt { font-family: 'IBM Plex Mono', monospace; color: #635f56; } .ds-tool-open { font-weight: 600; color: #47443d; }"
+    },
+    {
+      "name": "Workbench DropZone",
+      "kind": "custom",
+      "refersTo": "dropzone",
+      "description": "Dashed local file intake dock supporting drag-and-drop and clipboard paste.",
+      "html": "<div class=\"ds-dropzone\"><div class=\"ds-drop-copy\"><div class=\"ds-drop-title\">Drop an image here, paste with Ctrl+V, or choose a file</div><div class=\"ds-drop-meta\">PNG, JPG, WebP, AVIF, SVG · Processed locally</div></div><button type=\"button\" class=\"ds-drop-cta\">Choose image</button></div>",
+      "css": ".ds-dropzone { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; background: #ffffff; border: 1.5px dashed rgba(22, 21, 19, 0.28); border-radius: 16px; font-family: 'Instrument Sans', system-ui, sans-serif; transition: border-color 180ms ease, background-color 180ms ease; } .ds-dropzone:hover { border-color: #b83b14; background: #faf9f6; } .ds-drop-title { font-size: 15px; font-weight: 600; color: #161513; } .ds-drop-meta { margin-top: 4px; font-size: 12px; color: #635f56; } .ds-drop-cta { min-height: 44px; padding: 10px 18px; border: 0; border-radius: 8px; background: #b83b14; color: #ffffff; font: 600 13px/1 'Instrument Sans', system-ui, sans-serif; cursor: pointer; }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Directory and palette search field with 44px touch height and vermilion focus state.",
+      "html": "<input type=\"text\" class=\"ds-input\" placeholder=\"Search 30 tools...\" />",
+      "css": ".ds-input { width: 100%; max-width: 340px; min-height: 44px; padding: 10px 14px; border: 1px solid rgba(22, 21, 19, 0.17); border-radius: 12px; background: #ffffff; color: #161513; font: 400 14px/1.4 'Instrument Sans', system-ui, sans-serif; transition: border-color 160ms ease, box-shadow 160ms ease; } .ds-input::placeholder { color: #787369; } .ds-input:focus { outline: none; border-color: #b83b14; box-shadow: 0 0 0 3px rgba(184, 59, 20, 0.24); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Archival Darkroom Workbench",
+    "overview": "ImagePlumber is built as a calm, precision instrument for local image and PDF manipulation. The visual world draws from physical prepress tables and darkroom instrumentation: warm archival paper (#f6f4ef) in light mode, neutral matte darkroom charcoal (#111110) in dark mode, crisp 1px hairlines, and a single high-contrast Signal Vermilion accent (#b83b14) reserved for primary actions and active states.\n\nBecause users visit to finish a concrete file task—compressing to 20 KB, removing a background, cropping a passport photo, or redacting an ID—the chrome recedes and the workbench leads. We explicitly reject generic SaaS purple-indigo gradients, gradient text, eyebrow kicker pills, pulsing status indicators, decorative dot grids, and unverified speed claims.",
+    "keyCharacteristics": [
+      "Warm archival paper light mode and neutral matte darkroom dark mode with zero blue/violet cast",
+      "Border-first elevation with crisp 14px workbench cards and 44px ergonomic touch floors",
+      "Restrained 4-category semantic indicators (Terracotta, Archival Pine, Ochre Brass, Blueprint Slate) without rainbow stripes",
+      "Single UI family (Instrument Sans) paired strictly with tabular IBM Plex Mono for measurements and shortcuts"
+    ],
+    "rules": [
+      {
+        "name": "The Single Accent Rule",
+        "body": "Reserve Signal Vermilion for primary buttons, active filters, and keyboard focus; never apply it as background wash or gradient text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Border-Once Rule",
+        "body": "Declare elevation once: resting workbench cards use a single 1px solid var(--border-subtle) hairline without stacking soft ambient shadows underneath.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use warm Paper Canvas (#f6f4ef) and Darkroom Canvas (#111110) layers with 1px hairlines for clear surface separation.",
+      "Do enforce min-height: 44px on interactive buttons/inputs and exponential ease-out (cubic-bezier(0.22, 1, 0.36, 1)) at 160–220ms.",
+      "Do write plain, factual copy naming exact actions (Choose image, Load sample) and honest local-processing behavior.",
+      "Do reserve IBM Plex Mono (tabular-nums) for dimensions, byte sizes, format strings, and keyboard shortcuts."
+    ],
+    "donts": [
+      "Don't introduce purple, violet, indigo, or cyan gradients, or gradient text (bg-clip-text).",
+      "Don't add eyebrow/kicker pills above headings, pulsing status dots (animate-pulse), or colored stripe bars along edges of rounded boxes.",
+      "Don't use bounce or elastic easing curves (drop-bounce) or background dot grids outside an actual measuring/canvas workspace.",
+      "Don't invent speed benchmarks, server latency numbers, or unverified claims."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "090da94debd90d830b469c56fd2754ecf7520053112d8dafe3d0afe597d7a8bc"
+  }
+}
