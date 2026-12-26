@@ -15,7 +15,6 @@ import {
   Sun,
   Moon,
   Search,
-  Zap,
   ShieldAlert,
   HelpCircle,
   ChevronDown,
@@ -110,13 +109,11 @@ export const Layout = () => {
     document.documentElement.lang = locale;
   }, [locale]);
 
-  // Close menus on route change
   useEffect(() => {
     setIsMegaMenuOpen(false);
     setIsMobileMenuOpen(false);
   }, [location.pathname]);
 
-  // Close Mega Menu on outside click or Escape
   useEffect(() => {
     if (!isMegaMenuOpen) return;
     const handleOutside = (e: MouseEvent) => {
@@ -135,7 +132,6 @@ export const Layout = () => {
     };
   }, [isMegaMenuOpen]);
 
-  // Mobile drawer scroll lock & Escape close
   useEffect(() => {
     if (!isMobileMenuOpen) return;
     const prevOverflow = document.body.style.overflow;
@@ -150,7 +146,6 @@ export const Layout = () => {
     };
   }, [isMobileMenuOpen]);
 
-  // Smooth scroll listener when navigating to #tools-grid from another page
   useEffect(() => {
     if (location.hash === '#tools-grid') {
       const scrollTimer = setTimeout(() => {
@@ -163,7 +158,6 @@ export const Layout = () => {
     }
   }, [location.pathname, location.hash]);
 
-  // Global Cmd+K / Ctrl+K keyboard shortcut listener
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -175,7 +169,6 @@ export const Layout = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Scroll to top on navigation
   useEffect(() => {
     if (!location.hash) {
       window.scrollTo(0, 0);
@@ -214,7 +207,6 @@ export const Layout = () => {
       : getShortToolMeta(currentTool.path, locale).name || currentTool.name
     : '';
 
-  // Only reserve sidebar space when a real AdSense slot is configured (prevents off-center empty space)
   const hasRealSidebarAd = !import.meta.env.DEV && HAS_CONFIGURED_ADSENSE_SLOT('sidebar');
   const showSidebar =
     hasRealSidebarAd &&
@@ -222,7 +214,6 @@ export const Layout = () => {
     !SIDEBAR_HIDDEN_PATHS.has(normalizedPath) &&
     !normalizedPath.startsWith('/guides');
 
-  // Track visited tool in localStorage for Recently Used ribbon
   useEffect(() => {
     if (currentTool) {
       try {
@@ -250,7 +241,7 @@ export const Layout = () => {
       : 'Home';
 
   const staticPageBreadcrumb: Record<string, string> = {
-    '/guides': 'Guides & Playbooks',
+    '/guides': 'Guides',
     '/about': 'About',
     '/faq': 'FAQ',
     '/privacy': 'Privacy Policy',
@@ -259,61 +250,55 @@ export const Layout = () => {
   const currentStaticLabel = staticPageBreadcrumb[normalizedPath] || null;
 
   return (
-    <div className="min-h-screen min-h-dvh flex flex-col bg-transparent text-slate-900 dark:text-slate-100 font-sans selection:bg-indigo-100 dark:selection:bg-indigo-900/70 selection:text-indigo-950 dark:selection:text-indigo-100">
-      {/* Main Floating Glass Navigation Bar */}
-      <div className="sticky top-0 z-40 w-full px-3 sm:px-5 lg:px-8 pt-2.5 sm:pt-3.5 pointer-events-none">
-        <header className="max-w-7xl mx-auto h-16 glass rounded-2xl px-3.5 sm:px-5 lg:px-6 flex items-center justify-between gap-3 pointer-events-auto relative">
-          {/* Left: Brand Logo + Live Local Status Pill */}
+    <div className="min-h-screen min-h-dvh flex flex-col bg-transparent text-[#161513] dark:text-[#f3f1ec] font-sans">
+      {/* Docked Studio Workbench Top Navigation */}
+      <header className="sticky top-0 z-40 w-full workbench-bar">
+        <div className="max-w-7xl mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 relative">
+          {/* Brand Mark */}
           <div className="flex items-center gap-3 min-w-0 shrink-0">
             <Link
               to={locale === 'en' ? '/' : `/${locale}`}
               className="flex items-center gap-2.5 group shrink-0"
             >
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 via-indigo-600 to-sky-500 flex items-center justify-center shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform duration-200 shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-[#161513] dark:bg-[#f3f1ec] flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-[1.03]">
                 <svg
-                  className="w-5 h-5 text-white"
+                  className="w-4.5 h-4.5 text-[#f6f4ef] dark:text-[#161513]"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2.4"
+                  strokeWidth="2.2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M3 20l7-10 7 10" />
-                  <path d="M9 20l4-6 4 6" />
-                  <circle cx="12" cy="16" r="2" fill="currentColor" />
+                  <path d="M3 19l6.5-9.5L16 19" />
+                  <path d="M10.5 19l3.5-5.5L18 19" />
+                  <circle cx="17.5" cy="7.5" r="2.2" fill="#d94f22" stroke="none" />
                 </svg>
               </div>
-              <span className="text-lg font-black tracking-tight text-slate-950 dark:text-white leading-none">
-                Image<span className="text-indigo-600 dark:text-indigo-400">Plumber</span>
+              <span className="text-[17px] font-bold tracking-tight text-[#161513] dark:text-[#f3f1ec] leading-none">
+                ImagePlumber
               </span>
             </Link>
-
-            {/* Live In-RAM Status Badge (shown on xl desktop & sm-md tablet comfortably) */}
-            <div className="hidden sm:inline-flex lg:hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200/90 dark:border-emerald-400/30 text-[11px] font-bold text-emerald-800 dark:text-emerald-300 shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
-              <span>100% Local RAM</span>
-            </div>
           </div>
 
-          {/* Center: Desktop Navigation (activates cleanly at lg: 1024px — zero iPad 820px collision!) */}
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-6" aria-label="Main navigation">
+          {/* Center: Desktop Navigation */}
+          <nav className="hidden lg:flex items-center gap-6" aria-label="Main navigation">
             <NavLink
               to={locale === 'en' ? '/' : `/${locale}`}
               end
               className={({ isActive }) =>
-                `text-xs font-bold tracking-wide transition-colors py-2 ${
+                `text-[14px] font-medium transition-colors py-2 ${
                   isActive
-                    ? 'text-indigo-600 dark:text-indigo-400'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
+                    ? 'text-[#161513] dark:text-[#f3f1ec] font-semibold'
+                    : 'text-[#47443d] dark:text-[#b7b3a8] hover:text-[#161513] dark:hover:text-[#f3f1ec]'
                 }`
               }
             >
               {homeLabel}
             </NavLink>
 
-            {/* Tools Color-Coded Mega Menu Trigger */}
+            {/* Tools Directory Mega Menu */}
             <div
               ref={megaMenuRef}
               className="relative"
@@ -325,29 +310,25 @@ export const Layout = () => {
                 onClick={() => setIsMegaMenuOpen((prev) => !prev)}
                 aria-expanded={isMegaMenuOpen}
                 aria-haspopup="true"
-                className={`text-xs font-bold tracking-wide flex items-center gap-1.5 py-2 cursor-pointer transition-colors ${
+                className={`text-[14px] font-medium flex items-center gap-1.5 py-2 cursor-pointer transition-colors ${
                   isMegaMenuOpen || currentTool
-                    ? 'text-indigo-600 dark:text-indigo-400'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
+                    ? 'text-[#161513] dark:text-[#f3f1ec] font-semibold'
+                    : 'text-[#47443d] dark:text-[#b7b3a8] hover:text-[#161513] dark:hover:text-[#f3f1ec]'
                 }`}
               >
                 <span>{t.nav.tools}</span>
-                <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">
+                <span className="text-[11px] font-mono tabular-nums px-1.5 py-0.5 rounded bg-[#ece8df] dark:bg-[#252522] text-[#47443d] dark:text-[#c4c0b6]">
                   30
                 </span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    isMegaMenuOpen ? 'rotate-180 text-indigo-600 dark:text-indigo-400' : 'text-slate-400'
+                  className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                    isMegaMenuOpen ? 'rotate-180 text-[#161513] dark:text-[#f3f1ec]' : 'text-[#787369]'
                   }`}
                 />
               </button>
 
-              {/* Solid Opaque Mega Menu — zero text bleed-through! */}
               {isMegaMenuOpen && (
-                <div className="fixed left-1/2 -translate-x-1/2 top-[76px] w-[1120px] max-w-[calc(100vw-32px)] bg-white dark:bg-[#0d1424] border border-slate-200 dark:border-slate-700/90 p-5 rounded-3xl shadow-2xl shadow-slate-900/20 dark:shadow-black/70 z-50 animate-fade-in">
-                  {/* Top 4-Spectrum Bar */}
-                  <div className="absolute top-0 inset-x-8 h-[3px] rounded-b-full bg-gradient-to-r from-violet-500 via-emerald-500 via-60% to-sky-500" />
-
+                <div className="fixed left-1/2 -translate-x-1/2 top-[64px] w-[1120px] max-w-[calc(100vw-32px)] bg-white dark:bg-[#181816] border border-[#161513]/12 dark:border-[#f3f1ec]/14 p-5 rounded-2xl shadow-[0_20px_48px_-14px_rgba(22,21,19,0.2)] dark:shadow-[0_24px_56px_-14px_rgba(0,0,0,0.75)] z-50 animate-fade-in">
                   <div className="grid grid-cols-4 gap-4">
                     {CATEGORY_ORDER.map((catId) => {
                       const cat = CATEGORY_THEMES[catId];
@@ -357,29 +338,27 @@ export const Layout = () => {
                       return (
                         <div
                           key={catId}
-                          className="flex flex-col gap-2.5 p-2.5 rounded-2xl bg-slate-50/70 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800/80"
+                          className="flex flex-col gap-2 p-3 rounded-xl bg-[#f6f4ef]/80 dark:bg-[#111110]/80 border border-[#161513]/8 dark:border-[#f3f1ec]/8"
                         >
-                          {/* Category Header */}
-                          <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/70 dark:border-slate-800">
+                          <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#161513]/8 dark:border-[#f3f1ec]/8">
                             <div className="flex items-center gap-2 min-w-0">
                               <div className={`w-7 h-7 rounded-lg flex items-center justify-center border shrink-0 ${cat.iconBox}`}>
                                 <CatIcon className="w-3.5 h-3.5" />
                               </div>
                               <div className="min-w-0">
-                                <p className="text-[11px] font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
+                                <p className="text-xs font-semibold text-[#161513] dark:text-[#f3f1ec] truncate">
                                   {cat.name[locale] || cat.name.en}
                                 </p>
-                                <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium truncate">
+                                <p className="text-[11px] text-[#635f56] dark:text-[#969288] truncate">
                                   {cat.description[locale] || cat.description.en}
                                 </p>
                               </div>
                             </div>
-                            <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-md border shrink-0 ${cat.badge}`}>
+                            <span className="text-[11px] font-mono tabular-nums text-[#635f56] dark:text-[#969288] shrink-0">
                               {catTools.length}
                             </span>
                           </div>
 
-                          {/* Category Tools */}
                           <div className="flex flex-col gap-0.5">
                             {catTools.map((tool) => {
                               const Icon = tool.icon;
@@ -392,26 +371,26 @@ export const Layout = () => {
                                   key={tool.path}
                                   to={toolUrl}
                                   onClick={() => setIsMegaMenuOpen(false)}
-                                  className={`flex items-center gap-2.5 px-2 py-1.5 rounded-xl transition-all text-left group/item ${
+                                  className={`flex items-center gap-2.5 px-2 py-1.5 rounded-lg transition-colors text-left group/item ${
                                     isCurrent
-                                      ? 'bg-white dark:bg-slate-800 ring-1 ring-indigo-300 dark:ring-indigo-500/40 shadow-2xs'
-                                      : 'hover:bg-white dark:hover:bg-slate-800/90'
+                                      ? 'bg-white dark:bg-[#232320] ring-1 ring-[#b83b14]/35 dark:ring-[#e05a2b]/45'
+                                      : 'hover:bg-white dark:hover:bg-[#1c1c1a]'
                                   }`}
                                 >
                                   <div
-                                    className={`w-7 h-7 rounded-lg flex items-center justify-center border shrink-0 ${
+                                    className={`w-7 h-7 rounded-md flex items-center justify-center border shrink-0 ${
                                       tool.alertAccent
-                                        ? 'text-rose-700 bg-rose-50 border-rose-200 dark:text-rose-300 dark:bg-rose-500/15 dark:border-rose-400/30'
+                                        ? 'text-[#a83512] bg-[#fdf2ee] border-[#f0cec2] dark:text-[#f59471] dark:bg-[#2b1b15] dark:border-[#593527]'
                                         : cat.iconBox
-                                    } group-hover/item:scale-105 transition-transform`}
+                                    }`}
                                   >
                                     <Icon className="w-3.5 h-3.5" />
                                   </div>
                                   <div className="min-w-0 flex-1">
-                                    <div className="text-[11.5px] font-bold text-slate-800 dark:text-slate-100 leading-tight group-hover/item:text-indigo-600 dark:group-hover/item:text-indigo-300 transition-colors">
+                                    <div className="text-xs font-semibold text-[#161513] dark:text-[#f3f1ec] leading-tight group-hover/item:text-[#b83b14] dark:group-hover/item:text-[#f59471] transition-colors">
                                       {shortMeta.name}
                                     </div>
-                                    <div className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight font-medium line-clamp-1">
+                                    <div className="text-[11px] text-[#635f56] dark:text-[#969288] leading-tight line-clamp-1">
                                       {shortMeta.desc}
                                     </div>
                                   </div>
@@ -424,19 +403,18 @@ export const Layout = () => {
                     })}
                   </div>
 
-                  {/* Mega Menu Footer */}
-                  <div className="mt-4 pt-3 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between px-1">
-                    <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300 text-xs font-semibold">
-                      <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                      <span>All 30 tools run 100% in browser RAM · Zero uploads · Offline ready</span>
+                  <div className="mt-4 pt-3 border-t border-[#161513]/10 dark:border-[#f3f1ec]/10 flex items-center justify-between px-1">
+                    <div className="flex items-center gap-2 text-[#47443d] dark:text-[#b7b3a8] text-xs font-medium">
+                      <Lock className="w-3.5 h-3.5 text-[#0f5e4b] dark:text-[#63c7ad]" />
+                      <span>All 30 tools run locally in your browser. Files never upload.</span>
                     </div>
                     <button
                       type="button"
                       onClick={handleExploreAllTools}
-                      className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 flex items-center gap-1 transition-colors cursor-pointer"
+                      className="text-xs font-semibold text-[#b83b14] dark:text-[#f59471] hover:underline flex items-center gap-1 cursor-pointer"
                     >
-                      <span>Explore All 30 Tools</span>
-                      <ChevronRight className="w-4 h-4" />
+                      <span>View all 30 tools</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
@@ -446,10 +424,10 @@ export const Layout = () => {
             <NavLink
               to="/guides"
               className={({ isActive }) =>
-                `text-xs font-bold tracking-wide transition-colors py-2 ${
+                `text-[14px] font-medium transition-colors py-2 ${
                   isActive
-                    ? 'text-indigo-600 dark:text-indigo-400'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
+                    ? 'text-[#161513] dark:text-[#f3f1ec] font-semibold'
+                    : 'text-[#47443d] dark:text-[#b7b3a8] hover:text-[#161513] dark:hover:text-[#f3f1ec]'
                 }`
               }
             >
@@ -459,10 +437,10 @@ export const Layout = () => {
             <NavLink
               to="/about"
               className={({ isActive }) =>
-                `text-xs font-bold tracking-wide transition-colors py-2 ${
+                `text-[14px] font-medium transition-colors py-2 ${
                   isActive
-                    ? 'text-indigo-600 dark:text-indigo-400'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
+                    ? 'text-[#161513] dark:text-[#f3f1ec] font-semibold'
+                    : 'text-[#47443d] dark:text-[#b7b3a8] hover:text-[#161513] dark:hover:text-[#f3f1ec]'
                 }`
               }
             >
@@ -482,10 +460,10 @@ export const Layout = () => {
             <NavLink
               to="/faq"
               className={({ isActive }) =>
-                `text-xs font-bold tracking-wide transition-colors py-2 ${
+                `text-[14px] font-medium transition-colors py-2 ${
                   isActive
-                    ? 'text-indigo-600 dark:text-indigo-400'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
+                    ? 'text-[#161513] dark:text-[#f3f1ec] font-semibold'
+                    : 'text-[#47443d] dark:text-[#b7b3a8] hover:text-[#161513] dark:hover:text-[#f3f1ec]'
                 }`
               }
             >
@@ -493,19 +471,19 @@ export const Layout = () => {
             </NavLink>
           </nav>
 
-          {/* Right: Desktop Utility Controls (lg+) */}
+          {/* Right: Desktop Utility Controls */}
           <div className="hidden lg:flex items-center gap-2 shrink-0">
             <LanguageSelector variant="header" />
 
             <button
               type="button"
               onClick={() => setIsCommandPaletteOpen(true)}
-              className="flex items-center gap-2 px-3 py-2 min-h-[40px] rounded-xl bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:border-indigo-400 dark:hover:border-indigo-500 text-xs font-semibold transition-all cursor-pointer group"
+              className="flex items-center gap-2 px-3 py-2 min-h-[40px] rounded-lg bg-white dark:bg-[#1c1c1a] border border-[#161513]/14 dark:border-[#f3f1ec]/15 text-[#47443d] dark:text-[#c4c0b6] hover:border-[#161513]/30 dark:hover:border-[#f3f1ec]/30 text-xs font-medium transition-colors cursor-pointer"
               title="Search 30 tools (⌘K / Ctrl+K)"
             >
-              <Search className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400" />
+              <Search className="w-3.5 h-3.5 text-[#635f56] dark:text-[#969288]" />
               <span className="hidden xl:inline">Search</span>
-              <kbd className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold">
+              <kbd className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#f6f4ef] dark:bg-[#111110] border border-[#161513]/12 dark:border-[#f3f1ec]/14 text-[#47443d] dark:text-[#c4c0b6] font-medium">
                 ⌘K
               </kbd>
             </button>
@@ -513,34 +491,34 @@ export const Layout = () => {
             <button
               type="button"
               onClick={toggleTheme}
-              className="w-10 h-10 rounded-xl text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-amber-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 transition-all cursor-pointer flex items-center justify-center"
-              title={theme === 'light' ? 'Switch to Obsidian Dark Mode' : 'Switch to Lumina Light Mode'}
+              className="w-10 h-10 rounded-lg text-[#47443d] dark:text-[#c4c0b6] hover:text-[#161513] dark:hover:text-[#f3f1ec] bg-white dark:bg-[#1c1c1a] border border-[#161513]/14 dark:border-[#f3f1ec]/15 hover:border-[#161513]/30 dark:hover:border-[#f3f1ec]/30 transition-colors cursor-pointer flex items-center justify-center"
+              title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
               aria-label={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
             >
-              {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-amber-400" />}
+              {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-[#eab55d]" />}
             </button>
 
             <Link
               to={getLocalizedToolPath('/background-remover', locale)}
-              className="px-4 py-2 min-h-[40px] bg-gradient-to-r from-violet-600 via-indigo-600 to-sky-600 hover:from-violet-500 hover:to-sky-500 text-xs font-bold text-white rounded-xl shadow-md shadow-indigo-600/25 active:scale-[0.98] transition-all inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+              className="px-3.5 py-2 min-h-[40px] bg-[#b83b14] hover:bg-[#9e310f] dark:bg-[#d94f22] dark:hover:bg-[#e05a2b] text-xs font-semibold text-white rounded-lg active:scale-[0.98] transition-colors inline-flex items-center gap-1.5 cursor-pointer shrink-0"
             >
               <Cpu className="w-3.5 h-3.5 shrink-0" />
-              <span>AI Cutout</span>
+              <span>Remove Background</span>
             </Link>
           </div>
 
-          {/* Right: Mobile & Tablet Controls (< lg: Mobile 390px + iPad 820px) */}
+          {/* Right: Mobile & Tablet Controls */}
           <div className="flex items-center gap-1.5 lg:hidden shrink-0">
             <button
               type="button"
               onClick={() => setIsCommandPaletteOpen(true)}
-              className="h-11 px-2.5 sm:px-3.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition-colors cursor-pointer min-w-[44px] flex items-center justify-center gap-2"
+              className="h-11 px-2.5 sm:px-3.5 rounded-lg bg-white dark:bg-[#1c1c1a] border border-[#161513]/14 dark:border-[#f3f1ec]/15 text-[#161513] dark:text-[#f3f1ec] hover:border-[#161513]/30 transition-colors cursor-pointer min-w-[44px] flex items-center justify-center gap-2"
               aria-label="Search tools"
               title="Search tools"
             >
               <Search className="w-4 h-4 shrink-0" />
-              <span className="hidden sm:inline text-xs font-bold">Search</span>
-              <kbd className="hidden sm:inline text-[10px] font-mono px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-300">
+              <span className="hidden sm:inline text-xs font-semibold">Search</span>
+              <kbd className="hidden sm:inline text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#f6f4ef] dark:bg-[#111110] border border-[#161513]/12 dark:border-[#f3f1ec]/14 text-[#635f56] dark:text-[#969288]">
                 ⌘K
               </kbd>
             </button>
@@ -548,55 +526,51 @@ export const Layout = () => {
             <button
               type="button"
               onClick={toggleTheme}
-              className="w-11 h-11 rounded-xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:border-indigo-400 transition-colors cursor-pointer flex items-center justify-center"
+              className="w-11 h-11 rounded-lg bg-white dark:bg-[#1c1c1a] border border-[#161513]/14 dark:border-[#f3f1ec]/15 text-[#161513] dark:text-[#f3f1ec] transition-colors cursor-pointer flex items-center justify-center"
               aria-label={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
               title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
             >
-              {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-amber-400" />}
+              {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-[#eab55d]" />}
             </button>
 
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="w-11 h-11 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white transition-colors cursor-pointer flex items-center justify-center shadow-sm"
+              className="w-11 h-11 rounded-lg bg-[#161513] dark:bg-[#f3f1ec] text-[#f6f4ef] dark:text-[#161513] transition-colors cursor-pointer flex items-center justify-center"
               aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={isMobileMenuOpen}
             >
               {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
-        </header>
-      </div>
+        </div>
+      </header>
 
-      {/* Mobile & Tablet Slide-Over Drawer Backdrop (< lg) */}
+      {/* Mobile & Tablet Slide-Over Drawer Backdrop */}
       {isMobileMenuOpen && (
         <div
-          className="fixed inset-0 z-40 lg:hidden bg-slate-950/55 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-40 lg:hidden bg-[#161513]/50 backdrop-blur-[2px] animate-fade-in"
           onClick={() => setIsMobileMenuOpen(false)}
           aria-hidden="true"
         />
       )}
 
-      {/* Mobile & Tablet Navigation Drawer (< lg) */}
+      {/* Mobile & Tablet Navigation Drawer */}
       {isMobileMenuOpen && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation menu"
-          className="fixed inset-x-3 sm:left-auto sm:right-5 sm:w-[400px] top-[76px] z-50 lg:hidden bg-white dark:bg-[#0e1526] rounded-2xl border border-slate-200 dark:border-slate-700/90 shadow-2xl flex flex-col max-h-[calc(100dvh-5.5rem)] overflow-hidden animate-fade-in"
+          className="fixed inset-x-3 sm:left-auto sm:right-5 sm:w-[400px] top-[72px] z-50 lg:hidden bg-white dark:bg-[#1c1c1a] rounded-2xl border border-[#161513]/14 dark:border-[#f3f1ec]/15 shadow-2xl flex flex-col max-h-[calc(100dvh-5.5rem)] overflow-hidden animate-fade-in"
         >
-          {/* Drawer Header (clean dedicated row — never overlaps Home!) */}
-          <div className="px-4 py-3 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between bg-slate-50/80 dark:bg-slate-900/70">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">
-                ImagePlumber Menu
-              </span>
-            </div>
+          <div className="px-4 py-3 border-b border-[#161513]/10 dark:border-[#f3f1ec]/10 flex items-center justify-between bg-[#f6f4ef] dark:bg-[#181816]">
+            <span className="text-xs font-semibold text-[#47443d] dark:text-[#c4c0b6]">
+              ImagePlumber Navigation
+            </span>
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="w-10 h-10 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 flex items-center justify-center cursor-pointer"
+              className="w-10 h-10 rounded-lg text-[#47443d] dark:text-[#c4c0b6] hover:bg-[#ece8df] dark:hover:bg-[#252522] flex items-center justify-center cursor-pointer"
               aria-label="Close navigation menu"
             >
               <X className="w-5 h-5" />
@@ -604,33 +578,31 @@ export const Layout = () => {
           </div>
 
           <div className="flex-1 overflow-y-auto p-4 space-y-3">
-            {/* Primary Links */}
             <nav className="flex flex-col gap-1" aria-label="Drawer navigation">
               <Link
                 to={locale === 'en' ? '/' : `/${locale}`}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center justify-between min-h-[44px] text-sm font-bold text-slate-800 dark:text-slate-100 hover:text-indigo-600 dark:hover:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-slate-800 px-3 py-2 rounded-xl transition-all"
+                className="flex items-center justify-between min-h-[44px] text-sm font-semibold text-[#161513] dark:text-[#f3f1ec] hover:bg-[#f6f4ef] dark:hover:bg-[#252522] px-3 py-2 rounded-lg transition-colors"
               >
                 <span className="flex items-center gap-2.5">
-                  <Home className="w-4 h-4 text-indigo-500" />
+                  <Home className="w-4 h-4 text-[#635f56] dark:text-[#969288]" />
                   {homeLabel}
                 </span>
-                <ChevronRight className="w-4 h-4 text-slate-400" />
+                <ChevronRight className="w-4 h-4 text-[#787369]" />
               </Link>
 
-              {/* Color-Coded 4-Studio Tools Accordion */}
               <button
                 type="button"
                 onClick={() => setIsMobileToolsExpanded(!isMobileToolsExpanded)}
                 aria-expanded={isMobileToolsExpanded}
-                className="flex items-center justify-between min-h-[44px] text-sm font-bold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 px-3 py-2 rounded-xl transition-all cursor-pointer text-left"
+                className="flex items-center justify-between min-h-[44px] text-sm font-semibold text-[#161513] dark:text-[#f3f1ec] hover:bg-[#f6f4ef] dark:hover:bg-[#252522] px-3 py-2 rounded-lg transition-colors cursor-pointer text-left"
               >
                 <span className="flex items-center gap-2.5">
-                  <Sparkles className="w-4 h-4 text-violet-500" />
-                  <span>All 30 Studio Tools</span>
+                  <Sparkles className="w-4 h-4 text-[#b83b14] dark:text-[#f59471]" />
+                  <span>All 30 Tools</span>
                 </span>
                 <ChevronDown
-                  className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
+                  className={`w-4 h-4 text-[#787369] transition-transform duration-150 ${
                     isMobileToolsExpanded ? 'rotate-180' : ''
                   }`}
                 />
@@ -647,28 +619,28 @@ export const Layout = () => {
                     return (
                       <div
                         key={catId}
-                        className="border border-slate-200/80 dark:border-slate-800 rounded-xl overflow-hidden bg-slate-50/70 dark:bg-slate-900/60"
+                        className="border border-[#161513]/10 dark:border-[#f3f1ec]/10 rounded-xl overflow-hidden bg-[#f6f4ef]/70 dark:bg-[#181816]"
                       >
                         <button
                           type="button"
                           onClick={() => setOpenMobileCategory(isCatOpen ? null : catId)}
                           aria-expanded={isCatOpen}
-                          className="w-full min-h-[46px] flex items-center justify-between px-3 py-2.5 text-left hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-colors cursor-pointer"
+                          className="w-full min-h-[46px] flex items-center justify-between px-3 py-2.5 text-left hover:bg-[#ece8df]/60 dark:hover:bg-[#232320] transition-colors cursor-pointer"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <div className={`w-7 h-7 rounded-lg flex items-center justify-center border shrink-0 ${cat.iconBox}`}>
+                            <div className={`w-7 h-7 rounded-md flex items-center justify-center border shrink-0 ${cat.iconBox}`}>
                               <CatIcon className="w-3.5 h-3.5" />
                             </div>
-                            <span className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
+                            <span className="text-xs font-semibold text-[#161513] dark:text-[#f3f1ec] truncate">
                               {cat.name[locale] || cat.name.en}
                             </span>
                           </div>
                           <div className="flex items-center gap-1.5 shrink-0">
-                            <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border ${cat.badge}`}>
+                            <span className="text-[11px] font-mono tabular-nums text-[#635f56] dark:text-[#969288]">
                               {catTools.length}
                             </span>
                             <ChevronDown
-                              className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
+                              className={`w-4 h-4 text-[#787369] transition-transform duration-150 ${
                                 isCatOpen ? 'rotate-180' : ''
                               }`}
                             />
@@ -676,7 +648,7 @@ export const Layout = () => {
                         </button>
 
                         {isCatOpen && (
-                          <div className="p-2 bg-white dark:bg-[#0b1120] border-t border-slate-200/70 dark:border-slate-800 flex flex-col gap-1">
+                          <div className="p-2 bg-white dark:bg-[#111110] border-t border-[#161513]/10 dark:border-[#f3f1ec]/10 flex flex-col gap-1">
                             {catTools.map((tool) => {
                               const Icon = tool.icon;
                               const shortMeta = getShortToolMeta(tool.path, locale);
@@ -687,16 +659,16 @@ export const Layout = () => {
                                   key={tool.path}
                                   to={toolUrl}
                                   onClick={() => setIsMobileMenuOpen(false)}
-                                  className="flex items-center gap-2.5 px-2.5 py-2 min-h-[44px] rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-colors"
+                                  className="flex items-center gap-2.5 px-2.5 py-2 min-h-[44px] rounded-lg hover:bg-[#f6f4ef] dark:hover:bg-[#1c1c1a] transition-colors"
                                 >
-                                  <div className={`w-7 h-7 rounded-lg flex items-center justify-center border shrink-0 ${cat.iconBox}`}>
+                                  <div className={`w-7 h-7 rounded-md flex items-center justify-center border shrink-0 ${cat.iconBox}`}>
                                     <Icon className="w-3.5 h-3.5" />
                                   </div>
                                   <div className="min-w-0 flex-1">
-                                    <div className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">
+                                    <div className="text-xs font-semibold text-[#161513] dark:text-[#f3f1ec] truncate">
                                       {shortMeta.name}
                                     </div>
-                                    <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                                    <div className="text-[11px] text-[#635f56] dark:text-[#969288] truncate">
                                       {shortMeta.desc}
                                     </div>
                                   </div>
@@ -711,8 +683,7 @@ export const Layout = () => {
                 </div>
               )}
 
-              {/* Secondary Pages */}
-              <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800 grid grid-cols-2 gap-1.5">
+              <div className="pt-2 border-t border-[#161513]/10 dark:border-[#f3f1ec]/10 grid grid-cols-2 gap-1.5">
                 {[
                   { to: '/guides', label: 'Guides', icon: BookOpen },
                   { to: '/about', label: 'About', icon: Sparkles },
@@ -724,73 +695,69 @@ export const Layout = () => {
                     key={to}
                     to={to}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="flex items-center gap-2 min-h-[44px] text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-300 bg-slate-50 dark:bg-slate-800/70 hover:bg-indigo-50 dark:hover:bg-slate-800 px-3 py-2 rounded-xl border border-slate-200/70 dark:border-slate-700/70 transition-all"
+                    className="flex items-center gap-2 min-h-[44px] text-xs font-semibold text-[#47443d] dark:text-[#c4c0b6] bg-[#f6f4ef] dark:bg-[#181816] hover:bg-[#ece8df] dark:hover:bg-[#232320] px-3 py-2 rounded-lg border border-[#161513]/10 dark:border-[#f3f1ec]/10 transition-colors"
                   >
-                    <LinkIcon className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                    <LinkIcon className="w-3.5 h-3.5 text-[#635f56] dark:text-[#969288] shrink-0" />
                     <span>{label}</span>
                   </Link>
                 ))}
               </div>
             </nav>
 
-            {/* Mobile Language Selector */}
-            <div className="pt-3 border-t border-slate-200/80 dark:border-slate-800">
+            <div className="pt-3 border-t border-[#161513]/10 dark:border-[#f3f1ec]/10">
               <LanguageSelector variant="mobile" />
             </div>
 
-            {/* Direct AI CTA */}
             <div className="pt-2">
               <Link
                 to={getLocalizedToolPath('/background-remover', locale)}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full min-h-[46px] px-4 py-2.5 bg-gradient-to-r from-violet-600 via-indigo-600 to-sky-600 text-white text-xs font-bold rounded-xl shadow-md flex items-center justify-center gap-2 uppercase tracking-wider"
+                className="w-full min-h-[46px] px-4 py-2.5 bg-[#b83b14] hover:bg-[#9e310f] dark:bg-[#d94f22] text-white text-xs font-semibold rounded-lg flex items-center justify-center gap-2"
               >
                 <Cpu className="w-4 h-4" />
-                <span>Launch AI Background Remover</span>
+                <span>Open Background Remover</span>
               </Link>
             </div>
           </div>
         </div>
       )}
 
-      {/* Optional Header Ad Slot (renders null unless real slot configured) */}
       <AdPlacement type="header" className="px-4" />
 
-      {/* Main Content Stage — Perfectly Centered on All Viewports */}
+      {/* Main Content Stage */}
       <main
-        className={`flex-1 min-h-[82dvh] w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 flex flex-col ${
+        className={`flex-1 min-h-[82dvh] w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col ${
           showSidebar ? 'xl:flex-row' : ''
         } gap-8`}
       >
         <div className="flex-1 min-w-0">
-          {/* Unified Color-Coded Breadcrumb + Instant Tool Switcher */}
           {(currentTool || currentStaticLabel) && (
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-slate-200/70 dark:border-slate-800/80">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-6 pb-3 border-b border-[#161513]/10 dark:border-[#f3f1ec]/10">
               <nav
-                className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400"
+                className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#635f56] dark:text-[#969288]"
                 aria-label="Breadcrumb"
               >
                 <Link
                   to={locale === 'en' ? '/' : `/${locale}`}
-                  className="inline-flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-[#161513] dark:hover:text-[#f3f1ec] transition-colors"
                 >
                   <Home className="w-3.5 h-3.5" />
                   <span>{homeLabel}</span>
                 </Link>
-                <ChevronRight className="w-3.5 h-3.5 text-slate-300 dark:text-slate-600 shrink-0" />
+                <ChevronRight className="w-3.5 h-3.5 text-[#a39f96] dark:text-[#57544d] shrink-0" />
                 {currentTool && currentToolCategory ? (
                   <>
                     <span
-                      className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border text-[11px] font-bold ${currentToolCategory.badge}`}
+                      className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border text-[11px] font-semibold ${currentToolCategory.badge}`}
                     >
                       <span className={`w-1.5 h-1.5 rounded-full ${currentToolCategory.dot}`} />
                       <span>{currentToolCategory.shortName[locale] || currentToolCategory.shortName.en}</span>
                     </span>
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 dark:text-slate-600 shrink-0" />
-                    <span className="text-slate-900 dark:text-white font-bold">{currentToolName}</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-[#a39f96] dark:text-[#57544d] shrink-0" />
+                    <span className="text-[#161513] dark:text-[#f3f1ec] font-semibold">{currentToolName}</span>
                   </>
                 ) : (
-                  <span className="text-slate-900 dark:text-white font-bold">{currentStaticLabel}</span>
+                  <span className="text-[#161513] dark:text-[#f3f1ec] font-semibold">{currentStaticLabel}</span>
                 )}
               </nav>
 
@@ -798,11 +765,11 @@ export const Layout = () => {
                 <button
                   type="button"
                   onClick={() => setIsCommandPaletteOpen(true)}
-                  className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:border-indigo-400 dark:hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors cursor-pointer"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#1c1c1a] border border-[#161513]/12 dark:border-[#f3f1ec]/14 text-xs font-medium text-[#47443d] dark:text-[#c4c0b6] hover:border-[#161513]/28 dark:hover:border-[#f3f1ec]/28 hover:text-[#161513] dark:hover:text-[#f3f1ec] transition-colors cursor-pointer"
                 >
                   <Search className="w-3 h-3" />
-                  <span>Switch Tool</span>
-                  <kbd className="text-[10px] font-mono text-slate-400 dark:text-slate-400 ml-0.5">⌘K</kbd>
+                  <span>Switch tool</span>
+                  <kbd className="text-[10px] font-mono text-[#635f56] dark:text-[#969288] ml-0.5">⌘K</kbd>
                 </button>
               )}
             </div>
@@ -815,7 +782,6 @@ export const Layout = () => {
           </div>
         </div>
 
-        {/* Sidebar Ad Placement — rendered ONLY when real AdSense slot is configured */}
         {showSidebar && (
           <aside className="hidden xl:block w-[260px] shrink-0">
             <div className="sticky top-24">
@@ -827,88 +793,81 @@ export const Layout = () => {
 
       <AdPlacement type="mobile" className="lg:hidden" />
 
-      {/* Unified High-Contrast Lumina & Obsidian Footer */}
+      {/* Grounded Workbench Footer */}
       <footer
-        className="w-full bg-white/80 dark:bg-[#090f1d] border-t border-slate-200/90 dark:border-slate-800/90 mt-auto pt-10 pb-10 px-4 sm:px-6 lg:px-8 transition-colors"
+        className="w-full bg-white dark:bg-[#161614] border-t border-[#161513]/10 dark:border-[#f3f1ec]/10 mt-auto pt-12 pb-10 px-4 sm:px-6 lg:px-8 transition-colors"
         style={{ paddingBottom: 'max(2.5rem, calc(1.75rem + env(safe-area-inset-bottom, 0px)))' }}
       >
-        <div className="max-w-7xl mx-auto space-y-8">
-          {/* 1. Brand & Local Privacy Hero Card (Fixed dark-mode background & contrast!) */}
-          <div className="p-6 sm:p-7 rounded-3xl bg-slate-50/90 dark:bg-[#0f172a] border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative overflow-hidden">
-            <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-violet-500 via-emerald-500 to-sky-500" />
+        <div className="max-w-7xl mx-auto space-y-10">
+          {/* 1. Brand & Local Processing Summary */}
+          <div className="p-6 rounded-2xl bg-[#f6f4ef] dark:bg-[#1c1c1a] border border-[#161513]/10 dark:border-[#f3f1ec]/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 max-w-2xl">
-              <Link to={locale === 'en' ? '/' : `/${locale}`} className="flex items-center gap-3 shrink-0 group">
-                <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-violet-600 via-indigo-600 to-sky-500 flex items-center justify-center shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+              <Link to={locale === 'en' ? '/' : `/${locale}`} className="flex items-center gap-2.5 shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-[#161513] dark:bg-[#f3f1ec] flex items-center justify-center shrink-0">
                   <svg
-                    className="w-5 h-5 text-white"
+                    className="w-4.5 h-4.5 text-[#f6f4ef] dark:text-[#161513]"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2.4"
+                    strokeWidth="2.2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     aria-hidden="true"
                   >
-                    <path d="M3 20l7-10 7 10" />
-                    <path d="M9 20l4-6 4 6" />
-                    <circle cx="12" cy="16" r="2" fill="currentColor" />
+                    <path d="M3 19l6.5-9.5L16 19" />
+                    <path d="M10.5 19l3.5-5.5L18 19" />
+                    <circle cx="17.5" cy="7.5" r="2.2" fill="#d94f22" stroke="none" />
                   </svg>
                 </div>
                 <div>
-                  <span className="font-black text-xl text-slate-950 dark:text-white tracking-tight block leading-tight">
-                    Image<span className="text-indigo-600 dark:text-indigo-400">Plumber</span>
+                  <span className="font-bold text-base text-[#161513] dark:text-[#f3f1ec] tracking-tight block leading-tight">
+                    ImagePlumber
                   </span>
-                  <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block">
-                    30 Private On-Device Image &amp; PDF Tools
+                  <span className="text-xs text-[#635f56] dark:text-[#969288] block">
+                    30 browser-based image &amp; PDF tools
                   </span>
                 </div>
               </Link>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium sm:border-l sm:border-slate-200 dark:sm:border-slate-700 sm:pl-4">
-                Full-featured local creative &amp; document utilities. AI background removal, redaction, compression, and PDF signing run 100% inside your browser RAM with zero server storage.
+              <p className="text-xs text-[#47443d] dark:text-[#b7b3a8] leading-relaxed sm:border-l sm:border-[#161513]/12 dark:sm:border-[#f3f1ec]/12 sm:pl-4">
+                Compression, background removal, redaction, OCR, and PDF signing execute directly in your browser using Canvas and WebAssembly. Files are not uploaded to remote servers.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 rounded-xl px-3 py-1.5">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0f5e4b] dark:text-[#63c7ad] bg-[#eef7f4] dark:bg-[#142621] border border-[#bdded4] dark:border-[#264d43] rounded-lg px-3 py-1.5">
                 <Lock className="w-3.5 h-3.5 shrink-0" />
-                <span>100% Client-Side</span>
+                <span>On-device processing</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-800 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-400/30 rounded-xl px-3 py-1.5">
-                <Zap className="w-3.5 h-3.5 shrink-0" />
-                <span>Zero Uploads</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>WebAssembly Active</span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#47443d] dark:text-[#c4c0b6] bg-white dark:bg-[#111110] border border-[#161513]/12 dark:border-[#f3f1ec]/12 rounded-lg px-3 py-1.5">
+                <span>Open-source MIT</span>
               </span>
             </div>
           </div>
 
           {/* 2. Quick-Launch Popular Utilities Bar */}
-          <div className="p-4 rounded-2xl bg-slate-50/70 dark:bg-[#0f172a]/80 border border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center gap-3">
-            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200 shrink-0">
-              <Sparkles className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
-              <span>Quick Launch:</span>
-            </div>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 pb-2 border-b border-[#161513]/10 dark:border-[#f3f1ec]/10">
+            <span className="text-xs font-semibold text-[#635f56] dark:text-[#969288] shrink-0">
+              Common tasks:
+            </span>
             <div className="flex items-center flex-wrap gap-2">
               {[
                 { label: 'AI Background Remover', path: '/background-remover', icon: Cpu, cat: 'photo-editing' as const },
                 { label: 'Image Compressor', path: '/image-compressor', icon: Files, cat: 'layout-formats' as const },
                 { label: 'Photo Redactor', path: '/redact-image', icon: ShieldAlert, cat: 'privacy-security' as const },
                 { label: 'PDF Signer', path: '/sign-pdf', icon: PenTool, cat: 'privacy-security' as const },
-                { label: 'Passport Cropper', path: '/crop-image', icon: Crop, cat: 'photo-editing' as const },
+                { label: 'Image Cropper', path: '/crop-image', icon: Crop, cat: 'photo-editing' as const },
                 { label: 'EXIF Stripper', path: '/metadata-stripper', icon: Fingerprint, cat: 'privacy-security' as const },
               ].map((ql) => {
                 const QlIcon = ql.icon;
-                const theme = CATEGORY_THEMES[ql.cat];
+                const themeCfg = CATEGORY_THEMES[ql.cat];
                 return (
                   <Link
                     key={ql.path}
                     to={getLocalizedToolPath(ql.path, locale)}
-                    className="px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold bg-white dark:bg-slate-800/90 hover:border-indigo-400 dark:hover:border-indigo-500 text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-700 transition inline-flex items-center gap-1.5"
+                    className="px-3 py-1.5 min-h-[38px] rounded-lg text-xs font-medium bg-[#f6f4ef] dark:bg-[#1c1c1a] hover:bg-[#ece8df] dark:hover:bg-[#252522] text-[#161513] dark:text-[#f3f1ec] border border-[#161513]/10 dark:border-[#f3f1ec]/10 transition-colors inline-flex items-center gap-1.5"
                   >
-                    <span className={`w-1.5 h-1.5 rounded-full ${theme.dot}`} />
-                    <QlIcon className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
+                    <span className={`w-1.5 h-1.5 rounded-full ${themeCfg.dot}`} />
+                    <QlIcon className="w-3.5 h-3.5 text-[#635f56] dark:text-[#969288]" />
                     <span>{ql.label}</span>
                   </Link>
                 );
@@ -916,7 +875,7 @@ export const Layout = () => {
             </div>
           </div>
 
-          {/* 3. Mobile Collapsible Color-Coded Accordions (sm:hidden) — ALL 4 Studios + Company */}
+          {/* 3. Mobile Collapsible Accordions */}
           <div className="sm:hidden space-y-2.5">
             {CATEGORY_ORDER.map((catId) => {
               const cat = CATEGORY_THEMES[catId];
@@ -927,7 +886,7 @@ export const Layout = () => {
               return (
                 <div
                   key={catId}
-                  className="rounded-2xl bg-slate-50/90 dark:bg-[#0f172a] border border-slate-200/80 dark:border-slate-800 overflow-hidden"
+                  className="rounded-xl bg-[#f6f4ef] dark:bg-[#1c1c1a] border border-[#161513]/10 dark:border-[#f3f1ec]/10 overflow-hidden"
                 >
                   <button
                     type="button"
@@ -936,24 +895,24 @@ export const Layout = () => {
                     aria-expanded={isOpen}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className={`w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 ${cat.iconBox}`}>
+                      <div className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${cat.iconBox}`}>
                         <CatIcon className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
-                        <span className="font-extrabold text-sm text-slate-900 dark:text-white block truncate">
+                        <span className="font-semibold text-sm text-[#161513] dark:text-[#f3f1ec] block truncate">
                           {cat.name[locale] || cat.name.en}
                         </span>
-                        <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium block truncate">
+                        <span className="text-xs text-[#635f56] dark:text-[#969288] block truncate">
                           {cat.description[locale] || cat.description.en}
                         </span>
                       </div>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-full border ${cat.badge}`}>
+                      <span className="text-xs font-mono tabular-nums text-[#635f56] dark:text-[#969288]">
                         {catTools.length}
                       </span>
                       <ChevronDown
-                        className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
+                        className={`w-4 h-4 text-[#787369] transition-transform duration-150 ${
                           isOpen ? 'rotate-180' : ''
                         }`}
                       />
@@ -961,17 +920,17 @@ export const Layout = () => {
                   </button>
 
                   {isOpen && (
-                    <div className="px-3.5 pb-3.5 pt-2 border-t border-slate-200/70 dark:border-slate-800 grid grid-cols-1 gap-1.5 bg-white dark:bg-[#0b1120]">
+                    <div className="px-3.5 pb-3.5 pt-2 border-t border-[#161513]/10 dark:border-[#f3f1ec]/10 grid grid-cols-1 gap-1.5 bg-white dark:bg-[#111110]">
                       {catTools.map((tool) => {
                         const shortMeta = getShortToolMeta(tool.path, locale);
                         return (
                           <Link
                             key={tool.path}
                             to={getLocalizedToolPath(tool.path, locale)}
-                            className="px-3 py-2.5 min-h-[44px] rounded-xl bg-slate-50 dark:bg-slate-800/80 text-xs font-semibold text-slate-800 dark:text-slate-100 border border-slate-200/70 dark:border-slate-700/70 transition flex items-center justify-between"
+                            className="px-3 py-2.5 min-h-[44px] rounded-lg bg-[#f6f4ef] dark:bg-[#1c1c1a] text-xs font-medium text-[#161513] dark:text-[#f3f1ec] border border-[#161513]/8 dark:border-[#f3f1ec]/8 flex items-center justify-between"
                           >
                             <span className="truncate">{shortMeta.name}</span>
-                            <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+                            <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-[#787369]" />
                           </Link>
                         );
                       })}
@@ -981,8 +940,7 @@ export const Layout = () => {
               );
             })}
 
-            {/* Company & Guides Mobile Accordion */}
-            <div className="rounded-2xl bg-slate-50/90 dark:bg-[#0f172a] border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+            <div className="rounded-xl bg-[#f6f4ef] dark:bg-[#1c1c1a] border border-[#161513]/10 dark:border-[#f3f1ec]/10 overflow-hidden">
               <button
                 type="button"
                 onClick={() => toggleFooterCategory('company')}
@@ -990,39 +948,39 @@ export const Layout = () => {
                 aria-expanded={openFooterCategories.company}
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-slate-200/70 dark:bg-slate-800 border border-slate-300/80 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200">
+                  <div className="w-8 h-8 rounded-lg bg-white dark:bg-[#232320] border border-[#161513]/12 dark:border-[#f3f1ec]/14 flex items-center justify-center text-[#47443d] dark:text-[#c4c0b6]">
                     <HelpCircle className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="font-extrabold text-sm text-slate-900 dark:text-white block">Guides &amp; Legal</span>
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium block">
+                    <span className="font-semibold text-sm text-[#161513] dark:text-[#f3f1ec] block">Guides &amp; Legal</span>
+                    <span className="text-xs text-[#635f56] dark:text-[#969288] block">
                       Guides, privacy policy, about, FAQ, contact
                     </span>
                   </div>
                 </div>
                 <ChevronDown
-                  className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
+                  className={`w-4 h-4 text-[#787369] transition-transform duration-150 ${
                     openFooterCategories.company ? 'rotate-180' : ''
                   }`}
                 />
               </button>
 
               {openFooterCategories.company && (
-                <div className="px-3.5 pb-3.5 pt-2 border-t border-slate-200/70 dark:border-slate-800 grid grid-cols-2 gap-1.5 bg-white dark:bg-[#0b1120]">
+                <div className="px-3.5 pb-3.5 pt-2 border-t border-[#161513]/10 dark:border-[#f3f1ec]/10 grid grid-cols-2 gap-1.5 bg-white dark:bg-[#111110]">
                   {[
                     { to: '/guides', label: 'Guides & Tutorials' },
                     { to: '/about', label: 'About Us' },
-                    { to: '/faq', label: 'FAQ Helpdesk' },
+                    { to: '/faq', label: 'FAQ' },
                     { to: '/privacy', label: 'Privacy Policy' },
-                    { to: '/contact', label: 'Contact Support' },
+                    { to: '/contact', label: 'Contact' },
                   ].map((item) => (
                     <Link
                       key={item.to}
                       to={item.to}
-                      className="px-3 py-2.5 min-h-[44px] rounded-xl bg-slate-50 dark:bg-slate-800/80 text-xs font-semibold text-slate-800 dark:text-slate-100 border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between"
+                      className="px-3 py-2.5 min-h-[44px] rounded-lg bg-[#f6f4ef] dark:bg-[#1c1c1a] text-xs font-medium text-[#161513] dark:text-[#f3f1ec] border border-[#161513]/8 dark:border-[#f3f1ec]/8 flex items-center justify-between"
                     >
                       <span className="truncate">{item.label}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#787369] shrink-0" />
                     </Link>
                   ))}
                 </div>
@@ -1030,8 +988,8 @@ export const Layout = () => {
             </div>
           </div>
 
-          {/* 4. Desktop & Tablet 5-Column Directory Grid (ALL 4 Studios + Guides/Legal) */}
-          <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-5 gap-7 pt-2">
+          {/* 4. Desktop & Tablet 5-Column Directory Grid */}
+          <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
             {CATEGORY_ORDER.map((catId) => {
               const cat = CATEGORY_THEMES[catId];
               const CatIcon = cat.icon;
@@ -1040,23 +998,22 @@ export const Layout = () => {
               return (
                 <div key={catId}>
                   <div className="flex items-center gap-2 mb-3.5">
-                    <div className={`w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 ${cat.iconBox}`}>
+                    <div className={`w-6 h-6 rounded-md border flex items-center justify-center shrink-0 ${cat.iconBox}`}>
                       <CatIcon className="w-3.5 h-3.5" />
                     </div>
-                    <h3 className="font-extrabold text-xs uppercase tracking-wider text-slate-900 dark:text-white">
+                    <h3 className="font-semibold text-xs text-[#161513] dark:text-[#f3f1ec]">
                       {cat.shortName[locale] || cat.shortName.en}
                     </h3>
                   </div>
-                  <ul className="text-xs text-slate-600 dark:text-slate-300 flex flex-col gap-2 font-medium">
+                  <ul className="text-xs text-[#47443d] dark:text-[#b7b3a8] flex flex-col gap-2">
                     {catTools.map((tool) => {
                       const shortMeta = getShortToolMeta(tool.path, locale);
                       return (
                         <li key={tool.path}>
                           <Link
                             to={getLocalizedToolPath(tool.path, locale)}
-                            className="hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors inline-flex items-center gap-1.5 group py-0.5"
+                            className="hover:text-[#b83b14] dark:hover:text-[#f59471] transition-colors inline-flex items-center gap-1.5 py-0.5"
                           >
-                            <span className={`w-1.5 h-1.5 rounded-full opacity-55 group-hover:opacity-100 transition-opacity ${cat.dot}`} />
                             <span>{shortMeta.name}</span>
                           </Link>
                         </li>
@@ -1067,30 +1024,28 @@ export const Layout = () => {
               );
             })}
 
-            {/* Col 5: Guides & Help */}
             <div>
               <div className="flex items-center gap-2 mb-3.5">
-                <div className="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200">
+                <div className="w-6 h-6 rounded-md bg-[#f6f4ef] dark:bg-[#232320] border border-[#161513]/12 dark:border-[#f3f1ec]/12 flex items-center justify-center text-[#47443d] dark:text-[#c4c0b6]">
                   <HelpCircle className="w-3.5 h-3.5" />
                 </div>
-                <h3 className="font-extrabold text-xs uppercase tracking-wider text-slate-900 dark:text-white">
+                <h3 className="font-semibold text-xs text-[#161513] dark:text-[#f3f1ec]">
                   Guides &amp; Legal
                 </h3>
               </div>
-              <ul className="text-xs text-slate-600 dark:text-slate-300 flex flex-col gap-2 font-medium">
+              <ul className="text-xs text-[#47443d] dark:text-[#b7b3a8] flex flex-col gap-2">
                 {[
                   { to: '/guides', label: 'Guides & Tutorials' },
                   { to: '/about', label: 'About ImagePlumber' },
-                  { to: '/faq', label: 'FAQ Helpdesk' },
+                  { to: '/faq', label: 'FAQ' },
                   { to: '/privacy', label: 'Privacy Policy' },
-                  { to: '/contact', label: 'Contact Support' },
+                  { to: '/contact', label: 'Contact' },
                 ].map((link) => (
                   <li key={link.to}>
                     <Link
                       to={link.to}
-                      className="hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors inline-flex items-center gap-1.5 py-0.5"
+                      className="hover:text-[#b83b14] dark:hover:text-[#f59471] transition-colors inline-flex items-center gap-1.5 py-0.5"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
                       <span>{link.label}</span>
                     </Link>
                   </li>
@@ -1100,13 +1055,13 @@ export const Layout = () => {
           </div>
 
           {/* 5. Bottom Meta Bar */}
-          <div className="border-t border-slate-200/80 dark:border-slate-800 pt-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600 dark:text-slate-400">
+          <div className="border-t border-[#161513]/10 dark:border-[#f3f1ec]/10 pt-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#635f56] dark:text-[#969288]">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-center sm:text-left">
-              <p className="font-semibold text-slate-700 dark:text-slate-300">
-                © {new Date().getFullYear()} ImagePlumber. Open-Source MIT License.
+              <p className="font-medium text-[#47443d] dark:text-[#c4c0b6]">
+                © {new Date().getFullYear()} ImagePlumber · MIT License
               </p>
-              <span className="hidden sm:inline text-slate-300 dark:text-slate-700">·</span>
-              <span>100% Client-Side Local RAM</span>
+              <span className="hidden sm:inline text-[#b8b3a8] dark:text-[#57544d]">·</span>
+              <span>Client-side browser processing</span>
             </div>
 
             <div className="flex items-center gap-4 flex-wrap justify-center">
@@ -1115,7 +1070,7 @@ export const Layout = () => {
                 href="https://github.com/dszvivek/Image-Craft"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-indigo-300 transition font-semibold py-1"
+                className="inline-flex items-center gap-1.5 hover:text-[#161513] dark:hover:text-[#f3f1ec] transition-colors font-medium py-1"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.164 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
@@ -1126,11 +1081,11 @@ export const Layout = () => {
                 href="/sitemap.xml"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-indigo-600 dark:hover:text-indigo-300 transition font-semibold py-1"
+                className="hover:text-[#161513] dark:hover:text-[#f3f1ec] transition-colors font-medium py-1"
               >
                 Sitemap
               </a>
-              <Link to="/privacy" className="hover:text-indigo-600 dark:hover:text-indigo-300 transition font-semibold py-1">
+              <Link to="/privacy" className="hover:text-[#161513] dark:hover:text-[#f3f1ec] transition-colors font-medium py-1">
                 Privacy
               </Link>
             </div>
@@ -1138,7 +1093,6 @@ export const Layout = () => {
         </div>
       </footer>
 
-      {/* Global Quick Search & Command Palette Modal */}
       <CommandPalette
         isOpen={isCommandPaletteOpen}
         onClose={() => setIsCommandPaletteOpen(false)}

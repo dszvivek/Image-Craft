@@ -702,7 +702,7 @@ schema={compressorSchema}
             <button
               onClick={handleDownload}
               disabled={isProcessing || !compressedUrl}
-              className="py-2 px-4 bg-gradient-to-r from-indigo-500 to-indigo-600 hover:from-indigo-600 text-white rounded-xl text-xs font-bold shadow-md flex items-center gap-1.5 cursor-pointer active:scale-95 transition disabled:opacity-40"
+              className="py-2 px-4 bg-[#b83b14] hover:bg-[#9e310f] text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer active:scale-95 transition disabled:opacity-40"
             >
               <Download className="w-4 h-4" />
               <span>Download {compressionSavings > 0 ? `(-${compressionSavings}%)` : ''}</span>

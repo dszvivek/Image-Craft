@@ -77,14 +77,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const actionItems: SearchItem[] = [
     {
       id: 'toggle-theme',
-      name: currentTheme === 'light' ? 'Switch to Obsidian Dark Mode' : 'Switch to Lumina Light Mode',
-      description: 'Instantly switch between light and dark studio themes',
+      name: currentTheme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode',
+      description: 'Switch between light archival paper and matte darkroom themes',
       groupId: 'quick-actions',
-      groupLabel: 'Quick Actions & Help',
+      groupLabel: 'Actions & Help',
       icon: currentTheme === 'light' ? Moon : Sun,
       badge: 'Theme',
-      iconBoxClass: 'text-amber-700 bg-amber-50 border-amber-200 dark:text-amber-300 dark:bg-amber-500/15 dark:border-amber-400/30',
-      dotClass: 'bg-amber-500',
+      iconBoxClass: 'text-[#8a5008] bg-[#fdf6e8] border-[#ecd5a9] dark:text-[#eab55d] dark:bg-[#282012] dark:border-[#52401e]',
+      dotClass: 'bg-[#b45309]',
       action: toggleTheme,
     },
     {
@@ -93,22 +93,22 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       description: 'Exam photo charts, offline PDF signing, and EXIF privacy playbooks',
       path: '/guides',
       groupId: 'quick-actions',
-      groupLabel: 'Quick Actions & Help',
+      groupLabel: 'Actions & Help',
       icon: BookOpen,
       badge: 'Guides',
-      iconBoxClass: 'text-indigo-700 bg-indigo-50 border-indigo-200 dark:text-indigo-300 dark:bg-indigo-500/15 dark:border-indigo-400/30',
-      dotClass: 'bg-indigo-500',
+      iconBoxClass: 'text-[#1b4d7a] bg-[#eff5fa] border-[#c2d7ea] dark:text-[#80b4e0] dark:bg-[#15222e] dark:border-[#2a455e]',
+      dotClass: 'bg-[#1d5b8f]',
     },
     {
       id: 'about-us',
       name: 'About ImagePlumber',
-      description: 'Learn about our zero-upload offline WebAssembly architecture',
+      description: 'How our on-device Canvas and WebAssembly architecture works',
       path: '/about',
       groupId: 'quick-actions',
-      groupLabel: 'Quick Actions & Help',
+      groupLabel: 'Actions & Help',
       icon: ShieldCheck,
-      iconBoxClass: 'text-emerald-700 bg-emerald-50 border-emerald-200 dark:text-emerald-300 dark:bg-emerald-500/15 dark:border-emerald-400/30',
-      dotClass: 'bg-emerald-500',
+      iconBoxClass: 'text-[#0f5e4b] bg-[#eef7f4] border-[#bdded4] dark:text-[#63c7ad] dark:bg-[#142621] dark:border-[#264d43]',
+      dotClass: 'bg-[#0f766e]',
     },
     {
       id: 'faq-help',
@@ -116,10 +116,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       description: 'Answers about local privacy, offline mode, and file limits',
       path: '/faq',
       groupId: 'quick-actions',
-      groupLabel: 'Quick Actions & Help',
+      groupLabel: 'Actions & Help',
       icon: HelpCircle,
-      iconBoxClass: 'text-slate-700 bg-slate-100 border-slate-200 dark:text-slate-300 dark:bg-slate-800 dark:border-slate-700',
-      dotClass: 'bg-slate-400',
+      iconBoxClass: 'text-[#47443d] bg-[#f6f4ef] border-[#161513]/14 dark:text-[#c4c0b6] dark:bg-[#232320] dark:border-[#f3f1ec]/14',
+      dotClass: 'bg-[#787369]',
     },
   ];
 
@@ -210,17 +210,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Search all 30 ImagePlumber tools and actions"
-      className="fixed inset-0 z-50 flex items-start justify-center pt-12 sm:pt-20 px-3 sm:px-4 bg-slate-950/65 backdrop-blur-md animate-fade-in"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-12 sm:pt-20 px-3 sm:px-4 bg-[#161513]/60 backdrop-blur-[3px] animate-fade-in"
     >
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
-      <div className="relative w-full max-w-2xl bg-white dark:bg-[#0e1526] border border-slate-200 dark:border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[82dvh] z-10">
-        {/* Top 4-Spectrum Micro Accent Bar */}
-        <div className="h-1 w-full bg-gradient-to-r from-violet-500 via-emerald-500 via-60% to-sky-500" />
-
+      <div className="relative w-full max-w-2xl bg-white dark:bg-[#1c1c1a] border border-[#161513]/14 dark:border-[#f3f1ec]/15 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[82dvh] z-10">
         {/* Search Input Bar */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60">
-          <Search className="w-5 h-5 text-indigo-500 dark:text-indigo-400 shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#161513]/10 dark:border-[#f3f1ec]/10 bg-[#f6f4ef]/80 dark:bg-[#181816]">
+          <Search className="w-5 h-5 text-[#635f56] dark:text-[#969288] shrink-0" />
           <input
             ref={inputRef}
             id="command-palette-search"
@@ -229,15 +226,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search tools, formats, or actions"
-            placeholder="Search 30 tools or actions... (e.g. compress, background, pdf, exif)"
-            className="w-full bg-transparent border-0 outline-none text-base sm:text-sm font-semibold text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500"
+            placeholder="Search 30 tools or actions (compress, background, pdf, exif)..."
+            className="w-full bg-transparent border-0 outline-none text-base sm:text-sm font-medium text-[#161513] dark:text-[#f3f1ec] placeholder-[#787369] dark:placeholder-[#8a867e]"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="Clear search"
-              className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800 cursor-pointer"
+              className="p-2 rounded-lg text-[#635f56] hover:text-[#161513] dark:text-[#969288] dark:hover:text-[#f3f1ec] hover:bg-[#ece8df] dark:hover:bg-[#252522] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -246,7 +243,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close search dialog"
-            className="hidden sm:inline-flex items-center px-2 py-1 text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md hover:border-slate-300 cursor-pointer"
+            className="hidden sm:inline-flex items-center px-2 py-1 text-[10px] font-mono font-semibold text-[#635f56] dark:text-[#969288] bg-white dark:bg-[#232320] border border-[#161513]/14 dark:border-[#f3f1ec]/15 rounded-md hover:border-[#161513]/30 cursor-pointer"
           >
             ESC
           </button>
@@ -255,17 +252,17 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         {/* Grouped Results List */}
         <div ref={listRef} className="flex-1 overflow-y-auto p-3 space-y-4">
           {filteredItems.length === 0 ? (
-            <div className="py-14 text-center text-slate-500 dark:text-slate-400">
-              <p className="text-sm font-bold text-slate-700 dark:text-slate-200">No tools matching "{query}"</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            <div className="py-14 text-center text-[#635f56] dark:text-[#969288]">
+              <p className="text-sm font-semibold text-[#161513] dark:text-[#f3f1ec]">No tools match "{query}"</p>
+              <p className="text-xs text-[#635f56] dark:text-[#969288] mt-1">
                 Try keywords like <em>background</em>, <em>20kb</em>, <em>sign</em>, <em>palette</em>, or <em>mosaic</em>.
               </p>
             </div>
           ) : (
             groupedSections.map((section) => (
               <div key={section.groupLabel} className="space-y-1">
-                <div className="px-2.5 py-1 flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-                  <span className={`w-2 h-2 rounded-full ${section.dotClass}`} />
+                <div className="px-2.5 py-1 flex items-center gap-2 text-[11px] font-semibold text-[#635f56] dark:text-[#969288]">
+                  <span className={`w-1.5 h-1.5 rounded-full ${section.dotClass}`} />
                   <span>{section.groupLabel}</span>
                 </div>
                 {section.items.map(({ item, flatIndex }) => {
@@ -277,34 +274,34 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                       type="button"
                       onClick={() => handleSelect(item)}
                       onMouseEnter={() => setSelectedIndex(flatIndex)}
-                      className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 min-h-[52px] rounded-xl text-left transition-all cursor-pointer ${
+                      className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 min-h-[52px] rounded-xl text-left transition-colors cursor-pointer ${
                         isSelected
-                          ? 'bg-indigo-50 dark:bg-indigo-500/15 ring-1 ring-indigo-200 dark:ring-indigo-500/35'
-                          : 'hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                          ? 'bg-[#fdf2ee] dark:bg-[#2b1b15] ring-1 ring-[#f0cec2] dark:ring-[#593527]'
+                          : 'hover:bg-[#f6f4ef] dark:hover:bg-[#232320]'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0 flex-1">
-                        <div className={`w-9 h-9 rounded-xl flex items-center justify-center border shrink-0 ${item.iconBoxClass}`}>
+                        <div className={`w-9 h-9 rounded-lg flex items-center justify-center border shrink-0 ${item.iconBoxClass}`}>
                           <Icon className="w-4 h-4" />
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2">
                             <span
-                              className={`text-xs sm:text-sm font-bold truncate ${
+                              className={`text-xs sm:text-sm font-semibold truncate ${
                                 isSelected
-                                  ? 'text-indigo-700 dark:text-indigo-300'
-                                  : 'text-slate-900 dark:text-slate-100'
+                                  ? 'text-[#a83512] dark:text-[#f59471]'
+                                  : 'text-[#161513] dark:text-[#f3f1ec]'
                               }`}
                             >
                               {item.name}
                             </span>
                             {item.badge && (
-                              <span className="shrink-0 text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">
+                              <span className="shrink-0 text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#f6f4ef] dark:bg-[#232320] text-[#47443d] dark:text-[#c4c0b6] border border-[#161513]/10 dark:border-[#f3f1ec]/10">
                                 {item.badge}
                               </span>
                             )}
                           </div>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate mt-0.5">
+                          <p className="text-xs text-[#635f56] dark:text-[#969288] truncate mt-0.5">
                             {item.description}
                           </p>
                         </div>
@@ -312,8 +309,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                       <ArrowRight
                         className={`w-4 h-4 shrink-0 transition-transform ${
                           isSelected
-                            ? 'text-indigo-600 dark:text-indigo-400 translate-x-0.5'
-                            : 'text-slate-300 dark:text-slate-600'
+                            ? 'text-[#b83b14] dark:text-[#f59471] translate-x-0.5'
+                            : 'text-[#b8b3a8] dark:text-[#57544d]'
                         }`}
                       />
                     </button>
@@ -325,21 +322,20 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         </div>
 
         {/* Footer Shortcut Bar */}
-        <div className="px-4 py-2.5 border-t border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/70 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+        <div className="px-4 py-2.5 border-t border-[#161513]/10 dark:border-[#f3f1ec]/10 bg-[#f6f4ef]/80 dark:bg-[#181816] flex items-center justify-between text-xs text-[#635f56] dark:text-[#969288]">
           <div className="hidden sm:flex items-center gap-4">
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[10px]">↑</kbd>
-              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[10px]">↓</kbd>
+              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-[#232320] border border-[#161513]/14 dark:border-[#f3f1ec]/14 font-mono text-[10px]">↑</kbd>
+              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-[#232320] border border-[#161513]/14 dark:border-[#f3f1ec]/14 font-mono text-[10px]">↓</kbd>
               <span>Navigate</span>
             </span>
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[10px]">↵</kbd>
+              <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-[#232320] border border-[#161513]/14 dark:border-[#f3f1ec]/14 font-mono text-[10px]">↵</kbd>
               <span>Open</span>
             </span>
           </div>
-          <span className="text-[11px] text-emerald-700 dark:text-emerald-400 font-bold flex items-center gap-1.5 ml-auto sm:ml-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>30 Tools · 100% Local RAM</span>
+          <span className="text-xs text-[#0f5e4b] dark:text-[#63c7ad] font-medium ml-auto sm:ml-0">
+            30 tools · On-device processing
           </span>
         </div>
       </div>

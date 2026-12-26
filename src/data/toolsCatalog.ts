@@ -92,23 +92,23 @@ export const CATEGORY_THEMES: Record<ToolCategoryId, CategoryTheme> = {
       fr: 'Détourage IA, recadrage & filtres',
       de: 'KI-Freisteller, Zuschnitt & Filter',
     },
-    topBar: 'from-violet-500 via-indigo-500 to-purple-500',
-    dot: 'bg-violet-500 dark:bg-violet-400',
+    topBar: 'bg-[#b83b14]',
+    dot: 'bg-[#b83b14] dark:bg-[#e05a2b]',
     iconBox:
-      'text-violet-700 bg-violet-50 border-violet-200/90 dark:text-violet-300 dark:bg-violet-500/15 dark:border-violet-400/30',
+      'text-[#a83512] bg-[#fdf2ee] border-[#f0cec2] dark:text-[#f59471] dark:bg-[#2b1b15] dark:border-[#593527]',
     badge:
-      'text-violet-700 bg-violet-50 border-violet-200/90 dark:text-violet-300 dark:bg-violet-500/15 dark:border-violet-400/30',
+      'text-[#a83512] bg-[#fdf2ee] border-[#f0cec2] dark:text-[#f59471] dark:bg-[#2b1b15] dark:border-[#593527]',
     pillActive:
-      'bg-violet-600 text-white border-violet-600 shadow-md shadow-violet-600/25 dark:bg-violet-500 dark:border-violet-400',
+      'bg-[#161513] text-[#ffffff] border-[#161513] dark:bg-[#f3f1ec] dark:text-[#141413] dark:border-[#f3f1ec]',
     cardHoverBorder:
-      'hover:border-violet-300 dark:hover:border-violet-500/50 hover:shadow-violet-500/10',
-    accentText: 'text-violet-700 dark:text-violet-300',
+      'hover:border-[#d98a6c] dark:hover:border-[#8f4c34]',
+    accentText: 'text-[#a83512] dark:text-[#f59471]',
     ctaGradient:
-      'from-violet-600 via-indigo-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 shadow-violet-600/25',
+      'bg-[#b83b14] hover:bg-[#9e310f] dark:bg-[#d94f22] dark:hover:bg-[#e05a2b]',
     dropzoneRing:
-      'border-violet-300/80 dark:border-violet-500/40 hover:border-violet-500 dark:hover:border-violet-400',
+      'hover:border-[#b83b14] dark:hover:border-[#e05a2b]',
     headerTint:
-      'from-violet-500/10 via-indigo-500/5 to-transparent dark:from-violet-500/15 dark:via-indigo-500/5',
+      'bg-[#fdf2ee]/70 dark:bg-[#2b1b15]/60',
   },
   'privacy-security': {
     id: 'privacy-security',
@@ -137,23 +137,23 @@ export const CATEGORY_THEMES: Record<ToolCategoryId, CategoryTheme> = {
       fr: 'Censure, EXIF, signature & OCR',
       de: 'Zensur, EXIF, Signatur & OCR',
     },
-    topBar: 'from-emerald-500 via-teal-500 to-cyan-500',
-    dot: 'bg-emerald-500 dark:bg-emerald-400',
+    topBar: 'bg-[#0f5e4b]',
+    dot: 'bg-[#0f766e] dark:bg-[#49b399]',
     iconBox:
-      'text-emerald-700 bg-emerald-50 border-emerald-200/90 dark:text-emerald-300 dark:bg-emerald-500/15 dark:border-emerald-400/30',
+      'text-[#0f5e4b] bg-[#eef7f4] border-[#bdded4] dark:text-[#63c7ad] dark:bg-[#142621] dark:border-[#264d43]',
     badge:
-      'text-emerald-800 bg-emerald-50 border-emerald-200/90 dark:text-emerald-300 dark:bg-emerald-500/15 dark:border-emerald-400/30',
+      'text-[#0f5e4b] bg-[#eef7f4] border-[#bdded4] dark:text-[#63c7ad] dark:bg-[#142621] dark:border-[#264d43]',
     pillActive:
-      'bg-emerald-700 text-white border-emerald-700 shadow-md shadow-emerald-600/25 dark:bg-emerald-600 dark:border-emerald-500',
+      'bg-[#161513] text-[#ffffff] border-[#161513] dark:bg-[#f3f1ec] dark:text-[#141413] dark:border-[#f3f1ec]',
     cardHoverBorder:
-      'hover:border-emerald-300 dark:hover:border-emerald-500/50 hover:shadow-emerald-500/10',
-    accentText: 'text-emerald-700 dark:text-emerald-300',
+      'hover:border-[#78b9a8] dark:hover:border-[#397062]',
+    accentText: 'text-[#0f5e4b] dark:text-[#63c7ad]',
     ctaGradient:
-      'from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 shadow-emerald-600/25',
+      'bg-[#0f5e4b] hover:bg-[#0c4d3d] dark:bg-[#197861] dark:hover:bg-[#1f8f74]',
     dropzoneRing:
-      'border-emerald-300/80 dark:border-emerald-500/40 hover:border-emerald-500 dark:hover:border-emerald-400',
+      'hover:border-[#0f5e4b] dark:hover:border-[#49b399]',
     headerTint:
-      'from-emerald-500/10 via-teal-500/5 to-transparent dark:from-emerald-500/15 dark:via-teal-500/5',
+      'bg-[#eef7f4]/75 dark:bg-[#142621]/60',
   },
   'creative-art': {
     id: 'creative-art',
@@ -182,23 +182,23 @@ export const CATEGORY_THEMES: Record<ToolCategoryId, CategoryTheme> = {
       fr: 'Pixel art, ASCII, glitch & SVG',
       de: 'Pixel-Art, ASCII, Glitch & SVG',
     },
-    topBar: 'from-fuchsia-500 via-pink-500 to-rose-500',
-    dot: 'bg-fuchsia-500 dark:bg-fuchsia-400',
+    topBar: 'bg-[#8a5008]',
+    dot: 'bg-[#b45309] dark:bg-[#d99b38]',
     iconBox:
-      'text-fuchsia-700 bg-fuchsia-50 border-fuchsia-200/90 dark:text-fuchsia-300 dark:bg-fuchsia-500/15 dark:border-fuchsia-400/30',
+      'text-[#8a5008] bg-[#fdf6e8] border-[#ecd5a9] dark:text-[#eab55d] dark:bg-[#282012] dark:border-[#52401e]',
     badge:
-      'text-fuchsia-700 bg-fuchsia-50 border-fuchsia-200/90 dark:text-fuchsia-300 dark:bg-fuchsia-500/15 dark:border-fuchsia-400/30',
+      'text-[#8a5008] bg-[#fdf6e8] border-[#ecd5a9] dark:text-[#eab55d] dark:bg-[#282012] dark:border-[#52401e]',
     pillActive:
-      'bg-fuchsia-600 text-white border-fuchsia-600 shadow-md shadow-fuchsia-600/25 dark:bg-fuchsia-500 dark:border-fuchsia-400',
+      'bg-[#161513] text-[#ffffff] border-[#161513] dark:bg-[#f3f1ec] dark:text-[#141413] dark:border-[#f3f1ec]',
     cardHoverBorder:
-      'hover:border-fuchsia-300 dark:hover:border-fuchsia-500/50 hover:shadow-fuchsia-500/10',
-    accentText: 'text-fuchsia-700 dark:text-fuchsia-300',
+      'hover:border-[#d5aa5e] dark:hover:border-[#785e2b]',
+    accentText: 'text-[#8a5008] dark:text-[#eab55d]',
     ctaGradient:
-      'from-fuchsia-600 via-pink-600 to-rose-600 hover:from-fuchsia-500 hover:to-rose-500 shadow-fuchsia-600/25',
+      'bg-[#9a590a] hover:bg-[#7d4707] dark:bg-[#b86d10] dark:hover:bg-[#cc7c16]',
     dropzoneRing:
-      'border-fuchsia-300/80 dark:border-fuchsia-500/40 hover:border-fuchsia-500 dark:hover:border-fuchsia-400',
+      'hover:border-[#9a590a] dark:hover:border-[#d99b38]',
     headerTint:
-      'from-fuchsia-500/10 via-pink-500/5 to-transparent dark:from-fuchsia-500/15 dark:via-pink-500/5',
+      'bg-[#fdf6e8]/75 dark:bg-[#282012]/60',
   },
   'layout-formats': {
     id: 'layout-formats',
@@ -227,23 +227,23 @@ export const CATEGORY_THEMES: Record<ToolCategoryId, CategoryTheme> = {
       fr: 'Compression, conversion & grilles',
       de: 'Komprimieren, Konvertieren & Raster',
     },
-    topBar: 'from-sky-500 via-cyan-500 to-blue-500',
-    dot: 'bg-sky-500 dark:bg-sky-400',
+    topBar: 'bg-[#1b4d7a]',
+    dot: 'bg-[#1d5b8f] dark:bg-[#6ba3d4]',
     iconBox:
-      'text-sky-700 bg-sky-50 border-sky-200/90 dark:text-sky-300 dark:bg-sky-500/15 dark:border-sky-400/30',
+      'text-[#1b4d7a] bg-[#eff5fa] border-[#c2d7ea] dark:text-[#80b4e0] dark:bg-[#15222e] dark:border-[#2a455e]',
     badge:
-      'text-sky-800 bg-sky-50 border-sky-200/90 dark:text-sky-300 dark:bg-sky-500/15 dark:border-sky-400/30',
+      'text-[#1b4d7a] bg-[#eff5fa] border-[#c2d7ea] dark:text-[#80b4e0] dark:bg-[#15222e] dark:border-[#2a455e]',
     pillActive:
-      'bg-sky-700 text-white border-sky-700 shadow-md shadow-sky-700/25 dark:bg-sky-600 dark:border-sky-500',
+      'bg-[#161513] text-[#ffffff] border-[#161513] dark:bg-[#f3f1ec] dark:text-[#141413] dark:border-[#f3f1ec]',
     cardHoverBorder:
-      'hover:border-sky-300 dark:hover:border-sky-500/50 hover:shadow-sky-500/10',
-    accentText: 'text-sky-700 dark:text-sky-300',
+      'hover:border-[#82afd4] dark:hover:border-[#3c658a]',
+    accentText: 'text-[#1b4d7a] dark:text-[#80b4e0]',
     ctaGradient:
-      'from-sky-700 via-blue-700 to-cyan-700 hover:from-sky-600 hover:to-cyan-600 shadow-sky-700/25',
+      'bg-[#1b4d7a] hover:bg-[#153e63] dark:bg-[#23649e] dark:hover:bg-[#2a75b8]',
     dropzoneRing:
-      'border-sky-300/80 dark:border-sky-500/40 hover:border-sky-500 dark:hover:border-sky-400',
+      'hover:border-[#1b4d7a] dark:hover:border-[#6ba3d4]',
     headerTint:
-      'from-sky-500/10 via-cyan-500/5 to-transparent dark:from-sky-500/15 dark:via-cyan-500/5',
+      'bg-[#eff5fa]/75 dark:bg-[#15222e]/60',
   },
 };
 

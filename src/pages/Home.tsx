@@ -7,15 +7,15 @@ import {
   Image as ImageIcon,
   Files,
   X,
-  Sparkles,
   Layout,
   Table,
   Search,
   ChevronRight,
-  Flame,
   Clock,
   ArrowUpRight,
-  BookOpen,
+  Lock,
+  WifiOff,
+  Check,
 } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { HeroDropZone } from '../components/HeroDropZone';
@@ -97,7 +97,7 @@ export const Home: React.FC = () => {
 
   const spotlightTools = TOOL_CATALOG.filter((tool) => tool.spotlight);
 
-  const quickSearchTags = ['Compress', 'AI Background', 'Passport', 'Redact', 'PDF', 'Palette', 'Watermark', 'EXIF'];
+  const quickSearchTags = ['Compress', 'Background', 'Passport', 'Redact', 'PDF', 'Palette', 'Watermark', 'EXIF'];
 
   const filteredTools = TOOL_CATALOG.filter((tool) => {
     const shortMeta = getShortToolMeta(tool.path, locale);
@@ -116,14 +116,14 @@ export const Home: React.FC = () => {
     return matchesCategory && matchesSearch;
   });
 
-  // Futuristic Color-Coded Studio Card
+  // Clean Workbench Tool Card (no rainbow top bar, single hairline elevation)
   const renderToolCard = (tool: ToolCatalogItem) => {
     const Icon = tool.icon;
     const cat = CATEGORY_THEMES[tool.category];
     const shortMeta = getShortToolMeta(tool.path, locale);
     const toolUrl = getLocalizedToolPath(tool.path, locale);
     const iconBoxClass = tool.alertAccent
-      ? 'text-rose-700 bg-rose-50 border-rose-200 dark:text-rose-300 dark:bg-rose-500/15 dark:border-rose-400/30'
+      ? 'text-[#a83512] bg-[#fdf2ee] border-[#f0cec2] dark:text-[#f59471] dark:bg-[#2b1b15] dark:border-[#593527]'
       : cat.iconBox;
 
     return (
@@ -131,47 +131,36 @@ export const Home: React.FC = () => {
         key={tool.path}
         to={toolUrl}
         onClick={() => trackToolVisit(tool.path)}
-        className={`crisp-tool-card group flex flex-col justify-between p-5 pt-5.5 text-left cursor-pointer ${cat.cardHoverBorder}`}
+        className={`crisp-tool-card group flex flex-col justify-between p-5 text-left cursor-pointer ${cat.cardHoverBorder}`}
       >
-        {/* Top Luminous 2px Category Spectrum Bar */}
-        <div className={`absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r ${cat.topBar} opacity-75 group-hover:opacity-100 transition-opacity`} />
-
         <div>
-          {/* Card Top: Color-Coded Icon Capsule + Category Pill + Arrow */}
           <div className="flex items-start justify-between gap-2 mb-3.5">
             <div
-              className={`w-11 h-11 rounded-xl flex items-center justify-center border shrink-0 shadow-2xs ${iconBoxClass} group-hover:scale-105 transition-transform duration-200`}
+              className={`w-10 h-10 rounded-lg flex items-center justify-center border shrink-0 ${iconBoxClass}`}
             >
-              <Icon className="w-5 h-5" />
+              <Icon className="w-4.5 h-4.5" />
             </div>
-            <div className="flex items-center gap-1.5 min-w-0">
-              <span
-                className={`text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md border truncate ${cat.badge}`}
-              >
-                {tool.badge}
-              </span>
-              <span className="w-6 h-6 rounded-lg flex items-center justify-center text-slate-400 dark:text-slate-500 group-hover:text-slate-900 dark:group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0">
-                <ArrowUpRight className="w-4 h-4" />
-              </span>
-            </div>
+            <span
+              className={`text-[11px] font-medium px-2 py-0.5 rounded-md border truncate ${cat.badge}`}
+            >
+              {tool.badge}
+            </span>
           </div>
 
-          {/* Card Body */}
-          <h3 className="font-extrabold text-[15px] text-slate-900 dark:text-white tracking-tight mb-1.5 group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors">
+          <h3 className="font-semibold text-[15px] text-[#161513] dark:text-[#f3f1ec] tracking-tight mb-1.5 group-hover:text-[#b83b14] dark:group-hover:text-[#f59471] transition-colors">
             {shortMeta.name}
           </h3>
-          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium line-clamp-2">
+          <p className="text-xs text-[#47443d] dark:text-[#b7b3a8] leading-relaxed line-clamp-2">
             {shortMeta.desc}
           </p>
         </div>
 
-        {/* Card Footer: Format tags + Studio dot + CTA */}
-        <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/90 flex items-center justify-between text-[11px] gap-2">
-          <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-slate-500 dark:text-slate-400 truncate">
+        <div className="mt-4 pt-3 border-t border-[#161513]/8 dark:border-[#f3f1ec]/8 flex items-center justify-between text-[11px] gap-2">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[#635f56] dark:text-[#969288] truncate">
             <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${cat.dot}`} />
             <span className="truncate">{tool.formatTag}</span>
           </span>
-          <span className={`font-bold flex items-center gap-0.5 shrink-0 transition-colors ${cat.accentText}`}>
+          <span className="font-semibold text-[#47443d] dark:text-[#c4c0b6] group-hover:text-[#b83b14] dark:group-hover:text-[#f59471] flex items-center gap-0.5 shrink-0 transition-colors">
             Open <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
           </span>
         </div>
@@ -179,14 +168,14 @@ export const Home: React.FC = () => {
     );
   };
 
-  // Mobile Ergonomic List Mode Card (h3 heading — fixes h2→h4 skip!)
+  // Compact List Row (no side accent stripe on rounded box)
   const renderCompactToolRow = (tool: ToolCatalogItem) => {
     const Icon = tool.icon;
     const cat = CATEGORY_THEMES[tool.category];
     const shortMeta = getShortToolMeta(tool.path, locale);
     const toolUrl = getLocalizedToolPath(tool.path, locale);
     const iconBoxClass = tool.alertAccent
-      ? 'text-rose-700 bg-rose-50 border-rose-200 dark:text-rose-300 dark:bg-rose-500/15 dark:border-rose-400/30'
+      ? 'text-[#a83512] bg-[#fdf2ee] border-[#f0cec2] dark:text-[#f59471] dark:bg-[#2b1b15] dark:border-[#593527]'
       : cat.iconBox;
 
     return (
@@ -194,35 +183,32 @@ export const Home: React.FC = () => {
         key={tool.path}
         to={toolUrl}
         onClick={() => trackToolVisit(tool.path)}
-        className={`crisp-tool-card flex items-center justify-between p-3.5 sm:p-4 pl-4 text-left group min-h-[68px] ${cat.cardHoverBorder}`}
+        className={`crisp-tool-card flex items-center justify-between p-3.5 sm:p-4 text-left group min-h-[68px] ${cat.cardHoverBorder}`}
       >
-        {/* Left Category Accent Edge */}
-        <div className={`absolute left-0 inset-y-0 w-1 bg-gradient-to-b ${cat.topBar}`} />
-
         <div className="flex items-center gap-3.5 min-w-0 flex-1">
-          <div className={`w-11 h-11 rounded-xl flex items-center justify-center border shrink-0 ${iconBoxClass}`}>
-            <Icon className="w-5 h-5" />
+          <div className={`w-10 h-10 rounded-lg flex items-center justify-center border shrink-0 ${iconBoxClass}`}>
+            <Icon className="w-4.5 h-4.5" />
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors truncate">
+              <h3 className="text-sm font-semibold text-[#161513] dark:text-[#f3f1ec] group-hover:text-[#b83b14] dark:group-hover:text-[#f59471] transition-colors truncate">
                 {shortMeta.name}
               </h3>
-              <span className={`hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border shrink-0 ${cat.badge}`}>
+              <span className={`hidden sm:inline-block text-[11px] font-medium px-2 py-0.5 rounded-md border shrink-0 ${cat.badge}`}>
                 {tool.badge}
               </span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400 font-medium line-clamp-1 mt-0.5">
+            <p className="text-xs text-[#47443d] dark:text-[#b7b3a8] line-clamp-1 mt-0.5">
               {shortMeta.desc}
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-3 shrink-0 ml-3">
-          <span className="hidden md:inline-block text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-md">
+          <span className="hidden md:inline-block text-[11px] font-mono text-[#635f56] dark:text-[#969288] bg-[#f6f4ef] dark:bg-[#232320] px-2.5 py-1 rounded-md">
             {tool.formatTag}
           </span>
-          <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+          <div className="w-9 h-9 rounded-lg bg-[#f6f4ef] dark:bg-[#232320] flex items-center justify-center text-[#47443d] dark:text-[#c4c0b6] group-hover:bg-[#b83b14] group-hover:text-white transition-colors">
             <ChevronRight className="w-4 h-4" />
           </div>
         </div>
@@ -231,13 +217,15 @@ export const Home: React.FC = () => {
   };
 
   const renderEmptyState = () => (
-    <div className="text-center py-14 px-6 w-full col-span-full studio-card rounded-2xl">
-      <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center border border-slate-200 dark:border-slate-700">
-        <Search className="w-6 h-6 text-slate-500 dark:text-slate-400" />
+    <div className="text-center py-14 px-6 w-full col-span-full studio-card rounded-xl">
+      <div className="w-12 h-12 mx-auto mb-4 rounded-xl bg-[#f6f4ef] dark:bg-[#232320] flex items-center justify-center border border-[#161513]/10 dark:border-[#f3f1ec]/10">
+        <Search className="w-5 h-5 text-[#635f56] dark:text-[#969288]" />
       </div>
-      <p className="text-base font-extrabold text-slate-900 dark:text-white">No tools found matching "{searchQuery}"</p>
-      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 mb-4">
-        Try keywords like <em>crop</em>, <em>censor</em>, <em>pdf</em>, <em>palette</em>, or <em>compress</em>.
+      <p className="text-base font-semibold text-[#161513] dark:text-[#f3f1ec]">
+        No tools match "{searchQuery}"
+      </p>
+      <p className="text-xs sm:text-sm text-[#635f56] dark:text-[#969288] mt-1 mb-5">
+        Try searching for <em>crop</em>, <em>redact</em>, <em>pdf</em>, <em>palette</em>, or <em>compress</em>.
       </p>
       <button
         type="button"
@@ -245,9 +233,9 @@ export const Home: React.FC = () => {
           setSearchQuery('');
           setActiveCategory('all');
         }}
-        className="px-4 py-2.5 min-h-[44px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer"
+        className="px-4 py-2.5 min-h-[44px] rounded-lg bg-[#b83b14] hover:bg-[#9e310f] text-white text-xs font-semibold cursor-pointer transition-colors"
       >
-        Reset Filters
+        Show all 30 tools
       </button>
     </div>
   );
@@ -261,88 +249,44 @@ export const Home: React.FC = () => {
         schema={homeFaqSchema}
       />
 
-      {/* Subtle Architectural Dot Grid Texture */}
-      <div className="absolute -top-6 inset-x-0 h-[460px] bg-dot-grid opacity-60 pointer-events-none -z-10 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]" />
-
-      {/* HERO SECTION */}
-      <section className="text-center pt-5 pb-4 md:pt-10 md:pb-6 flex flex-col items-center justify-center relative">
-        {/* Futuristic Local Engine Eyebrow */}
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-700/80 rounded-full text-[11px] sm:text-xs font-extrabold text-slate-700 dark:text-slate-200 tracking-wide mb-4 shadow-xs max-w-full">
-          <span className="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-violet-600 to-sky-700 text-white font-extrabold text-[10px] tracking-wider whitespace-nowrap shrink-0">
-            30 TOOLS
-          </span>
-          <span className="truncate sm:whitespace-normal">Local WebAssembly Studio · Zero Cloud Uploads</span>
-        </div>
-
-        {/* Display Headline */}
-        <h1 className="text-3xl sm:text-5xl lg:text-[3.65rem] font-black tracking-tight text-slate-950 dark:text-white mb-3.5 max-w-4xl leading-[1.1]">
-          Every image &amp; PDF tool you need.{' '}
-          <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 via-indigo-600 to-sky-500 dark:from-violet-400 dark:via-indigo-300 dark:to-cyan-300">
-            100% private in your browser.
-          </span>
+      {/* OPENING WORKBENCH SECTION — Clear in 3 seconds, zero eyebrow clutter */}
+      <section className="text-center pt-6 pb-4 md:pt-12 md:pb-8 flex flex-col items-center justify-center">
+        <h1 className="text-3xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-[#161513] dark:text-[#f3f1ec] mb-4 max-w-3xl leading-[1.08]">
+          Edit images and PDFs locally in your browser.
         </h1>
 
-        {/* Subtitle */}
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl mb-4 leading-relaxed font-medium px-2">
-          Compress, remove backgrounds with on-device AI, redact sensitive info, convert formats, and sign PDFs at native hardware speed — your files never leave your RAM.
+        <p className="text-sm sm:text-base text-[#47443d] dark:text-[#c4c0b6] max-w-[60ch] mb-2 leading-relaxed px-2">
+          30 free tools to compress, crop, remove backgrounds, redact documents, and sign PDFs. Every file stays on your device and never uploads to a server.
         </p>
 
-        {/* Interactive Color-Coded 4-Studio Quick Legend (Instant Visual Navigation!) */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-2 px-2">
-          {CATEGORY_ORDER.map((catId) => {
-            const cat = CATEGORY_THEMES[catId];
-            const CatIcon = cat.icon;
-            const count = TOOL_CATALOG.filter((tool) => tool.category === catId).length;
-            return (
-              <button
-                key={catId}
-                type="button"
-                onClick={() => {
-                  setActiveCategory(catId);
-                  document.getElementById('tools-grid')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-full border text-xs font-bold transition-all cursor-pointer hover:scale-[1.03] active:scale-[0.98] ${cat.badge}`}
-              >
-                <CatIcon className="w-3.5 h-3.5 shrink-0" />
-                <span>{cat.shortName[locale] || cat.shortName.en}</span>
-                <span className="font-mono text-[10px] opacity-80">({count})</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Interactive Hero Craft Dock */}
+        {/* Primary Action Immediately Above the Fold */}
         <HeroDropZone />
 
-        {/* High-Contrast Trust Telemetry Strip */}
-        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 mt-2 mb-6 text-xs font-semibold text-slate-700 dark:text-slate-300">
-          {[
-            { icon: Zap, text: '0.0s Upload Latency', tone: 'text-sky-600 dark:text-sky-400' },
-            { icon: ShieldCheck, text: '100% Local RAM Privacy', tone: 'text-emerald-600 dark:text-emerald-400' },
-            { icon: Cpu, text: 'WebGPU & Multi-Core WASM', tone: 'text-violet-600 dark:text-violet-400' },
-            { icon: Files, text: 'WebP · AVIF · SVG · PDF', tone: 'text-fuchsia-600 dark:text-fuchsia-400' },
-          ].map((item) => {
-            const ItemIcon = item.icon;
-            return (
-              <div key={item.text} className="inline-flex items-center gap-2">
-                <span className={`w-6 h-6 rounded-lg bg-white dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shadow-2xs ${item.tone}`}>
-                  <ItemIcon className="w-3.5 h-3.5" />
-                </span>
-                <span>{item.text}</span>
-              </div>
-            );
-          })}
+        {/* Quiet Factual Summary Strip (honest architectural facts, no fake timings) */}
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mt-1 mb-4 text-xs font-medium text-[#47443d] dark:text-[#b7b3a8]">
+          <span className="inline-flex items-center gap-1.5">
+            <Lock className="w-3.5 h-3.5 text-[#0f5e4b] dark:text-[#63c7ad]" />
+            <span>No server uploads</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <WifiOff className="w-3.5 h-3.5 text-[#1b4d7a] dark:text-[#80b4e0]" />
+            <span>Works offline after load</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Check className="w-3.5 h-3.5 text-[#b83b14] dark:text-[#f59471]" />
+            <span>Free &amp; open-source (MIT)</span>
+          </span>
         </div>
       </section>
 
       {/* RECENTLY USED RIBBON */}
       {recentTools.length > 0 && (
         <section className="w-full mb-8 text-left animate-fade-in">
-          <div className="p-3.5 sm:p-4 rounded-2xl studio-card flex flex-wrap items-center justify-between gap-3">
+          <div className="p-3.5 sm:p-4 rounded-xl studio-card flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-              <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">
-                Jump Back In:
+              <Clock className="w-4 h-4 text-[#635f56] dark:text-[#969288] shrink-0" />
+              <span className="text-xs font-semibold text-[#47443d] dark:text-[#c4c0b6]">
+                Recently used:
               </span>
             </div>
             <div className="flex flex-wrap gap-2 items-center">
@@ -357,10 +301,10 @@ export const Home: React.FC = () => {
                     key={tool.path}
                     to={getLocalizedToolPath(tool.path, locale)}
                     onClick={() => trackToolVisit(tool.path)}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200/90 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 text-xs font-bold text-slate-800 dark:text-slate-100 transition-all"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-lg bg-[#f6f4ef] dark:bg-[#232320] border border-[#161513]/10 dark:border-[#f3f1ec]/10 hover:border-[#b83b14]/50 text-xs font-medium text-[#161513] dark:text-[#f3f1ec] transition-colors"
                   >
                     <span className={`w-1.5 h-1.5 rounded-full ${cat.dot}`} />
-                    <Icon className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
+                    <Icon className="w-3.5 h-3.5 text-[#635f56] dark:text-[#969288]" />
                     <span>{shortMeta.name}</span>
                   </Link>
                 );
@@ -371,7 +315,7 @@ export const Home: React.FC = () => {
                   localStorage.removeItem('imagecraft_recent_tools');
                   setRecentTools([]);
                 }}
-                className="text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 px-3 py-2 min-h-[38px] rounded-lg hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors cursor-pointer"
+                className="text-xs font-medium text-[#635f56] dark:text-[#969288] hover:text-[#a83512] dark:hover:text-[#f59471] px-2.5 py-1.5 min-h-[38px] rounded-lg transition-colors cursor-pointer"
               >
                 Clear
               </button>
@@ -380,24 +324,23 @@ export const Home: React.FC = () => {
         </section>
       )}
 
-      {/* CURATED FLAGSHIP SPOTLIGHT */}
+      {/* MOST-USED WORKFLOWS */}
       {!searchQuery && activeCategory === 'all' && (
-        <section className="py-6 mb-8 text-left">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+        <section className="py-8 border-t border-[#161513]/10 dark:border-[#f3f1ec]/10 text-left">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-200/90 dark:border-amber-400/30 text-[11px] font-extrabold uppercase tracking-wider mb-2">
-                <Flame className="w-3.5 h-3.5" />
-                <span>Curated Essentials</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white tracking-tight">
-                Most Popular Workflows
+              <h2 className="text-2xl sm:text-[1.75rem] font-bold text-[#161513] dark:text-[#f3f1ec] tracking-tight">
+                Most-used tools
               </h2>
+              <p className="text-sm text-[#635f56] dark:text-[#969288] mt-1">
+                Start with the six everyday workflows people open most.
+              </p>
             </div>
             <a
               href="#tools-grid"
-              className="text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 inline-flex items-center gap-1"
+              className="text-xs sm:text-sm font-semibold text-[#b83b14] dark:text-[#f59471] hover:underline inline-flex items-center gap-1"
             >
-              <span>Browse All 30 Tools</span>
+              <span>Browse all 30 tools</span>
               <ChevronRight className="w-4 h-4" />
             </a>
           </div>
@@ -408,94 +351,69 @@ export const Home: React.FC = () => {
         </section>
       )}
 
-      {/* COMPLETE 30-TOOL COLOR-CODED DIRECTORY */}
+      {/* COMPLETE 30-TOOL DIRECTORY */}
       <section
         id="tools-grid"
-        className="py-10 border-t border-slate-200/80 dark:border-slate-800/90 scroll-mt-24 text-left"
+        className="py-12 border-t border-[#161513]/10 dark:border-[#f3f1ec]/10 scroll-mt-20 text-left"
       >
-        <div className="text-center mb-7">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white tracking-tight mb-2">
-            Complete 30-Tool Studio Directory
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-xl mx-auto font-medium">
-            Color-coded by studio workflow so you can spot Photo &amp; AI, Privacy &amp; Docs, Creative FX, and Layout &amp; Formats at a glance.
-          </p>
-        </div>
-
-        {/* Search Input + Quick Search Chips */}
-        <div className="w-full max-w-2xl mx-auto mb-6">
-          <div className="relative mb-3">
-            <label htmlFor="directory-search" className="sr-only">
-              Search all 30 tools
-            </label>
-            <input
-              id="directory-search"
-              name="directory-search"
-              type="text"
-              placeholder={t.searchPlaceholder}
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-12 py-3.5 min-h-[48px] bg-white dark:bg-[#0e1526] border border-slate-200 dark:border-slate-700 rounded-2xl focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/15 focus:outline-none transition-all shadow-xs text-base sm:text-sm text-slate-900 dark:text-white font-medium placeholder-slate-400 dark:placeholder-slate-500"
-            />
-            <Search className="w-5 h-5 text-slate-400 dark:text-slate-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                aria-label="Clear search query"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition-all"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <h2 className="text-2xl sm:text-[1.75rem] font-bold text-[#161513] dark:text-[#f3f1ec] tracking-tight">
+              All 30 tools
+            </h2>
+            <p className="text-sm text-[#635f56] dark:text-[#969288] mt-1">
+              Filter by category or search by task, format, or file-size limit.
+            </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-1.5">
-            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mr-1">
-              Quick Filter:
-            </span>
-            {quickSearchTags.map((tag) => {
-              const isSelected = searchQuery.toLowerCase() === tag.toLowerCase();
-              return (
+          {/* Search Input */}
+          <div className="w-full md:w-[360px]">
+            <div className="relative">
+              <label htmlFor="directory-search" className="sr-only">
+                Search all 30 tools
+              </label>
+              <input
+                id="directory-search"
+                name="directory-search"
+                type="text"
+                placeholder={t.searchPlaceholder}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-10 pr-10 py-2.5 min-h-[44px] bg-white dark:bg-[#1c1c1a] border border-[#161513]/16 dark:border-[#f3f1ec]/16 rounded-xl focus:border-[#b83b14] dark:focus:border-[#e05a2b] focus:outline-none transition-colors text-base sm:text-sm text-[#161513] dark:text-[#f3f1ec] placeholder-[#787369] dark:placeholder-[#8a867e]"
+              />
+              <Search className="w-4 h-4 text-[#787369] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              {searchQuery && (
                 <button
-                  key={tag}
                   type="button"
-                  onClick={() => setSearchQuery(isSelected ? '' : tag)}
-                  className={`text-xs font-bold px-3 py-1.5 min-h-[36px] rounded-xl border transition-all cursor-pointer ${
-                    isSelected
-                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
-                      : 'bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-slate-700'
-                  }`}
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear search query"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-[#635f56] hover:text-[#161513] dark:text-[#969288] dark:hover:text-[#f3f1ec] rounded-lg cursor-pointer"
                 >
-                  {tag}
+                  <X className="w-4 h-4" />
                 </button>
-              );
-            })}
+              )}
+            </div>
           </div>
         </div>
 
-        {/* Color-Coded Category Filter Bar + Grid/List Toggle */}
-        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 mb-7 bg-white/90 dark:bg-[#0e1526] p-2.5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-xs">
+        {/* Unified Category Filter Bar + View Toggle */}
+        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 mb-4 bg-[#ece8df]/70 dark:bg-[#181816] p-2 rounded-xl border border-[#161513]/10 dark:border-[#f3f1ec]/10">
           <div className="w-full lg:w-auto flex flex-wrap items-center gap-1.5">
-            {/* All Tools Pill */}
             <button
               type="button"
               onClick={() => setActiveCategory('all')}
-              className={`px-3 py-2 min-h-[42px] rounded-xl text-xs font-extrabold tracking-tight transition-all cursor-pointer border flex items-center gap-1.5 shrink-0 ${
+              className={`px-3 py-2 min-h-[40px] rounded-lg text-xs font-semibold transition-colors cursor-pointer border flex items-center gap-1.5 shrink-0 ${
                 activeCategory === 'all'
-                  ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-950 border-slate-900 dark:border-white shadow-sm'
-                  : 'bg-transparent border-transparent text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  ? 'bg-[#161513] dark:bg-[#f3f1ec] text-white dark:text-[#141413] border-[#161513] dark:border-[#f3f1ec]'
+                  : 'bg-transparent border-transparent text-[#47443d] dark:text-[#c4c0b6] hover:bg-white/80 dark:hover:bg-[#232320]'
               }`}
             >
-              <ImageIcon className="w-3.5 h-3.5 shrink-0" />
               <span>{t.allTools}</span>
-              <span className="font-mono text-[10px] opacity-80">30</span>
+              <span className="font-mono text-[11px] tabular-nums opacity-75">30</span>
             </button>
 
-            {/* 4 Color-Coded Studio Pills */}
             {CATEGORY_ORDER.map((catId) => {
               const cat = CATEGORY_THEMES[catId];
-              const CatIcon = cat.icon;
               const count = TOOL_CATALOG.filter((tool) => tool.category === catId).length;
               const isActive = activeCategory === catId;
 
@@ -504,31 +422,29 @@ export const Home: React.FC = () => {
                   key={catId}
                   type="button"
                   onClick={() => setActiveCategory(catId)}
-                  className={`px-3 py-2 min-h-[42px] rounded-xl text-xs font-extrabold tracking-tight transition-all cursor-pointer border flex items-center gap-1.5 shrink-0 ${
+                  className={`px-3 py-2 min-h-[40px] rounded-lg text-xs font-semibold transition-colors cursor-pointer border flex items-center gap-1.5 shrink-0 ${
                     isActive
                       ? cat.pillActive
-                      : 'bg-transparent border-transparent text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                      : 'bg-transparent border-transparent text-[#47443d] dark:text-[#c4c0b6] hover:bg-white/80 dark:hover:bg-[#232320]'
                   }`}
                 >
-                  <span className={`w-2 h-2 rounded-full shrink-0 ${isActive ? 'bg-white' : cat.dot}`} />
-                  <CatIcon className="w-3.5 h-3.5 shrink-0" />
+                  <span className={`w-2 h-2 rounded-full shrink-0 ${isActive ? 'bg-[#d94f22]' : cat.dot}`} />
                   <span>{cat.shortName[locale] || cat.shortName.en}</span>
-                  <span className="font-mono text-[10px] opacity-85">{count}</span>
+                  <span className="font-mono text-[11px] tabular-nums opacity-75">{count}</span>
                 </button>
               );
             })}
           </div>
 
-          {/* View Mode Toggle */}
-          <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800 shrink-0 self-end lg:self-auto">
+          <div className="flex items-center gap-1 bg-white dark:bg-[#111110] p-1 rounded-lg border border-[#161513]/10 dark:border-[#f3f1ec]/10 shrink-0 self-end lg:self-auto">
             <button
               type="button"
               onClick={() => setViewMode('grid')}
               aria-pressed={viewMode === 'grid'}
-              className={`px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+              className={`px-3 py-1.5 min-h-[34px] rounded-md text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
                 viewMode === 'grid'
-                  ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-300 shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[#ece8df] dark:bg-[#252522] text-[#161513] dark:text-[#f3f1ec]'
+                  : 'text-[#635f56] dark:text-[#969288] hover:text-[#161513] dark:hover:text-[#f3f1ec]'
               }`}
             >
               <Layout className="w-3.5 h-3.5" />
@@ -538,10 +454,10 @@ export const Home: React.FC = () => {
               type="button"
               onClick={() => setViewMode('compact')}
               aria-pressed={viewMode === 'compact'}
-              className={`px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+              className={`px-3 py-1.5 min-h-[34px] rounded-md text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
                 viewMode === 'compact'
-                  ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-300 shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[#ece8df] dark:bg-[#252522] text-[#161513] dark:text-[#f3f1ec]'
+                  : 'text-[#635f56] dark:text-[#969288] hover:text-[#161513] dark:hover:text-[#f3f1ec]'
               }`}
             >
               <Table className="w-3.5 h-3.5" />
@@ -550,12 +466,36 @@ export const Home: React.FC = () => {
           </div>
         </div>
 
+        {/* Quick-Filter Terms */}
+        <div className="flex flex-wrap items-center gap-1.5 mb-7">
+          <span className="text-xs font-medium text-[#635f56] dark:text-[#969288] mr-1">
+            Quick filter:
+          </span>
+          {quickSearchTags.map((tag) => {
+            const isSelected = searchQuery.toLowerCase() === tag.toLowerCase();
+            return (
+              <button
+                key={tag}
+                type="button"
+                onClick={() => setSearchQuery(isSelected ? '' : tag)}
+                className={`text-xs font-medium px-2.5 py-1 min-h-[34px] rounded-md border transition-colors cursor-pointer ${
+                  isSelected
+                    ? 'bg-[#b83b14] text-white border-[#b83b14]'
+                    : 'bg-white dark:bg-[#1c1c1a] hover:bg-[#ece8df]/60 dark:hover:bg-[#252522] text-[#47443d] dark:text-[#c4c0b6] border-[#161513]/12 dark:border-[#f3f1ec]/12'
+                }`}
+              >
+                {tag}
+              </button>
+            );
+          })}
+        </div>
+
         {/* Active Filter Status */}
         {(searchQuery || activeCategory !== 'all') && (
-          <div className="mb-4 text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center justify-between">
+          <div className="mb-4 text-xs font-medium text-[#47443d] dark:text-[#c4c0b6] flex items-center justify-between">
             <span>
-              Showing <strong className="font-mono text-slate-900 dark:text-white">{filteredTools.length}</strong> of 30 tools
-              {searchQuery ? ` matching "${searchQuery}"` : ''}
+              Showing <strong className="font-mono tabular-nums text-[#161513] dark:text-[#f3f1ec]">{filteredTools.length}</strong> of 30 tools
+              {searchQuery ? ` for "${searchQuery}"` : ''}
             </span>
             <button
               type="button"
@@ -563,9 +503,9 @@ export const Home: React.FC = () => {
                 setSearchQuery('');
                 setActiveCategory('all');
               }}
-              className="text-indigo-600 dark:text-indigo-400 hover:underline font-bold cursor-pointer"
+              className="text-[#b83b14] dark:text-[#f59471] hover:underline font-semibold cursor-pointer"
             >
-              Show all 30
+              Reset filter
             </button>
           </div>
         )}
@@ -574,129 +514,117 @@ export const Home: React.FC = () => {
         {filteredTools.length === 0 ? (
           renderEmptyState()
         ) : viewMode === 'grid' ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {filteredTools.map((tool) => renderToolCard(tool))}
           </div>
         ) : (
-          <div className="flex flex-col gap-2.5 max-w-4xl mx-auto">
+          <div className="flex flex-col gap-2.5 max-w-4xl">
             {filteredTools.map((tool) => renderCompactToolRow(tool))}
           </div>
         )}
       </section>
 
-      {/* THE CLIENT-SIDE ADVANTAGE BENTO (Balanced 3-Card Metric Showcase) */}
-      <section className="py-12 border-t border-slate-200/80 dark:border-slate-800/90 text-left">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-500/15 px-3 py-1 rounded-full border border-indigo-200 dark:border-indigo-400/30">
-            The Client-Side Advantage
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white mt-3 mb-2">
-            Engineered for speed. Built for absolute privacy.
+      {/* HOW LOCAL PROCESSING WORKS (Honest architectural facts, no fabricated timings) */}
+      <section className="py-12 border-t border-[#161513]/10 dark:border-[#f3f1ec]/10 text-left">
+        <div className="max-w-2xl mb-8">
+          <h2 className="text-2xl sm:text-[1.75rem] font-bold tracking-tight text-[#161513] dark:text-[#f3f1ec] mb-2">
+            How local processing works
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-            Traditional image sites upload your photos to remote servers. ImagePlumber executes every byte directly inside your local hardware memory.
+          <p className="text-sm text-[#47443d] dark:text-[#b7b3a8] leading-relaxed">
+            Most online converters upload your photos and PDFs to remote servers. ImagePlumber executes every edit inside your browser tab.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {/* Card 1: Zero Server Storage (Emerald Privacy Accent) */}
-          <div className="studio-card p-6 rounded-2xl flex flex-col justify-between relative overflow-hidden">
-            <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-emerald-500 to-teal-500" />
+          <div className="studio-card p-6 rounded-xl flex flex-col justify-between">
             <div>
-              <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 flex items-center justify-center text-emerald-700 dark:text-emerald-300 mb-4">
+              <div className="w-10 h-10 rounded-lg bg-[#eef7f4] dark:bg-[#142621] border border-[#bdded4] dark:border-[#264d43] flex items-center justify-center text-[#0f5e4b] dark:text-[#63c7ad] mb-4">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-extrabold text-slate-950 dark:text-white tracking-tight mb-1.5">
-                Zero Server Storage
+              <h3 className="text-base font-semibold text-[#161513] dark:text-[#f3f1ec] mb-1.5">
+                Zero server storage
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
-                Every file decodes directly into local WebAssembly RAM buffers. It is physically impossible for our servers to inspect or store your photos or PDFs.
+              <p className="text-xs sm:text-sm text-[#47443d] dark:text-[#b7b3a8] leading-relaxed mb-5">
+                Files decode directly into local browser memory via the File API and HTML5 Canvas. Closing the tab clears every byte.
               </p>
             </div>
-            <div className="bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-xl p-3.5 space-y-2 text-xs font-semibold">
+            <div className="bg-[#f6f4ef] dark:bg-[#181816] border border-[#161513]/8 dark:border-[#f3f1ec]/8 rounded-lg p-3 space-y-1.5 text-xs">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-slate-600 dark:text-slate-400">ImagePlumber Latency</span>
-                <span className="text-emerald-700 dark:text-emerald-400 font-mono font-bold tabular-nums">0.02s (RAM)</span>
+                <span className="text-[#635f56] dark:text-[#969288]">File transfer</span>
+                <span className="text-[#0f5e4b] dark:text-[#63c7ad] font-mono font-medium">0 bytes uploaded</span>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-slate-600 dark:text-slate-400">Cloud Upload Sites</span>
-                <span className="text-rose-700 dark:text-rose-400 font-mono font-bold tabular-nums">8.4s (Upload)</span>
+                <span className="text-[#635f56] dark:text-[#969288]">Offline support</span>
+                <span className="text-[#161513] dark:text-[#f3f1ec] font-mono font-medium">After initial load</span>
               </div>
             </div>
           </div>
 
-          {/* Card 2: Parallel Web Workers (Violet AI Accent) */}
-          <div className="studio-card p-6 rounded-2xl flex flex-col justify-between relative overflow-hidden">
-            <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-violet-500 to-indigo-500" />
+          <div className="studio-card p-6 rounded-xl flex flex-col justify-between">
             <div>
-              <div className="w-11 h-11 rounded-xl bg-violet-50 dark:bg-violet-500/15 border border-violet-200 dark:border-violet-400/30 flex items-center justify-center text-violet-700 dark:text-violet-300 mb-4">
+              <div className="w-10 h-10 rounded-lg bg-[#fdf2ee] dark:bg-[#2b1b15] border border-[#f0cec2] dark:border-[#593527] flex items-center justify-center text-[#a83512] dark:text-[#f59471] mb-4">
                 <Cpu className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-extrabold text-slate-950 dark:text-white tracking-tight mb-1.5">
-                Parallel Web Workers
+              <h3 className="text-base font-semibold text-[#161513] dark:text-[#f3f1ec] mb-1.5">
+                Background Web Workers
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
-                AI background matting, OCR scanning, and bulk conversions execute in background threads so your browser stays fluid even on 100-image batches.
+              <p className="text-xs sm:text-sm text-[#47443d] dark:text-[#b7b3a8] leading-relaxed mb-5">
+                AI background matting, OCR scanning, and batch conversions run on background threads so the interface stays responsive.
               </p>
             </div>
-            <div className="bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-xl p-3.5 space-y-2 text-xs font-semibold">
+            <div className="bg-[#f6f4ef] dark:bg-[#181816] border border-[#161513]/8 dark:border-[#f3f1ec]/8 rounded-lg p-3 space-y-1.5 text-xs">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-slate-600 dark:text-slate-400">AI Models</span>
-                <span className="text-violet-700 dark:text-violet-300 font-mono font-bold">ONNX · WASM</span>
+                <span className="text-[#635f56] dark:text-[#969288]">Runtime</span>
+                <span className="text-[#a83512] dark:text-[#f59471] font-mono font-medium">ONNX · WASM</span>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-slate-600 dark:text-slate-400">Batch Capacity</span>
-                <span className="text-violet-700 dark:text-violet-300 font-mono font-bold tabular-nums">100+ Files</span>
+                <span className="text-[#635f56] dark:text-[#969288]">Batch queue</span>
+                <span className="text-[#161513] dark:text-[#f3f1ec] font-mono font-medium tabular-nums">Up to 100 files</span>
               </div>
             </div>
           </div>
 
-          {/* Card 3: Next-Gen Codecs (Sky Format Accent) */}
-          <div className="studio-card p-6 rounded-2xl flex flex-col justify-between relative overflow-hidden">
-            <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-sky-500 to-cyan-500" />
+          <div className="studio-card p-6 rounded-xl flex flex-col justify-between">
             <div>
-              <div className="w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 flex items-center justify-center text-sky-700 dark:text-sky-300 mb-4">
+              <div className="w-10 h-10 rounded-lg bg-[#eff5fa] dark:bg-[#15222e] border border-[#c2d7ea] dark:border-[#2a455e] flex items-center justify-center text-[#1b4d7a] dark:text-[#80b4e0] mb-4">
                 <Zap className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-extrabold text-slate-950 dark:text-white tracking-tight mb-1.5">
-                Precision Codecs &amp; Targets
+              <h3 className="text-base font-semibold text-[#161513] dark:text-[#f3f1ec] mb-1.5">
+                Exact file-size targets
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
-                Hit exact 20KB, 50KB, or 100KB form requirements automatically via binary-search tuning, or export crisp WebP, PNG, SVG, and PDF files offline.
+              <p className="text-xs sm:text-sm text-[#47443d] dark:text-[#b7b3a8] leading-relaxed mb-5">
+                Meet strict 20 KB, 50 KB, or 100 KB form limits via binary-search compression, or export clean WebP, PNG, SVG, and PDF files.
               </p>
             </div>
-            <div className="bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-xl p-3.5 space-y-2 text-xs font-semibold">
+            <div className="bg-[#f6f4ef] dark:bg-[#181816] border border-[#161513]/8 dark:border-[#f3f1ec]/8 rounded-lg p-3 space-y-1.5 text-xs">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-slate-600 dark:text-slate-400">Compression</span>
-                <span className="text-sky-700 dark:text-sky-300 font-mono font-bold tabular-nums">Up to -90%</span>
+                <span className="text-[#635f56] dark:text-[#969288]">Target presets</span>
+                <span className="text-[#1b4d7a] dark:text-[#80b4e0] font-mono font-medium tabular-nums">20 · 50 · 100 KB</span>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-slate-600 dark:text-slate-400">Formats</span>
-                <span className="text-sky-700 dark:text-sky-300 font-mono font-bold">WebP · SVG · PDF</span>
+                <span className="text-[#635f56] dark:text-[#969288]">Export formats</span>
+                <span className="text-[#161513] dark:text-[#f3f1ec] font-mono font-medium">WebP · SVG · PDF</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* POPULAR FORMATS & QUICK CONVERSION MATRIX */}
-      <section className="py-10 border-t border-slate-200/80 dark:border-slate-800/90 text-left">
-        <div className="text-center mb-8">
-          <span className="inline-flex items-center text-[11px] font-extrabold text-sky-800 dark:text-sky-300 bg-sky-50 dark:bg-sky-500/15 px-3 py-1 rounded-full border border-sky-200 dark:border-sky-400/30 uppercase tracking-widest">
-            Preset Matrix
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white tracking-tight mt-2.5 mb-2">
-            1-Click Format &amp; Target Size Presets
+      {/* 1-CLICK FORMAT & TARGET SIZE PRESETS */}
+      <section className="py-12 border-t border-[#161513]/10 dark:border-[#f3f1ec]/10 text-left">
+        <div className="max-w-2xl mb-7">
+          <h2 className="text-2xl sm:text-[1.75rem] font-bold text-[#161513] dark:text-[#f3f1ec] tracking-tight mb-1.5">
+            Direct format and size presets
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-lg mx-auto font-medium">
-            Jump straight into pre-configured conversion and strict KB compression workflows.
+          <p className="text-sm text-[#47443d] dark:text-[#b7b3a8]">
+            Jump straight into pre-configured converters and exact KB targets.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {[
             {
-              title: 'Format Converters',
+              title: 'Format converters',
               icon: Files,
               cat: CATEGORY_THEMES['layout-formats'],
               links: [
@@ -709,20 +637,20 @@ export const Home: React.FC = () => {
               ],
             },
             {
-              title: 'Exact Target Size Compression',
+              title: 'Exact target size',
               icon: ImageIcon,
               cat: CATEGORY_THEMES['privacy-security'],
               links: [
-                { label: 'Compress to 100KB', path: '/compress-image-to-100kb' },
-                { label: 'Compress to 50KB', path: '/compress-image-to-50kb' },
-                { label: 'Compress to 20KB', path: '/compress-image-to-20kb' },
-                { label: 'Smart Compressor', path: '/image-compressor' },
+                { label: 'Compress to 100 KB', path: '/compress-image-to-100kb' },
+                { label: 'Compress to 50 KB', path: '/compress-image-to-50kb' },
+                { label: 'Compress to 20 KB', path: '/compress-image-to-20kb' },
+                { label: 'Image Compressor', path: '/image-compressor' },
                 { label: 'Aspect Resizer', path: '/aspect-resizer' },
               ],
             },
             {
-              title: 'Specialized Studio Tasks',
-              icon: Sparkles,
+              title: 'Document & photo tasks',
+              icon: ShieldCheck,
               cat: CATEGORY_THEMES['photo-editing'],
               links: [
                 { label: 'Photo & Duotone Filters', path: '/photo-filters' },
@@ -736,9 +664,8 @@ export const Home: React.FC = () => {
           ].map((col) => {
             const ColIcon = col.icon;
             return (
-              <div key={col.title} className="studio-card p-5 rounded-2xl space-y-3.5 relative overflow-hidden">
-                <div className={`absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r ${col.cat.topBar}`} />
-                <div className="flex items-center gap-2 font-extrabold text-xs uppercase tracking-wider text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-2.5">
+              <div key={col.title} className="studio-card p-5 rounded-xl space-y-3.5">
+                <div className="flex items-center gap-2 font-semibold text-sm text-[#161513] dark:text-[#f3f1ec] border-b border-[#161513]/8 dark:border-[#f3f1ec]/8 pb-2.5">
                   <ColIcon className={`w-4 h-4 ${col.cat.accentText}`} />
                   <span>{col.title}</span>
                 </div>
@@ -747,7 +674,7 @@ export const Home: React.FC = () => {
                     <Link
                       key={link.path}
                       to={link.path}
-                      className="text-xs font-bold px-3 py-2 min-h-[38px] inline-flex items-center rounded-xl bg-slate-50 dark:bg-slate-800/90 hover:bg-indigo-50 dark:hover:bg-indigo-500/15 text-slate-700 dark:text-slate-200 hover:text-indigo-700 dark:hover:text-indigo-300 border border-slate-200/80 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-500/50 transition-all"
+                      className="text-xs font-medium px-3 py-1.5 min-h-[36px] inline-flex items-center rounded-lg bg-[#f6f4ef] dark:bg-[#232320] hover:bg-[#fdf2ee] dark:hover:bg-[#2b1b15] text-[#161513] dark:text-[#f3f1ec] hover:text-[#a83512] dark:hover:text-[#f59471] border border-[#161513]/10 dark:border-[#f3f1ec]/10 hover:border-[#f0cec2] dark:hover:border-[#593527] transition-colors"
                     >
                       {link.label}
                     </Link>
@@ -759,23 +686,22 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* PRIVACY GUIDES & WORKFLOW PLAYBOOKS (Balanced 6-Card 3×2 Grid) */}
-      <section className="py-10 border-t border-slate-200/80 dark:border-slate-800/90 text-left">
+      {/* PRIVACY GUIDES & PLAYBOOKS */}
+      <section className="py-12 border-t border-[#161513]/10 dark:border-[#f3f1ec]/10 text-left">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 px-3 py-1 rounded-full border border-emerald-200 dark:border-emerald-400/30 uppercase tracking-widest">
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>Guides &amp; Playbooks</span>
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white tracking-tight mt-2.5">
-              Privacy-First How-To Guides
+            <h2 className="text-2xl sm:text-[1.75rem] font-bold text-[#161513] dark:text-[#f3f1ec] tracking-tight">
+              Privacy-first how-to guides
             </h2>
+            <p className="text-sm text-[#635f56] dark:text-[#969288] mt-1">
+              Portal photo specs, offline PDF signing, and EXIF scrubbing walkthroughs.
+            </p>
           </div>
           <Link
             to="/guides"
-            className="text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1"
+            className="text-xs sm:text-sm font-semibold text-[#b83b14] dark:text-[#f59471] hover:underline inline-flex items-center gap-1"
           >
-            <span>View All Guides</span>
+            <span>View all guides</span>
             <ChevronRight className="w-4 h-4" />
           </Link>
         </div>
@@ -819,76 +745,69 @@ export const Home: React.FC = () => {
               className={`crisp-tool-card p-5 flex flex-col justify-between gap-3 group ${g.cat.cardHoverBorder}`}
             >
               <div>
-                <span className={`inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md border mb-2.5 ${g.cat.badge}`}>
+                <span className={`inline-block text-[11px] font-medium px-2 py-0.5 rounded-md border mb-2.5 ${g.cat.badge}`}>
                   {g.tag}
                 </span>
-                <h3 className="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-300 leading-snug transition-colors">
+                <h3 className="text-sm font-semibold text-[#161513] dark:text-[#f3f1ec] group-hover:text-[#b83b14] dark:group-hover:text-[#f59471] leading-snug transition-colors">
                   {g.title}
                 </h3>
               </div>
-              <span className="text-xs font-bold text-slate-600 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-300 inline-flex items-center gap-1">
-                Read Playbook <ChevronRight className="w-3.5 h-3.5" />
+              <span className="text-xs font-semibold text-[#635f56] dark:text-[#969288] group-hover:text-[#b83b14] dark:group-hover:text-[#f59471] inline-flex items-center gap-1 transition-colors">
+                Read guide <ChevronRight className="w-3.5 h-3.5" />
               </span>
             </Link>
           ))}
 
-          {/* 6th Balanced Hub Card */}
           <Link
             to="/guides"
-            className="crisp-tool-card p-5 flex flex-col justify-between gap-3 bg-gradient-to-br from-indigo-50/80 via-white to-sky-50/70 dark:from-indigo-950/40 dark:via-[#0e1526] dark:to-sky-950/30 border-indigo-200/80 dark:border-indigo-500/30 hover:border-indigo-400 group"
+            className="crisp-tool-card p-5 flex flex-col justify-between gap-3 bg-[#ece8df]/70 dark:bg-[#232320] border-[#161513]/14 dark:border-[#f3f1ec]/14 hover:border-[#b83b14]/60 group"
           >
             <div>
-              <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md border text-indigo-700 bg-indigo-50 border-indigo-200 dark:text-indigo-300 dark:bg-indigo-500/15 dark:border-indigo-400/30 mb-2.5">
+              <span className="inline-block text-[11px] font-medium px-2 py-0.5 rounded-md border text-[#47443d] bg-white border-[#161513]/12 dark:text-[#c4c0b6] dark:bg-[#181816] dark:border-[#f3f1ec]/12 mb-2.5">
                 Full Library
               </span>
-              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-300 leading-snug">
-                Explore All Privacy Playbooks, Portal Specs &amp; Tutorials
+              <h3 className="text-sm font-semibold text-[#161513] dark:text-[#f3f1ec] group-hover:text-[#b83b14] dark:group-hover:text-[#f59471] leading-snug transition-colors">
+                Browse all privacy playbooks, portal specs, and tutorials
               </h3>
             </div>
-            <span className="text-xs font-extrabold text-indigo-700 dark:text-indigo-300 inline-flex items-center gap-1">
-              Browse Guide Hub <ArrowUpRight className="w-4 h-4" />
+            <span className="text-xs font-semibold text-[#b83b14] dark:text-[#f59471] inline-flex items-center gap-1">
+              Open guide hub <ArrowUpRight className="w-3.5 h-3.5" />
             </span>
           </Link>
         </div>
       </section>
 
       {/* FAQ ACCORDION SECTION */}
-      <section className="py-12 border-t border-slate-200/80 dark:border-slate-800/90 max-w-4xl mx-auto text-left">
-        <div className="text-center mb-8">
-          <span className="inline-flex items-center text-[11px] font-extrabold text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-500/15 px-3 py-1 rounded-full border border-violet-200 dark:border-violet-400/30 uppercase tracking-widest">
-            FAQ
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white tracking-tight mt-2.5 mb-2">
+      <section className="py-12 border-t border-[#161513]/10 dark:border-[#f3f1ec]/10 max-w-4xl text-left">
+        <div className="mb-7">
+          <h2 className="text-2xl sm:text-[1.75rem] font-bold text-[#161513] dark:text-[#f3f1ec] tracking-tight mb-1.5">
             {t.faqTitle}
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium">
+          <p className="text-sm text-[#47443d] dark:text-[#b7b3a8]">
             {t.faqSubtitle}
           </p>
         </div>
 
-        <div className="space-y-3">
+        <div className="studio-card rounded-xl divide-y divide-[#161513]/10 dark:divide-[#f3f1ec]/10 overflow-hidden">
           {homeFaqs.map((faq, index) => {
             const isOpen = openHomeFaq === index;
             return (
-              <div
-                key={index}
-                className="studio-card rounded-2xl overflow-hidden transition-all"
-              >
+              <div key={index}>
                 <button
                   type="button"
                   onClick={() => setOpenHomeFaq(isOpen ? null : index)}
                   aria-expanded={isOpen}
-                  className="w-full min-h-[52px] flex items-center justify-between px-5 py-3.5 text-left text-sm font-bold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors cursor-pointer"
+                  className="w-full min-h-[52px] flex items-center justify-between px-5 py-4 text-left text-sm font-semibold text-[#161513] dark:text-[#f3f1ec] hover:text-[#b83b14] dark:hover:text-[#f59471] transition-colors cursor-pointer"
                 >
                   <span className="pr-4">{faq.q}</span>
                   <ChevronRight
-                    className={`w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0 ${
-                      isOpen ? 'rotate-90 text-indigo-600 dark:text-indigo-400' : ''
+                    className={`w-4 h-4 text-[#787369] transition-transform duration-150 shrink-0 ${
+                      isOpen ? 'rotate-90 text-[#b83b14] dark:text-[#f59471]' : ''
                     }`}
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-4 pt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium border-t border-slate-100 dark:border-slate-800/80 animate-fade-in">
+                  <div className="px-5 pb-4 text-xs sm:text-sm text-[#47443d] dark:text-[#b7b3a8] leading-relaxed max-w-[70ch] animate-fade-in">
                     {faq.a}
                   </div>
                 )}

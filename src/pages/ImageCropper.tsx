@@ -458,14 +458,10 @@ schema={cropSchema}
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-violet-50 dark:bg-violet-500/15 border border-violet-200 dark:border-violet-400/30 rounded-full text-xs font-bold text-violet-700 dark:text-violet-300 shadow-2xs mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-violet-500 animate-pulse" />
-            <span>Photo &amp; AI Studio · Precision Geometry Cropper</span>
-          </div>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white mt-1 mb-2 tracking-tight">
+          <h1 className="text-3xl md:text-4xl font-bold text-[#161513] dark:text-[#f3f1ec] mb-2.5 tracking-tight">
             {pageTitle || 'Interactive Image Cropper'}
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium max-w-xl mx-auto leading-relaxed">
+          <p className="text-sm text-[#47443d] dark:text-[#b7b3a8] max-w-xl mx-auto leading-relaxed">
             {pageSubtitle || 'Crop images to exact social ratios, 2×2 passport standards, or custom freeform frames locally.'}
           </p>
         </div>
@@ -480,15 +476,11 @@ schema={cropSchema}
               />
             </div>
             <div className="md:col-span-5 flex">
-              <div className="studio-card rounded-2xl p-6 flex flex-col justify-between w-full relative overflow-hidden">
-                <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-violet-500 to-indigo-500" />
-                <div className="space-y-2.5">
-                  <div className="text-[10px] font-extrabold text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-500/15 border border-violet-200 dark:border-violet-400/30 px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-block">
-                    Demo Preview
-                  </div>
-                  <h2 className="text-base font-extrabold text-slate-950 dark:text-white">Smart Aspect Cropping</h2>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-                    Select from popular social media presets or customize freeform crop boxes with live Rule of Thirds alignment guides.
+              <div className="studio-card rounded-xl p-6 flex flex-col justify-between w-full">
+                <div className="space-y-2">
+                  <h2 className="text-base font-semibold text-[#161513] dark:text-[#f3f1ec]">Smart aspect cropping</h2>
+                  <p className="text-xs sm:text-sm text-[#47443d] dark:text-[#b7b3a8] leading-relaxed">
+                    Choose a social or 2×2 passport preset, or drag a freeform frame with Rule of Thirds alignment guides.
                   </p>
                 </div>
                 <DemoPreview toolId="crop" alt="Image Cropper Preview" />

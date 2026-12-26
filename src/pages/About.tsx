@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Cpu, ShieldCheck, Zap, Lock, Info, Terminal, ArrowRight, BookOpen } from 'lucide-react';
+import { Cpu, ShieldCheck, Zap, Lock, Terminal, ArrowRight, BookOpen } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { CATEGORY_THEMES } from '../data/toolsCatalog';
 
@@ -24,70 +24,62 @@ export const About: React.FC = () => {
         description="Learn how ImagePlumber processes images and PDFs locally in your browser with WebAssembly, ONNX Runtime, and zero cloud uploads. Open-source under MIT License."
       />
 
-      <div className="text-center mb-10">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-400/30 rounded-full text-xs font-bold text-indigo-700 dark:text-indigo-300 mb-3.5 tracking-wide">
-          <Info className="w-3.5 h-3.5" />
-          <span>Our Mission</span>
-        </span>
-        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-950 dark:text-white mb-3 tracking-tight">
+      <div className="mb-10 max-w-2xl">
+        <h1 className="text-3xl md:text-4xl font-bold text-[#161513] dark:text-[#f3f1ec] mb-3 tracking-tight">
           About ImagePlumber
         </h1>
-        <p className="text-sm md:text-base text-slate-600 dark:text-slate-300 max-w-xl mx-auto leading-relaxed font-medium">
+        <p className="text-sm md:text-base text-[#47443d] dark:text-[#b7b3a8] leading-relaxed">
           30 free, open-source (MIT License) image and PDF utilities that run entirely inside your browser memory with zero file uploads.
         </p>
       </div>
 
       <div className="space-y-8">
         {/* Core Philosophy */}
-        <section className="studio-card p-6 sm:p-8 rounded-2xl space-y-4 relative overflow-hidden">
-          <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-violet-500 via-emerald-500 to-sky-500" />
-          <h2 className="text-xl font-extrabold text-slate-950 dark:text-white flex items-center gap-2.5">
-            <Lock className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-            <span>Why Client-Side Only?</span>
+        <section className="studio-card p-6 sm:p-8 rounded-xl space-y-4">
+          <h2 className="text-xl font-bold text-[#161513] dark:text-[#f3f1ec] flex items-center gap-2.5">
+            <Lock className="w-5 h-5 text-[#0f5e4b] dark:text-[#63c7ad]" />
+            <span>Why client-side only?</span>
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+          <p className="text-sm text-[#47443d] dark:text-[#b7b3a8] leading-relaxed">
             Most free online image and PDF utilities upload your files to remote servers. That exposes passport photos, handwritten signatures, NDAs, and bank statements to unnecessary server storage, logging, and third-party processing.
           </p>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+          <p className="text-sm text-[#47443d] dark:text-[#b7b3a8] leading-relaxed">
             ImagePlumber moves 100% of compression, AI background removal, OCR text extraction, PDF signing, and statement parsing directly into your browser runtime.{' '}
-            <span className="text-indigo-700 dark:text-indigo-300 font-bold">Your files never leave your device.</span>
+            <span className="text-[#161513] dark:text-[#f3f1ec] font-semibold">Your files never leave your device.</span>
           </p>
         </section>
 
         {/* Tech Stack */}
         <section className="space-y-5">
-          <h2 className="text-xl font-extrabold text-slate-950 dark:text-white text-center">Under the Hood</h2>
+          <h2 className="text-xl font-bold text-[#161513] dark:text-[#f3f1ec]">Under the hood</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="studio-card p-6 rounded-2xl space-y-3 relative overflow-hidden">
-              <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-violet-500 to-purple-500" />
-              <div className="w-10 h-10 rounded-xl bg-violet-50 dark:bg-violet-500/15 border border-violet-200 dark:border-violet-400/30 flex items-center justify-center text-violet-700 dark:text-violet-300">
+            <div className="studio-card p-6 rounded-xl space-y-3">
+              <div className="w-10 h-10 rounded-lg bg-[#fdf2ee] dark:bg-[#2b1b15] border border-[#f0cec2] dark:border-[#593527] flex items-center justify-center text-[#a83512] dark:text-[#f59471]">
                 <Cpu className="w-5 h-5" />
               </div>
-              <h3 className="font-extrabold text-slate-900 dark:text-white text-sm">Transformers.js &amp; ONNX</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-                Runs quantized neural models (MODNet &amp; RMBG-1.4) inside browser Web Workers for crisp background cutouts with zero cloud calls.
+              <h3 className="font-semibold text-[#161513] dark:text-[#f3f1ec] text-sm">Transformers.js &amp; ONNX</h3>
+              <p className="text-xs sm:text-sm text-[#47443d] dark:text-[#b7b3a8] leading-relaxed">
+                Runs quantized neural models (MODNet &amp; RMBG-1.4) inside browser Web Workers for background cutouts with zero cloud calls.
               </p>
             </div>
 
-            <div className="studio-card p-6 rounded-2xl space-y-3 relative overflow-hidden">
-              <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-emerald-500 to-teal-500" />
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/30 flex items-center justify-center text-emerald-700 dark:text-emerald-300">
+            <div className="studio-card p-6 rounded-xl space-y-3">
+              <div className="w-10 h-10 rounded-lg bg-[#eef7f4] dark:bg-[#142621] border border-[#bdded4] dark:border-[#264d43] flex items-center justify-center text-[#0f5e4b] dark:text-[#63c7ad]">
                 <Terminal className="w-5 h-5" />
               </div>
-              <h3 className="font-extrabold text-slate-900 dark:text-white text-sm">WebAssembly (WASM)</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-                Executes high-speed multi-language OCR (via Tesseract.js) and native browser codecs locally without server queues.
+              <h3 className="font-semibold text-[#161513] dark:text-[#f3f1ec] text-sm">WebAssembly (WASM)</h3>
+              <p className="text-xs sm:text-sm text-[#47443d] dark:text-[#b7b3a8] leading-relaxed">
+                Executes multi-language OCR (via Tesseract.js) and native browser codecs locally without server queues.
               </p>
             </div>
 
-            <div className="studio-card p-6 rounded-2xl space-y-3 relative overflow-hidden">
-              <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-sky-500 to-cyan-500" />
-              <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-500/15 border border-sky-200 dark:border-sky-400/30 flex items-center justify-center text-sky-700 dark:text-sky-300">
+            <div className="studio-card p-6 rounded-xl space-y-3">
+              <div className="w-10 h-10 rounded-lg bg-[#eff5fa] dark:bg-[#15222e] border border-[#c2d7ea] dark:border-[#2a455e] flex items-center justify-center text-[#1b4d7a] dark:text-[#80b4e0]">
                 <Zap className="w-5 h-5" />
               </div>
-              <h3 className="font-extrabold text-slate-900 dark:text-white text-sm">HTML5 Canvas</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-                Powers binary-search 20KB/50KB/100KB compression, EXIF metadata stripping, cropping, redaction, and vector/art generators in RAM.
+              <h3 className="font-semibold text-[#161513] dark:text-[#f3f1ec] text-sm">HTML5 Canvas</h3>
+              <p className="text-xs sm:text-sm text-[#47443d] dark:text-[#b7b3a8] leading-relaxed">
+                Powers binary-search 20 KB/50 KB/100 KB compression, EXIF metadata stripping, cropping, redaction, and vector generators in RAM.
               </p>
             </div>
           </div>

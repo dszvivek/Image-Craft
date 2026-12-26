@@ -227,13 +227,10 @@ export const DropZone: React.FC<DropZoneProps> = ({
         onDrop={handleDrop}
         onClick={onButtonClick}
         onMouseEnter={() => { activeDropZoneId = instanceIdRef.current; }}
-        className={`craft-dock relative flex-1 min-h-[280px] p-7 sm:p-9 text-center cursor-pointer flex flex-col items-center justify-center gap-4 transition-all duration-200 select-none overflow-hidden ${catTheme.dropzoneRing} ${
-          isDragActive ? 'is-dragover scale-[1.01]' : ''
-        }`}
+        className={`craft-dock relative flex-1 min-h-[280px] p-7 sm:p-9 text-center cursor-pointer flex flex-col items-center justify-center gap-4 select-none ${catTheme.dropzoneRing} ${
+          isDragActive ? 'is-dragover' : ''
+        } ${justDropped ? 'animate-drop-settle' : ''}`}
       >
-        {/* Subtle Luminous Category Top Accent Strip */}
-        <div className={`absolute top-0 inset-x-0 h-1 bg-gradient-to-r ${catTheme.topBar} opacity-80`} />
-
         <input
           ref={fileInputRef}
           type="file"
@@ -245,25 +242,25 @@ export const DropZone: React.FC<DropZoneProps> = ({
         />
 
         {/* Icon Capsule */}
-        <div className={`w-15 h-15 rounded-2xl flex items-center justify-center border transition-all duration-200 shadow-xs ${catTheme.iconBox} ${
-          isDragActive || justDropped ? 'scale-110 shadow-md' : ''
+        <div className={`w-14 h-14 rounded-xl flex items-center justify-center border transition-transform duration-150 ${catTheme.iconBox} ${
+          isDragActive ? 'scale-105' : ''
         }`}>
-          <IconComponent className={`w-7 h-7 transition-all ${isDragActive ? 'animate-pulse' : ''}`} />
+          <IconComponent className="w-6 h-6" />
         </div>
 
         {/* Text */}
         <div className="flex flex-col gap-1 max-w-md">
-          <span className={`font-extrabold text-lg sm:text-xl tracking-tight transition-colors ${
-            isDragActive ? catTheme.accentText : 'text-slate-900 dark:text-white'
+          <span className={`font-semibold text-lg tracking-tight transition-colors ${
+            isDragActive ? catTheme.accentText : 'text-[#161513] dark:text-[#f3f1ec]'
           }`}>
             {isDragActive ? dzCopy.dropRelease : (locale === 'en' ? title : dzCopy.dropCta)}
           </span>
-          <span className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium">
+          <span className="text-xs sm:text-sm text-[#635f56] dark:text-[#969288]">
             {dzCopy.dropHint}
           </span>
         </div>
 
-        {/* Single Semantic Primary CTA Button (Eliminates nested button a11y conflicts) */}
+        {/* Single Semantic Primary CTA Button */}
         <div className="pt-1">
           <button
             type="button"
@@ -272,23 +269,19 @@ export const DropZone: React.FC<DropZoneProps> = ({
               onButtonClick();
             }}
             onFocus={() => { activeDropZoneId = instanceIdRef.current; }}
-            className={`px-6 py-3 min-h-[46px] bg-gradient-to-r ${catTheme.ctaGradient} text-white text-xs sm:text-sm font-bold rounded-xl shadow-md active:scale-[0.98] transition-all inline-flex items-center gap-2 cursor-pointer tracking-wide`}
+            className={`px-5 py-2.5 min-h-[44px] ${catTheme.ctaGradient} text-white text-xs sm:text-sm font-semibold rounded-lg active:scale-[0.98] transition-colors inline-flex items-center gap-2 cursor-pointer`}
           >
             <Upload className="w-4 h-4 shrink-0" />
             <span>{resolvedCta}</span>
           </button>
         </div>
 
-        {/* Clean Format & Privacy Metadata Bar */}
-        <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-          {locale === 'en' && (
-            <span className="px-3 py-1 rounded-full bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80">
-              {subtitle}
-            </span>
-          )}
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-400/30">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400" />
-            <span>{dzCopy.localRamTag}</span>
+        {/* Format & Privacy Facts */}
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-[#635f56] dark:text-[#969288]">
+          {locale === 'en' && <span>{subtitle}</span>}
+          {locale === 'en' && <span aria-hidden="true">·</span>}
+          <span className="text-[#0f5e4b] dark:text-[#63c7ad] font-medium">
+            {dzCopy.localRamTag}
           </span>
         </div>
       </div>
